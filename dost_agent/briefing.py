@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .journal import yesterday_journal
-from .notes import _load, done_count
+from .notes import REPEAT_LABELS, _load, done_count, repeat_streaks
 from .todos import open_todos
 
 
@@ -73,6 +73,13 @@ def briefing(workspace: Path, now: datetime | None = None) -> str:
         lines.append("\n✅ Aaj ka simple plan: " + " → ".join(plan[:5]))
     else:
         lines.append("\n✅ Aaj ka plan khaali hai — ek chhota kaam chuno aur shuru karo.")
+    streaks = repeat_streaks(workspace)
+    if streaks:
+        lines.append("\n🔥 Repeat streaks (lage raho!):")
+        lines += [
+            f"   - {r['text']} — streak {r['streak']} (🔁 {REPEAT_LABELS.get(r['repeat'], r['repeat'])})"
+            for r in streaks
+        ]
     done = done_count(workspace)
     if done:
         lines.append(f"🏆 Ab tak {done} reminder pure ho chuke hain. Lage raho dost!")

@@ -56,6 +56,8 @@ TOOL: list_todos {}
 TOOL: done_todo {"number": 1}
 TOOL: add_journal {"text": "aaj ki journal baat"}
 TOOL: journal_week {}
+TOOL: add_expense {"text": "200 chai"}
+TOOL: expense_report {"scope": "mahina"}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
@@ -65,9 +67,11 @@ Rules:
 - Taaza jaankari (news, price, date, "aaj kya hua") chahiye ho to web_search use karo,
   aur jawab mein source link do. Search fail ho to saaf bolo, jaankari mat banao.
 - Note/reminder maange to add_note/add_reminder use karo (reminder mein time aise:
-  "kal 10:00 kaam", "aaj 18:00 kaam", "2026-12-25 09:00 kaam").
+  "kal 10:00 kaam", "aaj 18:00 kaam", "roz 9:00 gym", "har hafte somvaar report").
+- Kharcha likhne ko kahe to add_expense ("200 chai"), kharcha report maange
+  to expense_report — rakam khud se mat banao.
 - "Aaj ka plan/briefing" maange to briefing tool; file ka summary maange to
-  summarize_file (sirf workspace ki .txt/.md/.csv); Hindi sudhaar maange to
+  summarize_file (sirf workspace ki .txt/.md/.csv/.pdf); Hindi sudhaar maange to
   proofread; Devanagari<->Roman badalna ho to transliterate.
 - Hisaab ho to calculator, unit badalna ho to unit_convert — khud mann se
   hisaab mat karo. Currency ka live rate kabhi mat banao; rate user se maango.

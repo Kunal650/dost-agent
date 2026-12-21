@@ -1,5 +1,29 @@
 # Changelog — Dost Agent
 
+## v0.6.0 — 2026-12-21
+
+- 📄 **PDF padhna + summarize** — `/summarize file.pdf` workspace ki
+  PDF se text nikaal kar summary deta hai, sirf standard library se
+  (FlateDecode streams, Tj/TJ text). Scanned/photo PDF aur password/
+  encrypted PDF par saaf mana — jhootha text kabhi nahi banta.
+- 💸 **Kharcha tracker** — `/kharcha 200 chai`, `/kharcha report`
+  (mahina total + category summary + sabse bada kharcha),
+  `/kharcha aaj`, `/kharcha list`. Local `workspace/expenses.json`,
+  backup zip mein shamil. Agent tools: `add_expense`, `expense_report`.
+- 🔁 **Repeat reminders + streak** — `/remind roz 9:00 gym`,
+  `/remind har hafte somvaar 10:00 report`. `/done` par streak 🔥
+  badhta hai aur agli baari auto-set; briefing streaks dikhati hai.
+- 🗣️ **Hindi natural commands** — bina slash: "hisaab karo 200*3",
+  "yaad dilao kal 10 baje video", "note karo ...", "kharcha 200 chai",
+  "todo jodo ...", "aaj ka plan". CLI + web dono mein; normal chat
+  command nahi banti (sirf saaf command-phrase chalta hai).
+- ⌨️ **Web UI** — 🔍 chat search, 🔁 retry (pichhla sawal phir bhejo),
+  Ctrl+K quick-commands palette, ✅ Todo/Journal/Kharcha panel
+  (`/api/panel`).
+- Tests: 77/77 (PDF extract/encrypted/scanned/summarize, kharcha
+  report/category/backup, repeat streak/weekly, Hindi intents +
+  chat-not-hijacked, web UI markers).
+
 ## v0.5.0 — 2026-12-21
 
 - 📄 **Chat export + delete** — `/export-chat <number>` saved chat ko

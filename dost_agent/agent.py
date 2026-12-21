@@ -168,6 +168,16 @@ class Agent:
 
     def chat(self, user_text: str) -> str:
         self.last_user_text = user_text
+        # Hindi natural commands ("hisaab karo...", "kharcha 200 chai")
+        # bina model ke seedha chalte hain — tez aur pakka.
+        from .intents import route_intent
+
+        intent_reply = route_intent(self.cfg.workspace, user_text)
+        if intent_reply is not None:
+            self.history.append({"role": "user", "content": user_text})
+            self.history.append({"role": "assistant", "content": intent_reply})
+            save_session(self.cfg.workspace, self.session_id, self.history)
+            return intent_reply
         self.history.append({"role": "user", "content": user_text})
         reply = ""
         for _ in range(self.cfg.max_tool_steps + 1):

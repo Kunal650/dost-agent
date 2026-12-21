@@ -1,9 +1,9 @@
-"""File summarize tool: workspace ki txt/md/csv file ka summary.
+"""File summarize tool: workspace ki txt/md/csv/pdf file ka summary.
 
 Model available ho to chunk-wise summary model se banta hai; demo mode
 ya model fail ho to extractive summary (headings, pehli lines, stats)
 milta hai — jhootha summary kabhi nahi banta. Sirf workspace ke andar
-ki file, sirf .txt/.md/.csv.
+ki file, sirf .txt/.md/.csv/.pdf (PDF ki limit pdf.py mein likhi hai).
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import io
 from pathlib import Path
 from typing import Callable
 
-ALLOWED_SUFFIXES = {".txt", ".md", ".csv"}
+ALLOWED_SUFFIXES = {".txt", ".md", ".csv", ".pdf"}
 MAX_FILE_BYTES = 2_000_000
 CHUNK_CHARS = 6_000
 MAX_CHUNKS = 8
@@ -84,10 +84,18 @@ def summarize_file(
     if not path.is_file():
         return f"File nahi mili: {raw_path} (pehle workspace/ mein rakho, /summarize <file>)"
     if path.suffix.lower() not in ALLOWED_SUFFIXES:
-        return "Sirf .txt, .md, .csv file summarize hoti hai dost."
-    if path.stat().st_size > MAX_FILE_BYTES:
-        return "File bahut badi hai (2 MB se zyada). Chhoti file try karo."
-    text = path.read_text(encoding="utf-8", errors="replace").strip()
+        return "Sirf .txt, .md, .csv, .pdf file summarize hoti hai dost."
+    limit = 10_000_000 if path.suffix.lower() == ".pdf" else MAX_FILE_BYTES
+    if path.stat().st_size > limit:
+        return f"File bahut badi hai ({limit // 1_000_000} MB se zyada). Chhoti file try karo."
+    if path.suffix.lower() == ".pdf":
+        from .pdf import extract_pdf_text
+
+        text, error = extract_pdf_text(path.read_bytes())
+        if error:
+            return f"📄 {path.name}: {error}"
+    else:
+        text = path.read_text(encoding="utf-8", errors="replace").strip()
     if not text:
         return "File khaali hai, summary kya banau?"
 

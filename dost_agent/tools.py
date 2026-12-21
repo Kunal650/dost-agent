@@ -134,6 +134,14 @@ class ToolBox:
                 from .journal import journal_week
 
                 return journal_week(self.workspace, chat_fn=self.chat_fn)
+            if name == "add_expense":
+                from .expenses import add_expense
+
+                return add_expense(self.workspace, str(args.get("text", "")))
+            if name == "expense_report":
+                from .expenses import expense_report
+
+                return expense_report(self.workspace, str(args.get("scope", "mahina")))
             if name == "transliterate":
                 from .hindi import transliterate
 

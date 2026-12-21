@@ -12,7 +12,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .agent import Agent
 from .config import Config
 from .history import list_sessions
+from .expenses import expense_report
+from .journal import format_journal
 from .notes import list_notes, list_reminders
+from .todos import list_todos
 from .providers import DemoProvider
 
 PAGE = """<!doctype html>
@@ -52,6 +55,17 @@ input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--bar-border);
 background:var(--card);color:var(--fg);min-width:0}
 form button{padding:12px 18px;border:0;border-radius:12px;background:var(--accent);
 color:var(--accent-fg);font-weight:700;cursor:pointer}
+#searchbar{padding:8px 16px 0;display:none;gap:8px}
+#searchbar input{flex:1}
+#palette{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;
+align-items:flex-start;justify-content:center;padding:12vh 16px 0;z-index:10}
+#palette .box{background:var(--card);color:var(--fg);border:1px solid var(--border);
+border-radius:14px;max-width:520px;width:100%;padding:12px;display:flex;flex-direction:column;gap:6px}
+#palette button{background:transparent;color:var(--fg);border:0;text-align:left;
+padding:10px;border-radius:10px;cursor:pointer;font-size:15px}
+#palette button:hover,#palette button.sel{background:var(--me)}
+.retry{display:inline-block;margin-top:6px;margin-left:6px;padding:2px 8px;font-size:12px;
+background:transparent;color:var(--bar-fg);border:1px solid var(--border);border-radius:8px;cursor:pointer}
 @media (max-width:600px){
   .msg{max-width:94%}
   form{padding:8px 10px 12px}
@@ -66,9 +80,14 @@ color:var(--accent-fg);font-weight:700;cursor:pointer}
 <button type="button" id="newchat">🆕 Nayi chat</button>
 <button type="button" id="histbtn">🕘 Purani chats</button>
 <button type="button" id="notesbtn">📝 Notes/Reminders</button>
+<button type="button" id="todobtn">✅ Todo/Journal</button>
+<button type="button" id="searchbtn">🔍 Chat search</button>
+<button type="button" id="palettebtn" title="Quick commands (Ctrl+K)">⌨️ Commands</button>
 <button type="button" id="speak" title="Jawab awaaz mein suno (browser ki free voice)">🔊 Sunao: band</button>
 <button type="button" id="theme" title="Dark/light mode">🌙 Dark</button>
 </div>
+<div id="searchbar"><input id="search" placeholder="Chat mein dhoondho…" autocomplete="off"></div>
+<div id="palette"><div class="box"><input id="palinput" placeholder="Command dhoondho… (Esc band)" autocomplete="off"><div id="pallist"></div></div></div>
 <div id="hist"></div>
 <div id="panel"></div>
 <div id="chat"><div class="msg dost">Namaste dost! Main tumhara free personal agent hoon. Kuch bhi poochho.</div></div>
@@ -84,13 +103,17 @@ try{localStorage.setItem('dost-theme',dark?'dark':'light');}catch(e){}}
 let savedTheme=null;try{savedTheme=localStorage.getItem('dost-theme');}catch(e){}
 setTheme(savedTheme?savedTheme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);
 themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
+let lastUser='';
 function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;
 const span=document.createElement('span');span.textContent=text;d.appendChild(span);
 if(cls==='dost'){const c=document.createElement('button');c.className='copy';c.textContent='📋 Copy';
 c.onclick=async()=>{try{await navigator.clipboard.writeText(span.textContent);c.textContent='✅ Copy ho gaya';}
-catch(e){c.textContent='Copy nahi hua';}setTimeout(()=>c.textContent='📋 Copy',1500);};d.appendChild(c);}
+catch(e){c.textContent='Copy nahi hua';}setTimeout(()=>c.textContent='📋 Copy',1500);};d.appendChild(c);
+const rt=document.createElement('button');rt.className='retry';rt.textContent='🔁 Phir bhejo';
+rt.title='Pichhla sawal dobara bhejo';rt.onclick=()=>{if(lastUser){box.value=lastUser;form.requestSubmit();}};
+d.appendChild(rt);}
 chat.appendChild(d);window.scrollTo(0,document.body.scrollHeight);return span;}
-form.onsubmit=async e=>{e.preventDefault();const text=box.value.trim();if(!text)return;box.value='';add(text,'me');
+form.onsubmit=async e=>{e.preventDefault();const text=box.value.trim();if(!text)return;box.value='';lastUser=text;add(text,'me');
 const wait=add('Soch raha hoon','dost');wait.classList.add('typing');
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
 const data=await r.json();wait.textContent=data.reply||data.error||'Kuch gadbad ho gayi.';}
@@ -132,6 +155,49 @@ const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
 card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
 panel.style.display='flex';};
+
+// Chat search: current chat ke messages filter karo.
+const searchbar=document.getElementById('searchbar'),search=document.getElementById('search');
+document.getElementById('searchbtn').onclick=()=>{
+const open=searchbar.style.display==='flex';
+searchbar.style.display=open?'none':'flex';
+if(open){search.value='';filterChat('');}else{search.focus();}};
+function filterChat(q){q=q.trim().toLowerCase();
+chat.querySelectorAll('.msg').forEach(m=>{
+m.style.display=(!q||m.textContent.toLowerCase().includes(q))?'':'none';});}
+search.oninput=()=>filterChat(search.value);
+// Todo/Journal/Kharcha panel.
+document.getElementById('todobtn').onclick=async()=>{
+if(panel.style.display==='flex'&&panel.dataset.kind==='todo'){panel.style.display='none';return;}
+const data=await (await fetch('/api/panel')).json();
+panel.innerHTML='';panel.dataset.kind='todo';
+[['✅ Todo',data.todos],['📔 Journal',data.journal],['💸 Kharcha (mahina)',data.kharcha]].forEach(([title,body])=>{
+const card=document.createElement('div');card.className='card';
+const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
+card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
+panel.style.display='flex';};
+// Ctrl+K quick commands palette.
+const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahine ka kharcha'],
+['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
+['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
+['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
+['/skills','🎯 500 skills'],['/status','🧠 Status'],['/help','❓ Help']];
+const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
+pallist=document.getElementById('pallist');
+function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
+function closePalette(){palette.style.display='none';box.focus();}
+function drawPalette(q){pallist.innerHTML='';
+COMMANDS.filter(([c,l])=>(c+' '+l).toLowerCase().includes(q.toLowerCase())).forEach(([c,l])=>{
+const b=document.createElement('button');b.textContent=l+'  ·  '+c;
+b.onclick=()=>{closePalette();box.value=c;
+if(!c.endsWith(' ')&&!c.includes('200')){form.requestSubmit();}else{box.focus();}};
+pallist.appendChild(b);});}
+document.getElementById('palettebtn').onclick=openPalette;
+palinput.oninput=()=>drawPalette(palinput.value);
+palette.onclick=e=>{if(e.target===palette)closePalette();};
+document.addEventListener('keydown',e=>{
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+if(e.key==='Escape')closePalette();});
 </script></body></html>"""
 
 
@@ -155,6 +221,12 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 self._json({
                     "notes": list_notes(cfg.workspace),
                     "reminders": list_reminders(cfg.workspace),
+                })
+            elif self.path == "/api/panel":
+                self._json({
+                    "todos": list_todos(cfg.workspace),
+                    "journal": format_journal(cfg.workspace),
+                    "kharcha": expense_report(cfg.workspace, "mahina"),
                 })
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})

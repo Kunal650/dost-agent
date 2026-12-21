@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.5.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.5.0)
+[![Version](https://img.shields.io/badge/version-0.6.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.6.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-62%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-77%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -72,7 +72,7 @@ https://github.com/Kunal650/dost-agent
   sab local file mein, due reminder start par dikhta hai
 - 🕘 **Chat history** — har chat auto-save, `/history` + `/resume` + `/new`
 - ☀️ **Briefing** — `/briefing` se aaj ka plan ek nazar mein
-- 📄 **File summary** — `/summarize kahani.txt` (txt/md/csv)
+- 📄 **File summary** — `/summarize kahani.txt` (txt/md/csv/pdf)
 - ✏️ **Hindi helper** — `/hindi` Devanagari↔Roman, `/proofread` spelling sudhaar
 - 🎙️ **Voice** — web chat mein mic se bolo, jawab suno (browser ki free voice)
 - 🧮 **Calculator + unit convert** — `/calc 1250*3+499`, `/calc 10 km to miles`
@@ -84,6 +84,10 @@ https://github.com/Kunal650/dost-agent
 - 📔 **Journal** — `/journal <baat>`, `/journal week` hafta summary, briefing mein kal ka journal
 - ✅ **Todo** — `/todo add/list/done`, briefing mein top 3
 - 🎯 **Skill feedback** — "ye skill galat thi" bolo, matching tumhari pasand seekhega
+- 💸 **Kharcha tracker** — `/kharcha 200 chai`, `/kharcha report` mahina total + category
+- 🔁 **Repeat reminder** — `/remind roz 9:00 gym`, streak 🔥 briefing mein
+- 🗣️ **Hindi commands bina slash** — "hisaab karo 200*3", "yaad dilao kal 10 baje video", "note karo ...", "aaj ka plan"
+- ⌨️ **Web UI** — chat search, 🔁 retry, Ctrl+K quick commands, todo/journal/kharcha panel
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
@@ -131,7 +135,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -234,6 +238,38 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   feedback bhi jata hai — PC badlo to sab wapas mil jayega.
 
 
+## 📄💸🔁🗣️ v0.6 — PDF, kharcha, repeat reminder, Hindi commands, web UI
+
+- **PDF padhna:** PDF ko `workspace/` mein rakho, `/summarize file.pdf`
+  — text nikaal kar summary milega, sirf standard library se (koi
+  pip install nahi). **Sach wali limit:** scanned/photo PDF aur
+  password wali PDF nahi padhega — saaf message dega, jhootha text
+  nahi banayega. Kuch complex font wali PDF par bhi text kam mil
+  sakta hai.
+  > Stdlib-only PDF text extraction for /summarize. Scanned or
+  > encrypted PDFs get a clear refusal, never invented text.
+- **Kharcha tracker:** `/kharcha 200 chai` · `/kharcha 500 petrol` ·
+  `/kharcha report` (mahine ka total + category-wise hisaab + sabse
+  bada kharcha) · `/kharcha aaj` · `/kharcha list`. Sab local
+  `workspace/expenses.json` mein, backup zip mein bhi jata hai.
+  Agent tools: `add_expense`, `expense_report`.
+- **Repeat reminder:** `/remind roz 9:00 gym` ·
+  `/remind har hafte somvaar 10:00 report`. `/done <number>` karne par
+  reminder band nahi hota — 🔥 streak badhta hai aur agli baari apne
+  aap set ho jati hai. Briefing streaks dikhati hai.
+- **Hindi commands bina slash:** bolo **"hisaab karo 200*3"**,
+  **"yaad dilao kal 10 baje video banana"**, **"note karo ..."**,
+  **"kharcha 200 chai"**, **"todo jodo ..."**, **"aaj ka plan"** —
+  CLI aur web chat dono mein, bina model ke seedha chalte hain.
+  Normal baat-cheet command nahi banti, sirf saaf command-phrase hi
+  chalta hai.
+  > Natural Hinglish commands without slash, routed safely — normal
+  > chat is never hijacked.
+- **Web UI:** 🔍 chat search (current chat filter), har jawab par
+  🔁 "Phir bhejo" retry, **Ctrl+K** quick-commands palette, aur
+  ✅ Todo/Journal/Kharcha panel.
+
+
 ## 🎯 500 Skills / The skill catalog
 
 `skills/` folder mein **500 skills** hain — 25 categories × 20:
@@ -301,7 +337,7 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, hindi, calc, backup, journal, todos, agent, cli, web
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       500 skills (25 categories) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py

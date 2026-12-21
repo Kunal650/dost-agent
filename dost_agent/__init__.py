@@ -1,3 +1,3 @@
 """Dost Agent — free, open-source, Hinglish personal AI agent."""
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"

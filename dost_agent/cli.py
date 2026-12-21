@@ -12,6 +12,7 @@ from .briefing import briefing
 from .calc import calc_command
 from .hindi import proofread, transliterate
 from .history import delete_session, export_chat_markdown, format_history, load_session
+from .expenses import kharcha_command
 from .journal import add_journal, format_journal, journal_week
 from .skills import format_feedback
 from .todos import done_todo, list_todos, todo_command
@@ -35,7 +36,7 @@ HELP = """Commands:
   /search <query>    Internet par free search (bina API key)
   /note <baat>       Note save karo
   /notes             Saare notes dekho
-  /remind <kab> <kaam>  Reminder set karo (jaise: /remind kal 10:00 video banana)
+  /remind <kab> <kaam>  Reminder (kal 10:00 video · roz 9:00 gym · har hafte somvaar report)
   /reminders         Saare reminders dekho (number ke saath)
   /done <number>     Reminder pura ho gaya mark karo
   /snooze <number> <kab>  Reminder aage dhakelo (30 minute / 2 ghante / kal)
@@ -43,7 +44,7 @@ HELP = """Commands:
   /history           Purani chats ki list
   /resume <number>   Purani chat wapas kholo
   /new               Nayi chat shuru karo
-  /summarize <file>  workspace ki txt/md/csv file ka summary
+  /summarize <file>  workspace ki txt/md/csv/pdf file ka summary
   /hindi <text>      Devanagari <-> Roman badlo (approximate)
   /proofread <text>  Hinglish spelling/spacing sudhaaro
   /calc <hisaab>     Calculator + unit convert (jaise /calc 10 km to miles)
@@ -55,7 +56,10 @@ HELP = """Commands:
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list (/todos bhi chalega)
+  /kharcha 200 chai  Kharcha likho (/kharcha report = mahina total + category)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
+Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
+"note karo ...", "kharcha 200 chai", "aaj ka plan"
   /why [baat]        Kaunsi skill kyun chuni — score aur wajah
   /skills            500 skills ki categories aur count
   /skill <name>      Ek skill ki poori detail
@@ -229,6 +233,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text.startswith("/todo"):
             print(todo_command(cfg.workspace, text[len("/todo"):].strip()))
+            continue
+        if text.startswith("/kharcha"):
+            print(kharcha_command(cfg.workspace, text[len("/kharcha"):].strip()))
             continue
         if text.startswith("/skill-feedback"):
             arg = text[len("/skill-feedback"):].strip()

@@ -20,8 +20,8 @@ MAX_ENTRIES = 1000
 MAX_TOTAL_BYTES = 50 * 1024 * 1024  # 50 MB uncompressed
 _CHAT_RE = re.compile(r"^chats/[A-Za-z0-9_-]{1,64}\.json$")
 _ALLOWED = {"manifest.json", "MEMORY.md", "notes.json", "journal.json",
-            "todos.json", "skill-feedback.json"}
-_JSON_FILES = ("notes.json", "journal.json", "todos.json", "skill-feedback.json")
+            "todos.json", "skill-feedback.json", "expenses.json"}
+_JSON_FILES = ("notes.json", "journal.json", "todos.json", "skill-feedback.json", "expenses.json")
 
 
 def _safe_workspace_path(workspace: Path, raw: str) -> Path:
@@ -54,6 +54,7 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
             "journal": (workspace / "journal.json").is_file(),
             "todos": (workspace / "todos.json").is_file(),
             "skill_feedback": (workspace / "skill-feedback.json").is_file(),
+            "expenses": (workspace / "expenses.json").is_file(),
             "chats": len(chats),
         },
     }
@@ -63,7 +64,7 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
             zf.write(memory_file, "MEMORY.md")
         if notes_path.is_file():
             zf.write(notes_path, "notes.json")
-        for extra in ("journal.json", "todos.json", "skill-feedback.json"):
+        for extra in ("journal.json", "todos.json", "skill-feedback.json", "expenses.json"):
             if (workspace / extra).is_file():
                 zf.write(workspace / extra, extra)
         for chat in chats:
@@ -150,7 +151,8 @@ def import_backup(workspace: Path, memory_file: Path, raw_path: str) -> str:
                 (workspace / "notes.json").write_bytes(zf.read("notes.json"))
                 restored.append("notes/reminders")
             for extra, label in (("journal.json", "journal"), ("todos.json", "todos"),
-                                 ("skill-feedback.json", "skill feedback")):
+                                 ("skill-feedback.json", "skill feedback"),
+                                 ("expenses.json", "kharcha")):
                 if extra in zf.namelist():
                     workspace.mkdir(parents=True, exist_ok=True)
                     (workspace / extra).write_bytes(zf.read(extra))

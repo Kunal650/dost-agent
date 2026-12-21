@@ -99,20 +99,66 @@ def parse_when(text: str, now: datetime | None = None) -> tuple[datetime | None,
     return when, " ".join(words[idx:]).strip()
 
 
+_WEEKDAYS = {
+    "somvaar": 0, "somvar": 0, "monday": 0, "mangalvaar": 1, "mangalvar": 1,
+    "tuesday": 1, "budhvaar": 2, "budhvar": 2, "wednesday": 2,
+    "guruvaar": 3, "guruvar": 3, "thursday": 3, "shukravaar": 4,
+    "shukravar": 4, "friday": 4, "shanivaar": 5, "shanivar": 5,
+    "saturday": 5, "ravivaar": 6, "ravivar": 6, "sunday": 6,
+}
+REPEAT_LABELS = {"daily": "roz", "weekly": "har hafte"}
+
+
+def _parse_repeat(text: str, now: datetime):
+    """'roz 9:00 gym' / 'har hafte somvaar 10:00 report' ->
+    (repeat, when, what) ya (None, None, text) agar repeat nahi hai."""
+    words = str(text or "").strip().split()
+    low = [w.lower() for w in words]
+    repeat, idx = None, 0
+    if low[:2] == ["har", "roz"] or low[:1] in (["roz"], ["daily"], ["rozana"]):
+        repeat, idx = "daily", 2 if low[:2] == ["har", "roz"] else 1
+    elif low[:2] in (["har", "hafte"], ["har", "hafta"]) or low[:1] in (["hafte"], ["weekly"]):
+        repeat, idx = "weekly", 2 if low[:2] in (["har", "hafte"], ["har", "hafta"]) else 1
+    if repeat is None:
+        return None, None, text
+    weekday = None
+    if idx < len(words) and low[idx] in _WEEKDAYS:
+        weekday = _WEEKDAYS[low[idx]]
+        idx += 1
+    rest = " ".join(words[idx:])
+    when, what = parse_when(rest, now=now)
+    if when is None:  # sirf kaam diya, time nahi -> subah 9
+        when = now.replace(hour=9, minute=0, second=0, microsecond=0)
+        what = rest
+    if weekday is not None:
+        delta = (weekday - when.weekday()) % 7
+        when = when + timedelta(days=delta)
+        if when <= now:
+            when += timedelta(days=7)
+    elif when <= now:
+        when += timedelta(days=1 if repeat == "daily" else 7)
+    return repeat, when, what
+
+
 def add_reminder(workspace: Path, text: str, now: datetime | None = None) -> str:
-    when, what = parse_when(text, now=now)
+    now = now or datetime.now()
+    repeat, when, what = _parse_repeat(text, now)
+    if repeat is None:
+        when, what = parse_when(text, now=now)
     if when is None or not what:
         return (
             "Reminder samajh nahi aaya. Aise likho: "
             "/remind kal 10:00 video banana · /remind aaj 18:00 call karna · "
-            "/remind 2026-12-25 09:00 gift lena"
+            "/remind roz 9:00 gym · /remind har hafte somvaar 10:00 report"
         )
     data = _load(workspace)
-    data["reminders"].append(
-        {"text": what, "when": when.isoformat(timespec="minutes"), "done": False}
-    )
+    entry = {"text": what, "when": when.isoformat(timespec="minutes"), "done": False}
+    if repeat:
+        entry.update({"repeat": repeat, "streak": 0})
+    data["reminders"].append(entry)
     _save(workspace, data)
-    return f"Reminder set: {when.strftime('%d %b %Y, %I:%M %p')} — {what}"
+    label = f"🔁 {REPEAT_LABELS[repeat]} · " if repeat else ""
+    return f"Reminder set: {label}{when.strftime('%d %b %Y, %I:%M %p')} — {what}"
 
 
 def data_reminders(workspace: Path) -> list[dict]:
@@ -134,7 +180,12 @@ def list_reminders(workspace: Path, now: datetime | None = None) -> str:
     for i, r in enumerate(_pending_sorted(data_reminders(workspace)), 1):
         when = datetime.fromisoformat(r["when"])
         tag = "⏰ DUE" if when <= now else "🗓️"
-        lines.append(f"{i}. {tag} {when.strftime('%d %b, %I:%M %p')} — {r['text']}")
+        extra = ""
+        if r.get("repeat"):
+            extra = f" 🔁 {REPEAT_LABELS.get(r['repeat'], r['repeat'])}"
+            if r.get("streak"):
+                extra += f" · 🔥 streak {r['streak']}"
+        lines.append(f"{i}. {tag} {when.strftime('%d %b, %I:%M %p')} — {r['text']}{extra}")
     lines.append("Ho gaya ho to /done <number>, aage dhakelna ho to /snooze <number> kal")
     return "\n".join(lines)
 
@@ -161,14 +212,35 @@ def _pick(workspace: Path, number_text: str) -> tuple[dict, dict | None, str]:
     return data, pending[idx], ""
 
 
-def done_reminder(workspace: Path, number_text: str) -> str:
+def done_reminder(workspace: Path, number_text: str,
+                  now: datetime | None = None) -> str:
+    now = now or datetime.now()
     data, reminder, error = _pick(workspace, number_text)
     if reminder is None:
         return error
+    if reminder.get("repeat"):
+        # Repeat wala band nahi hota — streak badha kar agli baari set.
+        reminder["streak"] = int(reminder.get("streak", 0)) + 1
+        reminder["last_done_at"] = now.isoformat(timespec="seconds")
+        step = timedelta(days=1 if reminder["repeat"] == "daily" else 7)
+        nxt = datetime.fromisoformat(reminder["when"]) + step
+        while nxt <= now:
+            nxt += step
+        reminder["when"] = nxt.isoformat(timespec="minutes")
+        _save(workspace, data)
+        return (f"✅ Ho gaya dost: {reminder['text']} "
+                f"🔥 streak {reminder['streak']} · agli baari "
+                f"{nxt.strftime('%d %b, %I:%M %p')} (🔁 {REPEAT_LABELS[reminder['repeat']]})")
     reminder["done"] = True
-    reminder["done_at"] = datetime.now().isoformat(timespec="seconds")
+    reminder["done_at"] = now.isoformat(timespec="seconds")
     _save(workspace, data)
     return f"✅ Ho gaya dost: {reminder['text']}"
+
+
+def repeat_streaks(workspace: Path) -> list[dict]:
+    """Briefing ke liye: repeat reminders jinki streak chal rahi hai."""
+    return [r for r in _load(workspace)["reminders"]
+            if r.get("repeat") and not r.get("done") and int(r.get("streak", 0)) > 0]
 
 
 _SNOOZE_DURATION_RE = re.compile(
