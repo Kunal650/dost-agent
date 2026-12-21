@@ -7,7 +7,7 @@ from .config import Config
 from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
 from . import __version__
-from .providers import ProviderError, list_ollama_models, make_provider
+from .providers import ProviderError, cloud_model_lines, list_ollama_models, make_provider
 from .skills import (
     explain_match,
     load_custom_skills,
@@ -94,6 +94,10 @@ class Agent:
             return self.cfg.gemini_model
         if name == "groq":
             return self.cfg.groq_model
+        if name == "openrouter":
+            return self.cfg.openrouter_model
+        if name == "huggingface":
+            return self.cfg.hf_model
         if name == "demo":
             return "(demo — koi model nahi)"
         return self.cfg.model
@@ -122,12 +126,14 @@ class Agent:
         except ProviderError as exc:
             models, error = [], str(exc)
         if not arg:
+            cloud = "\n".join(cloud_model_lines(self.cfg))
             if error:
-                return f"Abhi model: {self.cfg.model}\n⚠️ {error}"
+                return f"Abhi model: {self.cfg.model}\n⚠️ {error}\n\n{cloud}"
             if not models:
                 return (
                     f"Abhi model: {self.cfg.model}\n"
                     "Ollama mein koi model pull nahi hai. Pehle: ollama pull qwen2.5:7b"
+                    f"\n\n{cloud}"
                 )
             lines = [f"🧠 Installed Ollama models (abhi chal raha: {self.cfg.model}):"]
             for m in models:
@@ -135,6 +141,8 @@ class Agent:
                 size = f" ({m['size_gb']} GB)" if m.get("size_gb") else ""
                 lines.append(f"  {m['name']}{size}{mark}")
             lines.append("Badalna ho to: /model <naam> (restart nahi chahiye)")
+            lines.append("")
+            lines.extend(cloud_model_lines(self.cfg))
             return "\n".join(lines)
         # Switch: naam saaf rakho, ajeeb characters reject.
         if not all(c.isalnum() or c in ".:-_/" for c in arg):

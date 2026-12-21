@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.0.1-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.0.1)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.1.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-277%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-292%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 800 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -18,8 +18,9 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 > Dost Agent is a free, open-source, local-first personal AI agent.
 > It runs an open model on your own computer via Ollama, remembers things
 > in plain Markdown files, can read/write files in its own workspace, and
-> offers a CLI plus a tiny local web chat. Optional free cloud tiers
-> (Gemini/Groq) can be added with your own free API keys.
+> offers a CLI plus a tiny local web chat. Optional free cloud big models
+> (Groq 120B class / Gemini / OpenRouter :free) can be added with
+> your own free API keys — see docs/free-big-model.md.
 
 ## ⚡ Quickstart — 3 steps
 
@@ -235,7 +236,8 @@ Ye Muse jaisa bada cloud agent **nahi** hai:
 - Smartness tumhare PC aur model par depend karti hai (chhota model = simple jawab).
 - Khud browser kholkar Instagram/YouTube login karke publish **nahi** karega.
 - Shell commands chalana jaan-bujh kar band rakha hai (safety ke liye).
-- Free cloud tiers (Gemini/Groq) ki daily limit hoti hai — "forever" guarantee sirf local model ki hai.
+- Free cloud tiers (Groq/Gemini/OpenRouter) ki daily limit hoti hai — "forever" guarantee sirf local model ki hai.
+- 40B model khud train karna free mein possible nahi hai (lakhon GPU-ghante lagte hain) — bada model free mein *use* kar sakte ho, train nahi. Sach wala hisaab: `docs/free-big-model.md`.
 
 ## Install (Windows)
 
@@ -530,22 +532,39 @@ Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
   (generator + verifier `tools/` mein hain), phir check:
   `python3 tools/verify_skills.py` — exactly 800 (25×32), unique slugs, chaining valid, index match.
 
-## Optional: free cloud model (zyada smart, daily limit ke saath)
+## ☁️ Free cloud big model (PC bina, 120B class tak)
 
-Local model na chale to agent free cloud tier par gir jayega (fallback).
-Key **sirf environment variable** mein rakho — code ya GitHub mein kabhi nahi:
+PC par model nahi chalana? Free cloud tier lagao — bada model company
+ke server par chalega, tumhare PC par kuch nahi. Poori jaankari,
+limits aur sach: **[docs/free-big-model.md](docs/free-big-model.md)**
+(limits 2026-12-21 check ki gayi, badal sakti hain).
+
+| Provider | Default model | Free limit (check 2026-12-21) | Key |
+|---|---|---|---|
+| **Groq** ⭐ sabse bada free | `openai/gpt-oss-120b` (120B class) | ~30/min, 1,000/day | https://console.groq.com/keys |
+| Gemini | `gemini-3.1-flash-lite` | ~15/min, 500/day | https://aistudio.google.com/apikey |
+| OpenRouter | `openrouter/free` (`:free` models) | 20/min, 50/day | https://openrouter.ai/keys |
+| Hugging Face | `meta-llama/Llama-3.3-70B-Instruct` | ⚠️ free credits ab nahi milte | https://huggingface.co/settings/tokens |
+
+Key **sirf environment variable** mein rakho — code, chat ya GitHub
+mein kabhi nahi:
 
 ```bat
-set GEMINI_API_KEY=tumhari_free_key
-:: ya
-set GROQ_API_KEY=tumhari_free_key
+set GROQ_API_KEY=tumhari-key
+set DOST_PROVIDER=groq
 python -m dost_agent
 ```
 
-Free keys: Gemini — https://aistudio.google.com/apikey ·
-Groq — https://console.groq.com/keys
-`.env.example` mein saare options diye hain (woh file sirf example hai,
-asli key usmein bhi mat likho agar repo public hai).
+`DOST_PROVIDER=auto` (default) pehle local Ollama, phir Groq → Gemini
+→ OpenRouter try karta hai. Agent ke andar `/model` likho to cloud
+options, limits aur key ke raaste dikh jayenge. Model naam env se
+badal sakte ho (`GROQ_MODEL`, `GEMINI_MODEL`, `OPENROUTER_MODEL`,
+`HF_MODEL`) kyunki free list badalti rehti hai.
+
+🎓 **Apna chhota LLM train** karna hai free GPU par?
+[`training/`](training/README.md) mein Colab/Kaggle notebook hai
+(10M–100M parameter realistic hai; 40B train free mein nahi hota —
+wajah docs mein sach ke saath likhi hai).
 
 ## Safety notes
 
@@ -568,10 +587,12 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
+dost_agent/   config, providers (Ollama/Groq/Gemini/OpenRouter/HF/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       800 skills (25 categories × 32) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py
+training/     apna chhota LLM free GPU par train karne ki notebook
+docs/free-big-model.md  free cloud big model ka sach wala guide
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)

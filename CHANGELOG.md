@@ -1,5 +1,35 @@
 # Changelog — Dost Agent
 
+## v2.1.0 — 2026-12-21
+
+- ☁️ **Free Cloud Big Model pack** — PC bina bada model, free tier par
+  (limits 2026-12-21 check, badal sakti hain; poora guide
+  `docs/free-big-model.md`):
+  - **Groq** default model `openai/gpt-oss-120b` (120B class) —
+    purana `llama-3.3-70b-versatile` free plan se hat gaya tha.
+    Free limit ~30 req/min, 1,000 req/day, 200K tokens/day.
+  - **Gemini** default `gemini-3.1-flash-lite` (free mein sabse zyada
+    quota ~500 req/day; bade Flash par ~20/day).
+  - **OpenRouter** naya provider — `openrouter/free` router,
+    `:free` models 20 req/min, 50 req/day bina khareed ke.
+  - **Hugging Face** naya provider (router, Llama 3.3 70B default) —
+    ⚠️ sach: free account par inference credits ab nahi milte
+    (Nov 2026 se), credits hon tabhi chalega.
+  - Saare model naam env se badal sakte ho (`GROQ_MODEL` aadi).
+    Key sirf env variable mein, kabhi save/log nahi.
+  - `/model` list mein cloud options, size class, free limit aur
+    key ke official raaste dikhte hain.
+  - Key galat / limit khatm / credits nahi / model hat gaya — har
+    haalat mein Hinglish guidance + local Ollama fallback sujhao.
+  - `auto` order: Ollama → Groq → Gemini → OpenRouter → Hugging Face.
+- 🎓 **Training notebook** (`training/dost-llm-train.ipynb`) —
+  Colab/Kaggle free GPU par nanoGPT-style chhota LLM (10M–100M
+  parameter) train/generate/checkpoint ka poora pipeline, apna data
+  option ke saath. Sach likha hai: 40B train free mein possible nahi
+  (lakhon GPU-ghante), bada model free mein *use* hota hai, train nahi.
+- 15 naye tests (`tests/test_v210.py`, mock network — live API nahi),
+  kul **292 tests**.
+
 ## v2.0.1 — 2026-12-21
 
 - 🐛 **Deep bug hunt + fixes** — poora code edge cases se parkha gaya:

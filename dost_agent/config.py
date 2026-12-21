@@ -10,13 +10,17 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 @dataclass
 class Config:
-    provider: str = "auto"  # auto | ollama | gemini | groq | demo
+    provider: str = "auto"  # auto | ollama | groq | gemini | openrouter | huggingface | demo
     model: str = "qwen2.5:7b"
     ollama_host: str = "http://localhost:11434"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.1-flash-lite"
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openrouter/free"
+    hf_token: str = ""
+    hf_model: str = "meta-llama/Llama-3.3-70B-Instruct"
     root: Path = PROJECT_ROOT
     workspace: Path = PROJECT_ROOT / "workspace"
     soul_file: Path = PROJECT_ROOT / "SOUL.md"
@@ -32,9 +36,13 @@ class Config:
             model=os.environ.get("DOST_MODEL", "qwen2.5:7b"),
             ollama_host=os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/"),
             gemini_api_key=os.environ.get("GEMINI_API_KEY", ""),
-            gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"),
+            gemini_model=os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"),
             groq_api_key=os.environ.get("GROQ_API_KEY", ""),
-            groq_model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            groq_model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
+            openrouter_api_key=os.environ.get("OPENROUTER_API_KEY", ""),
+            openrouter_model=os.environ.get("OPENROUTER_MODEL", "openrouter/free"),
+            hf_token=os.environ.get("HF_TOKEN", ""),
+            hf_model=os.environ.get("HF_MODEL", "meta-llama/Llama-3.3-70B-Instruct"),
         )
         ws = os.environ.get("DOST_WORKSPACE")
         if ws:
