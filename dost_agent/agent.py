@@ -6,13 +6,21 @@ from typing import Callable
 from .config import Config
 from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
-from .providers import ProviderError, make_provider
-from .skills import explain_match, skills_prompt
+from . import __version__
+from .providers import ProviderError, list_ollama_models, make_provider
+from .skills import (
+    explain_match,
+    load_feedback,
+    load_index,
+    match_skills,
+    record_feedback,
+)
 from .tools import ToolBox, parse_tool_call
 
 
 class Agent:
-    def __init__(self, cfg: Config, provider=None, confirm_write: Callable | None = None):
+    def __init__(self, cfg: Config, provider=None, confirm_write: Callable | None = None,
+                 model_lister: Callable | None = None):
         self.cfg = cfg
         self.provider = provider or make_provider(cfg)
         # Demo mode mein model summary nahi ban sakta — extractive chalega.
@@ -23,6 +31,11 @@ class Agent:
         self.history: list[dict] = []
         self.session_id = new_session_id()
         self.last_user_text = ""
+        self.last_skill_names: list[str] = []
+        # Tests fake lister dete hain; default asli Ollama /api/tags.
+        self.model_lister = model_lister or (
+            lambda: list_ollama_models(cfg.ollama_host)
+        )
 
     def new_chat(self) -> str:
         self.history = []
@@ -44,15 +57,114 @@ class Agent:
     def system_prompt(self, user_text: str = "") -> str:
         # Reloaded every turn so /remember takes effect immediately.
         prompt = load_system_prompt(self.cfg.soul_file, self.cfg.memory_file)
-        matched = skills_prompt(self.cfg.skills_dir, user_text) if user_text else ""
-        return prompt + ("\n\n" + matched if matched else "")
+        if not user_text:
+            return prompt
+        feedback = load_feedback(self.cfg.workspace)
+        matched = match_skills(self.cfg.skills_dir, user_text, feedback=feedback)
+        self.last_skill_names = [s["name"] for s in matched]
+        if not matched:
+            return prompt
+        parts = ["## Is kaam ke liye skills (in steps aur safety limits ko follow karo)"]
+        for s in matched:
+            parts.append(f"### Skill: {s['title']} ({s['category']})\n{s['content']}")
+        return prompt + "\n\n" + "\n\n".join(parts)
 
     def why(self, text: str = "") -> str:
         """/why: pichhle (ya diye gaye) message par kaunsi skill kyun chuni."""
         target = text.strip() or self.last_user_text
         if not target:
             return "Pehle kuch poochho dost, phir /why se bataunga kaunsi skill chuni aur kyun."
-        return explain_match(self.cfg.skills_dir, target)
+        return explain_match(self.cfg.skills_dir, target,
+                             feedback=load_feedback(self.cfg.workspace))
+
+    # --- v0.5: model picker + status + skill feedback -------------------
+
+    def current_model(self) -> str:
+        name = getattr(self.provider, "name", self.cfg.provider)
+        if name == "gemini":
+            return self.cfg.gemini_model
+        if name == "groq":
+            return self.cfg.groq_model
+        if name == "demo":
+            return "(demo — koi model nahi)"
+        return self.cfg.model
+
+    def status(self) -> str:
+        skills = len(load_index(self.cfg.skills_dir))
+        return (
+            f"🤝 Dost Agent v{__version__}\n"
+            f"Provider: {getattr(self.provider, 'name', self.cfg.provider)}"
+            f" (config: {self.cfg.provider})\n"
+            f"Model: {self.current_model()}\n"
+            f"Ollama host: {self.cfg.ollama_host}\n"
+            f"Skills: {skills} · Is chat mein messages: {len(self.history)}\n"
+            f"Workspace: {self.cfg.workspace}"
+        )
+
+    def model_command(self, arg: str = "") -> str:
+        """/model: installed Ollama models list. /model <naam>: bina restart switch."""
+        arg = " ".join(str(arg or "").split())
+        try:
+            models = self.model_lister()
+            error = ""
+        except ProviderError as exc:
+            models, error = [], str(exc)
+        if not arg:
+            if error:
+                return f"Abhi model: {self.cfg.model}\n⚠️ {error}"
+            if not models:
+                return (
+                    f"Abhi model: {self.cfg.model}\n"
+                    "Ollama mein koi model pull nahi hai. Pehle: ollama pull qwen2.5:7b"
+                )
+            lines = [f"🧠 Installed Ollama models (abhi chal raha: {self.cfg.model}):"]
+            for m in models:
+                mark = " ← abhi ye" if m["name"] == self.cfg.model else ""
+                size = f" ({m['size_gb']} GB)" if m.get("size_gb") else ""
+                lines.append(f"  {m['name']}{size}{mark}")
+            lines.append("Badalna ho to: /model <naam> (restart nahi chahiye)")
+            return "\n".join(lines)
+        # Switch: naam saaf rakho, ajeeb characters reject.
+        if not all(c.isalnum() or c in ".:-_/" for c in arg):
+            return "Model naam ajeeb lag raha hai dost. /model se list dekho."
+        names = [m["name"] for m in models]
+        if names and arg not in names:
+            return (
+                f"Model '{arg}' installed nahi hai. Pehle pull karo:\n"
+                f"  ollama pull {arg}\n"
+                f"Installed: {', '.join(names)}"
+            )
+        old = self.cfg.model
+        self.cfg.model = arg  # provider cfg hi padhta hai — agla jawab naye model se
+        note = "" if not error else "\n(Ollama abhi band hai; chalu hote hi ye model chalega.)"
+        return f"🧠 Model badal gaya: {old} → {arg} (bina restart){note}"
+
+    def skill_feedback(self, verdict_text: str, skill_name: str = "") -> str:
+        """'sahi'/'galat' feedback save karo; naam na do to pichhli top skill."""
+        verdict = str(verdict_text or "").strip().lower()
+        if verdict in ("sahi", "right", "up", "good", "achhi", "acchi", "👍"):
+            up = True
+        elif verdict in ("galat", "wrong", "down", "bad", "buri", "👎"):
+            up = False
+        else:
+            return "Aise bolo: /skill-feedback sahi  ya  /skill-feedback galat [skill-name]"
+        name = str(skill_name or "").strip().lower()
+        if not name:
+            if not self.last_skill_names:
+                return (
+                    "Abhi koi skill chuni hi nahi gayi dost. Pehle kuch poochho, "
+                    "phir bolo 'ye skill galat thi' — ya naam do: "
+                    "/skill-feedback galat <skill-name>"
+                )
+            name = self.last_skill_names[0]
+        known = {e["name"] for e in load_index(self.cfg.skills_dir)}
+        if name not in known:
+            return f"Skill '{name}' nahi mili. /skills se categories, /why se chuni skill dekho."
+        entry = record_feedback(self.cfg.workspace, name, "up" if up else "down")
+        if up:
+            return f"👍 Samajh gaya — '{name}' skill aage aisi baaton par pehle milegi. (👍 {entry['up']} · 👎 {entry['down']})"
+        return f"👎 Samajh gaya — '{name}' skill aage kam milegi. (👍 {entry['up']} · 👎 {entry['down']})"
+
 
     def chat(self, user_text: str) -> str:
         self.last_user_text = user_text

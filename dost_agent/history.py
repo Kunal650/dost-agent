@@ -113,3 +113,47 @@ def format_history(workspace: Path) -> str:
         when = s["updated"][:16].replace("T", " ")
         lines.append(f"{i}. [{when}] {s['title']}  ({s['count']} messages)")
     return "\n".join(lines)
+
+
+def export_chat_markdown(workspace: Path, ref: str = "1") -> str:
+    """Ek saved chat ko workspace/exports/chat-<id>.md mein likho.
+
+    ref = /history wala number ya session id. TOOL RESULT wali andar ki
+    lines export mein nahi jati — sirf Tum/Dost ki asli baat-cheet.
+    """
+    data = load_session(workspace, ref or "1")
+    if data is None:
+        return "Ye chat nahi mili. /history se number dekho, phir /export-chat <number>."
+    title = str(data.get("title", "(bina title wali chat)"))
+    created = str(data.get("created", ""))[:16].replace("T", " ")
+    lines = [f"# {title}", "", f"- Dost Agent chat export · {created} · id `{data['id']}`", ""]
+    for msg in data["messages"]:
+        content = str(msg.get("content", "")).strip()
+        if not content or content.startswith("TOOL RESULT"):
+            continue
+        who = "🧑 Tum" if msg.get("role") == "user" else "🤝 Dost"
+        lines += [f"**{who}:**", "", content, ""]
+    folder = Path(workspace) / "exports"
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"chat-{data['id']}.md"
+    target.write_text("\n".join(lines), encoding="utf-8")
+    return f"📄 Chat export ho gayi: exports/{target.name} — {title}"
+
+
+def delete_session(workspace: Path, ref: str) -> str:
+    """Saved chat hamesha ke liye delete karo (CLI pehle confirm karta hai).
+
+    Sirf workspace/chats/ ke andar ki file udti hai; ref number ya id.
+    """
+    data = load_session(workspace, ref)
+    if data is None:
+        return "Ye chat nahi mili. /history se number dekho, phir /forget-chat <number>."
+    chats_dir = _chats_dir(workspace).resolve()
+    path = (chats_dir / f"{data['id']}.json").resolve()
+    if path.parent != chats_dir or not _ID_RE.match(str(data["id"])):
+        return "⚠️ Ye chat delete nahi ho sakti (path safety)."
+    try:
+        path.unlink()
+    except OSError as exc:
+        return f"⚠️ Delete nahi ho paya: {exc}"
+    return f"🗑️ Chat delete ho gayi: {data.get('title', '')}"

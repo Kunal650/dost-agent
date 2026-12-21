@@ -111,7 +111,61 @@ def _triggers(skills_dir: Path, entry: dict) -> list[str]:
     return entry["_triggers"]
 
 
-def match_skills(skills_dir: Path, user_text: str, limit: int = 3) -> list[dict]:
+# --- skill feedback learning (v0.5) ---------------------------------------
+# User bole "ye skill galat thi / sahi thi" to preference local file
+# workspace/skill-feedback.json mein rehti hai aur aage ke matching
+# scores adjust karti hai: net up/down x3, zyada se zyada +/-9.
+
+def _feedback_path(workspace: Path) -> Path:
+    return Path(workspace) / "skill-feedback.json"
+
+
+def load_feedback(workspace: Path) -> dict:
+    """{skill_name: {"up": n, "down": n}} — file na ho/kharab ho to {}."""
+    try:
+        data = json.loads(_feedback_path(workspace).read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return {
+                str(k): {"up": int(v.get("up", 0)), "down": int(v.get("down", 0))}
+                for k, v in data.items() if isinstance(v, dict)
+            }
+    except (FileNotFoundError, json.JSONDecodeError, OSError, ValueError):
+        pass
+    return {}
+
+
+def feedback_bonus(feedback: dict | None, skill_name: str) -> int:
+    entry = (feedback or {}).get(skill_name) or {}
+    net = int(entry.get("up", 0)) - int(entry.get("down", 0))
+    return max(-9, min(9, net * 3))
+
+
+def record_feedback(workspace: Path, skill_name: str, verdict: str) -> dict:
+    """verdict 'up'/'down' save karo; updated entry wapas do."""
+    data = load_feedback(workspace)
+    entry = data.setdefault(skill_name, {"up": 0, "down": 0})
+    entry["up" if verdict == "up" else "down"] += 1
+    path = _feedback_path(workspace)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return entry
+
+
+def format_feedback(workspace: Path) -> str:
+    data = load_feedback(workspace)
+    if not data:
+        return (
+            "Abhi koi skill feedback nahi hai. Jawab ke baad bolo "
+            "'ye skill galat thi' ya /skill-feedback sahi|galat [skill-name]."
+        )
+    lines = ["🎯 Tumhari skill pasand (matching isi se seekhta hai):"]
+    for name, e in sorted(data.items(), key=lambda kv: -(kv[1]["up"] - kv[1]["down"])):
+        lines.append(f"  {name}: 👍 {e['up']} · 👎 {e['down']} (score {feedback_bonus(data, name):+d})")
+    return "\n".join(lines)
+
+
+def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
+                 feedback: dict | None = None) -> list[dict]:
     """Return best-matching skill entries (with 'content' body + 'why' reasons).
 
     Score: trigger phrase +6, name shabd +3, title +2, description/category
@@ -127,7 +181,8 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3) -> list[dict]
     scored = []
     for entry in load_index(skills_dir):
         why: dict[str, list[str]] = {"triggers": [], "name": [], "title": [],
-                                     "description": [], "category": [], "synonyms": []}
+                                     "description": [], "category": [], "synonyms": [],
+                                     "feedback": []}
         score = 0
         for trig in _triggers(skills_dir, entry):
             if trig and trig in text:
@@ -141,6 +196,10 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3) -> list[dict]
             score += weight * len(hits)
             why[key] = sorted(hits)
             why["synonyms"] += [f"{origin[h]}→{h}" for h in sorted(hits) if h in origin]
+        bonus = feedback_bonus(feedback, entry.get("name", ""))
+        if bonus:
+            score += bonus
+            why["feedback"] = [f"{bonus:+d}"]
         if score >= 3:
             why["synonyms"] = sorted(set(why["synonyms"]))
             scored.append((score, entry, why))
@@ -158,9 +217,10 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3) -> list[dict]
     return out
 
 
-def explain_match(skills_dir: Path, user_text: str, limit: int = 3) -> str:
+def explain_match(skills_dir: Path, user_text: str, limit: int = 3,
+                  feedback: dict | None = None) -> str:
     """/why: kaunsi skill kyun chuni — score aur matched shabd saaf dikhao."""
-    matched = match_skills(skills_dir, user_text, limit)
+    matched = match_skills(skills_dir, user_text, limit, feedback=feedback)
     if not matched:
         return (
             f"\"{user_text}\" ke liye koi skill match nahi hui — "
@@ -178,6 +238,8 @@ def explain_match(skills_dir: Path, user_text: str, limit: int = 3) -> str:
                 reasons.append(f"{label} mein: " + ", ".join(why[key]))
         if why["synonyms"]:
             reasons.append("synonym se: " + ", ".join(why["synonyms"]))
+        if why.get("feedback"):
+            reasons.append("tumhare feedback se: " + ", ".join(why["feedback"]))
         lines.append(
             f"• {s['title']} ({s['name']}, {s['category']}) — score {s['score']}"
             + (f"\n  wajah: {'; '.join(reasons)}" if reasons else "")
@@ -186,7 +248,7 @@ def explain_match(skills_dir: Path, user_text: str, limit: int = 3) -> str:
 
 
 def skills_prompt(skills_dir: Path, user_text: str, limit: int = 3) -> str:
-    matched = match_skills(skills_dir, user_text, limit)
+    matched = match_skills(skills_dir, user_text, limit, feedback=feedback)
     if not matched:
         return ""
     parts = ["## Is kaam ke liye skills (in steps aur safety limits ko follow karo)"]

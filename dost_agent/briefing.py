@@ -8,7 +8,9 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from .journal import yesterday_journal
 from .notes import _load, done_count
+from .todos import open_todos
 
 
 def briefing(workspace: Path, now: datetime | None = None) -> str:
@@ -56,9 +58,17 @@ def briefing(workspace: Path, now: datetime | None = None) -> str:
     if notes:
         lines.append("\n📝 Taaza notes:")
         lines += [f"   - {n['text']}" for n in notes]
+    todos = open_todos(workspace, limit=3)
+    if todos:
+        lines.append("\n✅ Top todo (pehle ye):")
+        lines += [f"   {i}. {t['text']}" for i, t in enumerate(todos, 1)]
+    journal = yesterday_journal(workspace, now)
+    if journal:
+        lines.append("\n📔 Kal ka journal:")
+        lines += [f"   - {entry}" for entry in journal]
 
     # Simple day plan: due pehle, phir aaj ke time-order mein.
-    plan = [r["text"] for r in due] + [r["text"] for r in today]
+    plan = [r["text"] for r in due] + [r["text"] for r in today] or [t["text"] for t in todos]
     if plan:
         lines.append("\n✅ Aaj ka simple plan: " + " → ".join(plan[:5]))
     else:

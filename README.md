@@ -29,6 +29,11 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
   (currency rate tumhe dena hoga — live rate invent nahi hota)
 - 📦 **Backup** — `/export` se memory+notes+chats ki zip, `/import` se restore
 - 🌙 **Web UI** — dark mode, mobile layout, copy button, notes panel
+- 📄 **Chat export/delete** — `/export-chat 1` Markdown file, `/forget-chat 1` confirm ke saath delete
+- 🧠 **Model picker** — `/model` list, `/model <naam>` bina restart switch, `/status` haalat
+- 📔 **Journal** — `/journal <baat>`, `/journal week` hafta summary, briefing mein kal ka journal
+- ✅ **Todo** — `/todo add/list/done`, briefing mein top 3
+- 🎯 **Skill feedback** — "ye skill galat thi" bolo, matching tumhari pasand seekhega
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
@@ -76,7 +81,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -145,6 +150,40 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   kaunsi skill chuni gayi, score kitna, aur wajah kya — trigger, matched
   shabd, synonym sab saaf dikhta hai.
 
+## 📄🧠📔✅ v0.5 — chat export, model picker, journal, todo, skill feedback
+
+- **Chat export/delete:** `/history` se number dekho, `/export-chat 1`
+  se chat `workspace/exports/` mein Markdown file ban jayegi (share/
+  print ready, andar ki tool lines nahi jati). `/forget-chat 1` chat
+  delete karta hai — pehle title dikha kar confirm puchega.
+  > Export any saved chat to Markdown; delete asks for confirmation first.
+- **Model picker:** `/model` installed Ollama models ki list deta hai
+  (size + abhi wala mark). `/model qwen2.5:3b` bina restart switch kar
+  deta hai — agla jawab naye model se aayega. Model pull na ho to exact
+  `ollama pull <naam>` command milega; Ollama band ho to friendly
+  message, aur switch phir bhi yaad rehta hai. `/status` provider,
+  model, skills count aur workspace dikhata hai.
+  > List installed Ollama models and switch live, no restart needed.
+- **Journal:** roz ek line — `/journal aaj video publish kiya`.
+  `/journal` aaj+kal ki entries, `/journal week` pichhle 7 din ka
+  summary (model ho to model se; demo mode mein seedhi din-wise list,
+  summary invent nahi hota). Subah ki `/briefing` mein kal ka journal
+  apne aap dikhta hai. Sab `workspace/journal.json` mein local.
+- **Todo:** `/todo add thumbnail banana` · `/todo list` ·
+  `/todo done 1`. Briefing top 3 khule todo dikhati hai, taaki din ka
+  plan saaf rahe. Chat mein bolo "todo mein jodo: script likhna" to
+  agent tool se jod dega.
+- **Skill feedback:** skill galat chuni gayi lage to bas bolo
+  **"ye skill galat thi"** — ya `/skill-feedback galat [skill-name]`.
+  Sahi lagi to "skill sahi thi". Pasand `workspace/skill-feedback.json`
+  mein rehti hai aur matching scores adjust karti hai: galat wali skill
+  aage kam milegi, sahi wali pehle. `/skill-feedback` se apni pasand
+  ki list, `/why` mein feedback ka asar dikhta hai.
+  > Tell Dost "ye skill galat thi" and matching learns your preference.
+- **Backup:** `/export` ki zip mein ab journal, todos aur skill
+  feedback bhi jata hai — PC badlo to sab wapas mil jayega.
+
+
 ## 🎯 500 Skills / The skill catalog
 
 `skills/` folder mein **500 skills** hain — 25 categories × 20:
@@ -212,7 +251,7 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, hindi, calc, backup, agent, cli, web
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, hindi, calc, backup, journal, todos, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       500 skills (25 categories) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py

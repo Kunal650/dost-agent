@@ -114,6 +114,26 @@ class ToolBox:
                 return snooze_reminder(
                     self.workspace, str(args.get("number", "")), str(args.get("when", "kal"))
                 )
+            if name == "add_todo":
+                from .todos import add_todo
+
+                return add_todo(self.workspace, str(args.get("text", "")))
+            if name == "list_todos":
+                from .todos import list_todos
+
+                return list_todos(self.workspace)
+            if name == "done_todo":
+                from .todos import done_todo
+
+                return done_todo(self.workspace, str(args.get("number", "")))
+            if name == "add_journal":
+                from .journal import add_journal
+
+                return add_journal(self.workspace, str(args.get("text", "")))
+            if name == "journal_week":
+                from .journal import journal_week
+
+                return journal_week(self.workspace, chat_fn=self.chat_fn)
             if name == "transliterate":
                 from .hindi import transliterate
 

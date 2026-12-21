@@ -1,5 +1,33 @@
 # Changelog — Dost Agent
 
+## v0.5.0 — 2026-12-21
+
+- 📄 **Chat export + delete** — `/export-chat <number>` saved chat ko
+  Markdown file (`workspace/exports/chat-....md`) mein deta hai, share/
+  print ke liye ready. `/forget-chat <number>` chat delete karta hai —
+  pehle title dikha kar confirm puchega, galti se kuch nahi udega.
+- 🧠 **Model picker + /status** — `/model` installed Ollama models ki
+  list (size ke saath, abhi wala mark karke); `/model <naam>` bina
+  restart model badal deta hai. Model installed na ho to exact
+  `ollama pull` command milta hai; Ollama band ho to friendly message,
+  crash nahi. `/status` provider/model/skills ki haalat dikhata hai.
+- 📔 **Daily journal** — `/journal <baat>` aaj ki entry, `/journal`
+  aaj+kal ki entries, `/journal week` pichhle 7 din ka summary (model
+  ho to model se, demo/fail par seedhi list — summary invent nahi
+  hota). Briefing mein kal ka journal bhi dikhta hai.
+- 🎯 **Skill feedback seekhna** — jawab ke baad bolo "ye skill galat
+  thi" / "skill sahi thi", ya `/skill-feedback sahi|galat [skill]`.
+  Pasand local file mein rehti hai aur aage ke matching scores adjust
+  karti hai (galat wali skill kam, sahi wali pehle milegi). `/why`
+  mein feedback ka asar bhi dikhta hai.
+- ✅ **Todo list** — `/todo add <kaam>` · `/todo list` · `/todo done
+  <number>` (`/todos`, `/todo-done` bhi). Briefing top 3 khule todo
+  dikhati hai. Agent tools: `add_todo`, `list_todos`, `done_todo`,
+  `add_journal`, `journal_week`.
+- 📦 Backup ab journal + todos + skill feedback bhi zip mein rakhta hai.
+- Tests: 62/62 (export/delete safety, model list/switch/status,
+  journal week, todo, feedback demotion, backup roundtrip).
+
 ## v0.4.0 — 2026-12-21
 
 - 🎯 **Better skill matching + /why** — Hinglish↔English synonyms

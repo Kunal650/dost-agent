@@ -51,6 +51,11 @@ TOOL: calculator {"expression": "1250*3+499"}
 TOOL: unit_convert {"text": "10 km to miles"}
 TOOL: done_reminder {"number": 1}
 TOOL: snooze_reminder {"number": 1, "when": "kal"}
+TOOL: add_todo {"text": "kaam jo karna hai"}
+TOOL: list_todos {}
+TOOL: done_todo {"number": 1}
+TOOL: add_journal {"text": "aaj ki journal baat"}
+TOOL: journal_week {}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
@@ -68,4 +73,7 @@ Rules:
   hisaab mat karo. Currency ka live rate kabhi mat banao; rate user se maango.
 - Reminder ho gaya/aage dhakelna ho to done_reminder/snooze_reminder
   (number /reminders wali list ka hota hai).
+- Kaam-list (todo) maange to add_todo/list_todos/done_todo; din ki baat
+  journal mein likhne ko kahe to add_journal; hafta journal summary
+  maange to journal_week.
 """

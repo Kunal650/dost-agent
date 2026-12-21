@@ -1,4 +1,4 @@
-"""Export/import backup — memory + notes/reminders + chats, ek zip mein.
+"""Export/import backup — memory + notes + journal + todos + chats, ek zip mein.
 
 PC badalna ho ya galti se kuch ud jaye, backup kaam aayega. Zip sirf
 agent ke workspace ke andar banti/milti hai. Import se pehle har entry
@@ -19,7 +19,9 @@ FORMAT_VERSION = 1
 MAX_ENTRIES = 1000
 MAX_TOTAL_BYTES = 50 * 1024 * 1024  # 50 MB uncompressed
 _CHAT_RE = re.compile(r"^chats/[A-Za-z0-9_-]{1,64}\.json$")
-_ALLOWED = {"manifest.json", "MEMORY.md", "notes.json"}
+_ALLOWED = {"manifest.json", "MEMORY.md", "notes.json", "journal.json",
+            "todos.json", "skill-feedback.json"}
+_JSON_FILES = ("notes.json", "journal.json", "todos.json", "skill-feedback.json")
 
 
 def _safe_workspace_path(workspace: Path, raw: str) -> Path:
@@ -49,6 +51,9 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
         "contents": {
             "memory": Path(memory_file).is_file(),
             "notes": notes_path.is_file(),
+            "journal": (workspace / "journal.json").is_file(),
+            "todos": (workspace / "todos.json").is_file(),
+            "skill_feedback": (workspace / "skill-feedback.json").is_file(),
             "chats": len(chats),
         },
     }
@@ -58,6 +63,9 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
             zf.write(memory_file, "MEMORY.md")
         if notes_path.is_file():
             zf.write(notes_path, "notes.json")
+        for extra in ("journal.json", "todos.json", "skill-feedback.json"):
+            if (workspace / extra).is_file():
+                zf.write(workspace / extra, extra)
         for chat in chats:
             if _CHAT_RE.match(f"chats/{chat.name}"):
                 zf.write(chat, f"chats/{chat.name}")
@@ -88,6 +96,14 @@ def _validate(zf: zipfile.ZipFile) -> dict:
         raise ValueError("Ye Dost Agent ka backup nahi lagta (manifest nahi mila).") from exc
     if not isinstance(manifest, dict) or manifest.get("format") != FORMAT:
         raise ValueError("Ye Dost Agent ka backup nahi lagta (format match nahi hua).")
+    for json_name in _JSON_FILES:
+        if json_name in zf.namelist():
+            try:
+                parsed = json.loads(zf.read(json_name).decode("utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                raise ValueError(f"Backup ki {json_name} kharab hai — import roka gaya.") from exc
+            if not isinstance(parsed, dict):
+                raise ValueError(f"Backup ki {json_name} ka format galat hai — import roka gaya.")
     if "notes.json" in zf.namelist():
         try:
             notes = json.loads(zf.read("notes.json").decode("utf-8"))
@@ -133,6 +149,12 @@ def import_backup(workspace: Path, memory_file: Path, raw_path: str) -> str:
                 workspace.mkdir(parents=True, exist_ok=True)
                 (workspace / "notes.json").write_bytes(zf.read("notes.json"))
                 restored.append("notes/reminders")
+            for extra, label in (("journal.json", "journal"), ("todos.json", "todos"),
+                                 ("skill-feedback.json", "skill feedback")):
+                if extra in zf.namelist():
+                    workspace.mkdir(parents=True, exist_ok=True)
+                    (workspace / extra).write_bytes(zf.read(extra))
+                    restored.append(label)
             chat_names = [n for n in zf.namelist() if _CHAT_RE.match(n)]
             if chat_names:
                 (workspace / "chats").mkdir(parents=True, exist_ok=True)

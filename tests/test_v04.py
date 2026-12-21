@@ -197,7 +197,7 @@ class WebPolishTest(unittest.TestCase):
 
 class VersionTest(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "0.4.0")
+        self.assertEqual(__version__, "0.5.0")
 
 
 if __name__ == "__main__":

@@ -185,3 +185,30 @@ class AutoProvider:
             "(`ollama serve` + model pull karo) ya GEMINI_API_KEY/GROQ_API_KEY set karo.\n"
             + "\n".join(errors)
         )
+
+
+def list_ollama_models(host: str, timeout: int = 5, opener=None) -> list[dict]:
+    """Installed Ollama models local API (/api/tags) se. [{name, size_gb}].
+
+    Ollama band ho to ProviderError mein friendly Hinglish message —
+    caller (/model) use saaf dikha deta hai, crash nahi hota.
+    opener tests ke liye inject ho sakta hai (network bina test).
+    """
+    url = f"{str(host).rstrip('/')}/api/tags"
+    try:
+        open_fn = opener or urllib.request.urlopen
+        with open_fn(url, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:  # URLError/Timeout/OSError/JSON — sab ek friendly jawab
+        raise ProviderError(
+            "Ollama se model list nahi mili dost — Ollama chalu hai kya? "
+            "(ollama serve chalao, phir /model dobara try karo. "
+            "Model badalna ho to /model <naam> phir bhi chalega.)"
+        ) from exc
+    models = []
+    for item in data.get("models", []) if isinstance(data, dict) else []:
+        name = str(item.get("name", "")).strip()
+        if name:
+            size = item.get("size") or 0
+            models.append({"name": name, "size_gb": round(size / 1e9, 1) if size else None})
+    return models

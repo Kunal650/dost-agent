@@ -11,7 +11,10 @@ from .backup import export_backup, import_backup
 from .briefing import briefing
 from .calc import calc_command
 from .hindi import proofread, transliterate
-from .history import format_history
+from .history import delete_session, export_chat_markdown, format_history, load_session
+from .journal import add_journal, format_journal, journal_week
+from .skills import format_feedback
+from .todos import done_todo, list_todos, todo_command
 from .notes import (
     add_note,
     add_reminder,
@@ -23,7 +26,7 @@ from .notes import (
 )
 from .summarize import summarize_file
 from .providers import DemoProvider
-from .skills import list_categories, show_skill
+from .skills import list_categories, show_skill  # format_feedback upar import hai
 from .websearch import web_search
 
 HELP = """Commands:
@@ -46,12 +49,28 @@ HELP = """Commands:
   /calc <hisaab>     Calculator + unit convert (jaise /calc 10 km to miles)
   /export            Memory+notes+chats ka backup zip banao
   /import <file>     Backup restore karo (pehle safety backup banta hai)
+  /export-chat [n]   Chat ko Markdown file mein export karo (exports/)
+  /forget-chat <n>   Saved chat delete karo (pehle confirm puchega)
+  /model [naam]      Ollama models list / bina restart model badlo
+  /status            Provider, model, skills — abhi ki haalat
+  /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
+  /todo add/list/done <n>  Kaam-list (/todos bhi chalega)
+  /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
   /why [baat]        Kaunsi skill kyun chuni — score aur wajah
   /skills            500 skills ki categories aur count
   /skill <name>      Ek skill ki poori detail
   /help              Ye help
   /quit              Band karo
 Baaki jo likhoge, agent se chat hogi."""
+
+
+# Natural feedback: "ye skill galat thi" / "skill sahi thi" bina slash ke.
+_FEEDBACK_PHRASES = {
+    "ye skill galat thi": "galat", "skill galat thi": "galat",
+    "galat skill": "galat", "ye skill sahi thi": "sahi",
+    "skill sahi thi": "sahi", "sahi skill": "sahi",
+    "skill achhi thi": "sahi", "skill acchi thi": "sahi",
+}
 
 
 def _confirm_write(path: Path, content: str) -> bool:
@@ -127,7 +146,7 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
         if text.startswith("/calc"):
             print(calc_command(text[len("/calc"):].strip()))
             continue
-        if text.startswith("/export"):
+        if text == "/export" or text.startswith("/export "):  # /export-chat alag hai
             print(export_backup(cfg.workspace, cfg.memory_file,
                                 text[len("/export"):].strip()))
             continue
@@ -166,6 +185,58 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text.startswith("/proofread "):
             print(proofread(text[len("/proofread "):]))
+            continue
+        if text.lower() in _FEEDBACK_PHRASES:
+            print(agent.skill_feedback(_FEEDBACK_PHRASES[text.lower()]))
+            continue
+        if text.startswith("/export-chat"):
+            print(export_chat_markdown(cfg.workspace, text[len("/export-chat"):].strip() or "1"))
+            continue
+        if text.startswith("/forget-chat"):
+            ref = text[len("/forget-chat"):].strip()
+            data = load_session(cfg.workspace, ref) if ref else None
+            if data is None:
+                print("Ye chat nahi mili. /history se number dekho, phir /forget-chat <number>.")
+                continue
+            print(f"⚠️ Ye chat hamesha ke liye delete hogi: {data.get('title', '')}")
+            if input("Pakka delete karun? [y/N] ").strip().lower() in ("y", "yes", "haan"):
+                print(delete_session(cfg.workspace, data["id"]))
+                if agent.session_id == data["id"]:
+                    agent.new_chat()
+            else:
+                print("Delete cancel kar diya.")
+            continue
+        if text.startswith("/model"):
+            print(agent.model_command(text[len("/model"):].strip()))
+            continue
+        if text == "/status":
+            print(agent.status())
+            continue
+        if text.startswith("/journal"):
+            arg = text[len("/journal"):].strip()
+            if not arg:
+                print(format_journal(cfg.workspace))
+            elif arg.lower() in ("week", "hafta", "summary"):
+                print(journal_week(cfg.workspace, chat_fn=agent.tools.chat_fn))
+            else:
+                print(add_journal(cfg.workspace, arg))
+            continue
+        if text == "/todos":
+            print(list_todos(cfg.workspace))
+            continue
+        if text.startswith("/todo-done"):
+            print(done_todo(cfg.workspace, text[len("/todo-done"):].strip()))
+            continue
+        if text.startswith("/todo"):
+            print(todo_command(cfg.workspace, text[len("/todo"):].strip()))
+            continue
+        if text.startswith("/skill-feedback"):
+            arg = text[len("/skill-feedback"):].strip()
+            if not arg:
+                print(format_feedback(cfg.workspace))
+            else:
+                parts = arg.split(None, 1)
+                print(agent.skill_feedback(parts[0], parts[1] if len(parts) > 1 else ""))
             continue
         if text.startswith("/"):
             print("Ye command nahi hai dost. /help se saare commands dekho.")
