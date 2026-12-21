@@ -80,8 +80,8 @@ HELP = """Commands:
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list, due date bhi (/todo add kal video)
   /kharcha 200 chai  Kharcha likho (/kharcha report · hafta · budget · export/import CSV, import preview bhi)
-  /focus 25 <kaam>   Pomodoro timer (/focus break · break long = 15 min, 4 session baad · done · band)
-  /aadat add gym     Aadat tracker (/aadat done gym · hafta/mahina chart; streak briefing mein)
+  /focus 25 <kaam>   Pomodoro timer (/focus break · break long = 15 min, 4 session baad · goal 4 = roz ka target · done · band)
+  /aadat add gym     Aadat tracker (/aadat done gym · hafta/mahina chart · calendar; streak briefing mein)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",

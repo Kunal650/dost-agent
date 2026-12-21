@@ -37,7 +37,7 @@ class V130Base(unittest.TestCase):
 
 class TestVersion(V130Base):
     def test_version(self):
-        self.assertEqual(__version__, "1.5.0")
+        self.assertEqual(__version__, "1.6.0")
 
 
 class TestFocusBreak(V130Base):
@@ -182,7 +182,7 @@ class TestReminderWebEdit(V130Base):
 
     def test_web_page_edit_button(self):
         self.assertIn("✏️ Edit", PAGE)
-        self.assertIn("edit_text", PAGE)
+        self.assertIn("when_iso", PAGE)  # v1.6 date/time picker
         self.assertIn("reminderAction(r.number,'edit'", PAGE)
 
 

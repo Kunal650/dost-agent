@@ -23,7 +23,7 @@ from .notes import (
     pending_reminder_items,
     snooze_reminder,
 )
-from .focus import focus_command
+from .focus import focus_command, focus_panel
 from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .voice_help import VOICE_EXAMPLES
@@ -52,7 +52,15 @@ padding:6px 10px;font-size:13px;border-radius:10px;cursor:pointer}
 .editform.open{display:flex}
 .editform input{flex:1;min-width:200px;padding:9px;border-radius:10px;
 border:1px solid var(--bar-border);background:var(--card);color:var(--fg);font-size:15px}
+.editform input[type="datetime-local"]{flex:0 1 230px;min-width:200px}
+.editform select{padding:9px;border-radius:10px;border:1px solid var(--bar-border);
+background:var(--card);color:var(--fg);font-size:15px}
 .editform .hint{width:100%;font-size:12px;color:var(--bar-fg)}
+.dropzone{margin-top:10px;padding:18px;border:2px dashed var(--bar-border);
+border-radius:12px;text-align:center;color:var(--bar-fg);font-size:14px;cursor:pointer}
+.dropzone.dragover{border-color:var(--accent);background:var(--me);color:var(--fg)}
+.focusbar{height:12px;border-radius:8px;background:var(--me);overflow:hidden;margin:8px 0 4px}
+.focusbar>div{height:100%;background:var(--accent);border-radius:8px;transition:width .3s}
 .uploadrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:8px}
 .uploadrow button{background:var(--bar-btn);color:var(--bar-fg);border:1px solid var(--bar-border);
 padding:7px 11px;font-size:13px;border-radius:10px;cursor:pointer}
@@ -284,21 +292,35 @@ const edt=document.createElement('button');edt.textContent='✏️ Edit';
 edt.title='Time ya kaam badlo — form khulega';
 row.appendChild(edt);
 const form2=document.createElement('div');form2.className='editform';
-const ein=document.createElement('input');ein.value=r.edit_text||r.text;
-ein.setAttribute('aria-label','Reminder badlo');
+const picker=document.createElement('input');picker.type='datetime-local';
+picker.value=r.when_iso||'';
+picker.setAttribute('aria-label','Reminder ki date aur time chuno');
+const repsel=document.createElement('select');
+repsel.setAttribute('aria-label','Repeat chuno');
+[['','Ek baar'],['daily','🔁 Roz'],['weekly','🔁 Har hafte']].forEach(([v,l])=>{
+const o=document.createElement('option');o.value=v;o.textContent=l;
+if((r.repeat||'')===v)o.selected=true;repsel.appendChild(o);});
+const ein=document.createElement('input');ein.value=r.text;
+ein.setAttribute('aria-label','Reminder ka kaam badlo');
 const save=document.createElement('button');save.textContent='💾 Save karo';
 const cancel=document.createElement('button');cancel.textContent='✖️ Band';
 const hint=document.createElement('span');hint.className='hint';
-hint.textContent='Time, kaam ya dono badlo — jaise: kal 11:30 video banana · roz 9:00 gym';
-form2.appendChild(ein);form2.appendChild(save);form2.appendChild(cancel);
+hint.textContent='📅 Date/time picker se chuno, repeat chuno, kaam badlo — Save dabao.';
+form2.appendChild(picker);form2.appendChild(repsel);form2.appendChild(ein);
+form2.appendChild(save);form2.appendChild(cancel);
 form2.appendChild(hint);row.appendChild(form2);
 edt.onclick=()=>{form2.classList.toggle('open');
-if(form2.classList.contains('open')){ein.focus();ein.select();}};
+if(form2.classList.contains('open')){picker.focus();}};
 cancel.onclick=()=>form2.classList.remove('open');
-const doSave=()=>{if(ein.value.trim())reminderAction(r.number,'edit','',ein.value.trim());};
+const doSave=()=>{const kaam=ein.value.trim();if(!kaam)return;
+const prefix=repsel.value==='daily'?'roz ':repsel.value==='weekly'?'har hafte '
+:(r.repeat?'repeat band ':'');
+const when=picker.value?picker.value.replace('T',' ')+' ':'';
+reminderAction(r.number,'edit','',prefix+when+kaam);};
 save.onclick=doSave;
 ein.onkeydown=e=>{if(e.key==='Enter')doSave();
 if(e.key==='Escape')form2.classList.remove('open');};
+picker.onkeydown=e=>{if(e.key==='Escape')form2.classList.remove('open');};
 rcard.appendChild(row);});
 panel.appendChild(rcard);
 panel.style.display='flex';};
@@ -379,7 +401,21 @@ addbtn.onclick=()=>{if(inp.value.trim())todoAction('add','',inp.value.trim());};
 inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim())todoAction('add','',inp.value.trim());};
 addrow.appendChild(inp);addrow.appendChild(addbtn);tcard.appendChild(addrow);
 panel.appendChild(tcard);
-[['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina)',data.habits]].forEach(([title,body])=>{
+// Focus cycle card: aaj ke session, cycle bar, roz ka goal progress.
+if(data.focus){const fcard=document.createElement('div');fcard.className='card';
+const fh=document.createElement('h3');fh.textContent='🎯 Focus cycle';fcard.appendChild(fh);
+fcard.appendChild(document.createTextNode(data.focus.text||''));
+const bar=document.createElement('div');bar.className='focusbar';
+const fill=document.createElement('div');
+const every=data.focus.cycle_every||4;
+fill.style.width=Math.min(100,Math.round((data.focus.cycle||0)*100/every))+'%';
+bar.appendChild(fill);fcard.appendChild(bar);
+const cap=document.createElement('div');
+cap.textContent='🔁 Cycle '+(data.focus.cycle||0)+'/'+every
++(data.focus.goal?' · 🎯 Goal '+(data.focus.goal_done||0)+'/'+data.focus.goal+' session'
+:' · Goal lagao: /focus goal 4');
+fcard.appendChild(cap);panel.appendChild(fcard);}
+[['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina + calendar)',data.habits]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
 card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
@@ -399,14 +435,29 @@ const confirm=document.createElement('button');confirm.textContent='✅ Import k
 confirm.disabled=true;
 let csvText='',csvName='';
 pick.onclick=()=>fileIn.click();
-fileIn.onchange=()=>{const f=fileIn.files[0];if(!f)return;
+function handleCsvFile(f){if(!f)return;
+if(!/\\.csv$/i.test(f.name)){add('🚫 Sirf .csv file chalegi dost — '+f.name+' CSV nahi hai.','dost');return;}
 if(f.size>1000000){add('🚫 CSV bahut badi hai dost (1 MB se zyada). Chhoti file chuno.','dost');return;}
 const reader=new FileReader();
 reader.onload=()=>{csvText=String(reader.result||'');csvName=f.name;
 fname.textContent=f.name;prev.disabled=false;confirm.disabled=true;
 add('📄 '+f.name+' mil gaya. Pehle 👀 Preview dekho — kuch save nahi hoga.','dost');};
 reader.onerror=()=>add('🚫 File padh nahi paya dost. UTF-8 CSV chuno.','dost');
-reader.readAsText(f);};
+reader.readAsText(f);}
+fileIn.onchange=()=>handleCsvFile(fileIn.files[0]);
+// Drag-drop: CSV file yahan girao, wahi preview->confirm flow chalega.
+const drop=document.createElement('div');drop.className='dropzone';
+drop.textContent='📥 Kharcha CSV yahan drag karke girao — ya click karke chuno';
+drop.onclick=()=>fileIn.click();
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{
+e.preventDefault();drop.classList.add('dragover');
+drop.textContent='📥 Chhodo dost — CSV mil jayega!';}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{
+e.preventDefault();drop.classList.remove('dragover');
+drop.textContent='📥 Kharcha CSV yahan drag karke girao — ya click karke chuno';}));
+drop.addEventListener('drop',e=>{
+const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+handleCsvFile(f);});
 async function kharchaImport(preview){
 const r=await (await fetch('/api/kharcha-import',{method:'POST',
 headers:{'Content-Type':'application/json'},
@@ -421,7 +472,7 @@ await kharchaImport(false);
 panel.style.display='none';document.getElementById('todobtn').click();};
 urow.appendChild(fileIn);urow.appendChild(pick);urow.appendChild(prev);
 urow.appendChild(confirm);urow.appendChild(fname);
-kcard.appendChild(urow);panel.appendChild(kcard);
+kcard.appendChild(urow);kcard.appendChild(drop);panel.appendChild(kcard);
 panel.style.display='flex';};
 // Export current chat as Markdown download.
 document.getElementById('exportbtn').onclick=async()=>{
@@ -478,7 +529,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -535,6 +586,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "journal": format_journal(cfg.workspace),
                     "kharcha": expense_report(cfg.workspace, "mahina"),
                     "habits": habit_report(cfg.workspace),
+                    "focus": focus_panel(cfg.workspace),
                 })
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})

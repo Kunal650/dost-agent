@@ -6,8 +6,9 @@ puri hui; aaj baaki ho lekin kal pura tha to streak zinda maani jati hai
 """
 from __future__ import annotations
 
+import calendar as _calendar
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 
@@ -205,8 +206,64 @@ def monthly_chart(workspace: Path, now: datetime | None = None) -> str:
     return "\n".join(lines)
 
 
+_MAHINA_NAAM = ("", "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November",
+                "December")
+
+
+def calendar_view(workspace: Path, now: datetime | None = None,
+                  name: str = "") -> str:
+    """Is mahine ka calendar — har aadat ke din ✅/⬜/⏳ ke saath.
+
+    Somvaar se hafta shuru. Aane wale din aur aadat shuru hone se pehle
+    ke din '·' dikhte hain — unhe chhoota hua nahi maana jata.
+    Naam do to sirf wahi aadat; aadat hi na ho to khaali string.
+    """
+    now = now or datetime.now()
+    data = _load(workspace)
+    habits = data["habits"]
+    if name:
+        one = _find(data, name)
+        habits = [one] if one is not None else []
+    if not habits:
+        return ""
+    year, month = now.year, now.month
+    weeks = _calendar.monthcalendar(year, month)  # Somvaar = pehla column
+    lines = [f"🗓️ Aadat calendar — {_MAHINA_NAAM[month]} {year} "
+             f"(✅ pura · ⏳ aaj baaki · ⬜ chhoota · · aane wala/shuru se pehle)"]
+    for habit in habits:
+        done = {str(d) for d in habit.get("done_dates", [])}
+        try:
+            created = date.fromisoformat(str(habit.get("created", "")))
+        except ValueError:
+            created = date(year, month, 1)
+        count = sum(1 for d in done
+                    if d.startswith(f"{year:04d}-{month:02d}-"))
+        lines.append(f"\n🌱 {habit['name']} — is mahine {count} din pure"
+                     f" · 🔥 streak {streak_of(habit, now)} din")
+        lines.append("   Som   Mangal Budh  Guru  Shukra Shani Ravi")
+        for week in weeks:
+            cells = []
+            for day_no in week:
+                if day_no == 0:
+                    cells.append("      ")
+                    continue
+                day = date(year, month, day_no)
+                if day.isoformat() in done:
+                    mark = "✅"
+                elif day == now.date():
+                    mark = "⏳"
+                elif day > now.date() or day < created:
+                    mark = "·"
+                else:
+                    mark = "⬜"
+                cells.append(f"{day_no:>2}{mark}   ")
+            lines.append("   " + "".join(cells).rstrip())
+    return "\n".join(lines)
+
+
 def habit_report(workspace: Path, now: datetime | None = None) -> str:
-    """Aadat list + hafta + mahina chart ek saath (/aadat report, web panel)."""
+    """Aadat list + hafta + mahina + calendar (/aadat report, web panel)."""
     chart = weekly_chart(workspace, now)
     if not chart:
         return list_habits(workspace, now)
@@ -214,6 +271,9 @@ def habit_report(workspace: Path, now: datetime | None = None) -> str:
     month = monthly_chart(workspace, now)
     if month:
         report += "\n\n" + month
+    cal = calendar_view(workspace, now)
+    if cal:
+        report += "\n\n" + cal
     return report
 
 
@@ -243,6 +303,17 @@ def aadat_command(workspace: Path, arg: str,
     if low in ("mahina", "month", "monthly", "30 din", "mahina chart"):
         chart = monthly_chart(workspace, now)
         return chart or list_habits(workspace, now)
+    if low == "calendar" or low.startswith(("calendar ", "calender ",
+                                             "mahina calendar ")):
+        rest = arg.split(None, 1)[1] if " " in arg else ""
+        if low.startswith("mahina calendar"):
+            rest = arg.split(None, 2)[2] if len(arg.split()) > 2 else ""
+        cal = calendar_view(workspace, now, rest)
+        if cal:
+            return cal
+        if rest:
+            return f"Ye aadat nahi mili dost: {rest}. /aadat se list dekho."
+        return list_habits(workspace, now)
     if low in ("hafta", "week", "weekly", "chart", "graph", "report",
                "hisaab", "hisab"):
         return habit_report(workspace, now)

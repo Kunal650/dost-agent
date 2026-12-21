@@ -225,6 +225,8 @@ def pending_reminder_items(workspace: Path,
         out.append({
             "number": i, "text": r["text"], "when": r["when"],
             "when_label": when.strftime("%d %b, %I:%M %p"),
+            # Web edit form ke date/time picker ke liye (datetime-local).
+            "when_iso": when.strftime("%Y-%m-%dT%H:%M"),
             "due": when <= now, "repeat": r.get("repeat", ""),
             "streak": int(r.get("streak", 0)),
             # Web panel ke ✏️ Edit prompt ke liye ready text — user time
@@ -345,6 +347,11 @@ def edit_reminder(workspace: Path, number_text: str, arg: str,
         return ("Kya badalna hai dost? /remind-edit 1 kal 11:00 (time) · "
                 "/remind-edit 1 naya kaam (kaam) · "
                 "/remind-edit 1 kal 11:00 naya kaam (dono)")
+    # Web picker se repeat band: "repeat band 2026-12-25 10:00 kaam".
+    clear_repeat = False
+    if arg.lower().startswith("repeat band "):
+        clear_repeat = True
+        arg = arg[len("repeat band "):].strip()
     repeat, when, what = _parse_repeat(arg, now)
     if repeat is None:
         when, what = parse_when(arg, now=now)
@@ -363,6 +370,9 @@ def edit_reminder(workspace: Path, number_text: str, arg: str,
         # Time nahi mila matlab poora arg naya kaam hai.
         reminder["text"] = arg
         changes.append(f"kaam '{arg}'")
+    if clear_repeat and reminder.get("repeat"):
+        reminder.pop("repeat", None)
+        changes.append("repeat band")
     _save(workspace, data)
     when_final = datetime.fromisoformat(reminder["when"])
     extra = ""

@@ -18,6 +18,7 @@ DEFAULT_BREAK_MINUTES = 5
 MAX_BREAK_MINUTES = 30
 LONG_BREAK_MINUTES = 15
 LONG_BREAK_EVERY = 4  # itne focus session ke baad lamba break
+MAX_DAILY_GOAL = 16  # roz ke focus session ka zyada se zyada target
 
 
 def _store_path(workspace: Path) -> Path:
@@ -31,10 +32,12 @@ def _load(workspace: Path) -> dict:
             data.setdefault("sessions", [])
             data.setdefault("breaks", [])
             data.setdefault("cycle_sessions", 0)
+            data.setdefault("daily_goal", 0)
             return data
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         pass
-    return {"sessions": [], "breaks": [], "cycle_sessions": 0}
+    return {"sessions": [], "breaks": [], "cycle_sessions": 0,
+            "daily_goal": 0}
 
 
 def _save(workspace: Path, data: dict) -> None:
@@ -59,6 +62,58 @@ def _parse_minutes(arg: str) -> tuple[int, str]:
 def _active(data: dict) -> dict | None:
     active = data.get("active")
     return active if isinstance(active, dict) and active.get("ends") else None
+
+
+def _today_sessions(data: dict, now: datetime) -> list:
+    return [s for s in data["sessions"]
+            if str(s.get("completed", ""))[:10] == now.strftime("%Y-%m-%d")]
+
+
+def _goal_of(data: dict) -> int:
+    try:
+        return max(0, min(MAX_DAILY_GOAL, int(data.get("daily_goal", 0))))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _goal_text(done: int, goal: int) -> str:
+    """Goal progress ek chhote hisse mein: '🎯 Goal 2/4 session'."""
+    if not goal:
+        return ""
+    if done >= goal:
+        return f"🎯 Aaj ka goal pura: {done}/{goal} session 🏆"
+    return f"🎯 Goal {done}/{goal} session — {goal - done} aur baaki"
+
+
+def set_focus_goal(workspace: Path, arg: str = "",
+                   now: datetime | None = None) -> str:
+    """Roz ka focus target: /focus goal 4 · /focus goal band · /focus goal."""
+    now = now or datetime.now()
+    data = _load(workspace)
+    text = " ".join(str(arg or "").split()).lower()
+    done = len(_today_sessions(data, now))
+    if text in ("band", "off", "hatao", "remove", "0"):
+        data["daily_goal"] = 0
+        _save(workspace, data)
+        return ("🎯 Roz ka focus goal band kar diya dost. "
+                "Phir lagana ho to: /focus goal 4")
+    match = re.search(r"\d{1,2}", text)
+    if not match:
+        goal = _goal_of(data)
+        if goal:
+            return (f"🎯 Roz ka focus goal: {goal} session. "
+                    f"{_goal_text(done, goal)}. "
+                    f"Badalna ho to /focus goal <number>, band: /focus goal band")
+        return ("🎯 Abhi roz ka focus goal nahi laga hai. "
+                "Lagao: /focus goal 4 (roz 4 focus session ka target)")
+    goal = int(match.group())
+    if goal < 1 or goal > MAX_DAILY_GOAL:
+        return (f"🎯 Goal 1 se {MAX_DAILY_GOAL} session ke beech rakho dost — "
+                f"sach wala target hi kaam karta hai. Jaise: /focus goal 4")
+    data["daily_goal"] = goal
+    _save(workspace, data)
+    return (f"🎯 Roz ka focus goal lag gaya: {goal} session. "
+            f"{_goal_text(done, goal)}. Briefing mein roz progress dikhega.")
 
 
 def start_focus(workspace: Path, arg: str = "",
@@ -192,13 +247,14 @@ def complete_focus(workspace: Path, now: datetime | None = None,
                     + (f" — {task}" if task else ""), now=now)
     except Exception:
         pass  # journal fail ho to bhi focus pura maana jayega
-    today = [s for s in data["sessions"]
-             if str(s.get("completed", ""))[:10] == now.strftime("%Y-%m-%d")]
+    today = _today_sessions(data, now)
     total = sum(int(s.get("minutes", 0)) for s in today)
+    goal = _goal_text(len(today), _goal_of(data))
     return (f"🎉 Focus pura dost: {minutes} minute"
             + (f" — {task}" if task else "")
             + f". Aaj kul {len(today)} session, {total} minute focus. "
               f"Journal mein likh diya 📔 "
+              + (goal + " " if goal else "")
               + (f"{LONG_BREAK_EVERY} session pure dost — ab "
                  f"{LONG_BREAK_MINUTES} minute ka lamba break lo: "
                  f"/focus break long 🌴"
@@ -233,14 +289,17 @@ def focus_status(workspace: Path, now: datetime | None = None) -> str:
                     f" — lagbhag {left} minute baaki ({ends.strftime('%I:%M %p')} tak).")
         return (f"⏱️ Focus chalu hai: {active.get('task') or 'kaam'} — "
                 f"lagbhag {left} minute baaki ({ends.strftime('%I:%M %p')} tak).")
-    today = [s for s in data["sessions"]
-             if str(s.get("completed", ""))[:10] == now.strftime("%Y-%m-%d")]
+    today = _today_sessions(data, now)
+    goal = _goal_text(len(today), _goal_of(data))
     if today:
         total = sum(int(s.get("minutes", 0)) for s in today)
         return (f"⏱️ Abhi koi session chalu nahi. Aaj {len(today)} session, "
-                f"{total} minute focus ho chuka hai 🎯 Naya: /focus 25 <kaam>")
-    return ("⏱️ Abhi koi focus session nahi. Pomodoro shuru karo: "
-            "/focus 25 video banana (25 minute sirf ek kaam).")
+                f"{total} minute focus ho chuka hai 🎯 "
+                + (goal + " " if goal else "") + "Naya: /focus 25 <kaam>")
+    return ("⏱️ Abhi koi focus session nahi. "
+            + (goal + ". " if goal else "")
+            + "Pomodoro shuru karo: "
+              "/focus 25 video banana (25 minute sirf ek kaam).")
 
 
 def focus_report(workspace: Path, now: datetime | None = None) -> str:
@@ -272,6 +331,10 @@ def focus_report(workspace: Path, now: datetime | None = None) -> str:
     if breaks:
         lines.append(f"☕ Break hisaab: kul {len(breaks)} break, "
                      f"{sum(int(b.get('minutes', 0)) for b in breaks)} minute.")
+    goal = _goal_of(data)
+    if goal:
+        lines.append(_goal_text(len(_today_sessions(data, now)), goal)
+                     + f" (roz ka target {goal} session)")
     return "\n".join(lines)
 
 
@@ -284,11 +347,11 @@ def focus_briefing_line(workspace: Path,
     """
     now = now or datetime.now()
     data = _load(workspace)
-    today = [s for s in data["sessions"]
-             if str(s.get("completed", ""))[:10] == now.strftime("%Y-%m-%d")]
+    today = _today_sessions(data, now)
     active = _active(data)
     cycle = int(data.get("cycle_sessions", 0))
-    if not today and not cycle and active is None:
+    goal = _goal_of(data)
+    if not today and not cycle and active is None and not goal:
         return ""
     parts = []
     if active is not None:
@@ -308,11 +371,60 @@ def focus_briefing_line(workspace: Path,
     if cycle >= LONG_BREAK_EVERY:
         parts.append(f"🔁 Cycle {cycle}/{LONG_BREAK_EVERY} — lamba break banta "
                      f"hai: /focus break long 🌴")
-    else:
+    elif cycle or today or active is not None:
         parts.append(f"🔁 Cycle {cycle}/{LONG_BREAK_EVERY} — "
                      f"{LONG_BREAK_EVERY - cycle} aur session ke baad "
                      f"{LONG_BREAK_MINUTES} minute ka lamba break")
+    if goal:
+        parts.append(_goal_text(len(today), goal))
     return "⏱️ Focus: " + " · ".join(parts)
+
+
+def focus_panel(workspace: Path, now: datetime | None = None) -> dict:
+    """Web panel ke Focus cycle card ka data (text + bar ke number)."""
+    now = now or datetime.now()
+    data = _load(workspace)
+    today = _today_sessions(data, now)
+    active = _active(data)
+    cycle = int(data.get("cycle_sessions", 0))
+    goal = _goal_of(data)
+    active_label = ""
+    if active is not None:
+        try:
+            ends = datetime.fromisoformat(active["ends"])
+            if ends > now:
+                left = max(1, round((ends - now).total_seconds() / 60))
+                kind = "☕ Break" if active.get("kind") == "break" else "⏱️ Focus"
+                active_label = f"{kind} chalu hai (~{left} minute baaki)"
+        except (ValueError, KeyError):
+            pass
+    lines = []
+    if active_label:
+        lines.append(active_label)
+    if today:
+        total = sum(int(s.get("minutes", 0)) for s in today)
+        lines.append(f"Aaj {len(today)} session, {total} minute focus 🎯")
+    else:
+        lines.append("Aaj abhi focus session nahi hua.")
+    lines.append(
+        f"🔁 Cycle {cycle}/{LONG_BREAK_EVERY} — "
+        + ("lamba break banta hai 🌴" if cycle >= LONG_BREAK_EVERY
+           else f"{LONG_BREAK_EVERY - cycle} aur session ke baad "
+                f"{LONG_BREAK_MINUTES} minute ka lamba break"))
+    if goal:
+        lines.append(_goal_text(len(today), goal))
+    else:
+        lines.append("🎯 Roz ka goal lagao: /focus goal 4")
+    return {
+        "text": "\n".join(lines),
+        "today_sessions": len(today),
+        "today_minutes": sum(int(s.get("minutes", 0)) for s in today),
+        "cycle": cycle,
+        "cycle_every": LONG_BREAK_EVERY,
+        "goal": goal,
+        "goal_done": len(today),
+        "active_label": active_label,
+    }
 
 
 def focus_command(workspace: Path, arg: str = "",
@@ -327,6 +439,9 @@ def focus_command(workspace: Path, arg: str = "",
         return cancel_focus(workspace)
     if low in ("report", "hisaab", "hisab", "history"):
         return focus_report(workspace, now)
+    if low == "goal" or low.startswith(("goal ", "target ", "lakshya ")):
+        rest = arg.split(None, 1)[1] if " " in arg else ""
+        return set_focus_goal(workspace, rest, now)
     if low == "break" or low.startswith(("break ", "aaram ", "rest ")):
         rest = arg.split(None, 1)[1] if " " in arg else ""
         return start_break(workspace, rest, now)

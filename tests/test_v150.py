@@ -29,7 +29,7 @@ class V150Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "1.5.0")
+        self.assertEqual(__version__, "1.6.0")
 
     def test_reminder_edit_inline_form_no_prompt(self):
         self.assertIn("editform", PAGE)
@@ -70,7 +70,7 @@ class V150Tests(unittest.TestCase):
         self.assertIn("Aadat hafta chart", report)
         self.assertIn("Aadat mahina chart (pichhle 30 din)", report)
         self.assertIn("6/30 din", report)
-        self.assertIn("Aadatein (hafta + mahina)", PAGE)
+        self.assertIn("Aadatein (hafta + mahina + calendar)", PAGE)
 
     def test_kharcha_web_upload_preview_then_confirm(self):
         # Preview: kuch save nahi.

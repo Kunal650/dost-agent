@@ -1,5 +1,27 @@
 # Changelog — Dost Agent
 
+## v1.6.0 — 2026-12-21
+
+- 📥 **Kharcha upload drag-drop (web)** — Todo/Journal panel ke Kharcha
+  card par CSV file drag karke girao (ya dropzone click karke chuno);
+  wahi 👀 Preview → ✅ Import confirm flow, wahi jaanch: sirf `.csv`,
+  1 MB limit, duplicate skip, galat rows report.
+- 📅 **Reminder edit date/time picker (web)** — ✏️ Edit form mein ab
+  proper date/time picker + repeat chuno (ek baar / 🔁 roz / 🔁 har
+  hafte) + kaam badlo. Repeat band karna bhi picker se ho jata hai,
+  streak bana rehta hai.
+- 🎯 **Focus cycle web panel card** — Todo/Journal panel mein naya
+  Focus cycle card: aaj ke session + minute, cycle bar (jaise 2/4),
+  roz ka goal progress, chalu timer ki haalat.
+- 🗓️ **Aadat mahina calendar view** — `/aadat calendar [naam]` is
+  mahine ka Somvaar-se calendar: ✅ pura · ⏳ aaj baaki · ⬜ chhoota ·
+  · aane wala/shuru se pehle. `/aadat report` aur web panel mein bhi.
+- 🎯 **Briefing focus goal** — `/focus goal 4` roz ka target session
+  lagao (`/focus goal band` hatao); `/briefing`, focus pura hone par
+  aur web card mein progress dikhta hai ("Goal 2/4 — 2 aur baaki",
+  pura ho to 🏆).
+- Tests: 201/201 (192 purane + 9 naye v1.6 tests), verify_skills PASS.
+
 ## v1.5.0 — 2026-12-21
 
 - ✏️ **Reminder edit inline form (web)** — Notes/Reminders panel mein

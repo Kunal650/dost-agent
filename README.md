@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.5.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-183%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-201%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -123,20 +123,24 @@ https://github.com/Kunal650/dost-agent
   mein asli countdown, pura hone par journal entry + 5 minute ka
   `/focus break` countdown apne aap; **4 session ke baad 15 minute ka
   lamba break** (`/focus break long`) agent khud sujhata hai, web mein
-  auto 15-minute countdown
+  auto 15-minute countdown. **Roz ka goal** bhi: `/focus goal 4` —
+  briefing aur web Focus cycle card mein progress (Goal 2/4) dikhta hai
 - 🌱 **Aadat tracker + hafta/mahina chart** — `/aadat add gym`,
   `/aadat done gym`, `/aadat hafta` 7-din chart, `/aadat mahina`
-  30-din % + sabse lambi lahar, 🔥 streak briefing mein
+  30-din % + sabse lambi lahar, `/aadat calendar` is mahine ka
+  ✅/⬜/⏳ calendar (web panel mein bhi), 🔥 streak briefing mein
 - 📄 **Kharcha CSV export/import** — `/kharcha export` (mahina/aaj/sab) aur
   `/kharcha import exports/kharcha-sab.csv` (duplicate skip, galat rows
   report ke saath; file sirf workspace ke andar se); pehle dekhna ho to
   `/kharcha import <file> preview` — dry-run, kuch save nahi hota.
-  **Web UI mein bhi**: Todo/Journal panel ke Kharcha card se CSV chuno →
+  **Web UI mein bhi**: Todo/Journal panel ke Kharcha card par CSV
+  **drag-drop** karo ya chuno →
   👀 Preview (kuch save nahi) → ✅ Import confirm, wahi safety jaanch
 - ✏️ **Reminder edit** — `/remind-edit 1 kal 11:30` sirf time,
   `/remind-edit 1 naya kaam` sirf kaam, dono ek saath bhi; web
   Notes/Reminders panel mein ✏️ Edit dabate hi **inline form** khulta
-  hai (prompt nahi) — Save/Cancel, Enter = save, Esc = band
+  hai (prompt nahi) — **📅 date/time picker** + repeat chuno
+  (ek baar/roz/har hafte), Save/Cancel, Enter = save, Esc = band
 - 🎙️ **Hindi voice commands + help card** — web mic par bolo "याद दिलाओ
   कल १० बजे वीडियो", "खर्चा २०० चाय", "आदत जोड़ो जिम", "फोकस करो",
   "ब्रेक लो" — Devanagari + Roman dono seedha command bante hain.
@@ -218,7 +222,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/aadat add/done/list/hafta/mahina` (habit streak + chart), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/focus goal 4` (roz ka target), `/aadat add/done/list/hafta/mahina/calendar` (habit streak + chart + calendar), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
