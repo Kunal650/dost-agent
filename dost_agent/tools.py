@@ -35,6 +35,7 @@ class ToolBox:
         memory_file: Path,
         confirm_write: Callable[[Path, str], bool] | None = None,
         search_fn: Callable[[str], str] | None = None,
+        chat_fn: Callable[[list[dict]], str] | None = None,
     ):
         self.workspace = workspace.resolve()
         self.workspace.mkdir(parents=True, exist_ok=True)
@@ -42,6 +43,7 @@ class ToolBox:
         # Default: writes allowed inside the sandbox. CLI passes a prompt.
         self.confirm_write = confirm_write or (lambda path, content: True)
         self.search_fn = search_fn  # tests inject a fake; default = real search
+        self.chat_fn = chat_fn  # summarize ke liye model; None = extractive
 
     def _safe_path(self, raw: str) -> Path:
         candidate = (self.workspace / str(raw)).resolve()
@@ -82,6 +84,22 @@ class ToolBox:
                 from .notes import list_reminders
 
                 return list_reminders(self.workspace)
+            if name == "briefing":
+                from .briefing import briefing
+
+                return briefing(self.workspace)
+            if name == "summarize_file":
+                from .summarize import summarize_file
+
+                return summarize_file(self.workspace, str(args.get("path", "")), chat_fn=self.chat_fn)
+            if name == "proofread":
+                from .hindi import proofread
+
+                return proofread(str(args.get("text", "")))
+            if name == "transliterate":
+                from .hindi import transliterate
+
+                return transliterate(str(args.get("text", "")), str(args.get("direction", "auto")))
             return f"Unknown tool: {name}"
         except (ValueError, OSError) as exc:
             return f"Tool error: {exc}"

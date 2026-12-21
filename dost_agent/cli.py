@@ -7,7 +7,11 @@ from pathlib import Path
 from .agent import Agent
 from .config import Config
 from .memory import remember
+from .briefing import briefing
+from .hindi import proofread, transliterate
+from .history import format_history
 from .notes import add_note, add_reminder, due_reminders, list_notes, list_reminders
+from .summarize import summarize_file
 from .providers import DemoProvider
 from .skills import list_categories, show_skill
 from .websearch import web_search
@@ -20,6 +24,13 @@ HELP = """Commands:
   /notes             Saare notes dekho
   /remind <kab> <kaam>  Reminder set karo (jaise: /remind kal 10:00 video banana)
   /reminders         Saare reminders dekho
+  /briefing          Aaj ka plan: due reminders + notes
+  /history           Purani chats ki list
+  /resume <number>   Purani chat wapas kholo
+  /new               Nayi chat shuru karo
+  /summarize <file>  workspace ki txt/md/csv file ka summary
+  /hindi <text>      Devanagari <-> Roman badlo (approximate)
+  /proofread <text>  Hinglish spelling/spacing sudhaaro
   /skills            500 skills ki categories aur count
   /skill <name>      Ek skill ki poori detail
   /help              Ye help
@@ -88,6 +99,30 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text == "/reminders":
             print(list_reminders(cfg.workspace))
+            continue
+        if text == "/briefing":
+            print(briefing(cfg.workspace))
+            continue
+        if text == "/history":
+            print(format_history(cfg.workspace))
+            continue
+        if text.startswith("/resume"):
+            print(agent.resume(text[len("/resume"):].strip()))
+            continue
+        if text == "/new":
+            print(agent.new_chat())
+            continue
+        if text.startswith("/summarize "):
+            print(summarize_file(cfg.workspace, text[len("/summarize "):].strip(), chat_fn=agent.tools.chat_fn))
+            continue
+        if text.startswith("/hindi "):
+            print(transliterate(text[len("/hindi "):]))
+            continue
+        if text.startswith("/proofread "):
+            print(proofread(text[len("/proofread "):]))
+            continue
+        if text.startswith("/"):
+            print("Ye command nahi hai dost. /help se saare commands dekho.")
             continue
         print(f"\nDost: {agent.chat(text)}\n")
 

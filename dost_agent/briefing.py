@@ -1,0 +1,66 @@
+"""Daily briefing: due reminders + aaj ke kaam + notes, ek jagah.
+
+/briefing command aur agent tool dono yahi use karte hain. Sab local
+data se banta hai — koi network, koi paid service nahi.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from .notes import _load
+
+
+def briefing(workspace: Path, now: datetime | None = None) -> str:
+    now = now or datetime.now()
+    data = _load(workspace)
+    reminders = [r for r in data["reminders"] if not r.get("done")]
+
+    def when_of(r: dict) -> datetime:
+        try:
+            return datetime.fromisoformat(r["when"])
+        except (ValueError, KeyError):
+            return now + timedelta(days=3650)
+
+    due = sorted([r for r in reminders if when_of(r) <= now], key=when_of)
+    today = sorted(
+        [r for r in reminders if now < when_of(r) and when_of(r).date() == now.date()],
+        key=when_of,
+    )
+    tomorrow = sorted(
+        [
+            r
+            for r in reminders
+            if when_of(r).date() == (now + timedelta(days=1)).date()
+        ],
+        key=when_of,
+    )
+    notes = data["notes"][-5:]
+
+    greeting = (
+        "Suprabhat" if now.hour < 12 else "Namaste" if now.hour < 17 else "Shubh sandhya"
+    )
+    lines = [f"☀️ {greeting} dost! {now.strftime('%d %b %Y, %I:%M %p')} ki briefing:"]
+
+    if due:
+        lines.append("\n⏰ Due reminders (pehle ye niptao):")
+        lines += [f"   - {r['text']} ({when_of(r).strftime('%d %b, %I:%M %p')})" for r in due]
+    if today:
+        lines.append("\n🗓️ Aaj ke baaki kaam:")
+        lines += [f"   - {when_of(r).strftime('%I:%M %p')} — {r['text']}" for r in today]
+    if tomorrow:
+        lines.append("\n🌅 Kal ke kaam:")
+        lines += [f"   - {when_of(r).strftime('%I:%M %p')} — {r['text']}" for r in tomorrow]
+    if not (due or today or tomorrow):
+        lines.append("\n🗓️ Aaj/kal koi reminder nahi hai. /remind kal 10:00 <kaam> se set karo.")
+    if notes:
+        lines.append("\n📝 Taaza notes:")
+        lines += [f"   - {n['text']}" for n in notes]
+
+    # Simple day plan: due pehle, phir aaj ke time-order mein.
+    plan = [r["text"] for r in due] + [r["text"] for r in today]
+    if plan:
+        lines.append("\n✅ Aaj ka simple plan: " + " → ".join(plan[:5]))
+    else:
+        lines.append("\n✅ Aaj ka plan khaali hai — ek chhota kaam chuno aur shuru karo.")
+    return "\n".join(lines)

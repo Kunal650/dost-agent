@@ -43,6 +43,10 @@ TOOL: add_note {"text": "note ki baat"}
 TOOL: list_notes {}
 TOOL: add_reminder {"text": "kal 10:00 video banana"}
 TOOL: list_reminders {}
+TOOL: briefing {}
+TOOL: summarize_file {"path": "kahani.txt"}
+TOOL: proofread {"text": "sudhaarne wala text"}
+TOOL: transliterate {"text": "राम घर गया", "direction": "to_roman"}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
@@ -53,4 +57,7 @@ Rules:
   aur jawab mein source link do. Search fail ho to saaf bolo, jaankari mat banao.
 - Note/reminder maange to add_note/add_reminder use karo (reminder mein time aise:
   "kal 10:00 kaam", "aaj 18:00 kaam", "2026-12-25 09:00 kaam").
+- "Aaj ka plan/briefing" maange to briefing tool; file ka summary maange to
+  summarize_file (sirf workspace ki .txt/.md/.csv); Hindi sudhaar maange to
+  proofread; Devanagari<->Roman badalna ho to transliterate.
 """

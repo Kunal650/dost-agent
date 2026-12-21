@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Callable
 
 from .config import Config
+from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
 from .providers import ProviderError, make_provider
 from .skills import skills_prompt
@@ -14,8 +15,30 @@ class Agent:
     def __init__(self, cfg: Config, provider=None, confirm_write: Callable | None = None):
         self.cfg = cfg
         self.provider = provider or make_provider(cfg)
-        self.tools = ToolBox(cfg.workspace, cfg.memory_file, confirm_write=confirm_write)
+        # Demo mode mein model summary nahi ban sakta — extractive chalega.
+        chat_fn = None if getattr(self.provider, "name", "") == "demo" else self.provider.chat
+        self.tools = ToolBox(
+            cfg.workspace, cfg.memory_file, confirm_write=confirm_write, chat_fn=chat_fn
+        )
         self.history: list[dict] = []
+        self.session_id = new_session_id()
+
+    def new_chat(self) -> str:
+        self.history = []
+        self.session_id = new_session_id()
+        return "Nayi chat shuru ho gayi dost. Purani /history mein milegi."
+
+    def resume(self, ref: str) -> str:
+        data = load_session(self.cfg.workspace, ref)
+        if data is None:
+            return "Ye chat nahi mili. /history se number dekho, phir /resume <number>."
+        self.history = [
+            {"role": m.get("role", "user"), "content": str(m.get("content", ""))}
+            for m in data["messages"]
+            if m.get("role") in ("user", "assistant")
+        ]
+        self.session_id = data["id"]
+        return f"Purani chat khul gayi: {data.get('title', '')} ({len(self.history)} messages). Aage bolo!"
 
     def system_prompt(self, user_text: str = "") -> str:
         # Reloaded every turn so /remember takes effect immediately.
@@ -45,4 +68,5 @@ class Agent:
         else:
             reply = reply or "Tool loop zyada lamba ho gaya, ruk gaya."
         self.history.append({"role": "assistant", "content": reply})
+        save_session(self.cfg.workspace, self.session_id, self.history)
         return reply

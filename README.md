@@ -20,6 +20,11 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
   taaza jaankari par agent khud search karke source link deta hai
 - 📝 **Notes + reminders** — `/note`, `/remind kal 10:00 video banana`;
   sab local file mein, due reminder start par dikhta hai
+- 🕘 **Chat history** — har chat auto-save, `/history` + `/resume` + `/new`
+- ☀️ **Briefing** — `/briefing` se aaj ka plan ek nazar mein
+- 📄 **File summary** — `/summarize kahani.txt` (txt/md/csv)
+- ✏️ **Hindi helper** — `/hindi` Devanagari↔Roman, `/proofread` spelling sudhaar
+- 🎙️ **Voice** — web chat mein mic se bolo, jawab suno (browser ki free voice)
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
@@ -67,7 +72,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -87,6 +92,29 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   Sab `workspace/notes.json` mein local rehta hai (GitHub par nahi jata).
   Due reminders CLI start hote hi dikh jate hain; agent chat se bhi
   note/reminder set kar sakta hai ("kal 10 baje yaad dilana").
+
+## 🕘☀️📄✏️🎙️ v0.3 — history, briefing, summary, Hindi, voice
+
+- **History:** har conversation `workspace/chats/` mein local JSON save
+  hoti hai (git-ignored, GitHub par nahi jati). `/history` → list,
+  `/resume 1` → sabse nayi purani chat wapas, `/new` → nayi chat.
+  Web UI mein "Purani chats" / "Nayi chat" button bhi hain.
+  > Chats auto-save locally; resume any past conversation in CLI or web.
+- **Briefing:** `/briefing` — due reminders, aaj/kal ke kaam, taaza notes
+  aur simple day plan. Subah ek command, poora din saaf.
+- **Summarize:** file ko `workspace/` mein rakho, phir
+  `/summarize kahani.txt` — badi file chunk-wise model se summarize
+  hoti hai; `.csv` ke rows/average/total stats bhi milte hain. Demo mode
+  mein extractive summary (headings + shuruaat + stats) milta hai.
+- **Hindi helper:** `/hindi राम घर गया` → `raam ghar gaya`;
+  `/hindi mera naam` → देवनागरी. Rule-based aur **approximate** hai —
+  naam aur matra khud check kar lena. `/proofread <text>` spacing,
+  punctuation, dohraaye shabd aur common Hinglish spelling sudhaarta hai.
+- **Voice:** web chat (`--web`) mein 🎙️ mic button dabakar Hindi mein
+  bolo, message apne aap bhej jayega; "🔊 Sunao" chalu karo to jawab
+  awaaz mein sunega. Ye browser ka free Web Speech API hai — koi paid
+  service nahi. Chrome mein sabse achha chalta hai; support na ho to
+  button apne aap chhup jata hai, chat normal chalti hai.
 
 ## 🎯 500 Skills / The skill catalog
 
@@ -155,7 +183,7 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, agent, cli, web
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, hindi, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       500 skills (25 categories) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py
