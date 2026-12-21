@@ -264,3 +264,121 @@ def neend_command(workspace: Path, arg: str,
                                    "dikhao", "batao", "summary"):
         return neend_report(workspace, now)
     return add_neend(workspace, arg, now)
+
+
+# ---------------------------------------------------------------- wazan + BMI
+
+def _wazan_entries(data: dict) -> list[dict]:
+    good = []
+    for entry in data["entries"]:
+        try:
+            kg = float(entry["kg"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 10 <= kg <= 400 and str(entry.get("date", "")):
+            good.append({"date": str(entry["date"])[:10], "kg": kg})
+    return good
+
+
+def add_wazan(workspace: Path, arg, now: datetime | None = None) -> str:
+    """/wazan 70 — aaj ka wazan (kg) likho."""
+    now = now or datetime.now()
+    match = re.match(r"^(\d+(?:\.\d+)?)\s*(?:kg|kilo|kilogram|किलो)?$",
+                     " ".join(str(arg or "").split()).lower())
+    kg = float(match.group(1)) if match else 0.0
+    if not 10 <= kg <= 400:
+        return ("⚖️ Wazan kg mein likho dost, 10 se 400 ke beech: "
+                "/wazan 70 ya /wazan 70.5")
+    data = _load(workspace, "wazan.json")
+    before = _wazan_entries(data)
+    data["entries"].append({"date": now.date().isoformat(),
+                             "time": now.strftime("%H:%M"), "kg": kg})
+    _save(workspace, "wazan.json", data)
+    out = f"⚖️ Wazan likh liya dost: {kg:g} kg ({now:%d %b})."
+    if before:
+        farak = kg - before[-1]["kg"]
+        if farak:
+            out += (f" Pichhli baar ({before[-1]['kg']:g} kg) se "
+                    f"{farak:+.1f} kg.")
+        else:
+            out += " Pichhli baar jitna hi hai."
+    return out + " Report: /wazan report"
+
+
+def wazan_report(workspace: Path, now: datetime | None = None) -> str:
+    entries = _wazan_entries(_load(workspace, "wazan.json"))
+    if not entries:
+        return ("⚖️ Abhi wazan likha hi nahi dost. Shuru karo: /wazan 70 "
+                "(kg mein)")
+    shown = entries[-7:]
+    lines = ["⚖️ Wazan report (aakhri entries):"]
+    for entry in shown:
+        lines.append(f"   {entry['date']} · {entry['kg']:g} kg")
+    latest = entries[-1]["kg"]
+    lines.append(f"   Sabse taaza: {latest:g} kg")
+    if len(entries) > 1:
+        kul = latest - entries[0]["kg"]
+        lines.append(f"   Pehli entry ({entries[0]['kg']:g} kg, "
+                     f"{entries[0]['date']}) se kul badlav: {kul:+.1f} kg")
+    lines.append("   (Ye sirf hisaab hai, doctor ki salah nahi.)")
+    return "\n".join(lines)
+
+
+def wazan_command(workspace: Path, arg: str,
+                  now: datetime | None = None) -> str:
+    """/wazan 70 · /wazan report."""
+    arg = " ".join(str(arg or "").split())
+    if not arg or arg.lower() in ("report", "dikhao", "batao", "list",
+                                   "chart", "hafta"):
+        return wazan_report(workspace, now)
+    return add_wazan(workspace, arg, now)
+
+
+def bmi(kg, height_cm) -> str:
+    """BMI hisaab: kg / (metre^2). Sirf hisaab, doctor ki salah nahi."""
+    try:
+        kg, height_cm = float(kg), float(height_cm)
+    except (TypeError, ValueError):
+        kg = height_cm = 0.0
+    if not (10 <= kg <= 400 and 50 <= height_cm <= 250):
+        return ("⚖️ BMI aise likho dost: /bmi 70 175 "
+                "(pehle wazan kg mein, phir lambai cm mein)")
+    value = kg / (height_cm / 100) ** 2
+    if value < 18.5:
+        category = "aam range se kam (underweight)"
+    elif value < 25:
+        category = "aam range (normal)"
+    elif value < 30:
+        category = "aam range se zyada (overweight)"
+    else:
+        category = "aam range se bahut zyada (obese)"
+    return (f"⚖️ BMI hisaab: {kg:g} kg, {height_cm:g} cm → BMI {value:.1f} "
+            f"— {category}.\n"
+            "   (Ye sirf hisaab hai, doctor ki salah nahi — umar aur "
+            "shareer ki banawat se asal haalat alag ho sakti hai.)")
+
+
+def bmi_command(workspace: Path, arg: str,
+                now: datetime | None = None) -> str:
+    """/bmi 70 175 (kg, cm) · /bmi 175 = aakhri wazan + ye lambai."""
+    parts = " ".join(str(arg or "").split()).split()
+    numbers = []
+    for part in parts:
+        try:
+            numbers.append(float(part))
+        except ValueError:
+            numbers = []
+            break
+    if len(numbers) == 2:
+        kg, height = numbers
+        if height <= 3:  # 1.75 matlab metre mein diya hai
+            height = height * 100
+        return bmi(kg, height)
+    if len(numbers) == 1:
+        entries = _wazan_entries(_load(workspace, "wazan.json"))
+        if entries:
+            height = numbers[0] * 100 if numbers[0] <= 3 else numbers[0]
+            return (f"(Wazan aakhri entry se liya: {entries[-1]['kg']:g} kg)\n"
+                    + bmi(entries[-1]["kg"], height))
+    return ("⚖️ BMI aise likho dost: /bmi 70 175 (wazan kg, lambai cm). "
+            "Wazan likha ho to sirf lambai bhi chalegi: /bmi 175")

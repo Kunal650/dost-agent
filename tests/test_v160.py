@@ -29,7 +29,7 @@ class V160Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "1.8.0")
+        self.assertEqual(__version__, "1.9.0")
 
     # 1. Kharcha drag-drop (web)
     def test_kharcha_drag_drop(self):

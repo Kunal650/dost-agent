@@ -93,34 +93,48 @@ def calculate(expression: str) -> str:
 _UNITS: dict[str, dict[str, float]] = {
     "length": {  # base: metre
         "mm": 0.001, "cm": 0.01, "m": 1, "metre": 1, "meter": 1, "km": 1000,
+        "kilometer": 1000, "kilometre": 1000, "centimeter": 0.01,
+        "centimetre": 0.01, "millimeter": 0.001, "millimetre": 0.001,
         "mile": 1609.344, "miles": 1609.344, "mi": 1609.344,
         "yard": 0.9144, "yards": 0.9144, "foot": 0.3048, "feet": 0.3048, "ft": 0.3048,
         "inch": 0.0254, "inches": 0.0254, "in": 0.0254,
+        "किलोमीटर": 1000, "मीटर": 1, "सेंटीमीटर": 0.01, "मिलीमीटर": 0.001,
+        "मील": 1609.344, "गज": 0.9144, "फुट": 0.3048, "फीट": 0.3048, "इंच": 0.0254,
     },
     "mass": {  # base: kg
         "mg": 1e-6, "g": 0.001, "gram": 0.001, "grams": 0.001, "kg": 1,
         "kilo": 1, "tonne": 1000, "ton": 1000, "quintal": 100,
         "pound": 0.45359237, "pounds": 0.45359237, "lb": 0.45359237, "lbs": 0.45359237,
-        "ounce": 0.0283495, "oz": 0.0283495,
+        "ounce": 0.0283495, "oz": 0.0283495, "kilogram": 1, "kilograms": 1,
+        "किलो": 1, "किलोग्राम": 1, "ग्राम": 0.001, "पाउंड": 0.45359237,
+        "औंस": 0.0283495, "क्विंटल": 100, "टन": 1000,
     },
     "volume": {  # base: litre
-        "ml": 0.001, "l": 1, "litre": 1, "liter": 1, "litres": 1,
+        "ml": 0.001, "l": 1, "litre": 1, "liter": 1, "litres": 1, "liters": 1,
+        "millilitre": 0.001, "milliliter": 0.001,
         "gallon": 3.785411784, "gallons": 3.785411784,
+        "लीटर": 1, "मिलीलीटर": 0.001, "गैलन": 3.785411784,
     },
     "time": {  # base: second
         "second": 1, "seconds": 1, "sec": 1, "minute": 60, "minutes": 60, "min": 60,
         "hour": 3600, "hours": 3600, "ghanta": 3600, "ghante": 3600,
         "day": 86400, "days": 86400, "din": 86400, "week": 604800, "weeks": 604800,
+        "hafta": 604800, "hafte": 604800, "सेकंड": 1, "मिनट": 60,
+        "घंटा": 3600, "घंटे": 3600, "दिन": 86400, "हफ्ता": 604800,
     },
     "data": {  # base: byte (1024 wala hisaab, jaise Windows dikhata hai)
         "byte": 1, "bytes": 1, "kb": 1024, "mb": 1024**2, "gb": 1024**3, "tb": 1024**4,
     },
     "area": {  # base: sq metre
         "sqm": 1, "sqft": 0.09290304, "acre": 4046.8564224, "acres": 4046.8564224,
-        "hectare": 10000, "hectares": 10000,
+        "hectare": 10000, "hectares": 10000, "एकड़": 4046.8564224,
+        "हेक्टेयर": 10000,
     },
 }
-_TEMP_UNITS = {"c", "celsius", "f", "fahrenheit", "k", "kelvin"}
+_TEMP_UNITS = {"c", "celsius", "f", "fahrenheit", "k", "kelvin",
+               "सेल्सियस", "फारेनहाइट", "फ़ारेनहाइट", "केल्विन"}
+_TEMP_CANON = {"सेल्सियस": "celsius", "फारेनहाइट": "fahrenheit",
+               "फ़ारेनहाइट": "fahrenheit", "केल्विन": "kelvin"}
 _CURRENCIES = {
     "inr": "₹", "rs": "₹", "rupee": "₹", "rupees": "₹", "rupaye": "₹",
     "usd": "$", "dollar": "$", "dollars": "$",
@@ -128,7 +142,7 @@ _CURRENCIES = {
     "gbp": "£", "pound-sterling": "£",
 }
 _CONVERT_RE = re.compile(
-    r"^\s*([\d,]*\.?\d+)\s*([a-zA-Z₹$€£]+)\s+(?:to|in|mein|me|->|=)\s+([a-zA-Z₹$€£]+)"
+    r"^\s*(-?[\d,]*\.?\d+)\s*([a-zA-Z₹$€£\u0900-\u097f-]+)\s+(?:to|in|mein|me|->|=)\s+([a-zA-Z₹$€£\u0900-\u097f-]+)"
     r"(?:\s*(?:@|rate)\s*([\d,]*\.?\d+))?\s*$"
 )
 _SYMBOL_TO_CODE = {"₹": "inr", "$": "usd", "€": "eur", "£": "gbp"}
@@ -158,6 +172,8 @@ def convert(text: str) -> str | None:
     amount = float(m.group(1).replace(",", ""))
     src = _SYMBOL_TO_CODE.get(m.group(2), m.group(2).lower())
     dst = _SYMBOL_TO_CODE.get(m.group(3), m.group(3).lower())
+    src = _TEMP_CANON.get(src, src)
+    dst = _TEMP_CANON.get(dst, dst)
     rate = float(m.group(4).replace(",", "")) if m.group(4) else None
 
     if src in _CURRENCIES or dst in _CURRENCIES:
@@ -172,6 +188,8 @@ def convert(text: str) -> str | None:
             f"{_fmt(amount)} {src.upper()} × {rate:g} (tumhara diya rate) "
             f"= {_fmt(amount * rate)} {dst.upper()}"
         )
+    if amount < 0 and not (src in _TEMP_UNITS and dst in _TEMP_UNITS):
+        return "⚠️ Negative rakam sirf temperature mein chalegi dost (jaise -40 celsius to fahrenheit)."
     if src in _TEMP_UNITS and dst in _TEMP_UNITS:
         result = _from_celsius(_to_celsius(amount, src), dst)
         return f"{_fmt(amount)}°{src[0].upper()} = {_fmt(result)}°{dst[0].upper()}"
@@ -189,3 +207,45 @@ def calc_command(text: str) -> str:
     """/calc ka ek hi darwaza: pehle unit/currency, phir hisaab."""
     converted = convert(text)
     return converted if converted is not None else calculate(text)
+
+
+_CONVERT_USAGE = (
+    "🔁 Aise likho dost: /convert 5 km mile · /convert 70 kg pound · "
+    "/convert 37 celsius fahrenheit · /convert 2 litre gallon · "
+    "/convert 12 inch cm · /convert 1 acre hectare\n"
+    "   Hindi naam bhi chalte hain: /convert 5 किलोमीटर मील. "
+    "Paisa badalna ho to /currency 100 usd inr (live rate wahan milega)."
+)
+_CONVERT_BARE_RE = re.compile(
+    r"^\s*(-?[\d,]*\.?\d+)\s*([a-zA-Z₹$€£\u0900-\u097f-]+)"
+    r"(?:\s+(?:to|in|mein|me|->|=))?\s+([a-zA-Z₹$€£\u0900-\u097f-]+)\s*$")
+
+
+def _known_unit(unit: str) -> bool:
+    unit = _TEMP_CANON.get(unit.lower(), unit.lower())
+    return (unit in _TEMP_UNITS or unit in _CURRENCIES
+            or any(unit in units for units in _UNITS.values()))
+
+
+def convert_command(text: str) -> str:
+    """/convert 5 km mile — offline unit badlo, anjaan unit par saaf mana.
+
+    'to/mein' ho ya na ho, dono chalega. Currency yahan nahi badalta
+    (live rate /currency deta hai) — banaya hua rate kabhi nahi.
+    """
+    cleaned = " ".join(str(text or "").split())
+    if not cleaned:
+        return _CONVERT_USAGE
+    match = _CONVERT_BARE_RE.match(cleaned)
+    if not match:
+        return _CONVERT_USAGE
+    amount, src, dst = match.group(1), match.group(2), match.group(3)
+    for unit in (src, dst):
+        if not _known_unit(unit):
+            return (f"⚠️ Ye unit nahi pehchana dost: {unit} — main andaza "
+                    f"nahi lagata.\n{_CONVERT_USAGE}")
+    if src.lower() in _CURRENCIES or dst.lower() in _CURRENCIES:
+        return ("💱 Paisa /convert se nahi badalta dost — live rate ke "
+                f"liye likho: /currency {amount} {src} {dst}")
+    result = convert(f"{amount} {src} to {dst}")
+    return result if result is not None else _CONVERT_USAGE

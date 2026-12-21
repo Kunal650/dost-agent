@@ -9,7 +9,7 @@ from .config import Config
 from .memory import remember
 from .backup import export_backup, import_backup
 from .briefing import briefing
-from .calc import calc_command
+from .calc import calc_command, convert_command
 from .hindi import proofread, transliterate
 from .dictionary import lookup as shabd_lookup
 from .history import (
@@ -22,7 +22,7 @@ from .history import (
     rename_session,
     tag_session,
 )
-from .expenses import kharcha_command
+from .expenses import budget_command, kharcha_command
 from .journal import add_journal, format_journal, journal_week
 from .skills import format_feedback, format_skill_stats
 from .todos import done_todo, list_todos, todo_command
@@ -43,7 +43,8 @@ from .summarize import summarize_file
 from .voice_help import voice_help_text
 from .mausam import mausam_command
 from .mood import mood_command
-from .health import neend_command, paani_command
+from .health import bmi_command, neend_command, paani_command, wazan_command
+from .countdown import countdown_command, din_command, umar_command
 from .money import currency_command, emi_command
 from .extras import daily_suvichar, generate_password, password_strength
 from .weekly import weekly_review
@@ -97,6 +98,11 @@ HELP = """Commands:
   /password [16]     Mazboot password banao (save nahi hota, manager mein rakho)
   /password-check <pw>  Password taakat jaancho (save nahi hota)
   /suvichar          Aaj ka suvichar (offline kahawat/dost ki baat)
+  /countdown add 2026-12-22 Launch  Countdown lagao (/countdown list · hatao 1)
+  /convert 5 km mile  Unit badlo offline (kg/pound, celsius/fahrenheit, acre/hectare)
+  /umar 2005-08-15   Umar hisaab (/din 2026-12-21 2027-03-14 = beech ke din)
+  /budget 10000      Mahina kharcha budget (/budget = haal, /budget band = hatao)
+  /wazan 70          Wazan likho kg mein (/wazan report · /bmi 70 175 BMI hisaab)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
@@ -349,6 +355,29 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text.startswith("/password"):
             print(generate_password(text[len("/password"):].strip() or 16))
+            continue
+        if text.startswith(("/countdown", "/ginti")):
+            print(countdown_command(cfg.workspace,
+                                    text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith(("/convert", "/badlo")):
+            print(convert_command(text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith(("/umar", "/age")):
+            print(umar_command(text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith("/din"):
+            print(din_command(text[len("/din"):].strip()))
+            continue
+        if text.startswith("/budget"):
+            print(budget_command(cfg.workspace, text[len("/budget"):].strip()))
+            continue
+        if text.startswith(("/wazan", "/weight")):
+            print(wazan_command(cfg.workspace,
+                                text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith("/bmi"):
+            print(bmi_command(cfg.workspace, text[len("/bmi"):].strip()))
             continue
         if text in ("/suvichar", "/quote", "/aaj-ka-suvichar"):
             print(daily_suvichar())

@@ -43,6 +43,16 @@ _PATTERNS = [
     (r"^(?:neend|नींद)\s+(?:likho|लिखो)?\s*(\d+(?:\.\d+)?(?:\s+\d{1,2}:\d{2})?|\d{1,2}:\d{2}\s+\d{1,2}:\d{2})\s*(?:ghante|घंटे)?\s*$", "neend"),
     (r"^(?:currency|rate|रेट)\s+(\d+(?:\.\d+)?\s+\S+\s+(?:to\s+|mein\s+|में\s+)?\S+)$", "currency"),
     (r"^(?:emi|ईएमआई)\s+(?:hisaab|hisab|calculate|हिसाब)?\s*(\d[\d,]*\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?)$", "emi"),
+    (r"^(?:countdown|काउंटडाउन)\s+(?:dikhao|batao|list|दिखाओ|बताओ)\s*$", "countdown_list"),
+    (r"^(?:countdown|काउंटडाउन)\s+(?:add|jodo|lagao|जोड़ो|लगाओ)\s+(\d{4}-\d{2}-\d{2}\s+.+)$", "countdown_add"),
+    (r"^(?:countdown|काउंटडाउन)\s+(?:hatao|हटाओ)\s+(.+)$", "countdown_hatao"),
+    (r"^(?:convert|badlo|बदलो)\s+(-?\d+(?:\.\d+)?\s*\S+\s+(?:to\s+|mein\s+|में\s+)?\S+)$", "convert"),
+    (r"^(?:meri\s+|मेरी\s+)?(?:umar|उम्र)\s+(\d{4}-\d{2}-\d{2})$", "umar"),
+    (r"^(?:budget|बजट)\s+(?:dikhao|batao|दिखाओ|बताओ)\s*$", "budget_show"),
+    (r"^(?:budget|बजट)\s+(\d[\d,]*(?:\.\d+)?)\s*(?:lagao|set\s+karo|लगाओ)?\s*$", "budget"),
+    (r"^(?:wazan|वज़न|वजन)\s+(?:report|रिपोर्ट)\s*(?:dikhao|batao|दिखाओ|बताओ)?\s*$", "wazan_report"),
+    (r"^(?:wazan|वज़न|वजन)\s+(?:likho|लिखो)?\s*(\d+(?:\.\d+)?)\s*(?:kg|kilo|किलो)?\s*$", "wazan"),
+    (r"^(?:bmi|बीएमआई)\s+(\d+(?:\.\d+)?\s+\d+(?:\.\d+)?)$", "bmi"),
 ]
 
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -61,7 +71,8 @@ def route_intent(workspace: Path, text: str) -> str | None:
         if not match:
             continue
         arg = cleaned[match.start(1):].strip() if match.groups() else ""
-        if name in ("paani", "neend", "currency", "emi"):
+        if name in ("paani", "neend", "currency", "emi", "convert",
+                    "umar", "budget", "wazan", "bmi"):
             # Number wale command: sirf pakda hua hissa, poori line nahi.
             arg = (match.group(1) or "").strip()
         if name == "calc":
@@ -188,6 +199,46 @@ def route_intent(workspace: Path, text: str) -> str | None:
             from .money import emi_command
 
             return emi_command(arg)
+        if name == "countdown_list":
+            from .countdown import countdown_list
+
+            return countdown_list(workspace)
+        if name == "countdown_add":
+            from .countdown import add_countdown
+
+            return add_countdown(workspace, arg)
+        if name == "countdown_hatao":
+            from .countdown import remove_countdown
+
+            return remove_countdown(workspace, arg)
+        if name == "convert":
+            from .calc import convert_command
+
+            return convert_command(arg)
+        if name == "umar":
+            from .countdown import umar_command
+
+            return umar_command(arg)
+        if name == "budget_show":
+            from .expenses import budget_command
+
+            return budget_command(workspace, "")
+        if name == "budget":
+            from .expenses import budget_command
+
+            return budget_command(workspace, arg)
+        if name == "wazan":
+            from .health import add_wazan
+
+            return add_wazan(workspace, arg)
+        if name == "wazan_report":
+            from .health import wazan_report
+
+            return wazan_report(workspace)
+        if name == "bmi":
+            from .health import bmi_command
+
+            return bmi_command(workspace, arg)
         if name == "suvichar":
             from .extras import daily_suvichar
 

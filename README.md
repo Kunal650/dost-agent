@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.8.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.9.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-229%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-249%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -176,6 +176,24 @@ https://github.com/Kunal650/dost-agent
   skill aur aaj ke focus session + cycle haalat (jaise Cycle 2/4, lamba
   break kitna door) `/briefing` mein; aadat **hafta + mahina chart**
   web Todo/Journal panel mein bhi dikhta hai
+- ⏳ **Countdown tracker** — `/countdown add 2026-12-22 Product Hunt launch`,
+  `/countdown` list (aaj/kal/kitne din baaki), `/countdown hatao 1` number ya
+  naam se; sabse paas wala countdown briefing mein, backup mein bhi.
+  "countdown jodo 2026-12-22 Launch" bina slash bhi chalega
+- 🔁 **Unit converter (offline)** — `/convert 5 km mile`, `/convert 70 kg pound`,
+  celsius/fahrenheit, litre/gallon, inch/cm, acre/hectare aur bahut kuch;
+  Hindi naam bhi (`/convert 5 किलोमीटर मील`). Anjaan/na-milne wale unit par
+  saaf mana, andaza kabhi nahi; paisa `/currency` se (live rate)
+- 🎂 **Umar + din hisaab** — `/umar 2005-08-15` umar saal/mahine/din mein +
+  agla janamdin kitne din mein; `/din 2026-12-21 2027-03-14` do tareekhon
+  ke beech din (hafte ke saath)
+- 🎯 **Budget seedha command** — `/budget 10000` mahine ki limit, `/budget`
+  kharch/limit/%/bacha hua, `/budget band` hatao; 80% paar hote hi briefing
+  mein ⚠️ chetaavni (wahi budget jo `/kharcha budget` lagata hai)
+- ⚖️ **Wazan tracker + BMI hisaab** — `/wazan 70` kg likho, `/wazan report`
+  aakhri entries + kul badlav, `/bmi 70 175` BMI + category (sirf hisaab,
+  doctor ki salah nahi); web panel mein ⏳ Countdown · ⚖️ Wazan card,
+  backup mein bhi
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
 ## 🚀 v1.0 — polish release
@@ -248,7 +266,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/focus goal 4` (roz ka target), `/aadat add/done/list/hafta/mahina/calendar` (habit streak + chart + calendar), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/focus goal 4` (roz ka target), `/aadat add/done/list/hafta/mahina/calendar` (habit streak + chart + calendar), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/countdown add 2026-12-22 Launch`, `/convert 5 km mile`, `/umar 2005-08-15`, `/din 2026-12-21 2027-03-14`, `/budget 10000`, `/wazan 70`, `/bmi 70 175`, `/help`, `/quit` · Setup: `python -m dost_agent --setup`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi

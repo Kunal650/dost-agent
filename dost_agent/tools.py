@@ -103,9 +103,9 @@ class ToolBox:
 
                 return calculate(str(args.get("expression", "")))
             if name == "unit_convert":
-                from .calc import calc_command
+                from .calc import convert_command
 
-                return calc_command(str(args.get("text", "")))
+                return convert_command(str(args.get("text", "")))
             if name == "done_reminder":
                 from .notes import done_reminder
 
@@ -227,6 +227,37 @@ class ToolBox:
 
                 return emi(args.get("principal", ""), args.get("rate", ""),
                            args.get("years", ""))
+            if name == "countdown_add":
+                from .countdown import add_countdown
+
+                return add_countdown(
+                    self.workspace,
+                    f"{args.get('date', '')} {args.get('name', '')}".strip())
+            if name == "countdown_list":
+                from .countdown import countdown_list
+
+                return countdown_list(self.workspace)
+            if name == "age_calc":
+                from .countdown import umar_command
+
+                return umar_command(str(args.get("date", "")))
+            if name == "days_between":
+                from .countdown import din_command
+
+                return din_command(
+                    f"{args.get('from', '')} {args.get('to', '')}".strip())
+            if name == "add_wazan":
+                from .health import add_wazan
+
+                return add_wazan(self.workspace, args.get("kg", ""))
+            if name == "wazan_report":
+                from .health import wazan_report
+
+                return wazan_report(self.workspace)
+            if name == "bmi_calc":
+                from .health import bmi
+
+                return bmi(args.get("kg", ""), args.get("height_cm", ""))
             if name == "transliterate":
                 from .hindi import transliterate
 

@@ -1,5 +1,41 @@
 # Changelog — Dost Agent
 
+## v1.9.0 — 2026-12-21
+
+- ⏳ **Countdown tracker** — `/countdown add 2026-12-22 Product Hunt
+  launch`, `/countdown` list (aaj hai/kal hai/kitne din baaki, ho gaya
+  ho to woh bhi), `/countdown hatao <number ya naam>` (ek naam se kai
+  mile to number maangta hai). Sabse paas wala countdown briefing mein,
+  backup zip mein `countdown.json`. Hindi command: "countdown jodo
+  2026-12-22 Launch" / "countdown dikhao". Agent tools
+  `countdown_add`/`countdown_list`.
+- 🔁 **Unit converter (offline)** — `/convert 5 km mile` ("to/mein" ho
+  ya na ho): lambai, wazan, volume, temperature, area (acre/hectare),
+  samay, data — Hindi naam bhi chalte hain (`/convert 5 किलोमीटर मील`,
+  किलो/पाउंड/सेल्सियस). Anjaan unit ya na-milne wale unit (km→kg) par
+  saaf mana, andaza kabhi nahi; paisa `/currency` ki taraf bhejta hai
+  (live rate wahi deta hai).
+- 🎂 **Umar + din hisaab** — `/umar 2005-08-15` umar saal/mahine/din
+  mein + kul din + agla janamdin kitne din mein (29 Feb aur 31 Jan
+  wale case bhi sahi; aage ki janam tareekh par mana).
+  `/din 2026-12-21 2027-03-14` do tareekhon ke beech din, hafte ke
+  saath; ulti tareekh ho to antar saaf batata hai. Agent tools
+  `age_calc`/`days_between`.
+- 🎯 **Budget seedha command + briefing chetaavni** — `/budget 10000`
+  mahine ki limit, `/budget` is mahine kharch vs limit + % + bacha
+  hua/zyada, `/budget band` hatao. Wahi budget hai jo `/kharcha
+  budget` lagata hai (expenses.json, backup mein bhi) — bas seedha
+  command, aur 80% paar hote hi `/briefing` mein ⚠️/🚨 chetaavni line.
+- ⚖️ **Wazan tracker + BMI hisaab** — `/wazan 70` (kg) likho, pichhli
+  baar se farak bhi; `/wazan report` aakhri 7 entries + kul badlav;
+  `/bmi 70 175` (kg, cm — 1.75 metre bhi chalega, wazan likha ho to
+  `/bmi 175` aakhri wazan le lega) BMI value + category, "sirf hisaab,
+  doctor ki salah nahi" note ke saath. Backup mein `wazan.json`, web
+  panel mein ⏳ Countdown · ⚖️ Wazan card. Agent tools
+  `add_wazan`/`wazan_report`/`bmi_calc`.
+- Tests: 249/249 (229 purane + 20 naye v1.9 tests, sab offline),
+  verify_skills PASS.
+
 ## v1.8.0 — 2026-12-21
 
 - 💧 **Paani tracker** — `/paani [glass]` roz ka hisaab, `/paani goal 8`

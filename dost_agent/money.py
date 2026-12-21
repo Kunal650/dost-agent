@@ -17,7 +17,7 @@ import urllib.request
 from typing import Callable
 
 RATE_URL = "https://open.er-api.com/v6/latest/{base}"
-USER_AGENT = "DostAgent/1.8 (+https://github.com/Kunal650/dost-agent)"
+USER_AGENT = "DostAgent/1.9 (+https://github.com/Kunal650/dost-agent)"
 TIMEOUT = 8
 
 # Aam currency ke naam -> code (Hinglish/English dono).

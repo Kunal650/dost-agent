@@ -27,7 +27,8 @@ from .focus import focus_command, focus_panel
 from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .voice_help import VOICE_EXAMPLES
-from .health import add_paani, neend_report, paani_report
+from .health import add_paani, neend_report, paani_report, wazan_report
+from .countdown import countdown_list
 from .mood import add_mood, mood_report
 from .providers import DemoProvider
 
@@ -462,6 +463,10 @@ b.onclick=()=>healthAction('mood',String(score));mrow.appendChild(b);});
 const pbtn=document.createElement('button');pbtn.textContent='💧 +1 glass paani';
 pbtn.onclick=()=>healthAction('paani','1');mrow.appendChild(pbtn);
 mcard.appendChild(mrow);panel.appendChild(mcard);
+const ccard=document.createElement('div');ccard.className='card';
+const ch=document.createElement('h3');ch.textContent='⏳ Countdown · ⚖️ Wazan';ccard.appendChild(ch);
+ccard.appendChild(document.createTextNode((data.countdown||'')+'\n\n'+(data.wazan||'')));
+panel.appendChild(ccard);
 [['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina + calendar)',data.habits]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
@@ -576,7 +581,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/countdown','⏳ Countdown list'],['/convert 5 km mile','🔁 Unit badlo'],['/budget','🎯 Mahina budget'],['/wazan report','⚖️ Wazan report'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -637,6 +642,8 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "mood": mood_report(cfg.workspace),
                     "paani": paani_report(cfg.workspace),
                     "neend": neend_report(cfg.workspace),
+                    "countdown": countdown_list(cfg.workspace),
+                    "wazan": wazan_report(cfg.workspace),
                 })
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})

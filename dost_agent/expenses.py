@@ -80,14 +80,32 @@ def set_budget(workspace: Path, arg: str, now: datetime | None = None) -> str:
         return "🎯 Kharcha budget hata diya."
     if not arg:
         line = budget_line(data, now)
-        return line or ("Abhi koi budget set nahi hai. Lagao: /kharcha budget 5000 "
-                        "(mahine ki limit).")
+        return line or ("Abhi koi budget set nahi hai. Lagao: /budget 10000 "
+                        "(mahine ki limit; /kharcha budget 10000 bhi chalega).")
     amount, _ = parse_expense(arg)
     if amount is None or amount <= 0:
-        return "Budget rakam samajh nahi aayi. Aise likho: /kharcha budget 5000"
+        return "Budget rakam samajh nahi aayi. Aise likho: /budget 10000"
     data["budget"] = amount
     _save(workspace, data)
     return f"🎯 Mahine ka budget set: ₹{amount:g}\n{budget_line(data, now)}"
+
+
+def budget_command(workspace: Path, arg: str,
+                   now: datetime | None = None) -> str:
+    """/budget 10000 lagao · /budget haal dekho · /budget band hatao.
+
+    Wahi mahina budget jo /kharcha budget lagata hai (expenses.json mein
+    hi rehta hai, backup mein bhi jata hai) — bas seedha command.
+    """
+    return set_budget(workspace, arg, now=now)
+
+
+def budget_briefing_line(workspace: Path,
+                         now: datetime | None = None) -> str:
+    """Briefing chetaavni sirf jab budget 80%+ kharch ho ya paar ho jaye."""
+    now = now or datetime.now()
+    line = budget_line(_load(workspace), now)
+    return line if ("⚠️" in line or "🚨" in line) else ""
 
 
 def _save(workspace: Path, data: dict) -> None:

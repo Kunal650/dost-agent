@@ -167,6 +167,17 @@ def briefing(workspace: Path, now: datetime | None = None,
             lines.append("\n" + mausam_line)
     except Exception:
         pass
+    # Countdown (sabse paas wala) + budget chetaavni (sirf 80%+ par).
+    try:
+        from .countdown import countdown_briefing_line
+        from .expenses import budget_briefing_line
+
+        for line in (countdown_briefing_line(workspace, now),
+                     budget_briefing_line(workspace, now)):
+            if line:
+                lines.append("\n" + line)
+    except Exception:
+        pass
     # Mood line (sirf jab mood likha ho) + roz ka suvichar (offline).
     try:
         from .mood import mood_briefing_line
