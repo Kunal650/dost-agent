@@ -3,7 +3,7 @@ name: handwriting-sudhar
 title: Handwriting Sudhar
 description: Handwriting Sudhar: likhai saaf karna. Jab user ko likhai saaf karna ho, ye skill use karo.
 category: learning-study
-triggers: [handwriting sudhar, likhai saaf karna, handwriting, sudhar, improve, likhai, saaf, saf, learning study, learning, study]
+triggers: [handwriting sudhar, likhai saaf karna, handwriting, sudhar, improve, likhai, saaf, saf, learning study, learning, study, सुधार, पढ़ाई, परीक्षा, सीखो, किताब]
 next_skills: [study-plan, notes-short, bolna-seekho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: handwriting drills roz ke chhote hisso mein do, har hisse ke ba
 - Ratna bina samjhe
 - Exam se ek raat pehle sab karna
 - Nakal ki taiyaari karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** likhai saaf karna ko pehle ek line mein pakdo, phir handwriting drills banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sirf video dekhna, abhyaas na karna — ye handwriting sudhar ki sabse aam galti hai
+- ✅ **Ye karo:** likhai saaf karna ke baad bina dekhe khud ko sunao — wahi asal yaad hai
+- ❌ **Ye mat karo:** Sirf video dekhkar 'seekh liya' mat mano, abhyaas bina seekh adhoori hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Padhne ke baad bina dekhe suna sakte ho?
+- ❌ **Ye mat karo:** Ratna bina samjhe — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi vishay par 5 sawaal ka chhota test bhi banaun?
+2. Kya handwriting drills ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein ek samay par ek hi point samjhao, phir poochho 'samajh aaya?' Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Galtiyon ki list hi sabse tez teacher hai — jo bhoolte ho, wahi dohrao.
 
 ## Output format
 Deliverable: **handwriting drills**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

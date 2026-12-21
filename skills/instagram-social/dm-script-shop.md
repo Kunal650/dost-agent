@@ -3,7 +3,7 @@ name: dm-script-shop
 title: DM Script Shop
 description: DM Script Shop: dukaandaar ko pehla DM. Jab user ko dukaandaar ko pehla DM ho, ye skill use karo.
 category: instagram-social
-triggers: [dm script shop, dukaandaar ko pehla dm, script, shop, dukaandaar, dukandar, pehla, pehlaa, instagram social, instagram, social]
+triggers: [dm script shop, dukaandaar ko pehla dm, script, shop, dukaandaar, dukandar, pehla, pehlaa, instagram social, instagram, social, स्क्रिप्ट, दुकान, रील, कैप्शन, फॉलोअर]
 next_skills: [reel-hook-frame, reel-caption-hinglish, referral-maangna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: DM script (no spam) ready-to-post roop mein do — copy-paste k
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** dukaandaar ko pehla DM ko pehle ek line mein pakdo, phir DM script (no spam) banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye dm script shop ki sabse aam galti hai
+- ✅ **Ye karo:** dukaandaar ko pehla DM ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; DM script (no spam) ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya DM script (no spam) ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **DM script (no spam)**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

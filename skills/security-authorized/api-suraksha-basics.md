@@ -3,7 +3,7 @@ name: api-suraksha-basics
 title: API Suraksha Basics
 description: API Suraksha Basics: api suraksha. Jab user ko api suraksha ho, ye skill use karo.
 category: security-authorized
-triggers: [api suraksha basics, api suraksha, api, suraksha, security, surakshaa, basics, security authorized, authorized]
+triggers: [api suraksha basics, api suraksha, api, suraksha, security, surakshaa, basics, security authorized, authorized, सुरक्षा, पासवर्ड, बग, खाता]
 next_skills: [password-suraksha, 2fa-lagana, api-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: api checklist sirf apne/authorized scope mein kadam-dar-kadam d
 - Asli user ka data nikaalna/dikhana
 - Scope se bahar jaanch karna
 - Bug mile to dhamki dekar paisa maangna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** api suraksha ko pehle ek line mein pakdo, phir api checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Bina ijazat dusre ke system mein ghusna — ye api suraksha basics ki sabse aam galti hai
+- ✅ **Ye karo:** api suraksha sirf apne account ya likhit ijazat wale scope mein karo
+- ❌ **Ye mat karo:** Asli user ka data kabhi mat chhuo, chahe dikh bhi raha ho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Har test scope ke andar hai?
+- ❌ **Ye mat karo:** Asli user ka data nikaalna/dikhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya report likhne ka saaf dhancha bhi banaun saboot ke saath?
+2. Kya api checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein khatra aur bachaav 2 line mein bolo, tafseel likhit report mein rakho. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Scope padhna hi aadhi suraksha hai — ijazat ki hadd ke bahar ka kadam sabse mehnga padta hai.
 
 ## Output format
 Deliverable: **api checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

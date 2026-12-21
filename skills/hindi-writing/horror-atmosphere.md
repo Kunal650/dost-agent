@@ -3,7 +3,7 @@ name: horror-atmosphere
 title: Horror Atmosphere
 description: Horror Atmosphere: bina khoon-kharabe ke darr. Jab user ko bina khoon-kharabe ke darr ho, ye skill use karo.
 category: hindi-writing
-triggers: [horror atmosphere, bina khoon-kharabe ke darr, horror, atmosphere, khoon, khun, kharabe, darr, hindi writing, hindi, writing]
+triggers: [horror atmosphere, bina khoon-kharabe ke darr, horror, atmosphere, khoon, khun, kharabe, darr, hindi writing, hindi, writing, कहानी, किरदार, संवाद, रहस्य]
 next_skills: [character-sheet, suspense-kahani-hook, video-hook-2-second]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: pehle 1 line mein mood pakdo, phir atmosphere paragraph set do 
 - Har kirdaar ka ek jaisa bolna
 - Twist bina setup ke achanak laana
 - Ek hi baat dohra kar lambai badhana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** bina khoon-kharabe ke darr ko pehle ek line mein pakdo, phir atmosphere paragraph set banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shuruaat mein lamba parichay dekar bore karna — ye horror atmosphere ki sabse aam galti hai
+- ✅ **Ye karo:** bina khoon-kharabe ke darr ko zor se padhkar sunao — jo line bolne par atke, use chhota karo
+- ❌ **Ye mat karo:** Har kirdaar ko ek jaisi bhasha mat bulwao; atmosphere paragraph set mein har awaaz alag rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehli 3 line mein sawaal khada hua?
+- ❌ **Ye mat karo:** Har kirdaar ka ek jaisa bolna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi bina khoon-kharabe ke darr par agla scene bhi banaun, ya pehle kirdaar pakka karein?
+2. Kya atmosphere paragraph set ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein pehle sabse majboot option sunao, phir ek line mein wajah — poori list ek saans mein mat padho. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Hook ka asli test: pehli line sunne ke baad 'phir kya hua?' poochhne ka mann kare to hook kaam kar raha hai.
 
 ## Output format
 Deliverable: **atmosphere paragraph set**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

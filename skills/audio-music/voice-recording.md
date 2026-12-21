@@ -3,7 +3,7 @@ name: voice-recording
 title: Voice Recording
 description: Voice Recording: saaf awaaz record. Jab user ko saaf awaaz record ho, ye skill use karo.
 category: audio-music
-triggers: [voice recording, saaf awaaz record, voice, recording, saaf, saf, awaaz, awaz, record, audio music, audio, music]
+triggers: [voice recording, saaf awaaz record, voice, recording, saaf, saf, awaaz, awaz, record, audio music, audio, music, आवाज़, रिकॉर्डिंग, गाना, संगीत]
 next_skills: [interview-record, audio-edit-basics, video-hook-2-second]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: recording checklist kadam-dar-kadam do — jagah, doori, take, 
 - Phone munh se chipka lena
 - Poora lamba take ek saans mein
 - Bina sune publish kar dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** saaf awaaz record ko pehle ek line mein pakdo, phir recording checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shor wali jagah record karna — ye voice recording ki sabse aam galti hai
+- ✅ **Ye karo:** saaf awaaz record ko headphone lagakar suno, galti wahi pakdi jayegi
+- ❌ **Ye mat karo:** Copyrighted gaana bina ijazat video/audio mein mat lagao
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Awaaz saaf hai, goonj to nahi?
+- ❌ **Ye mat karo:** Phone munh se chipka lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya recording ki quality jaanchne ki chhoti checklist bhi dun?
+2. Kya recording checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein awaaz dheere aur saaf rakho, music awaaz se hamesha halka. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Shant kamra mehnge mic se zyada kaam karta hai — pehle jagah, phir saaman.
 
 ## Output format
 Deliverable: **recording checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

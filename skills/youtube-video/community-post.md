@@ -3,7 +3,7 @@ name: community-post
 title: Community Post
 description: Community Post: poll aur update post. Jab user ko poll aur update post ho, ye skill use karo.
 category: youtube-video
-triggers: [community post, poll aur update post, community, post, poll, update, youtube video, youtube, video]
+triggers: [community post, poll aur update post, community, post, poll, update, youtube video, youtube, video, पोल, वीडियो, थंबनेल, शीर्षक, चैनल]
 next_skills: [video-hook-2-second, long-video-script, story-poll-ideas]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: 5 community posts number karke do, sabse majboot pehle. Har ek 
 - Title mein jhootha clickbait jo video mein nahi
 - Ek hi visual par minute bhar rukna
 - Publish se pehle audio/caption na jaanchna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** poll aur update post ko pehle ek line mein pakdo, phir 5 community posts banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Lamba intro/logo animation se shuru karna — ye community post ki sabse aam galti hai
+- ✅ **Ye karo:** poll aur update post ko phone par chhote size mein jaancho — wahi asal darshak hai
+- ❌ **Ye mat karo:** Title/thumbnail mein woh vaada mat karo jo video mein hai hi nahi
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehle 2 second mein rukne ki wajah hai?
+- ❌ **Ye mat karo:** Title mein jhootha clickbait jo video mein nahi — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya 5 community posts ke saath thumbnail text bhi banaun taaki jodi pakki ho jaye?
+2. Kya 5 community posts ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf pehla hook aur ek wajah bolo, baaki options chat mein likhe rahenge. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Retention ka raaz: har 20-30 second mein ek naya sawaal khada karo, jawab thoda rok kar do.
 
 ## Output format
 Deliverable: **5 community posts**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

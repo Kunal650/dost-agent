@@ -3,7 +3,7 @@ name: agent-review-hafta
 title: Agent Review Hafta
 description: Agent Review Hafta: hafte ka review. Jab user ko hafte ka review ho, ye skill use karo.
 category: ai-agent-ops
-triggers: [agent review hafta, hafte ka review, agent, review, hafta, haftaa, hafte, ai agent ops, ai, ops]
+triggers: [agent review hafta, hafte ka review, agent, review, hafta, haftaa, hafte, ai agent ops, ai, ops, एजेंट, रिव्यू, हफ़्ता, प्रॉम्प्ट, स्किल, याद]
 next_skills: [agent-memory, agent-personality, code-review]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: agent review saaf brief ke roop mein do — kaam, maksad, hadd.
 - Bina jaanche natija aage bhej dena
 - Ek saath bahut bada kaam dena
 - Galti par niyam na sudharna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** hafte ka review ko pehle ek line mein pakdo, phir agent review banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Agent ko password/OTP dena — ye agent review hafta ki sabse aam galti hai
+- ✅ **Ye karo:** hafte ka review mein kaam, maksad aur hadd — teeno saaf likho
+- ❌ **Ye mat karo:** Agent ko password/OTP kabhi mat do, chahe kaam kitna bhi zaroori ho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Brief mein maksad aur hadd saaf hai?
+- ❌ **Ye mat karo:** Bina jaanche natija aage bhej dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is kaam ka chhota test bhi banaun taaki natija jaanch sakein?
+2. Kya agent review ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein brief chhota rakho — ek kaam, ek maksad, bas. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Agent utna hi achha hai jitna saaf brief — aadha kaam brief mein hi ho jata hai.
 
 ## Output format
 Deliverable: **agent review**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

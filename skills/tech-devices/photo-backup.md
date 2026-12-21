@@ -3,7 +3,7 @@ name: photo-backup
 title: Photo Backup
 description: Photo Backup: tasveer surakshit. Jab user ko tasveer surakshit ho, ye skill use karo.
 category: tech-devices
-triggers: [photo backup, tasveer surakshit, photo, backup, tasveer, image, tasvir, surakshit, tech devices, tech, devices]
+triggers: [photo backup, tasveer surakshit, photo, backup, tasveer, image, tasvir, surakshit, tech devices, tech, devices, फोटो, बैकअप, तस्वीर, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
 next_skills: [photo-scan, phone-slow-fix, backup-suraksha]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: backup plan sabse aasan jaanch se shuru karo (restart/backup), 
 - Anjaan APK install karna
 - Bina backup factory reset karna
 - Har setting ek saath badal dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** tasveer surakshit ko pehle ek line mein pakdo, phir backup plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** OTP bank/company ke naam par dena — ye photo backup ki sabse aam galti hai
+- ✅ **Ye karo:** tasveer surakshit se pehle backup pakka karo, phir setting badlo
+- ❌ **Ye mat karo:** OTP/password bank ya company ke naam par kisi ko mat do
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Backup liya badlav se pehle?
+- ❌ **Ye mat karo:** Anjaan APK install karna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya phone ki suraksha jaanch ki checklist bhi dun?
+2. Kya backup plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein ek samay par ek kadam bolo, 'hua kya?' poochh kar aage badho. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Restart aur update — aadhi device-pareshaani inhi do se theek ho jati hai.
 
 ## Output format
 Deliverable: **backup plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

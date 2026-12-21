@@ -3,7 +3,7 @@ name: product-review-check
 title: Product Review Check
 description: Product Review Check: review asli hai ya fake. Jab user ko review asli hai ya fake ho, ye skill use karo.
 category: web-research
-triggers: [product review check, review asli hai ya fake, product, review, check, asli, fake, web research, web, research]
+triggers: [product review check, review asli hai ya fake, product, review, check, asli, fake, web research, web, research, रिव्यू, जानकारी, खोज, बाज़ार, कीमत]
 next_skills: [fact-check-claim, topic-research, raat-review]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: review analysis mein tathya aur raay alag rakho, har bade daave
 - Afwaah ko tathya ki tarah likhna
 - Purani keemat/niyam ko naya batana
 - Source link diye bina daava karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** review asli hai ya fake ko pehle ek line mein pakdo, phir review analysis banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek hi video/post par bharosa karna — ye product review check ki sabse aam galti hai
+- ✅ **Ye karo:** review asli hai ya fake par kam se kam 2-3 source milao, tareekh ke saath
+- ❌ **Ye mat karo:** Ek hi post/video ko pakka tathya mat mano
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Kam se kam 2-3 source mile?
+- ❌ **Ye mat karo:** Afwaah ko tathya ki tarah likhna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is khoj ko ek chhoti report mein badal dun faisla lene ke liye?
+2. Kya review analysis ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein natija pehle bolo, source ke naam baad mein — ulta karne se baat kho jati hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Jo daava sabse bada ho, usi ka source sabse pehle jaancho — wahi aksar sabse kamzor hota hai.
 
 ## Output format
 Deliverable: **review analysis**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -3,7 +3,7 @@ name: ghar-safai-plan
 title: Ghar Safai Plan
 description: Ghar Safai Plan: safai ka calendar. Jab user ko safai ka calendar ho, ye skill use karo.
 category: home-family
-triggers: [ghar safai plan, safai ka calendar, ghar, home, safai, plan, calendar, home family, family]
+triggers: [ghar safai plan, safai ka calendar, ghar, home, safai, plan, calendar, home family, family, घर, सफ़ाई, योजना, कैलेंडर, परिवार, राशन]
 next_skills: [parivaar-calendar, bachche-padhai-ghar, bachat-plan]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: cleaning schedule zimmedaari baant kar do (kaun, kab), list ais
 - Rashan khatm hone par bhaagna
 - Bill ki aakhri tareekh bhoolna
 - Chhote kaam taal-taal kar pahad banana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** safai ka calendar ko pehle ek line mein pakdo, phir cleaning schedule banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sab kaam ek hi insaan par daalna — ye ghar safai plan ki sabse aam galti hai
+- ✅ **Ye karo:** safai ka calendar mein zimmedaari baanto — kaun, kab, ye likh kar rakho
+- ❌ **Ye mat karo:** Sab kaam ek hi insaan ke sir mat daalo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Kaam likhe hue hain, yaad par nahi?
+- ❌ **Ye mat karo:** Rashan khatm hone par bhaagna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya hafte ka ghar-calendar bhi banaun taaki sab ko dikhe?
+2. Kya cleaning schedule ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek ghar-kaam bolo, poori list fridge wali hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Rashan khatm hone se pehle list banao — aakhri samay ki bhaag-daud hi sabse mehngi padti hai.
 
 ## Output format
 Deliverable: **cleaning schedule**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

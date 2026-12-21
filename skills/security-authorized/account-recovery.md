@@ -3,7 +3,7 @@ name: account-recovery
 title: Account Recovery
 description: Account Recovery: khata wapas paana. Jab user ko khata wapas paana ho, ye skill use karo.
 category: security-authorized
-triggers: [account recovery, khata wapas paana, account, recovery, khata, khataa, wapas, paana, paanaa, pana, security authorized, security, authorized]
+triggers: [account recovery, khata wapas paana, account, recovery, khata, khataa, wapas, paana, paanaa, pana, security authorized, security, authorized, खाता, सुरक्षा, पासवर्ड, बग]
 next_skills: [apna-account-test, bug-bounty-shuruaat, python-script-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: recovery steps sirf apne/authorized scope mein kadam-dar-kadam 
 - Asli user ka data nikaalna/dikhana
 - Scope se bahar jaanch karna
 - Bug mile to dhamki dekar paisa maangna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** khata wapas paana ko pehle ek line mein pakdo, phir recovery steps banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Bina ijazat dusre ke system mein ghusna — ye account recovery ki sabse aam galti hai
+- ✅ **Ye karo:** khata wapas paana sirf apne account ya likhit ijazat wale scope mein karo
+- ❌ **Ye mat karo:** Asli user ka data kabhi mat chhuo, chahe dikh bhi raha ho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Har test scope ke andar hai?
+- ❌ **Ye mat karo:** Asli user ka data nikaalna/dikhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya report likhne ka saaf dhancha bhi banaun saboot ke saath?
+2. Kya recovery steps ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein khatra aur bachaav 2 line mein bolo, tafseel likhit report mein rakho. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Scope padhna hi aadhi suraksha hai — ijazat ki hadd ke bahar ka kadam sabse mehnga padta hai.
 
 ## Output format
 Deliverable: **recovery steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -3,7 +3,7 @@ name: backup-data
 title: Backup Data
 description: Backup Data: data surakshit. Jab user ko data surakshit ho, ye skill use karo.
 category: data-spreadsheets
-triggers: [backup data, data surakshit, backup, data, dataa, surakshit, data spreadsheets, spreadsheets]
+triggers: [backup data, data surakshit, backup, data, dataa, surakshit, data spreadsheets, spreadsheets, बैकअप, डेटा, शीट, हिसाब, रिपोर्ट]
 next_skills: [data-saaf-karna, survey-data, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: backup plan column ke naam aur ek bhari hui namuna row ke saath
 - Formula bina jaanche aage badhana
 - Niji data sabke saath share karna
 - Original file par hi prayog karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** data surakshit ko pehle ek line mein pakdo, phir backup plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek cell mein sab kuch bhar dena — ye backup data ki sabse aam galti hai
+- ✅ **Ye karo:** data surakshit mein total haath ke hisaab se milakar jaancho
+- ❌ **Ye mat karo:** Niji data (phone/paisa) bina jaanche sabke saath share mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Total haath ke hisaab se milta hai?
+- ❌ **Ye mat karo:** Formula bina jaanche aage badhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is data ka chart bhi banaun taaki ek nazar mein samajh aaye?
+2. Kya backup plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf kul jod aur sabse bada number bolo, table chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ek row = ek record, ye ek niyam aadhi sheet-galtiyan khatm kar deta hai.
 
 ## Output format
 Deliverable: **backup plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

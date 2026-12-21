@@ -3,7 +3,7 @@ name: formula-samjho
 title: Formula Samjho
 description: Formula Samjho: sum/average seekho. Jab user ko sum/average seekho ho, ye skill use karo.
 category: data-spreadsheets
-triggers: [formula samjho, sum/average seekho, formula, formulaa, samjho, understand, sum, average, seekho, learn, sikho, data spreadsheets, data, spreadsheets]
+triggers: [formula samjho, sum/average seekho, formula, formulaa, samjho, understand, sum, average, seekho, learn, sikho, data spreadsheets, data, spreadsheets, समझो, सीखो, डेटा, शीट, हिसाब, रिपोर्ट]
 next_skills: [pivot-samjho, csv-samjho, udhaar-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: formula examples column ke naam aur ek bhari hui namuna row ke 
 - Formula bina jaanche aage badhana
 - Niji data sabke saath share karna
 - Original file par hi prayog karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** sum/average seekho ko pehle ek line mein pakdo, phir formula examples banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek cell mein sab kuch bhar dena — ye formula samjho ki sabse aam galti hai
+- ✅ **Ye karo:** sum/average seekho mein total haath ke hisaab se milakar jaancho
+- ❌ **Ye mat karo:** Niji data (phone/paisa) bina jaanche sabke saath share mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Total haath ke hisaab se milta hai?
+- ❌ **Ye mat karo:** Formula bina jaanche aage badhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is data ka chart bhi banaun taaki ek nazar mein samajh aaye?
+2. Kya formula examples ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf kul jod aur sabse bada number bolo, table chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ek row = ek record, ye ek niyam aadhi sheet-galtiyan khatm kar deta hai.
 
 ## Output format
 Deliverable: **formula examples**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

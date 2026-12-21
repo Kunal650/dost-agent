@@ -3,7 +3,7 @@ name: gig-description
 title: Gig Description
 description: Gig Description: gig ki saaf description. Jab user ko gig ki saaf description ho, ye skill use karo.
 category: freelance-business
-triggers: [gig description, gig ki saaf description, gig, description, saaf, saf, freelance business, freelance, business]
+triggers: [gig description, gig ki saaf description, gig, description, saaf, saf, freelance business, freelance, business, गिग, फ्रीलांस, क्लाइंट, कमाई]
 next_skills: [gig-title-seo, invoice-banana, budget-banana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: ready gig copy seedha istemal layak do, phir 3 chhote kadam aaj
 - Bina sample ke bade vaade karna
 - Platform ke bahar payment par raazi hona
 - Har baat munh-zabaani rakhna, likhit nahi
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** gig ki saaf description ko pehle ek line mein pakdo, phir ready gig copy banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Bahut kam daam rakhkar khud ko thakana — ye gig description ki sabse aam galti hai
+- ✅ **Ye karo:** gig ki saaf description mein daam, samay aur revision ki hadd likhit mein pakki karo
+- ❌ **Ye mat karo:** Pehla client paane ke chakkar mein muft mein poora kaam mat kar do
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Daam kaam ke hisaab se hai, andaze se nahi?
+- ❌ **Ye mat karo:** Bina sample ke bade vaade karna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya ready gig copy ke saath client ko bhejne wala pehla message bhi likh dun?
+2. Kya ready gig copy ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein daam aur samay saaf bolo, baaki tafseel likhit mein bhejo taaki record rahe. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Chhota paid sample bade vaade se zyada bharosa banata hai — pehle chhota kaam, phir bada.
 
 ## Output format
 Deliverable: **ready gig copy**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

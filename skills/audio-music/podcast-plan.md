@@ -3,7 +3,7 @@ name: podcast-plan
 title: Podcast Plan
 description: Podcast Plan: podcast shuru karna. Jab user ko podcast shuru karna ho, ye skill use karo.
 category: audio-music
-triggers: [podcast plan, podcast shuru karna, podcast, plan, shuru, audio music, audio, music]
+triggers: [podcast plan, podcast shuru karna, podcast, plan, shuru, audio music, audio, music, पॉडकास्ट, योजना, आवाज़, गाना, संगीत, रिकॉर्डिंग]
 next_skills: [voice-recording, audio-edit-basics, pinned-comment]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: podcast plan kadam-dar-kadam do — jagah, doori, take, phir he
 - Phone munh se chipka lena
 - Poora lamba take ek saans mein
 - Bina sune publish kar dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** podcast shuru karna ko pehle ek line mein pakdo, phir podcast plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shor wali jagah record karna — ye podcast plan ki sabse aam galti hai
+- ✅ **Ye karo:** podcast shuru karna ko headphone lagakar suno, galti wahi pakdi jayegi
+- ❌ **Ye mat karo:** Copyrighted gaana bina ijazat video/audio mein mat lagao
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Awaaz saaf hai, goonj to nahi?
+- ❌ **Ye mat karo:** Phone munh se chipka lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya recording ki quality jaanchne ki chhoti checklist bhi dun?
+2. Kya podcast plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein awaaz dheere aur saaf rakho, music awaaz se hamesha halka. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Shant kamra mehnge mic se zyada kaam karta hai — pehle jagah, phir saaman.
 
 ## Output format
 Deliverable: **podcast plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -1,5 +1,24 @@
 # Changelog — Dost Agent
 
+## v1.1.0 — 2026-12-21
+
+- 🎯 **500 skills round 3 (Devanagari + gehri hidayat)** — har skill mein ab:
+  - 🔤 **Devanagari triggers** — "कहानी का हुक", "दुकान की पिच",
+    "बजट बनाना है" jaisi Hindi-lipi query bhi sahi skill se match hoti
+    hai (matcher ab Devanagari token + synonym samajhta hai, anuvaad ki
+    disha bhi sahi: "अंग्रेज़ी से हिंदी" ≠ "हिंदी से अंग्रेज़ी").
+  - ✅❌ **Ye karo / Ye mat karo** — har skill mein 3 Do/Don't jodiyan,
+    usi skill ke focus/deliverable aur aam galtiyon se judi.
+  - 🙋 **Aage ke sawaal** — jawab ke ant mein sujhaye jaane wale 2
+    follow-up sawaal (ek hi sujhao, dono mat thopo).
+  - 🎙️ **Voice mode hidayat** — bolkar jawab 2-3 line ka: pehle natija,
+    phir ek wajah/agla kadam; lambi list/table bolkar nahi.
+  - 💡 **Expert tip** — har category ki ek pro tip, skill ke angle ke saath.
+- Ginti wahi 500 = 25×20, sab generator-driven aur regenerable;
+  verifier ab v1.1 sections + Devanagari trigger bhi jaanchta hai.
+- Tests: 150/150 (143 purane + 7 naye skills round-3 tests),
+  verify_skills PASS.
+
 ## v1.0.0 — 2026-12-21
 
 Pehla bada release 🎉 Product Hunt launch se pehle polish bundle:

@@ -3,7 +3,7 @@ name: monthly-money-report
 title: Monthly Money Report
 description: Monthly Money Report: mahine ka paisa report. Jab user ko mahine ka paisa report ho, ye skill use karo.
 category: money-finance
-triggers: [monthly money report, mahine ka paisa report, monthly, money, report, mahine, paisa, paisaa, money finance, finance]
+triggers: [monthly money report, mahine ka paisa report, monthly, money, report, mahine, paisa, paisaa, money finance, finance, मासिक, पैसा, रिपोर्ट, बजट, बचत, खर्च]
 next_skills: [emergency-fund, budget-banana, monthly-income-report]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: money report asal numberon ke namune ke saath do (namuna hai, s
 - 'Double paisa' wali scheme mein phasna
 - Kharch likhna band kar dena
 - OTP kisi ko batana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** mahine ka paisa report ko pehle ek line mein pakdo, phir money report banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Dikhave ke liye karz lena — ye monthly money report ki sabse aam galti hai
+- ✅ **Ye karo:** mahine ka paisa report mein asal number likho — aamdani, kharch, bachat alag-alag
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme ya bina jaanche nivesh mein mat phaso
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Aamdani-kharch likha hua hai, andaza nahi?
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme mein phasna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya mahine ke kharch ka hisaab bhi saath mein banaun taaki budget asal ho?
+2. Kya money report ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein kul rakam aur bachat wali line bolo, poori table chat mein rahegi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bachat kharch ke baad bachi rakam nahi hoti — pehle alag ki gayi rakam hoti hai.
 
 ## Output format
 Deliverable: **money report**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

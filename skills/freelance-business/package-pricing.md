@@ -3,7 +3,7 @@ name: package-pricing
 title: Package Pricing
 description: Package Pricing: 3 package ke daam. Jab user ko 3 package ke daam ho, ye skill use karo.
 category: freelance-business
-triggers: [package pricing, 3 package ke daam, package, pricing, daam, dam, freelance business, freelance, business]
+triggers: [package pricing, 3 package ke daam, package, pricing, daam, dam, freelance business, freelance, business, दाम, फ्रीलांस, क्लाइंट, गिग, कमाई]
 next_skills: [rate-badhana, gig-title-seo, price-decide]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: pricing table seedha istemal layak do, phir 3 chhote kadam aaj 
 - Bina sample ke bade vaade karna
 - Platform ke bahar payment par raazi hona
 - Har baat munh-zabaani rakhna, likhit nahi
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** 3 package ke daam ko pehle ek line mein pakdo, phir pricing table banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Bahut kam daam rakhkar khud ko thakana — ye package pricing ki sabse aam galti hai
+- ✅ **Ye karo:** 3 package ke daam mein daam, samay aur revision ki hadd likhit mein pakki karo
+- ❌ **Ye mat karo:** Pehla client paane ke chakkar mein muft mein poora kaam mat kar do
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Daam kaam ke hisaab se hai, andaze se nahi?
+- ❌ **Ye mat karo:** Bina sample ke bade vaade karna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya pricing table ke saath client ko bhejne wala pehla message bhi likh dun?
+2. Kya pricing table ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein daam aur samay saaf bolo, baaki tafseel likhit mein bhejo taaki record rahe. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Chhota paid sample bade vaade se zyada bharosa banata hai — pehle chhota kaam, phir bada.
 
 ## Output format
 Deliverable: **pricing table**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

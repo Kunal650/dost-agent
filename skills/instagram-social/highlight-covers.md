@@ -3,7 +3,7 @@ name: highlight-covers
 title: Highlight Covers
 description: Highlight Covers: highlight ke naam aur cover. Jab user ko highlight ke naam aur cover ho, ye skill use karo.
 category: instagram-social
-triggers: [highlight covers, highlight ke naam aur cover, highlight, covers, naam, nam, cover, instagram social, instagram, social]
+triggers: [highlight covers, highlight ke naam aur cover, highlight, covers, naam, nam, cover, instagram social, instagram, social, रील, कैप्शन, फॉलोअर, दुकान]
 next_skills: [reel-hook-frame, reel-caption-hinglish, dukaan-pitch-30s]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: highlight plan ready-to-post roop mein do — copy-paste karne 
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** highlight ke naam aur cover ko pehle ek line mein pakdo, phir highlight plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye highlight covers ki sabse aam galti hai
+- ✅ **Ye karo:** highlight ke naam aur cover ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; highlight plan ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya highlight plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **highlight plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

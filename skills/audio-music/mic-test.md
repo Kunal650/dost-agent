@@ -3,7 +3,7 @@ name: mic-test
 title: Mic Test
 description: Mic Test: mic jaanchna. Jab user ko mic jaanchna ho, ye skill use karo.
 category: audio-music
-triggers: [mic test, mic jaanchna, mic, test, jaanchna, jaanchnaa, janchna, audio music, audio, music]
+triggers: [mic test, mic jaanchna, mic, test, jaanchna, jaanchnaa, janchna, audio music, audio, music, आवाज़, गाना, संगीत, रिकॉर्डिंग]
 next_skills: [voice-recording, podcast-plan, video-hook-2-second]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: mic test script kadam-dar-kadam do — jagah, doori, take, phir
 - Phone munh se chipka lena
 - Poora lamba take ek saans mein
 - Bina sune publish kar dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** mic jaanchna ko pehle ek line mein pakdo, phir mic test script banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shor wali jagah record karna — ye mic test ki sabse aam galti hai
+- ✅ **Ye karo:** mic jaanchna ko headphone lagakar suno, galti wahi pakdi jayegi
+- ❌ **Ye mat karo:** Copyrighted gaana bina ijazat video/audio mein mat lagao
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Awaaz saaf hai, goonj to nahi?
+- ❌ **Ye mat karo:** Phone munh se chipka lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya recording ki quality jaanchne ki chhoti checklist bhi dun?
+2. Kya mic test script ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein awaaz dheere aur saaf rakho, music awaaz se hamesha halka. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Shant kamra mehnge mic se zyada kaam karta hai — pehle jagah, phir saaman.
 
 ## Output format
 Deliverable: **mic test script**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

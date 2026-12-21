@@ -3,7 +3,7 @@ name: price-board-photo
 title: Price Board Photo
 description: Price Board Photo: rate board se website. Jab user ko rate board se website ho, ye skill use karo.
 category: bolosite-shop-marketing
-triggers: [price board photo, rate board se website, price, board, photo, rate, website, bolosite shop marketing, bolosite, shop, marketing]
+triggers: [price board photo, rate board se website, price, board, photo, rate, website, bolosite shop marketing, bolosite, shop, marketing, कीमत, फोटो, रेट, वेबसाइट, दुकान, व्हाट्सएप, किराना, मिठाई]
 next_skills: [kirana-angle, dukaan-pitch-30s, ugc-request]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: photo-to-site steps dukaandaar ki bhasha mein do — pehle free
 - Jhoothe customer/testimonial ginana
 - Pehle Pro bechna, free fayda baad mein
 - Visit ka record na rakhna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** rate board se website ko pehle ek line mein pakdo, phir photo-to-site steps banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Tech shabd jhaad kar dukaandaar ko darana — ye price board photo ki sabse aam galti hai
+- ✅ **Ye karo:** rate board se website mein pehle free fayda dikhao — bolne se website, WhatsApp par order
+- ❌ **Ye mat karo:** Jhoothe customer ya ginati mat ginnao; example ko example hi bolo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Demo unki apni dukaan par dikhaya?
+- ❌ **Ye mat karo:** Jhoothe customer/testimonial ginana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is dukaan ke liye WhatsApp status wali copy bhi banaun?
+2. Kya photo-to-site steps ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein pitch 30 second se zyada mat kheecho — dukaandaar ke paas samay kam hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Demo hamesha dukaandaar ki apni dukaan ke naam se karo; apna naam sunte hi bharosa ban jata hai.
 
 ## Output format
 Deliverable: **photo-to-site steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

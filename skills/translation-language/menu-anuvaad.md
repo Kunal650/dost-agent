@@ -3,7 +3,7 @@ name: menu-anuvaad
 title: Menu Anuvaad
 description: Menu Anuvaad: menu badalna. Jab user ko menu badalna ho, ye skill use karo.
 category: translation-language
-triggers: [menu anuvaad, menu badalna, menu, anuvaad, translation, anuvad, badalna, badalnaa, translation language, language]
+triggers: [menu anuvaad, menu badalna, menu, anuvaad, translation, anuvad, badalna, badalnaa, translation language, language, मेनू, अनुवाद, भाषा, शब्द, हिंदी]
 next_skills: [subtitle-anuvaad, letter-anuvaad, study-plan]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: translated menu bhaav badal kar do, naam/number/tareekh dobara 
 - Muhavare ko seedha badal dena
 - Number galat likh dena
 - Bina padhe bhej dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** menu badalna ko pehle ek line mein pakdo, phir translated menu banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shabd-dar-shabd anuvaad se matlab bigaadna — ye menu anuvaad ki sabse aam galti hai
+- ✅ **Ye karo:** menu badalna mein bhaav badlo, naam/number/tareekh dobara milao
+- ❌ **Ye mat karo:** Muhavare ko shabd-dar-shabd mat badlo, matlab bigad jayega
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Matlab wahi hai jo asal mein tha?
+- ❌ **Ye mat karo:** Muhavare ko seedha badal dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya mushkil shabdon ki chhoti suchi bhi banaun seekhne ke liye?
+2. Kya translated menu ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein anuvaad zor se padho — jo bolne mein atke, wahi sudharna hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Achha anuvaad woh hai jo padhne wale ko lage ki asal mein usi bhasha mein likha tha.
 
 ## Output format
 Deliverable: **translated menu**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

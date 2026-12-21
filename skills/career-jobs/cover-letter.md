@@ -3,7 +3,7 @@ name: cover-letter
 title: Cover Letter
 description: Cover Letter: saath patra. Jab user ko saath patra ho, ye skill use karo.
 category: career-jobs
-triggers: [cover letter, saath patra, cover, letter, patra, patraa, career jobs, career, jobs]
+triggers: [cover letter, saath patra, cover, letter, patra, patraa, career jobs, career, jobs, पत्र, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
 next_skills: [resume-banana, interview-taiyaari, shikayat-patra]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: cover letter sach par rakho, har point ke saath asal kaam ka na
 - Jhootha anubhav likhna
 - Naukri ke liye pehle paisa dena
 - Apply karke bhool jana, follow-up nahi
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** saath patra ko pehle ek line mein pakdo, phir cover letter banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek hi resume har jagah bhejna — ye cover letter ki sabse aam galti hai
+- ✅ **Ye karo:** saath patra mein sach rakho, har point ke saath asal kaam ka namuna
+- ❌ **Ye mat karo:** Naukri ke naam par pehle paisa kabhi mat do
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Resume mein sach hai, badha-chadha nahi?
+- ❌ **Ye mat karo:** Jhootha anubhav likhna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya interview ke 5 aam sawaal ke jawab bhi taiyaar karun?
+2. Kya cover letter ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein apna parichay 30 second mein bolne ka abhyaas karo — wahi pehla asar hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Resume mein zimmedaari nahi, natija likho — 'kaam kiya' ki jagah 'itna sudhaar hua'.
 
 ## Output format
 Deliverable: **cover letter**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

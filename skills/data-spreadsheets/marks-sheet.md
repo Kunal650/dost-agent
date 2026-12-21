@@ -3,7 +3,7 @@ name: marks-sheet
 title: Marks Sheet
 description: Marks Sheet: ank suchi. Jab user ko ank suchi ho, ye skill use karo.
 category: data-spreadsheets
-triggers: [marks sheet, ank suchi, marks, sheet, shit, ank, suchi, data spreadsheets, data, spreadsheets]
+triggers: [marks sheet, ank suchi, marks, sheet, shit, ank, suchi, data spreadsheets, data, spreadsheets, शीट, डेटा, हिसाब, रिपोर्ट]
 next_skills: [price-list-sheet, customer-list, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: marks sheet column ke naam aur ek bhari hui namuna row ke saath
 - Formula bina jaanche aage badhana
 - Niji data sabke saath share karna
 - Original file par hi prayog karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** ank suchi ko pehle ek line mein pakdo, phir marks sheet banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek cell mein sab kuch bhar dena — ye marks sheet ki sabse aam galti hai
+- ✅ **Ye karo:** ank suchi mein total haath ke hisaab se milakar jaancho
+- ❌ **Ye mat karo:** Niji data (phone/paisa) bina jaanche sabke saath share mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Total haath ke hisaab se milta hai?
+- ❌ **Ye mat karo:** Formula bina jaanche aage badhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is data ka chart bhi banaun taaki ek nazar mein samajh aaye?
+2. Kya marks sheet ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf kul jod aur sabse bada number bolo, table chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ek row = ek record, ye ek niyam aadhi sheet-galtiyan khatm kar deta hai.
 
 ## Output format
 Deliverable: **marks sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

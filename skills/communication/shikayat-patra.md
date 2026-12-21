@@ -3,7 +3,7 @@ name: shikayat-patra
 title: Shikayat Patra
 description: Shikayat Patra: shikayat likhna. Jab user ko shikayat likhna ho, ye skill use karo.
 category: communication
-triggers: [shikayat patra, shikayat likhna, shikayat, patra, patraa, likhna, writing, likhnaa, communication]
+triggers: [shikayat patra, shikayat likhna, shikayat, patra, patraa, likhna, writing, likhnaa, communication, पत्र, लिखना, संदेश, भाषण, बात]
 next_skills: [formal-patra, whatsapp-message-saaf, cover-letter]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: complaint letter ready-to-send roop mein do — chhota, saaf, i
 - Gusse mein message bhej dena
 - Sabke saamne kisi ko neecha dikhana
 - Zaroori baat likhit mein na rakhna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** shikayat likhna ko pehle ek line mein pakdo, phir complaint letter banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Lambe ghuma-phira kar asal baat chhupana — ye shikayat patra ki sabse aam galti hai
+- ✅ **Ye karo:** shikayat likhna ko bhejne se pehle ek baar thande dimaag se padho
+- ❌ **Ye mat karo:** Gusse mein message kabhi mat bhejo — subah wahi baat halki lagegi
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Baat chhoti aur saaf hai?
+- ❌ **Ye mat karo:** Gusse mein message bhej dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya iska ek chhota, naram version bhi banaun?
+2. Kya complaint letter ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sandesh ka bhaav bolo, shabd-dar-shabd padhne ki zaroorat nahi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ilzaam ki jagah tathya rakho — 'tum hamesha' ki jagah 'kal ye hua' baat bigaadta nahi.
 
 ## Output format
 Deliverable: **complaint letter**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

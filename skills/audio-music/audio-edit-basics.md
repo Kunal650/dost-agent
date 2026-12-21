@@ -3,7 +3,7 @@ name: audio-edit-basics
 title: Audio Edit Basics
 description: Audio Edit Basics: awaaz kaatna jodna. Jab user ko awaaz kaatna jodna ho, ye skill use karo.
 category: audio-music
-triggers: [audio edit basics, awaaz kaatna jodna, audio, edit, basics, awaaz, voice, awaz, kaatna, kaatnaa, katna, jodna, jodnaa, audio music]
+triggers: [audio edit basics, awaaz kaatna jodna, audio, edit, basics, awaaz, voice, awaz, kaatna, kaatnaa, katna, jodna, jodnaa, audio music, ऑडियो, आवाज़, गाना, संगीत, रिकॉर्डिंग]
 next_skills: [subtitle-audio-se, live-audio-setup, video-hook-2-second]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: edit steps kadam-dar-kadam do — jagah, doori, take, phir head
 - Phone munh se chipka lena
 - Poora lamba take ek saans mein
 - Bina sune publish kar dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** awaaz kaatna jodna ko pehle ek line mein pakdo, phir edit steps banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shor wali jagah record karna — ye audio edit basics ki sabse aam galti hai
+- ✅ **Ye karo:** awaaz kaatna jodna ko headphone lagakar suno, galti wahi pakdi jayegi
+- ❌ **Ye mat karo:** Copyrighted gaana bina ijazat video/audio mein mat lagao
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Awaaz saaf hai, goonj to nahi?
+- ❌ **Ye mat karo:** Phone munh se chipka lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya recording ki quality jaanchne ki chhoti checklist bhi dun?
+2. Kya edit steps ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein awaaz dheere aur saaf rakho, music awaaz se hamesha halka. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Shant kamra mehnge mic se zyada kaam karta hai — pehle jagah, phir saaman.
 
 ## Output format
 Deliverable: **edit steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

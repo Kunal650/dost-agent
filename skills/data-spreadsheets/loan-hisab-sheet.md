@@ -3,7 +3,7 @@ name: loan-hisab-sheet
 title: Loan Hisab Sheet
 description: Loan Hisab Sheet: karz hisaab. Jab user ko karz hisaab ho, ye skill use karo.
 category: data-spreadsheets
-triggers: [loan hisab sheet, karz hisaab, loan, hisab, sheet, shit, karz, hisaab, data spreadsheets, data, spreadsheets]
+triggers: [loan hisab sheet, karz hisaab, loan, hisab, sheet, shit, karz, hisaab, data spreadsheets, data, spreadsheets, कर्ज़, हिसाब, शीट, डेटा, रिपोर्ट]
 next_skills: [excel-sheet-banana, kharch-sheet, udhaar-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: loan sheet column ke naam aur ek bhari hui namuna row ke saath 
 - Formula bina jaanche aage badhana
 - Niji data sabke saath share karna
 - Original file par hi prayog karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** karz hisaab ko pehle ek line mein pakdo, phir loan sheet banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek cell mein sab kuch bhar dena — ye loan hisab sheet ki sabse aam galti hai
+- ✅ **Ye karo:** karz hisaab mein total haath ke hisaab se milakar jaancho
+- ❌ **Ye mat karo:** Niji data (phone/paisa) bina jaanche sabke saath share mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Total haath ke hisaab se milta hai?
+- ❌ **Ye mat karo:** Formula bina jaanche aage badhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is data ka chart bhi banaun taaki ek nazar mein samajh aaye?
+2. Kya loan sheet ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf kul jod aur sabse bada number bolo, table chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ek row = ek record, ye ek niyam aadhi sheet-galtiyan khatm kar deta hai.
 
 ## Output format
 Deliverable: **loan sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

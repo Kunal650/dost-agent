@@ -3,7 +3,7 @@ name: gaana-seekho
 title: Gaana Seekho
 description: Gaana Seekho: gaana abhyaas. Jab user ko gaana abhyaas ho, ye skill use karo.
 category: audio-music
-triggers: [gaana seekho, gaana abhyaas, gaana, song, gaanaa, gana, seekho, learn, sikho, abhyaas, abhyas, audio music, audio, music]
+triggers: [gaana seekho, gaana abhyaas, gaana, song, gaanaa, gana, seekho, learn, sikho, abhyaas, abhyas, audio music, audio, music, गाना, सीखो, आवाज़, संगीत, रिकॉर्डिंग]
 next_skills: [voice-recording, podcast-plan, video-hook-2-second]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: singing practice plan kadam-dar-kadam do — jagah, doori, take
 - Phone munh se chipka lena
 - Poora lamba take ek saans mein
 - Bina sune publish kar dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** gaana abhyaas ko pehle ek line mein pakdo, phir singing practice plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shor wali jagah record karna — ye gaana seekho ki sabse aam galti hai
+- ✅ **Ye karo:** gaana abhyaas ko headphone lagakar suno, galti wahi pakdi jayegi
+- ❌ **Ye mat karo:** Copyrighted gaana bina ijazat video/audio mein mat lagao
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Awaaz saaf hai, goonj to nahi?
+- ❌ **Ye mat karo:** Phone munh se chipka lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya recording ki quality jaanchne ki chhoti checklist bhi dun?
+2. Kya singing practice plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein awaaz dheere aur saaf rakho, music awaaz se hamesha halka. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Shant kamra mehnge mic se zyada kaam karta hai — pehle jagah, phir saaman.
 
 ## Output format
 Deliverable: **singing practice plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -3,7 +3,7 @@ name: visiting-card
 title: Visiting Card
 description: Visiting Card: card ka design. Jab user ko card ka design ho, ye skill use karo.
 category: design-creative
-triggers: [visiting card, card ka design, visiting, card, design, design creative, creative]
+triggers: [visiting card, card ka design, visiting, card, design, design creative, creative, डिज़ाइन, पोस्टर, लोगो, रंग]
 next_skills: [invitation-design, thumbnail-design, reel-hook-frame]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: card layout bada text pehle, 2-3 rang, khaali jagah ke saath va
 - Halke rang par halka text
 - 10 font ek saath use karna
 - Print se pehle size na jaanchna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** card ka design ko pehle ek line mein pakdo, phir card layout banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har khaali jagah bhar dena — ye visiting card ki sabse aam galti hai
+- ✅ **Ye karo:** card ka design ko chhote size mein jaancho — wahi asal pariksha hai
+- ❌ **Ye mat karo:** Har khaali jagah bhar mat do; khaali jagah hi design ko saans deti hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Chhote size mein bhi padha jata hai?
+- ❌ **Ye mat karo:** Halke rang par halka text — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi design ka dusra rang wala version bhi banaun?
+2. Kya card layout ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein design ka bhaav batao, rangon ke naam ginane se tasveer nahi banti. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 3-4 shabd ka bada text, ek tasveer, do rang — poster ka yahi jeetne wala formula hai.
 
 ## Output format
 Deliverable: **card layout**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

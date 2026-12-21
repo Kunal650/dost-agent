@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the skills catalog: exactly 500 files, unique slugs, frontmatter,
-index match, v0.11 sections (namuna/level/agla kadam) aur chaining slugs asli."""
+index match, v0.11+v1.1 sections (namuna/level/agla kadam, Do/Don't,
+follow-up, voice, expert tip), Devanagari triggers, chaining slugs asli."""
 import re
 import json, sys
 from collections import Counter
@@ -27,9 +28,19 @@ for f in files:
         errors.append(f"{f}: name does not match slug")
     for section in ("## Namuna jawab (worked example)",
                     "## Level ke hisaab se (shuruaati / tajurbe wala)",
-                    "## Agla kadam (related skills)"):
+                    "## Agla kadam (related skills)",
+                    "## Ye karo / Ye mat karo (Do / Don't)",
+                    "## Aage ke sawaal (follow-up suggestions)",
+                    "## Voice mode (bolkar jawab)",
+                    "## Expert tip"):
         if section not in text:
             errors.append(f"{f}: missing section {section}")
+    if text.count("✅ **Ye karo:**") < 2 or text.count("❌ **Ye mat karo:**") < 2:
+        errors.append(f"{f}: Do/Don't jodiyan kam hain (2+ chahiye)")
+    trig_line = next((ln for ln in front.splitlines()
+                      if ln.startswith("triggers:")), "")
+    if not re.search(r"[\u0900-\u097f]", trig_line):
+        errors.append(f"{f}: triggers mein Devanagari shabd nahi hai")
     m = re.search(r"^next_skills:\s*\[(.*?)\]\s*$", front, re.M)
     nxt = [s.strip() for s in m.group(1).split(",") if s.strip()] if m else []
     if not 2 <= len(nxt) <= 3:
@@ -54,4 +65,4 @@ for cat in sorted(counts):
     print(f"  {cat}: {counts[cat]}")
 if errors:
     print("FAIL:"); [print(" -", e) for e in errors]; sys.exit(1)
-print("PASS: 500 skills, unique slugs, frontmatter + v0.11 sections present, chaining slugs valid, index matches files")
+print("PASS: 500 skills, unique slugs, frontmatter + v0.11/v1.1 sections present, Devanagari triggers, chaining slugs valid, index matches files")

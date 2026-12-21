@@ -3,7 +3,7 @@ name: online-order-safety
 title: Online Order Safety
 description: Online Order Safety: online kharid suraksha. Jab user ko online kharid suraksha ho, ye skill use karo.
 category: shopping-consumer
-triggers: [online order safety, online kharid suraksha, online, order, safety, kharid, suraksha, security, surakshaa, shopping consumer, shopping, consumer]
+triggers: [online order safety, online kharid suraksha, online, order, safety, kharid, suraksha, security, surakshaa, shopping consumer, shopping, consumer, ऑर्डर, सुरक्षा, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
 next_skills: [emi-kharid-samjho, phone-chunna, upi-safety]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: safety checklist zaroorat ke hisaab se do, 2-3 jagah daam milan
 - Bahut saste ke chakkar mein dhokha khana
 - Bill phenk dena
 - EMI ka kul kharch na ginna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** online kharid suraksha ko pehle ek line mein pakdo, phir safety checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sale dekh kar bina zaroorat kharidna — ye online order safety ki sabse aam galti hai
+- ✅ **Ye karo:** online kharid suraksha se pehle 2-3 jagah daam aur return niyam milao
+- ❌ **Ye mat karo:** Bahut saste ke chakkar mein anjaan link par payment mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Daam 2-3 jagah milaya?
+- ❌ **Ye mat karo:** Bahut saste ke chakkar mein dhokha khana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya budget ke hisaab se chhoti suchi bhi banaun?
+2. Kya safety checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sabse sahi vikalp aur uski wajah bolo, poori tulna chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bill sambhal kar rakho — warranty aur return dono usi kagaz se chalte hain.
 
 ## Output format
 Deliverable: **safety checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

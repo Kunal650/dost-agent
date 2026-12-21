@@ -3,7 +3,7 @@ name: dawa-yaad
 title: Dawa Yaad
 description: Dawa Yaad: dawa ka samay. Jab user ko dawa ka samay ho, ye skill use karo.
 category: health-habits
-triggers: [dawa yaad, dawa ka samay, dawa, dawaa, yaad, yad, samay, time, health habits, health, habits]
+triggers: [dawa yaad, dawa ka samay, dawa, dawaa, yaad, yad, samay, time, health habits, health, habits, दवा, याद, समय, सेहत, नींद, व्यायाम]
 next_skills: [neend-sudhar, paani-peena, samay-ki-kadar]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: medicine reminder plan ek chhoti aadat se shuru karo jo roz ho 
 - YouTube dekh kar dawa lena
 - Dard ko lambe samay tak taalna
 - Crash diet se kamzori laana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** dawa ka samay ko pehle ek line mein pakdo, phir medicine reminder plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek saath sab aadat badalne ki koshish — ye dawa yaad ki sabse aam galti hai
+- ✅ **Ye karo:** dawa ka samay ko ek chhoti aadat se shuru karo jo roz ho sake
+- ❌ **Ye mat karo:** YouTube dekh kar dawa shuru ya band mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Badlav itna chhota hai ki roz ho sake?
+- ❌ **Ye mat karo:** YouTube dekh kar dawa lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya 7 din ka record rakhne ka aasan tareeka bhi banaun?
+2. Kya medicine reminder plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek kadam bolo, lambi list se himmat toot ti hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Neend, paani aur roz chalana — ye teen theek ho jayein to aadhi sehat apne aap sudhar jati hai.
 
 ## Output format
 Deliverable: **medicine reminder plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

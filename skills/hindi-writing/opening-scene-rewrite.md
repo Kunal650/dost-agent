@@ -3,7 +3,7 @@ name: opening-scene-rewrite
 title: Opening Scene Rewrite
 description: Opening Scene Rewrite: kamzor shuruaat sudharna. Jab user ko kamzor shuruaat sudharna ho, ye skill use karo.
 category: hindi-writing
-triggers: [opening scene rewrite, kamzor shuruaat sudharna, opening, scene, rewrite, kamzor, shuruaat, beginner, shuruat, sudharna, sudharnaa, hindi writing, hindi, writing]
+triggers: [opening scene rewrite, kamzor shuruaat sudharna, opening, scene, rewrite, kamzor, shuruaat, beginner, shuruat, sudharna, sudharnaa, hindi writing, hindi, writing, सीन, शुरुआत, कहानी, किरदार, संवाद, रहस्य]
 next_skills: [emotional-scene, comedy-scene-hindi, b-roll-list]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: pehle 1 line mein mood pakdo, phir rewritten opening do — har
 - Har kirdaar ka ek jaisa bolna
 - Twist bina setup ke achanak laana
 - Ek hi baat dohra kar lambai badhana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** kamzor shuruaat sudharna ko pehle ek line mein pakdo, phir rewritten opening banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shuruaat mein lamba parichay dekar bore karna — ye opening scene rewrite ki sabse aam galti hai
+- ✅ **Ye karo:** kamzor shuruaat sudharna ko zor se padhkar sunao — jo line bolne par atke, use chhota karo
+- ❌ **Ye mat karo:** Har kirdaar ko ek jaisi bhasha mat bulwao; rewritten opening mein har awaaz alag rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehli 3 line mein sawaal khada hua?
+- ❌ **Ye mat karo:** Har kirdaar ka ek jaisa bolna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi kamzor shuruaat sudharna par agla scene bhi banaun, ya pehle kirdaar pakka karein?
+2. Kya rewritten opening ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein pehle sabse majboot option sunao, phir ek line mein wajah — poori list ek saans mein mat padho. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Hook ka asli test: pehli line sunne ke baad 'phir kya hua?' poochhne ka mann kare to hook kaam kar raha hai.
 
 ## Output format
 Deliverable: **rewritten opening**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

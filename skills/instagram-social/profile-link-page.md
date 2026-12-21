@@ -3,7 +3,7 @@ name: profile-link-page
 title: Profile Link Page
 description: Profile Link Page: bio link ka sahi use. Jab user ko bio link ka sahi use ho, ye skill use karo.
 category: instagram-social
-triggers: [profile link page, bio link ka sahi use, profile, link, page, bio, sahi, use, instagram social, instagram, social]
+triggers: [profile link page, bio link ka sahi use, profile, link, page, bio, sahi, use, instagram social, instagram, social, बायो, रील, कैप्शन, फॉलोअर, दुकान]
 next_skills: [bio-optimizer, trending-audio-check, google-profile-tip]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: link page plan ready-to-post roop mein do — copy-paste karne 
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** bio link ka sahi use ko pehle ek line mein pakdo, phir link page plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye profile link page ki sabse aam galti hai
+- ✅ **Ye karo:** bio link ka sahi use ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; link page plan ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya link page plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **link page plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

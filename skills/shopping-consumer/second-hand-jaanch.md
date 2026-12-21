@@ -3,7 +3,7 @@ name: second-hand-jaanch
 title: Second Hand Jaanch
 description: Second Hand Jaanch: purani cheez jaanchna. Jab user ko purani cheez jaanchna ho, ye skill use karo.
 category: shopping-consumer
-triggers: [second hand jaanch, purani cheez jaanchna, second, hand, jaanch, check, janch, purani, cheez, chiz, jaanchna, jaanchnaa, janchna, shopping consumer]
+triggers: [second hand jaanch, purani cheez jaanchna, second, hand, jaanch, check, janch, purani, cheez, chiz, jaanchna, jaanchnaa, janchna, shopping consumer, जाँच, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
 next_skills: [sale-jaanch, phone-chunna, price-decide]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: used-item checklist zaroorat ke hisaab se do, 2-3 jagah daam mi
 - Bahut saste ke chakkar mein dhokha khana
 - Bill phenk dena
 - EMI ka kul kharch na ginna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** purani cheez jaanchna ko pehle ek line mein pakdo, phir used-item checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sale dekh kar bina zaroorat kharidna — ye second hand jaanch ki sabse aam galti hai
+- ✅ **Ye karo:** purani cheez jaanchna se pehle 2-3 jagah daam aur return niyam milao
+- ❌ **Ye mat karo:** Bahut saste ke chakkar mein anjaan link par payment mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Daam 2-3 jagah milaya?
+- ❌ **Ye mat karo:** Bahut saste ke chakkar mein dhokha khana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya budget ke hisaab se chhoti suchi bhi banaun?
+2. Kya used-item checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sabse sahi vikalp aur uski wajah bolo, poori tulna chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bill sambhal kar rakho — warranty aur return dono usi kagaz se chalte hain.
 
 ## Output format
 Deliverable: **used-item checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

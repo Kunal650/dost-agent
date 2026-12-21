@@ -3,7 +3,7 @@ name: prompt-likhna
 title: Prompt Likhna
 description: Prompt Likhna: achha nirdesh. Jab user ko achha nirdesh ho, ye skill use karo.
 category: ai-agent-ops
-triggers: [prompt likhna, achha nirdesh, prompt, likhna, writing, likhnaa, achha, achhaa, nirdesh, ai agent ops, ai, agent, ops]
+triggers: [prompt likhna, achha nirdesh, prompt, likhna, writing, likhnaa, achha, achhaa, nirdesh, ai agent ops, ai, agent, ops, प्रॉम्प्ट, लिखना, एजेंट, स्किल, याद]
 next_skills: [nayi-skill-banana, agent-memory, test-likhna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: prompt draft saaf brief ke roop mein do — kaam, maksad, hadd.
 - Bina jaanche natija aage bhej dena
 - Ek saath bahut bada kaam dena
 - Galti par niyam na sudharna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** achha nirdesh ko pehle ek line mein pakdo, phir prompt draft banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Agent ko password/OTP dena — ye prompt likhna ki sabse aam galti hai
+- ✅ **Ye karo:** achha nirdesh mein kaam, maksad aur hadd — teeno saaf likho
+- ❌ **Ye mat karo:** Agent ko password/OTP kabhi mat do, chahe kaam kitna bhi zaroori ho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Brief mein maksad aur hadd saaf hai?
+- ❌ **Ye mat karo:** Bina jaanche natija aage bhej dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is kaam ka chhota test bhi banaun taaki natija jaanch sakein?
+2. Kya prompt draft ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein brief chhota rakho — ek kaam, ek maksad, bas. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Agent utna hi achha hai jitna saaf brief — aadha kaam brief mein hi ho jata hai.
 
 ## Output format
 Deliverable: **prompt draft**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

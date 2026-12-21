@@ -3,7 +3,7 @@ name: buzurg-dekhbhaal
 title: Buzurg Dekhbhaal
 description: Buzurg Dekhbhaal: bado ki seva. Jab user ko bado ki seva ho, ye skill use karo.
 category: home-family
-triggers: [buzurg dekhbhaal, bado ki seva, buzurg, dekhbhaal, dekhbhal, bado, seva, sevaa, home family, home, family]
+triggers: [buzurg dekhbhaal, bado ki seva, buzurg, dekhbhaal, dekhbhal, bado, seva, sevaa, home family, home, family, बुज़ुर्ग, घर, परिवार, राशन, सफ़ाई]
 next_skills: [kapde-dhona, pet-dekhbhaal, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: care checklist zimmedaari baant kar do (kaun, kab), list aisi k
 - Rashan khatm hone par bhaagna
 - Bill ki aakhri tareekh bhoolna
 - Chhote kaam taal-taal kar pahad banana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** bado ki seva ko pehle ek line mein pakdo, phir care checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sab kaam ek hi insaan par daalna — ye buzurg dekhbhaal ki sabse aam galti hai
+- ✅ **Ye karo:** bado ki seva mein zimmedaari baanto — kaun, kab, ye likh kar rakho
+- ❌ **Ye mat karo:** Sab kaam ek hi insaan ke sir mat daalo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Kaam likhe hue hain, yaad par nahi?
+- ❌ **Ye mat karo:** Rashan khatm hone par bhaagna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya hafte ka ghar-calendar bhi banaun taaki sab ko dikhe?
+2. Kya care checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek ghar-kaam bolo, poori list fridge wali hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Rashan khatm hone se pehle list banao — aakhri samay ki bhaag-daud hi sabse mehngi padti hai.
 
 ## Output format
 Deliverable: **care checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

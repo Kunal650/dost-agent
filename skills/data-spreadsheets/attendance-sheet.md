@@ -3,7 +3,7 @@ name: attendance-sheet
 title: Attendance Sheet
 description: Attendance Sheet: haazri ginna. Jab user ko haazri ginna ho, ye skill use karo.
 category: data-spreadsheets
-triggers: [attendance sheet, haazri ginna, attendance, sheet, shit, haazri, hazri, ginna, ginnaa, data spreadsheets, data, spreadsheets]
+triggers: [attendance sheet, haazri ginna, attendance, sheet, shit, haazri, hazri, ginna, ginnaa, data spreadsheets, data, spreadsheets, शीट, डेटा, हिसाब, रिपोर्ट]
 next_skills: [stock-list, excel-sheet-banana, profit-margin]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: attendance sheet column ke naam aur ek bhari hui namuna row ke 
 - Formula bina jaanche aage badhana
 - Niji data sabke saath share karna
 - Original file par hi prayog karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** haazri ginna ko pehle ek line mein pakdo, phir attendance sheet banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek cell mein sab kuch bhar dena — ye attendance sheet ki sabse aam galti hai
+- ✅ **Ye karo:** haazri ginna mein total haath ke hisaab se milakar jaancho
+- ❌ **Ye mat karo:** Niji data (phone/paisa) bina jaanche sabke saath share mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Total haath ke hisaab se milta hai?
+- ❌ **Ye mat karo:** Formula bina jaanche aage badhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is data ka chart bhi banaun taaki ek nazar mein samajh aaye?
+2. Kya attendance sheet ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf kul jod aur sabse bada number bolo, table chat mein hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ek row = ek record, ye ek niyam aadhi sheet-galtiyan khatm kar deta hai.
 
 ## Output format
 Deliverable: **attendance sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -3,7 +3,7 @@ name: series-planning
 title: Series Planning
 description: Series Planning: video series ka calendar. Jab user ko video series ka calendar ho, ye skill use karo.
 category: youtube-video
-triggers: [series planning, video series ka calendar, series, planning, video, calendar, youtube video, youtube]
+triggers: [series planning, video series ka calendar, series, planning, video, calendar, youtube video, youtube, वीडियो, कैलेंडर, थंबनेल, शीर्षक, चैनल]
 next_skills: [video-hook-2-second, long-video-script, reel-series-plan]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: 4-week series plan number karke do, sabse majboot pehle. Har ek
 - Title mein jhootha clickbait jo video mein nahi
 - Ek hi visual par minute bhar rukna
 - Publish se pehle audio/caption na jaanchna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** video series ka calendar ko pehle ek line mein pakdo, phir 4-week series plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Lamba intro/logo animation se shuru karna — ye series planning ki sabse aam galti hai
+- ✅ **Ye karo:** video series ka calendar ko phone par chhote size mein jaancho — wahi asal darshak hai
+- ❌ **Ye mat karo:** Title/thumbnail mein woh vaada mat karo jo video mein hai hi nahi
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehle 2 second mein rukne ki wajah hai?
+- ❌ **Ye mat karo:** Title mein jhootha clickbait jo video mein nahi — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya 4-week series plan ke saath thumbnail text bhi banaun taaki jodi pakki ho jaye?
+2. Kya 4-week series plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf pehla hook aur ek wajah bolo, baaki options chat mein likhe rahenge. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Retention ka raaz: har 20-30 second mein ek naya sawaal khada karo, jawab thoda rok kar do.
 
 ## Output format
 Deliverable: **4-week series plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

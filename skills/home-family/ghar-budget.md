@@ -3,7 +3,7 @@ name: ghar-budget
 title: Ghar Budget
 description: Ghar Budget: ghar kharch. Jab user ko ghar kharch ho, ye skill use karo.
 category: home-family
-triggers: [ghar budget, ghar kharch, ghar, home, budget, kharch, expense, home family, family]
+triggers: [ghar budget, ghar kharch, ghar, home, budget, kharch, expense, home family, family, घर, बजट, खर्च, परिवार, राशन, सफ़ाई]
 next_skills: [ghar-safai-plan, bachche-padhai-ghar, budget-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: home budget zimmedaari baant kar do (kaun, kab), list aisi ki f
 - Rashan khatm hone par bhaagna
 - Bill ki aakhri tareekh bhoolna
 - Chhote kaam taal-taal kar pahad banana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** ghar kharch ko pehle ek line mein pakdo, phir home budget banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sab kaam ek hi insaan par daalna — ye ghar budget ki sabse aam galti hai
+- ✅ **Ye karo:** ghar kharch mein zimmedaari baanto — kaun, kab, ye likh kar rakho
+- ❌ **Ye mat karo:** Sab kaam ek hi insaan ke sir mat daalo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Kaam likhe hue hain, yaad par nahi?
+- ❌ **Ye mat karo:** Rashan khatm hone par bhaagna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya hafte ka ghar-calendar bhi banaun taaki sab ko dikhe?
+2. Kya home budget ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek ghar-kaam bolo, poori list fridge wali hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Rashan khatm hone se pehle list banao — aakhri samay ki bhaag-daud hi sabse mehngi padti hai.
 
 ## Output format
 Deliverable: **home budget**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

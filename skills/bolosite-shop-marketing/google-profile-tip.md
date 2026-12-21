@@ -3,7 +3,7 @@ name: google-profile-tip
 title: Google Profile Tip
 description: Google Profile Tip: Google par dukaan + link. Jab user ko Google par dukaan + link ho, ye skill use karo.
 category: bolosite-shop-marketing
-triggers: [google profile tip, google par dukaan + link, google, gugle, profile, tip, dukaan, shop, dukan, link, bolosite shop marketing, bolosite, marketing]
+triggers: [google profile tip, google par dukaan + link, google, gugle, profile, tip, dukaan, shop, dukan, link, bolosite shop marketing, bolosite, marketing, गूगल, दुकान, व्हाट्सएप, किराना, मिठाई]
 next_skills: [dukaan-pitch-30s, market-visit-plan, profile-link-page]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: setup steps dukaandaar ki bhasha mein do — pehle free fayda (
 - Jhoothe customer/testimonial ginana
 - Pehle Pro bechna, free fayda baad mein
 - Visit ka record na rakhna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** Google par dukaan + link ko pehle ek line mein pakdo, phir setup steps banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Tech shabd jhaad kar dukaandaar ko darana — ye google profile tip ki sabse aam galti hai
+- ✅ **Ye karo:** Google par dukaan + link mein pehle free fayda dikhao — bolne se website, WhatsApp par order
+- ❌ **Ye mat karo:** Jhoothe customer ya ginati mat ginnao; example ko example hi bolo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Demo unki apni dukaan par dikhaya?
+- ❌ **Ye mat karo:** Jhoothe customer/testimonial ginana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is dukaan ke liye WhatsApp status wali copy bhi banaun?
+2. Kya setup steps ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein pitch 30 second se zyada mat kheecho — dukaandaar ke paas samay kam hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Demo hamesha dukaandaar ki apni dukaan ke naam se karo; apna naam sunte hi bharosa ban jata hai.
 
 ## Output format
 Deliverable: **setup steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

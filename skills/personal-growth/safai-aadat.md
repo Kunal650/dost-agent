@@ -3,7 +3,7 @@ name: safai-aadat
 title: Safai Aadat
 description: Safai Aadat: aaspas saaf. Jab user ko aaspas saaf ho, ye skill use karo.
 category: personal-growth
-triggers: [safai aadat, aaspas saaf, safai, aadat, adat, aaspas, aspas, saaf, saf, personal growth, personal, growth]
+triggers: [safai aadat, aaspas saaf, safai, aadat, adat, aaspas, aspas, saaf, saf, personal growth, personal, growth, सफ़ाई, आदत, लक्ष्य, डायरी, आत्मविश्वास]
 next_skills: [aadat-banana, buri-aadat-chhodna, subah-routine]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: tidy routine itna chhota rakho ki roz ho sake, record ka tareek
 - Ek din chootne par sab chhod dena
 - Dusro se tulna karke himmat todna
 - Sirf sochna, chhota kadam na uthana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** aaspas saaf ko pehle ek line mein pakdo, phir tidy routine banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek saath 10 aadat badalna — ye safai aadat ki sabse aam galti hai
+- ✅ **Ye karo:** aaspas saaf ko itna chhota rakho ki bura din bhi use rok na sake
+- ❌ **Ye mat karo:** Ek din chootne par poori aadat mat chhodo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Badlav roz ho sakta hai, bojh to nahi?
+- ❌ **Ye mat karo:** Ek din chootne par sab chhod dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya roz ka record rakhne ka aasan tareeka bhi banaun?
+2. Kya tidy routine ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek chhota kadam bolo — himmat wahi se banti hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Aadat taakat se nahi, aasani se banti hai — kadam itna chhota rakho ki mana karna mushkil ho.
 
 ## Output format
 Deliverable: **tidy routine**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

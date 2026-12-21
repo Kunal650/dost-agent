@@ -3,7 +3,7 @@ name: english-seekho
 title: English Seekho
 description: English Seekho: roz ki English. Jab user ko roz ki English ho, ye skill use karo.
 category: learning-study
-triggers: [english seekho, roz ki english, english, seekho, learn, sikho, learning study, learning, study]
+triggers: [english seekho, roz ki english, english, seekho, learn, sikho, learning study, learning, study, अंग्रेज़ी, सीखो, पढ़ाई, परीक्षा, किताब]
 next_skills: [youtube-se-seekho, study-plan, bolna-seekho]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: daily english plan roz ke chhote hisso mein do, har hisse ke ba
 - Ratna bina samjhe
 - Exam se ek raat pehle sab karna
 - Nakal ki taiyaari karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** roz ki English ko pehle ek line mein pakdo, phir daily english plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sirf video dekhna, abhyaas na karna — ye english seekho ki sabse aam galti hai
+- ✅ **Ye karo:** roz ki English ke baad bina dekhe khud ko sunao — wahi asal yaad hai
+- ❌ **Ye mat karo:** Sirf video dekhkar 'seekh liya' mat mano, abhyaas bina seekh adhoori hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Padhne ke baad bina dekhe suna sakte ho?
+- ❌ **Ye mat karo:** Ratna bina samjhe — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi vishay par 5 sawaal ka chhota test bhi banaun?
+2. Kya daily english plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein ek samay par ek hi point samjhao, phir poochho 'samajh aaya?' Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Galtiyon ki list hi sabse tez teacher hai — jo bhoolte ho, wahi dohrao.
 
 ## Output format
 Deliverable: **daily english plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

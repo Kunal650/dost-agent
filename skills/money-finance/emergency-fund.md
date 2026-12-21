@@ -3,7 +3,7 @@ name: emergency-fund
 title: Emergency Fund
 description: Emergency Fund: mushkil ke liye paisa. Jab user ko mushkil ke liye paisa ho, ye skill use karo.
 category: money-finance
-triggers: [emergency fund, mushkil ke liye paisa, emergency, fund, mushkil, paisa, money, paisaa, money finance, finance]
+triggers: [emergency fund, mushkil ke liye paisa, emergency, fund, mushkil, paisa, money, paisaa, money finance, finance, पैसा, बजट, बचत, खर्च]
 next_skills: [monthly-money-report, budget-banana, gig-title-seo]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: fund plan asal numberon ke namune ke saath do (namuna hai, saaf
 - 'Double paisa' wali scheme mein phasna
 - Kharch likhna band kar dena
 - OTP kisi ko batana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** mushkil ke liye paisa ko pehle ek line mein pakdo, phir fund plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Dikhave ke liye karz lena — ye emergency fund ki sabse aam galti hai
+- ✅ **Ye karo:** mushkil ke liye paisa mein asal number likho — aamdani, kharch, bachat alag-alag
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme ya bina jaanche nivesh mein mat phaso
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Aamdani-kharch likha hua hai, andaza nahi?
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme mein phasna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya mahine ke kharch ka hisaab bhi saath mein banaun taaki budget asal ho?
+2. Kya fund plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein kul rakam aur bachat wali line bolo, poori table chat mein rahegi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bachat kharch ke baad bachi rakam nahi hoti — pehle alag ki gayi rakam hoti hai.
 
 ## Output format
 Deliverable: **fund plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

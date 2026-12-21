@@ -15,6 +15,10 @@ STOPWORDS = {
     "ek", "ke", "ka", "ki", "ko", "se", "par", "aur", "bhi", "chahiye",
     "please", "batao", "banao", "likho", "kya", "kaise", "jab", "user",
     "skill", "use", "ho", "hoga", "wala", "wali", "liye",
+    # Devanagari aam shabd (v1.1) — ye skill nahi chunte, sirf jodte hain
+    "मुझे", "चाहिए", "करो", "करना", "बनाओ", "बताओ", "लिखो", "मेरा", "मेरी",
+    "क्या", "कैसे", "वाला", "वाली", "लिए", "और", "भी", "है", "हैं", "में",
+    "पर", "से", "को", "का", "की", "के", "एक", "ये", "वह", "अपना", "अपनी",
 }
 
 
@@ -67,6 +71,55 @@ SYNONYMS: dict[str, set[str]] = {
 }
 
 
+# Devanagari shabd -> Roman roop (v1.1): "कहानी का हुक" query Roman
+# title/description se bhi mile, sirf trigger se nahi.
+SYNONYMS.update({
+    "कहानी": {"kahani", "story"}, "हुक": {"hook"}, "सस्पेंस": {"suspense"},
+    "किरदार": {"kirdaar", "character"}, "संवाद": {"dialogue"},
+    "खलनायक": {"villain", "khalnayak"}, "वीडियो": {"video"},
+    "थंबनेल": {"thumbnail"}, "शीर्षक": {"title"}, "रील": {"reel"},
+    "दुकान": {"dukaan", "shop"}, "पिच": {"pitch"}, "बजट": {"budget"},
+    "पैसा": {"paisa", "money"}, "पैसे": {"paise", "money"},
+    "बचत": {"bachat", "saving"}, "खर्च": {"kharch", "expense"},
+    "खर्चा": {"kharcha", "expense"}, "नौकरी": {"naukri", "job"},
+    "रिज़्यूमे": {"resume"}, "इंटरव्यू": {"interview"}, "पढ़ाई": {"padhai", "study"},
+    "सेहत": {"sehat", "health"}, "नींद": {"neend"}, "यात्रा": {"yatra", "travel"},
+    "सफ़र": {"safar", "travel"}, "घर": {"ghar", "home"},
+    "परिवार": {"parivaar", "family"}, "फोटो": {"photo"},
+    "तस्वीर": {"tasveer", "image"}, "आवाज़": {"awaaz", "voice"},
+    "गाना": {"gaana", "song"}, "अनुवाद": {"anuvaad", "translation"},
+    "भाषा": {"bhasha", "language"}, "सुरक्षा": {"suraksha", "security"},
+    "पासवर्ड": {"password"}, "कागज़": {"kagaz"}, "खाना": {"khana", "food"},
+    "समय": {"samay", "time"}, "काम": {"kaam", "work"},
+    "लिखना": {"likhna", "writing"}, "हिंदी": {"hindi"},
+    "अंग्रेज़ी": {"english"}, "ग्राहक": {"graahak", "customer"},
+    "बिक्री": {"bikri", "sales"}, "कीमत": {"keemat", "price"},
+    "दाम": {"daam", "price"}, "मुफ़्त": {"muft", "free"},
+    "कोड": {"code"}, "बग": {"bug"}, "वेबसाइट": {"website"},
+    "फ़ोन": {"phone"}, "मोबाइल": {"mobile"}, "डिज़ाइन": {"design"},
+    "लोगो": {"logo"}, "रंग": {"rang"}, "संगीत": {"music"},
+    "शब्द": {"shabd"}, "परीक्षा": {"pariksha", "exam"},
+    "डॉक्टर": {"doctor"}, "दवा": {"dawa"}, "ट्रेन": {"train"},
+    "होटल": {"hotel"}, "टिकट": {"ticket"}, "राशन": {"rashan"},
+    "बिजली": {"bijli"}, "पानी": {"paani"}, "रसोई": {"kitchen"},
+    "ईमेल": {"email"}, "संदेश": {"sandesh", "message"},
+    "पत्र": {"patra"}, "भाषण": {"bhashan", "speech"},
+    "बैंक": {"bank"}, "खाता": {"khata", "account"}, "टैक्स": {"tax"},
+    "कर्ज़": {"karz", "loan"}, "किस्त": {"emi"}, "आधार": {"aadhaar"},
+    "करियर": {"career"}, "वेतन": {"vetan", "salary"},
+    "खरीदारी": {"shopping"}, "तोहफ़ा": {"tohfa", "gift"},
+    "आदत": {"aadat"}, "डायरी": {"diary", "journal"},
+    "लक्ष्य": {"lakshya", "goal"}, "बैटरी": {"battery"},
+    "एजेंट": {"agent"}, "स्किल": {"skill"}, "याद": {"yaad", "memory"},
+    "हिसाब": {"hisaab", "budget"}, "मिठाई": {"mithai"},
+    "किराना": {"kirana"}, "व्हाट्सएप": {"whatsapp"},
+    "इंस्टाग्राम": {"instagram"}, "यूट्यूब": {"youtube"},
+    "फ्रीलांस": {"freelance"}, "क्लाइंट": {"client"},
+    "प्रस्ताव": {"proposal"}, "ऑर्डर": {"order"},
+    "रहस्य": {"raaz", "suspense"}, "क्लिफ़हैंगर": {"cliffhanger"},
+})
+
+
 def expand_tokens(words: set[str]) -> tuple[set[str], dict[str, str]]:
     """Synonyms jodo. Returns (expanded, {synonym: kis shabd se aaya})."""
     expanded = set(words)
@@ -82,7 +135,9 @@ _cache: dict[Path, list[dict]] = {}
 
 
 def _tokens(text: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if len(t) > 2 and t not in STOPWORDS}
+    # Roman + Devanagari (v1.1) — "कहानी का हुक चाहिए" bhi token bane.
+    return {t for t in re.findall(r"[a-z0-9\u0900-\u097f]+", text.lower())
+            if len(t) > 2 and t not in STOPWORDS}
 
 
 def load_index(skills_dir: Path) -> list[dict]:

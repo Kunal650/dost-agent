@@ -3,7 +3,7 @@ name: title-ctr-check
 title: Title CTR Check
 description: Title CTR Check: title ki click taakat. Jab user ko title ki click taakat ho, ye skill use karo.
 category: youtube-video
-triggers: [title ctr check, title ki click taakat, title, ctr, check, click, taakat, takat, youtube video, youtube, video]
+triggers: [title ctr check, title ki click taakat, title, ctr, check, click, taakat, takat, youtube video, youtube, video, शीर्षक, वीडियो, थंबनेल, चैनल]
 next_skills: [analytics-samjho, video-hook-2-second, trending-audio-check]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: scored titles + fixes number karke do, sabse majboot pehle. Har
 - Title mein jhootha clickbait jo video mein nahi
 - Ek hi visual par minute bhar rukna
 - Publish se pehle audio/caption na jaanchna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** title ki click taakat ko pehle ek line mein pakdo, phir scored titles + fixes banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Lamba intro/logo animation se shuru karna — ye title ctr check ki sabse aam galti hai
+- ✅ **Ye karo:** title ki click taakat ko phone par chhote size mein jaancho — wahi asal darshak hai
+- ❌ **Ye mat karo:** Title/thumbnail mein woh vaada mat karo jo video mein hai hi nahi
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehle 2 second mein rukne ki wajah hai?
+- ❌ **Ye mat karo:** Title mein jhootha clickbait jo video mein nahi — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya scored titles + fixes ke saath thumbnail text bhi banaun taaki jodi pakki ho jaye?
+2. Kya scored titles + fixes ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf pehla hook aur ek wajah bolo, baaki options chat mein likhe rahenge. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Retention ka raaz: har 20-30 second mein ek naya sawaal khada karo, jawab thoda rok kar do.
 
 ## Output format
 Deliverable: **scored titles + fixes**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -3,7 +3,7 @@ name: recon-apni-site
 title: Recon Apni Site
 description: Recon Apni Site: apni site ki jaankari. Jab user ko apni site ki jaankari ho, ye skill use karo.
 category: security-authorized
-triggers: [recon apni site, apni site ki jaankari, recon, site, jaankari, jankari, security authorized, security, authorized]
+triggers: [recon apni site, apni site ki jaankari, recon, site, jaankari, jankari, security authorized, security, authorized, सुरक्षा, पासवर्ड, बग, खाता]
 next_skills: [file-upload-jaanch, bug-bounty-shuruaat, web-scraping-saaf]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: recon checklist sirf apne/authorized scope mein kadam-dar-kadam
 - Asli user ka data nikaalna/dikhana
 - Scope se bahar jaanch karna
 - Bug mile to dhamki dekar paisa maangna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** apni site ki jaankari ko pehle ek line mein pakdo, phir recon checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Bina ijazat dusre ke system mein ghusna — ye recon apni site ki sabse aam galti hai
+- ✅ **Ye karo:** apni site ki jaankari sirf apne account ya likhit ijazat wale scope mein karo
+- ❌ **Ye mat karo:** Asli user ka data kabhi mat chhuo, chahe dikh bhi raha ho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Har test scope ke andar hai?
+- ❌ **Ye mat karo:** Asli user ka data nikaalna/dikhana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya report likhne ka saaf dhancha bhi banaun saboot ke saath?
+2. Kya recon checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein khatra aur bachaav 2 line mein bolo, tafseel likhit report mein rakho. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Scope padhna hi aadhi suraksha hai — ijazat ki hadd ke bahar ka kadam sabse mehnga padta hai.
 
 ## Output format
 Deliverable: **recon checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

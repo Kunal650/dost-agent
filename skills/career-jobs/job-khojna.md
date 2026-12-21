@@ -3,7 +3,7 @@ name: job-khojna
 title: Job Khojna
 description: Job Khojna: naukri dhoondhna. Jab user ko naukri dhoondhna ho, ye skill use karo.
 category: career-jobs
-triggers: [job khojna, naukri dhoondhna, job, khojna, khojnaa, naukri, dhoondhna, dhoondhnaa, dhundhna, career jobs, career, jobs]
+triggers: [job khojna, naukri dhoondhna, job, khojna, khojnaa, naukri, dhoondhna, dhoondhnaa, dhundhna, career jobs, career, jobs, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
 next_skills: [govt-job-taiyaari, internship-khoj, whatsapp-message-saaf]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: job shortlist sach par rakho, har point ke saath asal kaam ka n
 - Jhootha anubhav likhna
 - Naukri ke liye pehle paisa dena
 - Apply karke bhool jana, follow-up nahi
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** naukri dhoondhna ko pehle ek line mein pakdo, phir job shortlist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek hi resume har jagah bhejna — ye job khojna ki sabse aam galti hai
+- ✅ **Ye karo:** naukri dhoondhna mein sach rakho, har point ke saath asal kaam ka namuna
+- ❌ **Ye mat karo:** Naukri ke naam par pehle paisa kabhi mat do
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Resume mein sach hai, badha-chadha nahi?
+- ❌ **Ye mat karo:** Jhootha anubhav likhna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya interview ke 5 aam sawaal ke jawab bhi taiyaar karun?
+2. Kya job shortlist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein apna parichay 30 second mein bolne ka abhyaas karo — wahi pehla asar hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Resume mein zimmedaari nahi, natija likho — 'kaam kiya' ki jagah 'itna sudhaar hua'.
 
 ## Output format
 Deliverable: **job shortlist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

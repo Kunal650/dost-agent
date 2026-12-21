@@ -3,7 +3,7 @@ name: inbox-zero
 title: Inbox Zero
 description: Inbox Zero: message/email saaf. Jab user ko message/email saaf ho, ye skill use karo.
 category: productivity
-triggers: [inbox zero, message/email saaf, inbox, zero, message, email, saaf, saf, productivity]
+triggers: [inbox zero, message/email saaf, inbox, zero, message, email, saaf, saf, productivity, इनबॉक्स, संदेश, ईमेल, योजना, समय, काम, ध्यान]
 next_skills: [todo-list-saaf, note-banana, bolna-seekho]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: inbox plan aaj se shuru hone layak do — 3 se zyada 'zaroori' 
 - Har kaam ek saath shuru karna
 - Thakaan mein bhi zabardasti karna
 - Kal ki list raat ko na banana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** message/email saaf ko pehle ek line mein pakdo, phir inbox plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** 20 kaam ki list banakar kuch na karna — ye inbox zero ki sabse aam galti hai
+- ✅ **Ye karo:** message/email saaf mein aaj ke sirf 3 zaroori kaam rakho, pehla sabse mushkil
+- ❌ **Ye mat karo:** 20 kaam ki list banakar din shuru mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: List mein 3 se zyada 'zaroori' to nahi?
+- ❌ **Ye mat karo:** Har kaam ek saath shuru karna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya kal ke 3 kaam bhi abhi tay karke reminder laga dun?
+2. Kya inbox plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf pehla kaam aur uska samay bolo — poori list sunane se bojh lagta hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Din ka pehla ghanta jeet lo, baaki din apne aap aasan lagta hai.
 
 ## Output format
 Deliverable: **inbox plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

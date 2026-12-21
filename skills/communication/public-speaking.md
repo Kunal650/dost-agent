@@ -3,7 +3,7 @@ name: public-speaking
 title: Public Speaking
 description: Public Speaking: logo ke saamne bolna. Jab user ko logo ke saamne bolna ho, ye skill use karo.
 category: communication
-triggers: [public speaking, logo ke saamne bolna, public, speaking, logo, saamne, samne, bolna, bolnaa, communication]
+triggers: [public speaking, logo ke saamne bolna, public, speaking, logo, saamne, samne, bolna, bolnaa, communication, लोगो, संदेश, पत्र, भाषण, बात]
 next_skills: [meeting-baat, whatsapp-message-saaf, resume-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: speech outline ready-to-send roop mein do — chhota, saaf, ilz
 - Gusse mein message bhej dena
 - Sabke saamne kisi ko neecha dikhana
 - Zaroori baat likhit mein na rakhna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** logo ke saamne bolna ko pehle ek line mein pakdo, phir speech outline banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Lambe ghuma-phira kar asal baat chhupana — ye public speaking ki sabse aam galti hai
+- ✅ **Ye karo:** logo ke saamne bolna ko bhejne se pehle ek baar thande dimaag se padho
+- ❌ **Ye mat karo:** Gusse mein message kabhi mat bhejo — subah wahi baat halki lagegi
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Baat chhoti aur saaf hai?
+- ❌ **Ye mat karo:** Gusse mein message bhej dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya iska ek chhota, naram version bhi banaun?
+2. Kya speech outline ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sandesh ka bhaav bolo, shabd-dar-shabd padhne ki zaroorat nahi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Ilzaam ki jagah tathya rakho — 'tum hamesha' ki jagah 'kal ye hua' baat bigaadta nahi.
 
 ## Output format
 Deliverable: **speech outline**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

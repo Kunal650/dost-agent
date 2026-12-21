@@ -7,6 +7,9 @@ worked "Namuna jawab", "Agla kadam" related-skill chaining (asli slugs, verifier
 jaanchta hai), beginner/advanced level guidance, aur frontmatter mein
 output_length + time_estimate — sab per-category data aur skill ke apne
 focus/deliverable se banta hai, isliye gehrai bhi hai aur regenerable bhi.
+v1.1 (round 3): Devanagari triggers (कहानी/दुकान/बजट jaisi query bhi match),
+har skill mein Ye karo/Ye mat karo jodiyan, aage ke follow-up sawaal,
+voice-mode hidayat aur category expert tip.
 Run: python3 tools/generate_skills.py   (regenerates skills/, skills/index.json, skills/index.md)
 """
 import json, re, shutil
@@ -765,6 +768,241 @@ EXAMPLE = {
  "Jawab ka namuna: {deliverable} saaf brief ke roop mein do — kaam, maksad, hadd. Chhota test pehle, natija khud jaancho. Password/OTP agent ko kabhi nahi."],
 }
 
+# --- v1.1 skills round 3 -------------------------------------------------
+# Devanagari triggers: Roman shabd -> Hindi lipi, taaki "कहानी का हुक"
+# jaisi Devanagari query bhi sahi skill se match ho. Category ke khaas
+# Devanagari shabd ROUND3[cat]["dev"] mein hain.
+DEV_WORD = {
+ "kahani":"कहानी","kahaani":"कहानी","hook":"हुक","suspense":"सस्पेंस",
+ "dialogue":"संवाद","kirdaar":"किरदार","character":"किरदार","villain":"खलनायक",
+ "khalnayak":"खलनायक","twist":"ट्विस्ट","scene":"सीन","episode":"एपिसोड",
+ "video":"वीडियो","thumbnail":"थंबनेल","title":"शीर्षक","caption":"कैप्शन",
+ "reel":"रील","dukaan":"दुकान","dukan":"दुकान","pitch":"पिच","budget":"बजट",
+ "paisa":"पैसा","paise":"पैसे","bachat":"बचत","kharch":"खर्च","kharcha":"खर्चा",
+ "naukri":"नौकरी","resume":"रिज़्यूमे","interview":"इंटरव्यू","padhai":"पढ़ाई",
+ "sehat":"सेहत","neend":"नींद","safar":"सफ़र","yatra":"यात्रा","ghar":"घर",
+ "parivaar":"परिवार","photo":"फोटो","tasveer":"तस्वीर","awaaz":"आवाज़",
+ "awaz":"आवाज़","gaana":"गाना","anuvaad":"अनुवाद","bhasha":"भाषा",
+ "suraksha":"सुरक्षा","password":"पासवर्ड","kagaz":"कागज़","form":"फॉर्म",
+ "khana":"खाना","samay":"समय","kaam":"काम","likhna":"लिखना","seekho":"सीखो",
+ "banana":"बनाना","samjho":"समझो","jaanch":"जाँच","report":"रिपोर्ट",
+ "list":"सूची","plan":"योजना","shuruaat":"शुरुआत","sudhar":"सुधार",
+ "galti":"गलती","graahak":"ग्राहक","bikri":"बिक्री","sales":"बिक्री",
+ "customer":"ग्राहक","shop":"दुकान","story":"कहानी","money":"पैसा",
+ "saving":"बचत","expense":"खर्च","income":"कमाई","kamai":"कमाई","job":"नौकरी",
+ "health":"सेहत","travel":"यात्रा","image":"तस्वीर","voice":"आवाज़",
+ "song":"गाना","study":"पढ़ाई","language":"भाषा","translation":"अनुवाद",
+ "home":"घर","family":"परिवार","dost":"दोस्त","friend":"दोस्त","time":"समय",
+ "question":"सवाल","sawaal":"सवाल","answer":"जवाब","jawaab":"जवाब",
+ "help":"मदद","madad":"मदद","writing":"लिखना","food":"खाना","price":"कीमत",
+ "keemat":"कीमत","daam":"दाम","free":"मुफ़्त","muft":"मुफ़्त","hindi":"हिंदी",
+ "english":"अंग्रेज़ी","script":"स्क्रिप्ट","channel":"चैनल","views":"व्यूज़",
+ "instagram":"इंस्टाग्राम","follower":"फॉलोअर","gig":"गिग","client":"क्लाइंट",
+ "proposal":"प्रस्ताव","freelance":"फ्रीलांस","order":"ऑर्डर",
+ "delivery":"डिलीवरी","review":"रिव्यू","whatsapp":"व्हाट्सएप","offer":"ऑफ़र",
+ "poster":"पोस्टर","menu":"मेनू","rate":"रेट","code":"कोड","python":"पाइथन",
+ "bug":"बग","error":"एरर","website":"वेबसाइट","app":"ऐप","phone":"फ़ोन",
+ "mobile":"मोबाइल","computer":"कंप्यूटर","data":"डेटा","excel":"एक्सेल",
+ "sheet":"शीट","chart":"चार्ट","design":"डिज़ाइन","logo":"लोगो","rang":"रंग",
+ "font":"फ़ॉन्ट","audio":"ऑडियो","music":"संगीत","podcast":"पॉडकास्ट",
+ "recording":"रिकॉर्डिंग","shabd":"शब्द","exam":"परीक्षा","pariksha":"परीक्षा",
+ "school":"स्कूल","doctor":"डॉक्टर","dawa":"दवा","exercise":"व्यायाम",
+ "train":"ट्रेन","hotel":"होटल","ticket":"टिकट","packing":"पैकिंग",
+ "safai":"सफ़ाई","rashan":"राशन","bijli":"बिजली","paani":"पानी",
+ "kitchen":"रसोई","email":"ईमेल","message":"संदेश","sandesh":"संदेश",
+ "patra":"पत्र","speech":"भाषण","bhashan":"भाषण","birthday":"जन्मदिन",
+ "janmdin":"जन्मदिन","bank":"बैंक","account":"खाता","khata":"खाता",
+ "tax":"टैक्स","invoice":"बिल","bill":"बिल","loan":"कर्ज़","karz":"कर्ज़",
+ "emi":"किस्त","aadhaar":"आधार","license":"लाइसेंस","passport":"पासपोर्ट",
+ "praman":"प्रमाण","career":"करियर","salary":"वेतन","vetan":"वेतन",
+ "internship":"इंटर्नशिप","portfolio":"पोर्टफोलियो","shopping":"खरीदारी",
+ "kharidna":"खरीदना","gift":"तोहफ़ा","tohfa":"तोहफ़ा","aadat":"आदत",
+ "diary":"डायरी","lakshya":"लक्ष्य","goal":"लक्ष्य","wifi":"वाईफ़ाई",
+ "battery":"बैटरी","storage":"स्टोरेज","backup":"बैकअप","prompt":"प्रॉम्प्ट",
+ "agent":"एजेंट","skill":"स्किल","memory":"याद","yaad":"याद",
+ "reminder":"रिमाइंडर","journal":"डायरी","hisaab":"हिसाब","hisab":"हिसाब",
+ "cliffhanger":"क्लिफ़हैंगर","youtube":"यूट्यूब","shorts":"शॉर्ट्स",
+ "hashtag":"हैशटैग","bio":"बायो","story":"कहानी","poll":"पोल",
+ "mithai":"मिठाई","kirana":"किराना","salon":"सैलून","dhaba":"ढाबा",
+ "boutique":"बुटीक","clinic":"क्लीनिक","qr":"क्यूआर","pro":"प्रो",
+ "partner":"पार्टनर","google":"गूगल","festival":"त्योहार","tyohar":"त्योहार",
+ "referral":"रेफ़रल","followup":"फ़ॉलोअप","calendar":"कैलेंडर",
+ "habit":"आदत","focus":"ध्यान","dhyaan":"ध्यान","note":"नोट",
+ "notes":"नोट्स","meeting":"मीटिंग","inbox":"इनबॉक्स","weekly":"साप्ताहिक",
+ "hafta":"हफ़्ता","subah":"सुबह","raat":"रात","din":"दिन","mahina":"महीना",
+ "monthly":"मासिक","daily":"रोज़","roz":"रोज़","saal":"साल","year":"साल",
+ "bachche":"बच्चे","bachcha":"बच्चा","buzurgo":"बुज़ुर्ग","buzurg":"बुज़ुर्ग",
+ "mehmaan":"मेहमान","pet":"पालतू","paudhe":"पौधे","barsaat":"बरसात",
+ "garmi":"गर्मी","thand":"ठंड","mausam":"मौसम","paani":"पानी",
+ "kharcha":"खर्चा","budget":"बजट","saving":"बचत","udhaar":"उधार",
+ "beema":"बीमा","insurance":"बीमा","sip":"एसआईपी","share":"शेयर",
+ "bazaar":"बाज़ार","market":"बाज़ार","dukaan":"दुकान","graahak":"ग्राहक",
+}
+
+DEV_PHRASE = {
+ "english se hindi": "अंग्रेज़ी से हिंदी",
+ "hindi se english": "हिंदी से अंग्रेज़ी",
+ "devanagari roman": "देवनागरी रोमन",
+ "roman devanagari": "रोमन देवनागरी",
+}
+
+# Har category: dev (Devanagari khaas shabd), do/dont (ek khaas jodi),
+# follow (ek follow-up sawaal), voice (bolkar jawab ki hidayat),
+# tip (expert tip). {focus}/{deliverable}/{title} skill ke apne shabdon
+# se bharte hain — isliye har skill ki hidayat usi kaam se judi hai.
+ROUND3 = {
+"hindi-writing": {"dev":["कहानी","किरदार","संवाद","रहस्य"],
+ "do":"{focus} ko zor se padhkar sunao — jo line bolne par atke, use chhota karo",
+ "dont":"Har kirdaar ko ek jaisi bhasha mat bulwao; {deliverable} mein har awaaz alag rakho",
+ "follow":"Kya isi {focus} par agla scene bhi banaun, ya pehle kirdaar pakka karein?",
+ "voice":"Voice mode mein pehle sabse majboot option sunao, phir ek line mein wajah — poori list ek saans mein mat padho.",
+ "tip":"Hook ka asli test: pehli line sunne ke baad 'phir kya hua?' poochhne ka mann kare to hook kaam kar raha hai."},
+"youtube-video": {"dev":["वीडियो","थंबनेल","शीर्षक","चैनल"],
+ "do":"{focus} ko phone par chhote size mein jaancho — wahi asal darshak hai",
+ "dont":"Title/thumbnail mein woh vaada mat karo jo video mein hai hi nahi",
+ "follow":"Kya {deliverable} ke saath thumbnail text bhi banaun taaki jodi pakki ho jaye?",
+ "voice":"Voice mode mein sirf pehla hook aur ek wajah bolo, baaki options chat mein likhe rahenge.",
+ "tip":"Retention ka raaz: har 20-30 second mein ek naya sawaal khada karo, jawab thoda rok kar do."},
+"instagram-social": {"dev":["रील","कैप्शन","फॉलोअर","दुकान"],
+ "do":"{focus} ko bina awaaz ke jaancho — zyada log mute par dekhte hain",
+ "dont":"Ek reel mein teen cheezein mat becho; {deliverable} ek hi idea par rakho",
+ "follow":"Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?",
+ "voice":"Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao.",
+ "tip":"Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein."},
+"freelance-business": {"dev":["फ्रीलांस","क्लाइंट","गिग","कमाई"],
+ "do":"{focus} mein daam, samay aur revision ki hadd likhit mein pakki karo",
+ "dont":"Pehla client paane ke chakkar mein muft mein poora kaam mat kar do",
+ "follow":"Kya {deliverable} ke saath client ko bhejne wala pehla message bhi likh dun?",
+ "voice":"Voice mode mein daam aur samay saaf bolo, baaki tafseel likhit mein bhejo taaki record rahe.",
+ "tip":"Chhota paid sample bade vaade se zyada bharosa banata hai — pehle chhota kaam, phir bada."},
+"bolosite-shop-marketing": {"dev":["दुकान","व्हाट्सएप","किराना","मिठाई"],
+ "do":"{focus} mein pehle free fayda dikhao — bolne se website, WhatsApp par order",
+ "dont":"Jhoothe customer ya ginati mat ginnao; example ko example hi bolo",
+ "follow":"Kya is dukaan ke liye WhatsApp status wali copy bhi banaun?",
+ "voice":"Voice mode mein pitch 30 second se zyada mat kheecho — dukaandaar ke paas samay kam hai.",
+ "tip":"Demo hamesha dukaandaar ki apni dukaan ke naam se karo; apna naam sunte hi bharosa ban jata hai."},
+"coding": {"dev":["कोड","पाइथन","बग","वेबसाइट"],
+ "do":"{focus} ko chhote hisse mein chalakar test karo, phir aage badho",
+ "dont":"Error message padhe bina poora code dobara mat likho",
+ "follow":"Kya is {deliverable} ke liye 2-3 test example bhi banaun?",
+ "voice":"Voice mode mein code padhkar mat sunao — kya banaya aur kaise chalega, bas ye 2 line bolo.",
+ "tip":"Bug aadha wahi sulajh jata hai jahan error ki pehli line dhyaan se padh li jaye."},
+"web-research": {"dev":["जानकारी","खोज","बाज़ार","कीमत"],
+ "do":"{focus} par kam se kam 2-3 source milao, tareekh ke saath",
+ "dont":"Ek hi post/video ko pakka tathya mat mano",
+ "follow":"Kya is khoj ko ek chhoti report mein badal dun faisla lene ke liye?",
+ "voice":"Voice mode mein natija pehle bolo, source ke naam baad mein — ulta karne se baat kho jati hai.",
+ "tip":"Jo daava sabse bada ho, usi ka source sabse pehle jaancho — wahi aksar sabse kamzor hota hai."},
+"productivity": {"dev":["योजना","समय","काम","ध्यान"],
+ "do":"{focus} mein aaj ke sirf 3 zaroori kaam rakho, pehla sabse mushkil",
+ "dont":"20 kaam ki list banakar din shuru mat karo",
+ "follow":"Kya kal ke 3 kaam bhi abhi tay karke reminder laga dun?",
+ "voice":"Voice mode mein sirf pehla kaam aur uska samay bolo — poori list sunane se bojh lagta hai.",
+ "tip":"Din ka pehla ghanta jeet lo, baaki din apne aap aasan lagta hai."},
+"money-finance": {"dev":["पैसा","बजट","बचत","खर्च"],
+ "do":"{focus} mein asal number likho — aamdani, kharch, bachat alag-alag",
+ "dont":"'Double paisa' wali scheme ya bina jaanche nivesh mein mat phaso",
+ "follow":"Kya mahine ke kharch ka hisaab bhi saath mein banaun taaki budget asal ho?",
+ "voice":"Voice mode mein kul rakam aur bachat wali line bolo, poori table chat mein rahegi.",
+ "tip":"Bachat kharch ke baad bachi rakam nahi hoti — pehle alag ki gayi rakam hoti hai."},
+"learning-study": {"dev":["पढ़ाई","परीक्षा","सीखो","किताब"],
+ "do":"{focus} ke baad bina dekhe khud ko sunao — wahi asal yaad hai",
+ "dont":"Sirf video dekhkar 'seekh liya' mat mano, abhyaas bina seekh adhoori hai",
+ "follow":"Kya isi vishay par 5 sawaal ka chhota test bhi banaun?",
+ "voice":"Voice mode mein ek samay par ek hi point samjhao, phir poochho 'samajh aaya?'",
+ "tip":"Galtiyon ki list hi sabse tez teacher hai — jo bhoolte ho, wahi dohrao."},
+"health-habits": {"dev":["सेहत","नींद","दवा","व्यायाम"],
+ "do":"{focus} ko ek chhoti aadat se shuru karo jo roz ho sake",
+ "dont":"YouTube dekh kar dawa shuru ya band mat karo",
+ "follow":"Kya 7 din ka record rakhne ka aasan tareeka bhi banaun?",
+ "voice":"Voice mode mein aaj ka ek kadam bolo, lambi list se himmat toot ti hai.",
+ "tip":"Neend, paani aur roz chalana — ye teen theek ho jayein to aadhi sehat apne aap sudhar jati hai."},
+"travel": {"dev":["यात्रा","ट्रेन","होटल","टिकट"],
+ "do":"{focus} mein wapsi ka plan pehle pakka karo, phir ghumna",
+ "dont":"Anjaan link par ticket/hotel ka payment mat karo",
+ "follow":"Kya kharch ka hisaab bhi banaun taaki budget haath se na nikle?",
+ "voice":"Voice mode mein aaj ka plan 2 line mein bolo, poora itinerary chat mein rahega.",
+ "tip":"Ek din khaali rakho — yatra ki sabse achhi yaadein aksar bina plan wale din mein banti hain."},
+"home-family": {"dev":["घर","परिवार","राशन","सफ़ाई"],
+ "do":"{focus} mein zimmedaari baanto — kaun, kab, ye likh kar rakho",
+ "dont":"Sab kaam ek hi insaan ke sir mat daalo",
+ "follow":"Kya hafte ka ghar-calendar bhi banaun taaki sab ko dikhe?",
+ "voice":"Voice mode mein aaj ka ek ghar-kaam bolo, poori list fridge wali hai.",
+ "tip":"Rashan khatm hone se pehle list banao — aakhri samay ki bhaag-daud hi sabse mehngi padti hai."},
+"communication": {"dev":["संदेश","पत्र","भाषण","बात"],
+ "do":"{focus} ko bhejne se pehle ek baar thande dimaag se padho",
+ "dont":"Gusse mein message kabhi mat bhejo — subah wahi baat halki lagegi",
+ "follow":"Kya iska ek chhota, naram version bhi banaun?",
+ "voice":"Voice mode mein sandesh ka bhaav bolo, shabd-dar-shabd padhne ki zaroorat nahi.",
+ "tip":"Ilzaam ki jagah tathya rakho — 'tum hamesha' ki jagah 'kal ye hua' baat bigaadta nahi."},
+"data-spreadsheets": {"dev":["डेटा","शीट","हिसाब","रिपोर्ट"],
+ "do":"{focus} mein total haath ke hisaab se milakar jaancho",
+ "dont":"Niji data (phone/paisa) bina jaanche sabke saath share mat karo",
+ "follow":"Kya is data ka chart bhi banaun taaki ek nazar mein samajh aaye?",
+ "voice":"Voice mode mein sirf kul jod aur sabse bada number bolo, table chat mein hai.",
+ "tip":"Ek row = ek record, ye ek niyam aadhi sheet-galtiyan khatm kar deta hai."},
+"design-creative": {"dev":["डिज़ाइन","पोस्टर","लोगो","रंग"],
+ "do":"{focus} ko chhote size mein jaancho — wahi asal pariksha hai",
+ "dont":"Har khaali jagah bhar mat do; khaali jagah hi design ko saans deti hai",
+ "follow":"Kya isi design ka dusra rang wala version bhi banaun?",
+ "voice":"Voice mode mein design ka bhaav batao, rangon ke naam ginane se tasveer nahi banti.",
+ "tip":"3-4 shabd ka bada text, ek tasveer, do rang — poster ka yahi jeetne wala formula hai."},
+"audio-music": {"dev":["आवाज़","गाना","संगीत","रिकॉर्डिंग"],
+ "do":"{focus} ko headphone lagakar suno, galti wahi pakdi jayegi",
+ "dont":"Copyrighted gaana bina ijazat video/audio mein mat lagao",
+ "follow":"Kya recording ki quality jaanchne ki chhoti checklist bhi dun?",
+ "voice":"Voice mode mein awaaz dheere aur saaf rakho, music awaaz se hamesha halka.",
+ "tip":"Shant kamra mehnge mic se zyada kaam karta hai — pehle jagah, phir saaman."},
+"translation-language": {"dev":["अनुवाद","भाषा","शब्द","हिंदी"],
+ "do":"{focus} mein bhaav badlo, naam/number/tareekh dobara milao",
+ "dont":"Muhavare ko shabd-dar-shabd mat badlo, matlab bigad jayega",
+ "follow":"Kya mushkil shabdon ki chhoti suchi bhi banaun seekhne ke liye?",
+ "voice":"Voice mode mein anuvaad zor se padho — jo bolne mein atke, wahi sudharna hai.",
+ "tip":"Achha anuvaad woh hai jo padhne wale ko lage ki asal mein usi bhasha mein likha tha."},
+"security-authorized": {"dev":["सुरक्षा","पासवर्ड","बग","खाता"],
+ "do":"{focus} sirf apne account ya likhit ijazat wale scope mein karo",
+ "dont":"Asli user ka data kabhi mat chhuo, chahe dikh bhi raha ho",
+ "follow":"Kya report likhne ka saaf dhancha bhi banaun saboot ke saath?",
+ "voice":"Voice mode mein khatra aur bachaav 2 line mein bolo, tafseel likhit report mein rakho.",
+ "tip":"Scope padhna hi aadhi suraksha hai — ijazat ki hadd ke bahar ka kadam sabse mehnga padta hai."},
+"legal-admin": {"dev":["कागज़","आधार","फॉर्म","प्रमाण"],
+ "do":"{focus} mein asal kagaz, photo aur copy — teeno sambhal kar rakho",
+ "dont":"Dalal ko bina raseed paisa mat do, aur jhootha kagaz kabhi nahi",
+ "follow":"Kya kagazon ki checklist bhi banaun taaki daftar mein chakkar na lage?",
+ "voice":"Voice mode mein agla kadam aur aakhri tareekh bolo, poori list chat mein rahegi.",
+ "tip":"Har sarkari kaam mein raseed/number hi asal saboot hai — bina uske kaam hua hi nahi mana jata."},
+"career-jobs": {"dev":["नौकरी","रिज़्यूमे","इंटरव्यू","करियर"],
+ "do":"{focus} mein sach rakho, har point ke saath asal kaam ka namuna",
+ "dont":"Naukri ke naam par pehle paisa kabhi mat do",
+ "follow":"Kya interview ke 5 aam sawaal ke jawab bhi taiyaar karun?",
+ "voice":"Voice mode mein apna parichay 30 second mein bolne ka abhyaas karo — wahi pehla asar hai.",
+ "tip":"Resume mein zimmedaari nahi, natija likho — 'kaam kiya' ki jagah 'itna sudhaar hua'."},
+"shopping-consumer": {"dev":["खरीदारी","कीमत","बाज़ार","तोहफ़ा"],
+ "do":"{focus} se pehle 2-3 jagah daam aur return niyam milao",
+ "dont":"Bahut saste ke chakkar mein anjaan link par payment mat karo",
+ "follow":"Kya budget ke hisaab se chhoti suchi bhi banaun?",
+ "voice":"Voice mode mein sabse sahi vikalp aur uski wajah bolo, poori tulna chat mein hai.",
+ "tip":"Bill sambhal kar rakho — warranty aur return dono usi kagaz se chalte hain."},
+"personal-growth": {"dev":["आदत","लक्ष्य","डायरी","आत्मविश्वास"],
+ "do":"{focus} ko itna chhota rakho ki bura din bhi use rok na sake",
+ "dont":"Ek din chootne par poori aadat mat chhodo",
+ "follow":"Kya roz ka record rakhne ka aasan tareeka bhi banaun?",
+ "voice":"Voice mode mein aaj ka ek chhota kadam bolo — himmat wahi se banti hai.",
+ "tip":"Aadat taakat se nahi, aasani se banti hai — kadam itna chhota rakho ki mana karna mushkil ho."},
+"tech-devices": {"dev":["फ़ोन","मोबाइल","कंप्यूटर","बैटरी"],
+ "do":"{focus} se pehle backup pakka karo, phir setting badlo",
+ "dont":"OTP/password bank ya company ke naam par kisi ko mat do",
+ "follow":"Kya phone ki suraksha jaanch ki checklist bhi dun?",
+ "voice":"Voice mode mein ek samay par ek kadam bolo, 'hua kya?' poochh kar aage badho.",
+ "tip":"Restart aur update — aadhi device-pareshaani inhi do se theek ho jati hai."},
+"ai-agent-ops": {"dev":["एजेंट","प्रॉम्प्ट","स्किल","याद"],
+ "do":"{focus} mein kaam, maksad aur hadd — teeno saaf likho",
+ "dont":"Agent ko password/OTP kabhi mat do, chahe kaam kitna bhi zaroori ho",
+ "follow":"Kya is kaam ka chhota test bhi banaun taaki natija jaanch sakein?",
+ "voice":"Voice mode mein brief chhota rakho — ek kaam, ek maksad, bas.",
+ "tip":"Agent utna hi achha hai jitna saaf brief — aadha kaam brief mein hi ho jata hai."},
+}
+
 # Chaining: har category ki ek related category — teesri related skill wahan se.
 RELATED_CAT = {
  "hindi-writing": "youtube-video", "youtube-video": "instagram-social",
@@ -844,6 +1082,25 @@ def make_triggers(title, focus, category):
     for w in category.split("-"):  # chhote title wali skill mein bhi kaafi triggers
         if w not in seen and len(triggers) < 14:
             seen.add(w); triggers.append(w)
+    # v1.1: Devanagari triggers — title/focus ke shabdon ki Hindi lipi +
+    # category ke khaas Devanagari shabd, taaki "कहानी का हुक" jaisi
+    # query bhi sahi skill se match ho.
+    own_dev = 0
+    for w in words:
+        dev = DEV_WORD.get(w)
+        if dev and dev not in seen and len(triggers) < 22:
+            seen.add(dev); triggers.append(dev); own_dev += 1
+    # Direction wale phrase ki Devanagari lipi bhi (anuvaad ki disha
+    # galat skill na chune): "english se hindi" -> "अंग्रेज़ी से हिंदी".
+    for roman_phrase, dev_phrase in DEV_PHRASE.items():
+        if roman_phrase in (title + " " + focus).lower() \
+                and dev_phrase not in seen and len(triggers) < 22:
+            seen.add(dev_phrase); triggers.append(dev_phrase)
+    # Category ke Devanagari shabd har skill ko — "नौकरी के लिए रिज़्यूमे"
+    # jaisi query mein category shabd hi sahi skill tak le jata hai.
+    for dev in ROUND3[category]["dev"]:
+        if dev not in seen and len(triggers) < 22:
+            seen.add(dev); triggers.append(dev)
     return triggers
 
 
@@ -947,6 +1204,27 @@ def main():
             f"Kaam {focus} par kendrit hai, idhar-udhar to nahi bhatka?",
         ])
         mistakes_md = "\n".join(f"- {m}" for m in mistakes)
+        r3 = ROUND3[category]
+        def _fill(text):
+            return text.format(title=title, focus=focus, deliverable=deliverable)
+        do_dont_pairs = [
+            (f"{focus} ko pehle ek line mein pakdo, phir {deliverable} banao — "
+             f"beech mein kaam badlo mat",
+             f"{mistakes[0]} — ye {title.lower()} ki sabse aam galti hai"),
+            (_fill(r3["do"]), _fill(r3["dont"])),
+            (f"Jawab se pehle quality checklist ka pehla point jaancho: {checklist[0]}",
+             f"{mistakes[1]} — checklist fail ho to jawab aage mat badhao"),
+        ]
+        do_dont_md = "\n".join(
+            f"- ✅ **Ye karo:** {do}\n- ❌ **Ye mat karo:** {dont}"
+            for do, dont in do_dont_pairs)
+        follow_md = "\n".join([
+            f"1. {_fill(r3['follow'])}",
+            f"2. Kya {deliverable} ko aur chhota/tez version mein bhi banaun, "
+            f"ya pehle isey istemal karke dekho ge?",
+        ])
+        voice_md = _fill(r3["voice"])
+        tip_md = _fill(r3["tip"])
         next_md = "\n".join(
             f"- `{p['slug']}` ({p['title']}, {p['category']}) — iske baad "
             f"{p['focus']} par kaam aaye to ye skill lo, user ko ek line mein sujhao."
@@ -992,6 +1270,19 @@ Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki
 
 ## Aam galtiyan (inse bacho)
 {mistakes_md}
+
+## Ye karo / Ye mat karo (Do / Don't)
+{do_dont_md}
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+{follow_md}
+
+## Voice mode (bolkar jawab)
+{voice_md} Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 {tip_md}
 
 ## Output format
 Deliverable: **{deliverable}**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

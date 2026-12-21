@@ -3,7 +3,7 @@ name: bhasha-abhyaas-roz
 title: Bhasha Abhyaas Roz
 description: Bhasha Abhyaas Roz: roz abhyaas. Jab user ko roz abhyaas ho, ye skill use karo.
 category: translation-language
-triggers: [bhasha abhyaas roz, roz abhyaas, bhasha, language, bhashaa, abhyaas, abhyas, translation language, translation]
+triggers: [bhasha abhyaas roz, roz abhyaas, bhasha, language, bhashaa, abhyaas, abhyas, translation language, translation, भाषा, अनुवाद, शब्द, हिंदी]
 next_skills: [kahani-anuvaad, bhasha-test, language-practice]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: daily practice bhaav badal kar do, naam/number/tareekh dobara m
 - Muhavare ko seedha badal dena
 - Number galat likh dena
 - Bina padhe bhej dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** roz abhyaas ko pehle ek line mein pakdo, phir daily practice banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Shabd-dar-shabd anuvaad se matlab bigaadna — ye bhasha abhyaas roz ki sabse aam galti hai
+- ✅ **Ye karo:** roz abhyaas mein bhaav badlo, naam/number/tareekh dobara milao
+- ❌ **Ye mat karo:** Muhavare ko shabd-dar-shabd mat badlo, matlab bigad jayega
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Matlab wahi hai jo asal mein tha?
+- ❌ **Ye mat karo:** Muhavare ko seedha badal dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya mushkil shabdon ki chhoti suchi bhi banaun seekhne ke liye?
+2. Kya daily practice ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein anuvaad zor se padho — jo bolne mein atke, wahi sudharna hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Achha anuvaad woh hai jo padhne wale ko lage ki asal mein usi bhasha mein likha tha.
 
 ## Output format
 Deliverable: **daily practice**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

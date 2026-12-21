@@ -3,7 +3,7 @@ name: distraction-kam
 title: Distraction Kam
 description: Distraction Kam: dhyaan bhatakna rokna. Jab user ko dhyaan bhatakna rokna ho, ye skill use karo.
 category: productivity
-triggers: [distraction kam, dhyaan bhatakna rokna, distraction, kam, dhyaan, dhyan, bhatakna, bhataknaa, rokna, roknaa, productivity]
+triggers: [distraction kam, dhyaan bhatakna rokna, distraction, kam, dhyaan, dhyan, bhatakna, bhataknaa, rokna, roknaa, productivity, ध्यान, योजना, समय, काम]
 next_skills: [din-ki-planning, todo-list-saaf, gussa-sambhalna]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: distraction plan aaj se shuru hone layak do — 3 se zyada 'zar
 - Har kaam ek saath shuru karna
 - Thakaan mein bhi zabardasti karna
 - Kal ki list raat ko na banana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** dhyaan bhatakna rokna ko pehle ek line mein pakdo, phir distraction plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** 20 kaam ki list banakar kuch na karna — ye distraction kam ki sabse aam galti hai
+- ✅ **Ye karo:** dhyaan bhatakna rokna mein aaj ke sirf 3 zaroori kaam rakho, pehla sabse mushkil
+- ❌ **Ye mat karo:** 20 kaam ki list banakar din shuru mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: List mein 3 se zyada 'zaroori' to nahi?
+- ❌ **Ye mat karo:** Har kaam ek saath shuru karna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya kal ke 3 kaam bhi abhi tay karke reminder laga dun?
+2. Kya distraction plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf pehla kaam aur uska samay bolo — poori list sunane se bojh lagta hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Din ka pehla ghanta jeet lo, baaki din apne aap aasan lagta hai.
 
 ## Output format
 Deliverable: **distraction plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

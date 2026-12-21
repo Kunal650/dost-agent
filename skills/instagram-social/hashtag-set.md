@@ -3,7 +3,7 @@ name: hashtag-set
 title: Hashtag Set
 description: Hashtag Set: chhota relevant set. Jab user ko chhota relevant set ho, ye skill use karo.
 category: instagram-social
-triggers: [hashtag set, chhota relevant set, hashtag, set, chhota, chhotaa, relevant, instagram social, instagram, social]
+triggers: [hashtag set, chhota relevant set, hashtag, set, chhota, chhotaa, relevant, instagram social, instagram, social, हैशटैग, रील, कैप्शन, फॉलोअर, दुकान]
 next_skills: [reel-hook-frame, reel-caption-hinglish, dukaan-pitch-30s]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: 3 hashtag sets ready-to-post roop mein do — copy-paste karne 
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** chhota relevant set ko pehle ek line mein pakdo, phir 3 hashtag sets banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye hashtag set ki sabse aam galti hai
+- ✅ **Ye karo:** chhota relevant set ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; 3 hashtag sets ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya 3 hashtag sets ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **3 hashtag sets**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

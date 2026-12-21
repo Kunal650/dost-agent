@@ -3,7 +3,7 @@ name: geography-map
 title: Geography Map
 description: Geography Map: naksha samajhna. Jab user ko naksha samajhna ho, ye skill use karo.
 category: learning-study
-triggers: [geography map, naksha samajhna, geography, map, naksha, nakshaa, samajhna, samajhnaa, learning study, learning, study]
+triggers: [geography map, naksha samajhna, geography, map, naksha, nakshaa, samajhna, samajhnaa, learning study, learning, study, पढ़ाई, परीक्षा, सीखो, किताब]
 next_skills: [study-plan, notes-short, aadat-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: map notes roz ke chhote hisso mein do, har hisse ke baad bina d
 - Ratna bina samjhe
 - Exam se ek raat pehle sab karna
 - Nakal ki taiyaari karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** naksha samajhna ko pehle ek line mein pakdo, phir map notes banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sirf video dekhna, abhyaas na karna — ye geography map ki sabse aam galti hai
+- ✅ **Ye karo:** naksha samajhna ke baad bina dekhe khud ko sunao — wahi asal yaad hai
+- ❌ **Ye mat karo:** Sirf video dekhkar 'seekh liya' mat mano, abhyaas bina seekh adhoori hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Padhne ke baad bina dekhe suna sakte ho?
+- ❌ **Ye mat karo:** Ratna bina samjhe — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi vishay par 5 sawaal ka chhota test bhi banaun?
+2. Kya map notes ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein ek samay par ek hi point samjhao, phir poochho 'samajh aaya?' Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Galtiyon ki list hi sabse tez teacher hai — jo bhoolte ho, wahi dohrao.
 
 ## Output format
 Deliverable: **map notes**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

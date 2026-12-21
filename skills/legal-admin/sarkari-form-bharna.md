@@ -3,7 +3,7 @@ name: sarkari-form-bharna
 title: Sarkari Form Bharna
 description: Sarkari Form Bharna: form bharne ki jaanch. Jab user ko form bharne ki jaanch ho, ye skill use karo.
 category: legal-admin
-triggers: [sarkari form bharna, form bharne ki jaanch, sarkari, form, bharna, bharnaa, bharne, jaanch, check, janch, legal admin, legal, admin]
+triggers: [sarkari form bharna, form bharne ki jaanch, sarkari, form, bharna, bharnaa, bharne, jaanch, check, janch, legal admin, legal, admin, फॉर्म, जाँच, कागज़, आधार, प्रमाण]
 next_skills: [scholarship-form, aadhaar-sudhar, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: form checklist kagaz list + kadam + raseed ke saath do. Saaf bo
 - Bina raseed paisa dena
 - Aakhri tareekh par bhaagna
 - OTP kisi ko batana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** form bharne ki jaanch ko pehle ek line mein pakdo, phir form checklist banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Jhootha kagaz banana — ye sarkari form bharna ki sabse aam galti hai
+- ✅ **Ye karo:** form bharne ki jaanch mein asal kagaz, photo aur copy — teeno sambhal kar rakho
+- ❌ **Ye mat karo:** Dalal ko bina raseed paisa mat do, aur jhootha kagaz kabhi nahi
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Asal kagaz ki copy surakshit hai?
+- ❌ **Ye mat karo:** Bina raseed paisa dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya kagazon ki checklist bhi banaun taaki daftar mein chakkar na lage?
+2. Kya form checklist ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein agla kadam aur aakhri tareekh bolo, poori list chat mein rahegi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Har sarkari kaam mein raseed/number hi asal saboot hai — bina uske kaam hua hi nahi mana jata.
 
 ## Output format
 Deliverable: **form checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

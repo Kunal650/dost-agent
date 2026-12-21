@@ -3,7 +3,7 @@ name: research-report
 title: Research Report
 description: Research Report: khoj ko report banana. Jab user ko khoj ko report banana ho, ye skill use karo.
 category: web-research
-triggers: [research report, khoj ko report banana, research, report, khoj, banana, make, bananaa, web research, web]
+triggers: [research report, khoj ko report banana, research, report, khoj, banana, make, bananaa, web research, web, रिपोर्ट, बनाना, जानकारी, खोज, बाज़ार, कीमत]
 next_skills: [topic-research, book-summary-khoj, note-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: structured report mein tathya aur raay alag rakho, har bade daa
 - Afwaah ko tathya ki tarah likhna
 - Purani keemat/niyam ko naya batana
 - Source link diye bina daava karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** khoj ko report banana ko pehle ek line mein pakdo, phir structured report banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek hi video/post par bharosa karna — ye research report ki sabse aam galti hai
+- ✅ **Ye karo:** khoj ko report banana par kam se kam 2-3 source milao, tareekh ke saath
+- ❌ **Ye mat karo:** Ek hi post/video ko pakka tathya mat mano
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Kam se kam 2-3 source mile?
+- ❌ **Ye mat karo:** Afwaah ko tathya ki tarah likhna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is khoj ko ek chhoti report mein badal dun faisla lene ke liye?
+2. Kya structured report ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein natija pehle bolo, source ke naam baad mein — ulta karne se baat kho jati hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Jo daava sabse bada ho, usi ka source sabse pehle jaancho — wahi aksar sabse kamzor hota hai.
 
 ## Output format
 Deliverable: **structured report**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

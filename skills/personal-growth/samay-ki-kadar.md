@@ -3,7 +3,7 @@ name: samay-ki-kadar
 title: Samay Ki Kadar
 description: Samay Ki Kadar: samay bachaana. Jab user ko samay bachaana ho, ye skill use karo.
 category: personal-growth
-triggers: [samay ki kadar, samay bachaana, samay, time, kadar, bachaana, bachaanaa, bachana, personal growth, personal, growth]
+triggers: [samay ki kadar, samay bachaana, samay, time, kadar, bachaana, bachaanaa, bachana, personal growth, personal, growth, समय, आदत, लक्ष्य, डायरी, आत्मविश्वास]
 next_skills: [parivaar-samay, aadat-banana, time-audit]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: time plan itna chhota rakho ki roz ho sake, record ka tareeka d
 - Ek din chootne par sab chhod dena
 - Dusro se tulna karke himmat todna
 - Sirf sochna, chhota kadam na uthana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** samay bachaana ko pehle ek line mein pakdo, phir time plan banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek saath 10 aadat badalna — ye samay ki kadar ki sabse aam galti hai
+- ✅ **Ye karo:** samay bachaana ko itna chhota rakho ki bura din bhi use rok na sake
+- ❌ **Ye mat karo:** Ek din chootne par poori aadat mat chhodo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Badlav roz ho sakta hai, bojh to nahi?
+- ❌ **Ye mat karo:** Ek din chootne par sab chhod dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya roz ka record rakhne ka aasan tareeka bhi banaun?
+2. Kya time plan ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek chhota kadam bolo — himmat wahi se banti hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Aadat taakat se nahi, aasani se banti hai — kadam itna chhota rakho ki mana karna mushkil ho.
 
 ## Output format
 Deliverable: **time plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

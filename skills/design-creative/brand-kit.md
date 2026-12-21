@@ -3,7 +3,7 @@ name: brand-kit
 title: Brand Kit
 description: Brand Kit: dukaan ki pehchan. Jab user ko dukaan ki pehchan ho, ye skill use karo.
 category: design-creative
-triggers: [brand kit, dukaan ki pehchan, brand, kit, dukaan, shop, dukan, pehchan, design creative, design, creative]
+triggers: [brand kit, dukaan ki pehchan, brand, kit, dukaan, shop, dukan, pehchan, design creative, design, creative, दुकान, डिज़ाइन, पोस्टर, लोगो, रंग]
 next_skills: [banner-design, poster-banana, reel-caption-hinglish]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: brand kit sheet bada text pehle, 2-3 rang, khaali jagah ke saat
 - Halke rang par halka text
 - 10 font ek saath use karna
 - Print se pehle size na jaanchna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** dukaan ki pehchan ko pehle ek line mein pakdo, phir brand kit sheet banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har khaali jagah bhar dena — ye brand kit ki sabse aam galti hai
+- ✅ **Ye karo:** dukaan ki pehchan ko chhote size mein jaancho — wahi asal pariksha hai
+- ❌ **Ye mat karo:** Har khaali jagah bhar mat do; khaali jagah hi design ko saans deti hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Chhote size mein bhi padha jata hai?
+- ❌ **Ye mat karo:** Halke rang par halka text — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi design ka dusra rang wala version bhi banaun?
+2. Kya brand kit sheet ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein design ka bhaav batao, rangon ke naam ginane se tasveer nahi banti. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 3-4 shabd ka bada text, ek tasveer, do rang — poster ka yahi jeetne wala formula hai.
 
 ## Output format
 Deliverable: **brand kit sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

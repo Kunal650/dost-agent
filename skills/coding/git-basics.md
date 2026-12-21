@@ -3,7 +3,7 @@ name: git-basics
 title: Git Basics
 description: Git Basics: commit/push ke steps. Jab user ko commit/push ke steps ho, ye skill use karo.
 category: coding
-triggers: [git basics, commit/push ke steps, git, basics, commit, push, steps, coding]
+triggers: [git basics, commit/push ke steps, git, basics, commit, push, steps, coding, कोड, पाइथन, बग, वेबसाइट]
 next_skills: [javascript-basics, database-basics, prompt-likhna]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: pehle chhota chalta hua git cheat sheet do, phir har hisse ko 1
 - Error message padhe bina andaza lagana
 - Dusre ka code bina license copy karna
 - Backup/commit bina bada badlav karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** commit/push ke steps ko pehle ek line mein pakdo, phir git cheat sheet banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Poora bada program ek saath likhne ki koshish — ye git basics ki sabse aam galti hai
+- ✅ **Ye karo:** commit/push ke steps ko chhote hisse mein chalakar test karo, phir aage badho
+- ❌ **Ye mat karo:** Error message padhe bina poora code dobara mat likho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Code chalakar test kiya, sirf likha nahi?
+- ❌ **Ye mat karo:** Error message padhe bina andaza lagana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is git cheat sheet ke liye 2-3 test example bhi banaun?
+2. Kya git cheat sheet ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein code padhkar mat sunao — kya banaya aur kaise chalega, bas ye 2 line bolo. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bug aadha wahi sulajh jata hai jahan error ki pehli line dhyaan se padh li jaye.
 
 ## Output format
 Deliverable: **git cheat sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

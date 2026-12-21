@@ -3,7 +3,7 @@ name: voice-agent
 title: Voice Agent
 description: Voice Agent: bolkar kaam. Jab user ko bolkar kaam ho, ye skill use karo.
 category: ai-agent-ops
-triggers: [voice agent, bolkar kaam, voice, agent, bolkar, kaam, work, kam, ai agent ops, ai, ops]
+triggers: [voice agent, bolkar kaam, voice, agent, bolkar, kaam, work, kam, ai agent ops, ai, ops, आवाज़, एजेंट, काम, प्रॉम्प्ट, स्किल, याद]
 next_skills: [kaam-todo-agent, roz-ka-agent-kaam, python-script-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: voice workflow saaf brief ke roop mein do — kaam, maksad, had
 - Bina jaanche natija aage bhej dena
 - Ek saath bahut bada kaam dena
 - Galti par niyam na sudharna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** bolkar kaam ko pehle ek line mein pakdo, phir voice workflow banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Agent ko password/OTP dena — ye voice agent ki sabse aam galti hai
+- ✅ **Ye karo:** bolkar kaam mein kaam, maksad aur hadd — teeno saaf likho
+- ❌ **Ye mat karo:** Agent ko password/OTP kabhi mat do, chahe kaam kitna bhi zaroori ho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Brief mein maksad aur hadd saaf hai?
+- ❌ **Ye mat karo:** Bina jaanche natija aage bhej dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is kaam ka chhota test bhi banaun taaki natija jaanch sakein?
+2. Kya voice workflow ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein brief chhota rakho — ek kaam, ek maksad, bas. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Agent utna hi achha hai jitna saaf brief — aadha kaam brief mein hi ho jata hai.
 
 ## Output format
 Deliverable: **voice workflow**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

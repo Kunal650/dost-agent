@@ -3,7 +3,7 @@ name: raat-review
 title: Raat Review
 description: Raat Review: din ka hisaab. Jab user ko din ka hisaab ho, ye skill use karo.
 category: productivity
-triggers: [raat review, din ka hisaab, raat, rat, review, din, hisaab, hisab, productivity]
+triggers: [raat review, din ka hisaab, raat, rat, review, din, hisaab, hisab, productivity, रात, रिव्यू, दिन, हिसाब, योजना, समय, काम, ध्यान]
 next_skills: [din-ki-planning, weekly-review, saal-ka-review]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: night review template aaj se shuru hone layak do — 3 se zyada
 - Har kaam ek saath shuru karna
 - Thakaan mein bhi zabardasti karna
 - Kal ki list raat ko na banana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** din ka hisaab ko pehle ek line mein pakdo, phir night review template banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** 20 kaam ki list banakar kuch na karna — ye raat review ki sabse aam galti hai
+- ✅ **Ye karo:** din ka hisaab mein aaj ke sirf 3 zaroori kaam rakho, pehla sabse mushkil
+- ❌ **Ye mat karo:** 20 kaam ki list banakar din shuru mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: List mein 3 se zyada 'zaroori' to nahi?
+- ❌ **Ye mat karo:** Har kaam ek saath shuru karna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya kal ke 3 kaam bhi abhi tay karke reminder laga dun?
+2. Kya night review template ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein sirf pehla kaam aur uska samay bolo — poori list sunane se bojh lagta hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Din ka pehla ghanta jeet lo, baaki din apne aap aasan lagta hai.
 
 ## Output format
 Deliverable: **night review template**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

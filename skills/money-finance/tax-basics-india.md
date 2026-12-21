@@ -3,7 +3,7 @@ name: tax-basics-india
 title: Tax Basics India
 description: Tax Basics India: tax ki buniyadi baat. Jab user ko tax ki buniyadi baat ho, ye skill use karo.
 category: money-finance
-triggers: [tax basics india, tax ki buniyadi baat, tax, basics, india, indiaa, buniyadi, baat, bat, money finance, money, finance]
+triggers: [tax basics india, tax ki buniyadi baat, tax, basics, india, indiaa, buniyadi, baat, bat, money finance, money, finance, टैक्स, पैसा, बजट, बचत, खर्च]
 next_skills: [bank-account-basics, share-bazaar-basics, rate-badhana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: tax summary asal numberon ke namune ke saath do (namuna hai, sa
 - 'Double paisa' wali scheme mein phasna
 - Kharch likhna band kar dena
 - OTP kisi ko batana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** tax ki buniyadi baat ko pehle ek line mein pakdo, phir tax summary banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Dikhave ke liye karz lena — ye tax basics india ki sabse aam galti hai
+- ✅ **Ye karo:** tax ki buniyadi baat mein asal number likho — aamdani, kharch, bachat alag-alag
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme ya bina jaanche nivesh mein mat phaso
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Aamdani-kharch likha hua hai, andaza nahi?
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme mein phasna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya mahine ke kharch ka hisaab bhi saath mein banaun taaki budget asal ho?
+2. Kya tax summary ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein kul rakam aur bachat wali line bolo, poori table chat mein rahegi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bachat kharch ke baad bachi rakam nahi hoti — pehle alag ki gayi rakam hoti hai.
 
 ## Output format
 Deliverable: **tax summary**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

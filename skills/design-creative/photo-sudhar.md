@@ -3,7 +3,7 @@ name: photo-sudhar
 title: Photo Sudhar
 description: Photo Sudhar: photo behtar karna. Jab user ko photo behtar karna ho, ye skill use karo.
 category: design-creative
-triggers: [photo sudhar, photo behtar karna, photo, sudhar, improve, behtar, design creative, design, creative]
+triggers: [photo sudhar, photo behtar karna, photo, sudhar, improve, behtar, design creative, design, creative, फोटो, सुधार, डिज़ाइन, पोस्टर, लोगो, रंग]
 next_skills: [background-hatana, poster-banana, ugc-request]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: photo edit steps bada text pehle, 2-3 rang, khaali jagah ke saa
 - Halke rang par halka text
 - 10 font ek saath use karna
 - Print se pehle size na jaanchna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** photo behtar karna ko pehle ek line mein pakdo, phir photo edit steps banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har khaali jagah bhar dena — ye photo sudhar ki sabse aam galti hai
+- ✅ **Ye karo:** photo behtar karna ko chhote size mein jaancho — wahi asal pariksha hai
+- ❌ **Ye mat karo:** Har khaali jagah bhar mat do; khaali jagah hi design ko saans deti hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Chhote size mein bhi padha jata hai?
+- ❌ **Ye mat karo:** Halke rang par halka text — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi design ka dusra rang wala version bhi banaun?
+2. Kya photo edit steps ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein design ka bhaav batao, rangon ke naam ginane se tasveer nahi banti. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 3-4 shabd ka bada text, ek tasveer, do rang — poster ka yahi jeetne wala formula hai.
 
 ## Output format
 Deliverable: **photo edit steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

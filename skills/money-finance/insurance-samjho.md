@@ -3,7 +3,7 @@ name: insurance-samjho
 title: Insurance Samjho
 description: Insurance Samjho: beema ki buniyad. Jab user ko beema ki buniyad ho, ye skill use karo.
 category: money-finance
-triggers: [insurance samjho, beema ki buniyad, insurance, samjho, understand, beema, beemaa, bima, buniyad, money finance, money, finance]
+triggers: [insurance samjho, beema ki buniyad, insurance, samjho, understand, beema, beemaa, bima, buniyad, money finance, money, finance, बीमा, समझो, पैसा, बजट, बचत, खर्च]
 next_skills: [share-bazaar-basics, udhaar-samjho, gig-title-seo]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: insurance guide asal numberon ke namune ke saath do (namuna hai
 - 'Double paisa' wali scheme mein phasna
 - Kharch likhna band kar dena
 - OTP kisi ko batana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** beema ki buniyad ko pehle ek line mein pakdo, phir insurance guide banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Dikhave ke liye karz lena — ye insurance samjho ki sabse aam galti hai
+- ✅ **Ye karo:** beema ki buniyad mein asal number likho — aamdani, kharch, bachat alag-alag
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme ya bina jaanche nivesh mein mat phaso
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Aamdani-kharch likha hua hai, andaza nahi?
+- ❌ **Ye mat karo:** 'Double paisa' wali scheme mein phasna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya mahine ke kharch ka hisaab bhi saath mein banaun taaki budget asal ho?
+2. Kya insurance guide ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein kul rakam aur bachat wali line bolo, poori table chat mein rahegi. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bachat kharch ke baad bachi rakam nahi hoti — pehle alag ki gayi rakam hoti hai.
 
 ## Output format
 Deliverable: **insurance guide**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

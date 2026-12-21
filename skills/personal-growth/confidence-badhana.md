@@ -3,7 +3,7 @@ name: confidence-badhana
 title: Confidence Badhana
 description: Confidence Badhana: aatmavishwas. Jab user ko aatmavishwas ho, ye skill use karo.
 category: personal-growth
-triggers: [confidence badhana, confidence, badhana, badhanaa, aatmavishwas, atmavishwas, personal growth, personal, growth]
+triggers: [confidence badhana, confidence, badhana, badhanaa, aatmavishwas, atmavishwas, personal growth, personal, growth, आदत, लक्ष्य, डायरी, आत्मविश्वास]
 next_skills: [aadat-banana, buri-aadat-chhodna, din-ki-planning]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: confidence exercises itna chhota rakho ki roz ho sake, record k
 - Ek din chootne par sab chhod dena
 - Dusro se tulna karke himmat todna
 - Sirf sochna, chhota kadam na uthana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** aatmavishwas ko pehle ek line mein pakdo, phir confidence exercises banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek saath 10 aadat badalna — ye confidence badhana ki sabse aam galti hai
+- ✅ **Ye karo:** aatmavishwas ko itna chhota rakho ki bura din bhi use rok na sake
+- ❌ **Ye mat karo:** Ek din chootne par poori aadat mat chhodo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Badlav roz ho sakta hai, bojh to nahi?
+- ❌ **Ye mat karo:** Ek din chootne par sab chhod dena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya roz ka record rakhne ka aasan tareeka bhi banaun?
+2. Kya confidence exercises ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek chhota kadam bolo — himmat wahi se banti hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Aadat taakat se nahi, aasani se banti hai — kadam itna chhota rakho ki mana karna mushkil ho.
 
 ## Output format
 Deliverable: **confidence exercises**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

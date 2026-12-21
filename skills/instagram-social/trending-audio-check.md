@@ -3,7 +3,7 @@ name: trending-audio-check
 title: Trending Audio Check
 description: Trending Audio Check: audio use karna safe hai ya nahi. Jab user ko audio use karna safe hai ya nahi ho, ye skill use karo.
 category: instagram-social
-triggers: [trending audio check, trending, audio, check, use, safe, nahi, instagram social, instagram, social]
+triggers: [trending audio check, trending, audio, check, use, safe, nahi, instagram social, instagram, social, ऑडियो, रील, कैप्शन, फॉलोअर, दुकान]
 next_skills: [profile-link-page, reel-hook-frame, objection-jawab-time]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: audio decision note ready-to-post roop mein do — copy-paste k
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** audio use karna safe hai ya nahi ko pehle ek line mein pakdo, phir audio decision note banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye trending audio check ki sabse aam galti hai
+- ✅ **Ye karo:** audio use karna safe hai ya nahi ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; audio decision note ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya audio decision note ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **audio decision note**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

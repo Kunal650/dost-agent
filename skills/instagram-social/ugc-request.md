@@ -3,7 +3,7 @@ name: ugc-request
 title: UGC Request
 description: UGC Request: customer se photo/video maangna. Jab user ko customer se photo/video maangna ho, ye skill use karo.
 category: instagram-social
-triggers: [ugc request, customer se photo/video maangna, ugc, request, customer, photo, video, maangna, maangnaa, mangna, instagram social, instagram, social]
+triggers: [ugc request, customer se photo/video maangna, ugc, request, customer, photo, video, maangna, maangnaa, mangna, instagram social, instagram, social, ग्राहक, फोटो, वीडियो, रील, कैप्शन, फॉलोअर, दुकान]
 next_skills: [collab-pitch, reel-hook-frame, referral-maangna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: request message ready-to-post roop mein do — copy-paste karne
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** customer se photo/video maangna ko pehle ek line mein pakdo, phir request message banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye ugc request ki sabse aam galti hai
+- ✅ **Ye karo:** customer se photo/video maangna ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; request message ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya request message ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **request message**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

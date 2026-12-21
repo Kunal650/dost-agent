@@ -3,7 +3,7 @@ name: qr-poster-copy
 title: QR Poster Copy
 description: QR Poster Copy: counter poster ke shabd. Jab user ko counter poster ke shabd ho, ye skill use karo.
 category: bolosite-shop-marketing
-triggers: [qr poster copy, counter poster ke shabd, poster, copy, counter, shabd, bolosite shop marketing, bolosite, shop, marketing]
+triggers: [qr poster copy, counter poster ke shabd, poster, copy, counter, shabd, bolosite shop marketing, bolosite, shop, marketing, पोस्टर, शब्द, दुकान, व्हाट्सएप, किराना, मिठाई]
 next_skills: [whatsapp-status-copy, festival-offer-page, reel-hook-frame]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: poster copy dukaandaar ki bhasha mein do — pehle free fayda (
 - Jhoothe customer/testimonial ginana
 - Pehle Pro bechna, free fayda baad mein
 - Visit ka record na rakhna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** counter poster ke shabd ko pehle ek line mein pakdo, phir poster copy banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Tech shabd jhaad kar dukaandaar ko darana — ye qr poster copy ki sabse aam galti hai
+- ✅ **Ye karo:** counter poster ke shabd mein pehle free fayda dikhao — bolne se website, WhatsApp par order
+- ❌ **Ye mat karo:** Jhoothe customer ya ginati mat ginnao; example ko example hi bolo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Demo unki apni dukaan par dikhaya?
+- ❌ **Ye mat karo:** Jhoothe customer/testimonial ginana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is dukaan ke liye WhatsApp status wali copy bhi banaun?
+2. Kya poster copy ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein pitch 30 second se zyada mat kheecho — dukaandaar ke paas samay kam hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Demo hamesha dukaandaar ki apni dukaan ke naam se karo; apna naam sunte hi bharosa ban jata hai.
 
 ## Output format
 Deliverable: **poster copy**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

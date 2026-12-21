@@ -3,7 +3,7 @@ name: science-samjho
 title: Science Samjho
 description: Science Samjho: vigyaan saral bhasha. Jab user ko vigyaan saral bhasha ho, ye skill use karo.
 category: learning-study
-triggers: [science samjho, vigyaan saral bhasha, science, samjho, understand, vigyaan, vigyan, saral, bhasha, language, bhashaa, learning study, learning, study]
+triggers: [science samjho, vigyaan saral bhasha, science, samjho, understand, vigyaan, vigyan, saral, bhasha, language, bhashaa, learning study, learning, study, समझो, भाषा, पढ़ाई, परीक्षा, सीखो, किताब]
 next_skills: [language-practice, study-plan, aadat-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: science explainer roz ke chhote hisso mein do, har hisse ke baa
 - Ratna bina samjhe
 - Exam se ek raat pehle sab karna
 - Nakal ki taiyaari karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** vigyaan saral bhasha ko pehle ek line mein pakdo, phir science explainer banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Sirf video dekhna, abhyaas na karna — ye science samjho ki sabse aam galti hai
+- ✅ **Ye karo:** vigyaan saral bhasha ke baad bina dekhe khud ko sunao — wahi asal yaad hai
+- ❌ **Ye mat karo:** Sirf video dekhkar 'seekh liya' mat mano, abhyaas bina seekh adhoori hai
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Padhne ke baad bina dekhe suna sakte ho?
+- ❌ **Ye mat karo:** Ratna bina samjhe — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi vishay par 5 sawaal ka chhota test bhi banaun?
+2. Kya science explainer ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein ek samay par ek hi point samjhao, phir poochho 'samajh aaya?' Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Galtiyon ki list hi sabse tez teacher hai — jo bhoolte ho, wahi dohrao.
 
 ## Output format
 Deliverable: **science explainer**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

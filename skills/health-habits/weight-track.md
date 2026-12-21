@@ -3,7 +3,7 @@ name: weight-track
 title: Weight Track
 description: Weight Track: wazan ginna. Jab user ko wazan ginna ho, ye skill use karo.
 category: health-habits
-triggers: [weight track, wazan ginna, weight, track, wazan, ginna, ginnaa, health habits, health, habits]
+triggers: [weight track, wazan ginna, weight, track, wazan, ginna, ginnaa, health habits, health, habits, सेहत, नींद, दवा, व्यायाम]
 next_skills: [neend-sudhar, paani-peena, aadat-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: weight log ek chhoti aadat se shuru karo jo roz ho sake, 7 din 
 - YouTube dekh kar dawa lena
 - Dard ko lambe samay tak taalna
 - Crash diet se kamzori laana
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** wazan ginna ko pehle ek line mein pakdo, phir weight log banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Ek saath sab aadat badalne ki koshish — ye weight track ki sabse aam galti hai
+- ✅ **Ye karo:** wazan ginna ko ek chhoti aadat se shuru karo jo roz ho sake
+- ❌ **Ye mat karo:** YouTube dekh kar dawa shuru ya band mat karo
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Badlav itna chhota hai ki roz ho sake?
+- ❌ **Ye mat karo:** YouTube dekh kar dawa lena — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya 7 din ka record rakhne ka aasan tareeka bhi banaun?
+2. Kya weight log ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein aaj ka ek kadam bolo, lambi list se himmat toot ti hai. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Neend, paani aur roz chalana — ye teen theek ho jayein to aadhi sehat apne aap sudhar jati hai.
 
 ## Output format
 Deliverable: **weight log**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

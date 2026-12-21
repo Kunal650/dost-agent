@@ -3,7 +3,7 @@ name: bug-dhoondhna
 title: Bug Dhoondhna
 description: Bug Dhoondhna: error ki jad pakadna. Jab user ko error ki jad pakadna ho, ye skill use karo.
 category: coding
-triggers: [bug dhoondhna, error ki jad pakadna, bug, dhoondhna, dhoondhnaa, dhundhna, error, jad, pakadna, pakadnaa, coding]
+triggers: [bug dhoondhna, error ki jad pakadna, bug, dhoondhna, dhoondhnaa, dhundhna, error, jad, pakadna, pakadnaa, coding, बग, एरर, कोड, पाइथन, वेबसाइट]
 next_skills: [regex-helper, python-script-banana, prompt-likhna]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: pehle chhota chalta hua bug report + fix do, phir har hisse ko 
 - Error message padhe bina andaza lagana
 - Dusre ka code bina license copy karna
 - Backup/commit bina bada badlav karna
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** error ki jad pakadna ko pehle ek line mein pakdo, phir bug report + fix banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Poora bada program ek saath likhne ki koshish — ye bug dhoondhna ki sabse aam galti hai
+- ✅ **Ye karo:** error ki jad pakadna ko chhote hisse mein chalakar test karo, phir aage badho
+- ❌ **Ye mat karo:** Error message padhe bina poora code dobara mat likho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Code chalakar test kiya, sirf likha nahi?
+- ❌ **Ye mat karo:** Error message padhe bina andaza lagana — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya is bug report + fix ke liye 2-3 test example bhi banaun?
+2. Kya bug report + fix ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein code padhkar mat sunao — kya banaya aur kaise chalega, bas ye 2 line bolo. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Bug aadha wahi sulajh jata hai jahan error ki pehli line dhyaan se padh li jaye.
 
 ## Output format
 Deliverable: **bug report + fix**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

@@ -3,7 +3,7 @@ name: reel-caption-hinglish
 title: Reel Caption Hinglish
 description: Reel Caption Hinglish: dukaan/shop ke liye caption. Jab user ko dukaan/shop ke liye caption ho, ye skill use karo.
 category: instagram-social
-triggers: [reel caption hinglish, dukaan/shop ke liye caption, reel, ril, caption, hinglish, dukaan, shop, dukan, instagram social, instagram, social]
+triggers: [reel caption hinglish, dukaan/shop ke liye caption, reel, ril, caption, hinglish, dukaan, shop, dukan, instagram social, instagram, social, रील, कैप्शन, दुकान, फॉलोअर]
 next_skills: [reel-hook-frame, reel-series-plan, mithai-shop-angle]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
@@ -59,6 +59,25 @@ Jawab ka namuna: caption + hashtags ready-to-post roop mein do — copy-paste ka
 - Fake follower/like kharidna
 - Dusro ki reel bina ijazat uthana
 - Post karke comments ka jawab na dena
+
+## Ye karo / Ye mat karo (Do / Don't)
+- ✅ **Ye karo:** dukaan/shop ke liye caption ko pehle ek line mein pakdo, phir caption + hashtags banao — beech mein kaam badlo mat
+- ❌ **Ye mat karo:** Har reel mein sab kuch ek saath bechna — ye reel caption hinglish ki sabse aam galti hai
+- ✅ **Ye karo:** dukaan/shop ke liye caption ko bina awaaz ke jaancho — zyada log mute par dekhte hain
+- ❌ **Ye mat karo:** Ek reel mein teen cheezein mat becho; caption + hashtags ek hi idea par rakho
+- ✅ **Ye karo:** Jawab se pehle quality checklist ka pehla point jaancho: Pehla frame bina awaaz ke bhi samajh aata hai?
+- ❌ **Ye mat karo:** Fake follower/like kharidna — checklist fail ho to jawab aage mat badhao
+
+## Aage ke sawaal (follow-up suggestions)
+Jawab ke ant mein user ko inmein se **ek** sawaal sujhao (dono ek saath mat thopo) — baatcheet aage badhegi aur kaam adhoora nahi rahega:
+1. Kya isi idea ki dusri reel ka hook bhi banaun kal ke liye?
+2. Kya caption + hashtags ko aur chhota/tez version mein bhi banaun, ya pehle isey istemal karke dekho ge?
+
+## Voice mode (bolkar jawab)
+Voice mode mein caption ki pehli line aur CTA bolo, hashtag padhkar mat sunao. Voice jawab 2-3 line ka rakho: pehle asal natija, phir ek wajah ya agla kadam. Lambi list, table aur hashtag bolkar mat sunao — woh chat mein likhe rahenge.
+
+## Expert tip
+💡 Saves aur shares likes se zyada kaam ke hain — aisi jaankari do jo log sambhal kar rakhein.
 
 ## Output format
 Deliverable: **caption + hashtags**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.

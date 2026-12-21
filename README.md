@@ -2,7 +2,7 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
@@ -95,7 +95,7 @@ https://github.com/Kunal650/dost-agent
 - 📖 **Offline dictionary** — `/shabd dost` · `/shabd friend` · `/shabd दोस्त` (bina internet)
 - 🎯 **Kharcha budget** — `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, 80% par ⚠️ chetaavni
 - ✏️ **Web message edit + export** — bheja message badal kar phir bhejo, chat Markdown download
-- 🎯 **500 Skills (v0.11, round 2)** — 25 categories; har skill mein input sawaal, workflow, ready template, **namuna jawab (worked example)**, beginner/advanced level guidance, **agla kadam related skills** (chaining), samay/lambai ka andaza, quality checklist aur aam galtiyan. Hinglish + English + spelling-variant triggers ("kahaani", "dukan", "story" sab chalta hai)
+- 🎯 **500 Skills (v1.1, round 3)** — 25 categories; har skill mein input sawaal, workflow, ready template, **namuna jawab (worked example)**, beginner/advanced level guidance, **agla kadam related skills** (chaining), **Ye karo / Ye mat karo** jodiyan, **aage ke follow-up sawaal**, **voice-mode hidayat** (2-3 line ka bola jawab), **expert tip**, samay/lambai ka andaza, quality checklist aur aam galtiyan. Hinglish + English + spelling-variant + **Devanagari triggers** ("kahaani", "dukan", "story", "कहानी का हुक" sab chalta hai)
 - ✅ **Todo due date** — `/todo add kal video`, overdue 🔴 briefing mein pehle
 - 🎨 **Theme rang** — web UI mein Narangi/Hara/Neela/Baingani, yaad rehta hai
 - 📊 **Skill stats** — `/skills stats` kaunsi skill kitni baar chuni
@@ -405,11 +405,14 @@ data-spreadsheets, design-creative, audio-music, translation-language,
 security-authorized (sirf authorized testing), legal-admin, career-jobs,
 shopping-consumer, personal-growth, tech-devices, ai-agent-ops.
 
-**Har skill ke andar (v0.11):** Kab use karein · Pehle ye jaano (input
+**Har skill ke andar (v1.1):** Kab use karein · Pehle ye jaano (input
 sawaal) · Workflow (7 kadam, usi skill ke focus se jude) · Ready
 template/example · **Namuna jawab** (achhe jawab ka aakaar, copy karne
 ke liye nahi) · **Level ke hisaab se** (shuruaati ko simple, tajurbe
-wale ko gehra) · Quality checklist · Aam galtiyan · Output format
+wale ko gehra) · Quality checklist · Aam galtiyan ·
+**Ye karo / Ye mat karo** (3 Do/Don't jodiyan) · **Aage ke sawaal**
+(2 follow-up sujhao) · **Voice mode** (bolkar jawab 2-3 line ka) ·
+**Expert tip** · Output format
 (lambai + samay ka andaza frontmatter mein bhi: `output_length`,
 `time_estimate`) · **Agla kadam** (2-3 related skills ki chaining —
 asli slugs, `next_skills` frontmatter + index mein, verifier jaanchta
@@ -417,8 +420,9 @@ hai) · Safety limits. Security skills sirf authorized testing ke
 liye; paisa/sehat/kanoon = jaankari, professional salah nahi.
 
 **Matching kaise hota hai:** har message par agent `skills/index.json` ke
-naam, description aur `triggers` (Hinglish + English + spelling variants,
-jaise kahaani/dukan/story) se match karke best 1–3 skills chun leta hai,
+naam, description aur `triggers` (Hinglish + English + spelling variants
++ Devanagari, jaise kahaani/dukan/story/कहानी/दुकान/बजट) se match karke
+best 1–3 skills chun leta hai,
 unka poora workflow/checklist/safety usi turn ke system prompt mein jod
 deta hai. Kuch match na ho to normal jawab.
 Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
@@ -432,7 +436,7 @@ Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
 - Nayi skill: `skills/<category>/<slug>.md` banao (frontmatter: `name`,
   `title`, `description`, `category`, `triggers`, `next_skills`,
   `output_length`, `time_estimate`; body: Kab use karein, Pehle ye jaano, Workflow, Ready template,
-  Namuna jawab, Level ke hisaab se, Quality checklist, Aam galtiyan, Output format, Agla kadam, Safety limits) aur `skills/index.json` mein entry jodo.
+  Namuna jawab, Level ke hisaab se, Quality checklist, Aam galtiyan, Ye karo/Ye mat karo, Aage ke sawaal, Voice mode, Expert tip, Output format, Agla kadam, Safety limits) aur `skills/index.json` mein entry jodo.
 - Poora catalog dobara banana ho: `python3 tools/generate_skills.py`
   (generator + verifier `tools/` mein hain), phir check:
   `python3 tools/verify_skills.py` — exactly 500, unique slugs, index match.
