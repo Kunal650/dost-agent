@@ -1,5 +1,14 @@
 # 🤝 Dost Agent — Free Personal AI Agent (Hinglish)
 
+[![Version](https://img.shields.io/badge/version-0.5.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.5.0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
+[![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
+[![Tests](https://img.shields.io/badge/tests-62%20passing-brightgreen)](#tests)
+
+**Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
+apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
+
 **Bolo, aur tumhara agent kaam kare.** Dost Agent ek open-source personal AI
 agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 (Ollama), koi subscription nahi, koi API bill nahi.
@@ -9,6 +18,45 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 > in plain Markdown files, can read/write files in its own workspace, and
 > offers a CLI plus a tiny local web chat. Optional free cloud tiers
 > (Gemini/Groq) can be added with your own free API keys.
+
+## ⚡ Quickstart — 3 steps
+
+1. **Python 3.10+** aur **Ollama** install karo:
+   [python.org/downloads](https://www.python.org/downloads/) ·
+   [ollama.com/download](https://ollama.com/download)
+2. Model pull karo (16 GB RAM ke liye recommended):
+   `ollama pull qwen2.5:7b` — 8 GB RAM ho to `ollama pull qwen2.5:3b`
+3. Repo clone karke chalao — koi `pip install` nahi chahiye:
+
+   ```bat
+   git clone https://github.com/Kunal650/dost-agent.git
+   cd dost-agent
+   python -m dost_agent
+   ```
+
+   Browser chat chahiye to: `python -m dost_agent --web`
+   Bina model ke sirf check karna ho to: `python -m dost_agent --demo`
+
+## 💬 Demo (example transcript)
+
+Ye ek **example** hai ki chat kaisi dikhti hai — asli jawab tumhare model
+par depend karega:
+
+```text
+Tum:  kal 10 baje video banana yaad dilana
+Dost: ✅ Reminder set: kal 10:00 — video banana
+
+Tum:  /calc 15% of 2000
+Dost: 🧮 15% of 2000 = 300
+
+Tum:  hindi suspense kahani ka hook chahiye
+Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
+      Hook ka pehla rule: pehli line mein sawal, jawab aakhir mein...
+```
+
+⭐ **Project pasand aaya? GitHub par Star karo** — isse aur logon ko
+Dost Agent milne mein madad milti hai:
+https://github.com/Kunal650/dost-agent
 
 ## Kya kar sakta hai / What it does
 
