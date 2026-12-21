@@ -8,10 +8,13 @@ from .agent import Agent
 from .config import Config
 from .memory import remember
 from .providers import DemoProvider
+from .skills import list_categories, show_skill
 
 HELP = """Commands:
   /remember <baat>   MEMORY.md mein hamesha ke liye yaad karo
   /memory            Memory file dikhao
+  /skills            500 skills ki categories aur count
+  /skill <name>      Ek skill ki poori detail
   /help              Ye help
   /quit              Band karo
 Baaki jo likhoge, agent se chat hogi."""
@@ -48,6 +51,12 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text == "/memory":
             print(cfg.memory_file.read_text(encoding="utf-8") if cfg.memory_file.exists() else "(memory khaali hai)")
+            continue
+        if text == "/skills":
+            print(list_categories(cfg.skills_dir))
+            continue
+        if text.startswith("/skill "):
+            print(show_skill(cfg.skills_dir, text[len("/skill "):]))
             continue
         if text.startswith("/remember "):
             print(remember(cfg.memory_file, text[len("/remember "):]))

@@ -16,6 +16,7 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 - 🧠 **Memory** — `MEMORY.md` mein baatein yaad rakhta hai (`/remember ...`)
 - 🎭 **Personality** — `SOUL.md` badlo, agent ka andaaz badal jayega
 - 🛠️ **Tools** — apne `workspace/` folder mein file padhna/likhna/list karna
+- 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
 ## Sach wali limit / Honest limits
@@ -62,7 +63,36 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+
+## 🎯 500 Skills / The skill catalog
+
+`skills/` folder mein **500 skills** hain — 25 categories × 20:
+hindi-writing, youtube-video, instagram-social, freelance-business,
+bolosite-shop-marketing, coding, web-research, productivity, money-finance,
+learning-study, health-habits, travel, home-family, communication,
+data-spreadsheets, design-creative, audio-music, translation-language,
+security-authorized (sirf authorized testing), legal-admin, career-jobs,
+shopping-consumer, personal-growth, tech-devices, ai-agent-ops.
+
+**Matching kaise hota hai:** har message par agent `skills/index.json` ke
+naam, description aur har skill file ke `triggers` se match karke best
+1–3 skills chun leta hai, unke Steps / Output format / Safety limits usi
+turn ke system prompt mein jod deta hai. Kuch match na ho to normal jawab.
+Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
+
+> The agent matches each message against the 500-skill index
+> (`skills/index.json`, triggers in each file's frontmatter) and loads the
+> best 1–3 skill files into that turn's system prompt — steps, output
+> format, and safety limits included. Stdlib only, no extra install.
+
+**Apni skill jodo / regenerate karo:**
+- Nayi skill: `skills/<category>/<slug>.md` banao (frontmatter: `name`,
+  `title`, `description`, `category`, `triggers`; body: Kab use karein,
+  Steps, Output format, Safety limits) aur `skills/index.json` mein entry jodo.
+- Poora catalog dobara banana ho: `python3 tools/generate_skills.py`
+  (generator + verifier `tools/` mein hain), phir check:
+  `python3 tools/verify_skills.py` — exactly 500, unique slugs, index match.
 
 ## Optional: free cloud model (zyada smart, daily limit ke saath)
 
@@ -102,7 +132,9 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, agent, cli, web
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, agent, cli, web
+skills/       500 skills (25 categories) + index.json/index.md
+tools/        generate_skills.py, verify_skills.py
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)

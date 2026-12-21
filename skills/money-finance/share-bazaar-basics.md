@@ -1,0 +1,25 @@
+---
+name: share-bazaar-basics
+title: Share Bazaar Basics
+description: Share Bazaar Basics: bazaar ki buniyad. Jab user ko bazaar ki buniyad ho, ye skill use karo.
+category: money-finance
+triggers: [share bazaar basics, bazaar, money finance]
+---
+
+# Share Bazaar Basics
+
+## Kab use karein
+Jab user ko bazaar ki buniyad ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+
+## Steps
+1. Aamdani aur kharch alag likho.
+2. Pehle zaroorat, phir shauk — khaas taur par: bazaar ki buniyad.
+3. Chhoti bachat roz ki aadat banao.
+4. Koi bhi scheme mein paisa lagane se pehle jaancho.
+5. Har mahine hisaab dekho.
+
+## Output format
+Deliverable: **market explainer**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+
+## Safety limits
+Nivesh ki guarantee kabhi mat do. Ye jaankari hai, financial salah nahi; bada faisla expert se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

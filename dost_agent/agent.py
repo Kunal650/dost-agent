@@ -6,6 +6,7 @@ from typing import Callable
 from .config import Config
 from .memory import load_system_prompt
 from .providers import ProviderError, make_provider
+from .skills import skills_prompt
 from .tools import ToolBox, parse_tool_call
 
 
@@ -16,15 +17,17 @@ class Agent:
         self.tools = ToolBox(cfg.workspace, cfg.memory_file, confirm_write=confirm_write)
         self.history: list[dict] = []
 
-    def system_prompt(self) -> str:
+    def system_prompt(self, user_text: str = "") -> str:
         # Reloaded every turn so /remember takes effect immediately.
-        return load_system_prompt(self.cfg.soul_file, self.cfg.memory_file)
+        prompt = load_system_prompt(self.cfg.soul_file, self.cfg.memory_file)
+        matched = skills_prompt(self.cfg.skills_dir, user_text) if user_text else ""
+        return prompt + ("\n\n" + matched if matched else "")
 
     def chat(self, user_text: str) -> str:
         self.history.append({"role": "user", "content": user_text})
         reply = ""
         for _ in range(self.cfg.max_tool_steps + 1):
-            messages = [{"role": "system", "content": self.system_prompt()}] + self.history
+            messages = [{"role": "system", "content": self.system_prompt(user_text)}] + self.history
             try:
                 reply = self.provider.chat(messages)
             except ProviderError as exc:

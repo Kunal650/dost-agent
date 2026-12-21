@@ -1,0 +1,3532 @@
+{
+ "total": 500,
+ "categories": {
+  "hindi-writing": 20,
+  "youtube-video": 20,
+  "instagram-social": 20,
+  "freelance-business": 20,
+  "bolosite-shop-marketing": 20,
+  "coding": 20,
+  "web-research": 20,
+  "productivity": 20,
+  "money-finance": 20,
+  "learning-study": 20,
+  "health-habits": 20,
+  "travel": 20,
+  "home-family": 20,
+  "communication": 20,
+  "data-spreadsheets": 20,
+  "design-creative": 20,
+  "audio-music": 20,
+  "translation-language": 20,
+  "security-authorized": 20,
+  "legal-admin": 20,
+  "career-jobs": 20,
+  "shopping-consumer": 20,
+  "personal-growth": 20,
+  "tech-devices": 20,
+  "ai-agent-ops": 20
+ },
+ "skills": [
+  {
+   "name": "suspense-kahani-hook",
+   "title": "Suspense Kahani Hook",
+   "category": "hindi-writing",
+   "description": "Suspense Kahani Hook: pehli 3 line mein raaz wala hook. Jab user ko pehli 3 line mein raaz wala hook ho, ye skill use karo.",
+   "path": "skills/hindi-writing/suspense-kahani-hook.md"
+  },
+  {
+   "name": "cliffhanger-ending",
+   "title": "Cliffhanger Ending",
+   "category": "hindi-writing",
+   "description": "Cliffhanger Ending: episode ke ant mein adhoora sawaal. Jab user ko episode ke ant mein adhoora sawaal ho, ye skill use karo.",
+   "path": "skills/hindi-writing/cliffhanger-ending.md"
+  },
+  {
+   "name": "character-sheet",
+   "title": "Character Sheet",
+   "category": "hindi-writing",
+   "description": "Character Sheet: kirdaar ki aadat, darr aur chahat. Jab user ko kirdaar ki aadat, darr aur chahat ho, ye skill use karo.",
+   "path": "skills/hindi-writing/character-sheet.md"
+  },
+  {
+   "name": "dialogue-polish",
+   "title": "Dialogue Polish",
+   "category": "hindi-writing",
+   "description": "Dialogue Polish: lambe dialogue ko natural banana. Jab user ko lambe dialogue ko natural banana ho, ye skill use karo.",
+   "path": "skills/hindi-writing/dialogue-polish.md"
+  },
+  {
+   "name": "serial-episode-outline",
+   "title": "Serial Episode Outline",
+   "category": "hindi-writing",
+   "description": "Serial Episode Outline: roz ke episode ki chain outline. Jab user ko roz ke episode ki chain outline ho, ye skill use karo.",
+   "path": "skills/hindi-writing/serial-episode-outline.md"
+  },
+  {
+   "name": "villain-design",
+   "title": "Villain Design",
+   "category": "hindi-writing",
+   "description": "Villain Design: samajh aane wala khalnayak. Jab user ko samajh aane wala khalnayak ho, ye skill use karo.",
+   "path": "skills/hindi-writing/villain-design.md"
+  },
+  {
+   "name": "plot-twist-bank",
+   "title": "Plot Twist Bank",
+   "category": "hindi-writing",
+   "description": "Plot Twist Bank: bina dhokha diye twist. Jab user ko bina dhokha diye twist ho, ye skill use karo.",
+   "path": "skills/hindi-writing/plot-twist-bank.md"
+  },
+  {
+   "name": "emotional-scene",
+   "title": "Emotional Scene",
+   "category": "hindi-writing",
+   "description": "Emotional Scene: rona/maafi wala scene bina over-drama. Jab user ko rona/maafi wala scene bina over-drama ho, ye skill use karo.",
+   "path": "skills/hindi-writing/emotional-scene.md"
+  },
+  {
+   "name": "comedy-scene-hindi",
+   "title": "Comedy Scene Hindi",
+   "category": "hindi-writing",
+   "description": "Comedy Scene Hindi: desi humour timing. Jab user ko desi humour timing ho, ye skill use karo.",
+   "path": "skills/hindi-writing/comedy-scene-hindi.md"
+  },
+  {
+   "name": "romance-scene-saaf",
+   "title": "Romance Scene Saaf",
+   "category": "hindi-writing",
+   "description": "Romance Scene Saaf: saaf-suthra pyaar wala pal. Jab user ko saaf-suthra pyaar wala pal ho, ye skill use karo.",
+   "path": "skills/hindi-writing/romance-scene-saaf.md"
+  },
+  {
+   "name": "horror-atmosphere",
+   "title": "Horror Atmosphere",
+   "category": "hindi-writing",
+   "description": "Horror Atmosphere: bina khoon-kharabe ke darr. Jab user ko bina khoon-kharabe ke darr ho, ye skill use karo.",
+   "path": "skills/hindi-writing/horror-atmosphere.md"
+  },
+  {
+   "name": "title-generator-hindi",
+   "title": "Title Generator Hindi",
+   "category": "hindi-writing",
+   "description": "Title Generator Hindi: click-worthy Hindi titles. Jab user ko click-worthy Hindi titles ho, ye skill use karo.",
+   "path": "skills/hindi-writing/title-generator-hindi.md"
+  },
+  {
+   "name": "blurb-lekhan",
+   "title": "Blurb Lekhan",
+   "category": "hindi-writing",
+   "description": "Blurb Lekhan: kahani ka 4-line parichay. Jab user ko kahani ka 4-line parichay ho, ye skill use karo.",
+   "path": "skills/hindi-writing/blurb-lekhan.md"
+  },
+  {
+   "name": "continuity-check",
+   "title": "Continuity Check",
+   "category": "hindi-writing",
+   "description": "Continuity Check: pichhle episodes se mel khana. Jab user ko pichhle episodes se mel khana ho, ye skill use karo.",
+   "path": "skills/hindi-writing/continuity-check.md"
+  },
+  {
+   "name": "pacing-fix",
+   "title": "Pacing Fix",
+   "category": "hindi-writing",
+   "description": "Pacing Fix: slow hisse tez karna. Jab user ko slow hisse tez karna ho, ye skill use karo.",
+   "path": "skills/hindi-writing/pacing-fix.md"
+  },
+  {
+   "name": "opening-scene-rewrite",
+   "title": "Opening Scene Rewrite",
+   "category": "hindi-writing",
+   "description": "Opening Scene Rewrite: kamzor shuruaat sudharna. Jab user ko kamzor shuruaat sudharna ho, ye skill use karo.",
+   "path": "skills/hindi-writing/opening-scene-rewrite.md"
+  },
+  {
+   "name": "listener-message",
+   "title": "Listener Message",
+   "category": "hindi-writing",
+   "description": "Listener Message: episode ke saath chhota sandesh. Jab user ko episode ke saath chhota sandesh ho, ye skill use karo.",
+   "path": "skills/hindi-writing/listener-message.md"
+  },
+  {
+   "name": "story-bible",
+   "title": "Story Bible",
+   "category": "hindi-writing",
+   "description": "Story Bible: poori series ka record. Jab user ko poori series ka record ho, ye skill use karo.",
+   "path": "skills/hindi-writing/story-bible.md"
+  },
+  {
+   "name": "subplot-planner",
+   "title": "Subplot Planner",
+   "category": "hindi-writing",
+   "description": "Subplot Planner: side kahani main se jodna. Jab user ko side kahani main se jodna ho, ye skill use karo.",
+   "path": "skills/hindi-writing/subplot-planner.md"
+  },
+  {
+   "name": "finale-planning",
+   "title": "Finale Planning",
+   "category": "hindi-writing",
+   "description": "Finale Planning: ant ke sawaalon ka jawab. Jab user ko ant ke sawaalon ka jawab ho, ye skill use karo.",
+   "path": "skills/hindi-writing/finale-planning.md"
+  },
+  {
+   "name": "video-hook-2-second",
+   "title": "Video Hook 2 Second",
+   "category": "youtube-video",
+   "description": "Video Hook 2 Second: pehle 2 second mein rokna. Jab user ko pehle 2 second mein rokna ho, ye skill use karo.",
+   "path": "skills/youtube-video/video-hook-2-second.md"
+  },
+  {
+   "name": "long-video-script",
+   "title": "Long Video Script",
+   "category": "youtube-video",
+   "description": "Long Video Script: 8-10 minute ki script structure. Jab user ko 8-10 minute ki script structure ho, ye skill use karo.",
+   "path": "skills/youtube-video/long-video-script.md"
+  },
+  {
+   "name": "shorts-script-45s",
+   "title": "Shorts Script 45s",
+   "category": "youtube-video",
+   "description": "Shorts Script 45s: 45 second ki tez script. Jab user ko 45 second ki tez script ho, ye skill use karo.",
+   "path": "skills/youtube-video/shorts-script-45s.md"
+  },
+  {
+   "name": "thumbnail-text",
+   "title": "Thumbnail Text",
+   "category": "youtube-video",
+   "description": "Thumbnail Text: 3-4 shabd ka thumbnail text. Jab user ko 3-4 shabd ka thumbnail text ho, ye skill use karo.",
+   "path": "skills/youtube-video/thumbnail-text.md"
+  },
+  {
+   "name": "title-ctr-check",
+   "title": "Title CTR Check",
+   "category": "youtube-video",
+   "description": "Title CTR Check: title ki click taakat. Jab user ko title ki click taakat ho, ye skill use karo.",
+   "path": "skills/youtube-video/title-ctr-check.md"
+  },
+  {
+   "name": "retention-graph-plan",
+   "title": "Retention Graph Plan",
+   "category": "youtube-video",
+   "description": "Retention Graph Plan: beech mein bore hone se bachana. Jab user ko beech mein bore hone se bachana ho, ye skill use karo.",
+   "path": "skills/youtube-video/retention-graph-plan.md"
+  },
+  {
+   "name": "b-roll-list",
+   "title": "B-Roll List",
+   "category": "youtube-video",
+   "description": "B-Roll List: scene ke hisaab se visuals. Jab user ko scene ke hisaab se visuals ho, ye skill use karo.",
+   "path": "skills/youtube-video/b-roll-list.md"
+  },
+  {
+   "name": "voiceover-direction",
+   "title": "Voiceover Direction",
+   "category": "youtube-video",
+   "description": "Voiceover Direction: TTS ke liye pause aur zor. Jab user ko TTS ke liye pause aur zor ho, ye skill use karo.",
+   "path": "skills/youtube-video/voiceover-direction.md"
+  },
+  {
+   "name": "caption-style",
+   "title": "Caption Style",
+   "category": "youtube-video",
+   "description": "Caption Style: Roman Hindi captions. Jab user ko Roman Hindi captions ho, ye skill use karo.",
+   "path": "skills/youtube-video/caption-style.md"
+  },
+  {
+   "name": "description-seo",
+   "title": "Description SEO",
+   "category": "youtube-video",
+   "description": "Description SEO: description aur tags. Jab user ko description aur tags ho, ye skill use karo.",
+   "path": "skills/youtube-video/description-seo.md"
+  },
+  {
+   "name": "pinned-comment",
+   "title": "Pinned Comment",
+   "category": "youtube-video",
+   "description": "Pinned Comment: comment se baatcheet shuru. Jab user ko comment se baatcheet shuru ho, ye skill use karo.",
+   "path": "skills/youtube-video/pinned-comment.md"
+  },
+  {
+   "name": "series-planning",
+   "title": "Series Planning",
+   "category": "youtube-video",
+   "description": "Series Planning: video series ka calendar. Jab user ko video series ka calendar ho, ye skill use karo.",
+   "path": "skills/youtube-video/series-planning.md"
+  },
+  {
+   "name": "analytics-samjho",
+   "title": "Analytics Samjho",
+   "category": "youtube-video",
+   "description": "Analytics Samjho: views/CTR/retention padhna. Jab user ko views/CTR/retention padhna ho, ye skill use karo.",
+   "path": "skills/youtube-video/analytics-samjho.md"
+  },
+  {
+   "name": "comment-reply-draft",
+   "title": "Comment Reply Draft",
+   "category": "youtube-video",
+   "description": "Comment Reply Draft: comments ke jawab. Jab user ko comments ke jawab ho, ye skill use karo.",
+   "path": "skills/youtube-video/comment-reply-draft.md"
+  },
+  {
+   "name": "community-post",
+   "title": "Community Post",
+   "category": "youtube-video",
+   "description": "Community Post: poll aur update post. Jab user ko poll aur update post ho, ye skill use karo.",
+   "path": "skills/youtube-video/community-post.md"
+  },
+  {
+   "name": "live-stream-plan",
+   "title": "Live Stream Plan",
+   "category": "youtube-video",
+   "description": "Live Stream Plan: live ka flow aur sawaal. Jab user ko live ka flow aur sawaal ho, ye skill use karo.",
+   "path": "skills/youtube-video/live-stream-plan.md"
+  },
+  {
+   "name": "repurpose-video",
+   "title": "Repurpose Video",
+   "category": "youtube-video",
+   "description": "Repurpose Video: ek video se shorts/reels. Jab user ko ek video se shorts/reels ho, ye skill use karo.",
+   "path": "skills/youtube-video/repurpose-video.md"
+  },
+  {
+   "name": "copyright-safety",
+   "title": "Copyright Safety",
+   "category": "youtube-video",
+   "description": "Copyright Safety: music/footage ke niyam. Jab user ko music/footage ke niyam ho, ye skill use karo.",
+   "path": "skills/youtube-video/copyright-safety.md"
+  },
+  {
+   "name": "upload-checklist",
+   "title": "Upload Checklist",
+   "category": "youtube-video",
+   "description": "Upload Checklist: publish se pehle jaanch. Jab user ko publish se pehle jaanch ho, ye skill use karo.",
+   "path": "skills/youtube-video/upload-checklist.md"
+  },
+  {
+   "name": "channel-audit",
+   "title": "Channel Audit",
+   "category": "youtube-video",
+   "description": "Channel Audit: channel ki kamzori dhoondhna. Jab user ko channel ki kamzori dhoondhna ho, ye skill use karo.",
+   "path": "skills/youtube-video/channel-audit.md"
+  },
+  {
+   "name": "reel-hook-frame",
+   "title": "Reel Hook Frame",
+   "category": "instagram-social",
+   "description": "Reel Hook Frame: pehla frame rokne wala. Jab user ko pehla frame rokne wala ho, ye skill use karo.",
+   "path": "skills/instagram-social/reel-hook-frame.md"
+  },
+  {
+   "name": "reel-caption-hinglish",
+   "title": "Reel Caption Hinglish",
+   "category": "instagram-social",
+   "description": "Reel Caption Hinglish: dukaan/shop ke liye caption. Jab user ko dukaan/shop ke liye caption ho, ye skill use karo.",
+   "path": "skills/instagram-social/reel-caption-hinglish.md"
+  },
+  {
+   "name": "bio-optimizer",
+   "title": "Bio Optimizer",
+   "category": "instagram-social",
+   "description": "Bio Optimizer: bio mein saaf vaada. Jab user ko bio mein saaf vaada ho, ye skill use karo.",
+   "path": "skills/instagram-social/bio-optimizer.md"
+  },
+  {
+   "name": "highlight-covers",
+   "title": "Highlight Covers",
+   "category": "instagram-social",
+   "description": "Highlight Covers: highlight ke naam aur cover. Jab user ko highlight ke naam aur cover ho, ye skill use karo.",
+   "path": "skills/instagram-social/highlight-covers.md"
+  },
+  {
+   "name": "story-poll-ideas",
+   "title": "Story Poll Ideas",
+   "category": "instagram-social",
+   "description": "Story Poll Ideas: story se engagement. Jab user ko story se engagement ho, ye skill use karo.",
+   "path": "skills/instagram-social/story-poll-ideas.md"
+  },
+  {
+   "name": "carousel-outline",
+   "title": "Carousel Outline",
+   "category": "instagram-social",
+   "description": "Carousel Outline: sikhane wala carousel. Jab user ko sikhane wala carousel ho, ye skill use karo.",
+   "path": "skills/instagram-social/carousel-outline.md"
+  },
+  {
+   "name": "hashtag-set",
+   "title": "Hashtag Set",
+   "category": "instagram-social",
+   "description": "Hashtag Set: chhota relevant set. Jab user ko chhota relevant set ho, ye skill use karo.",
+   "path": "skills/instagram-social/hashtag-set.md"
+  },
+  {
+   "name": "comment-jawab",
+   "title": "Comment Jawab",
+   "category": "instagram-social",
+   "description": "Comment Jawab: naye comments ke jawab. Jab user ko naye comments ke jawab ho, ye skill use karo.",
+   "path": "skills/instagram-social/comment-jawab.md"
+  },
+  {
+   "name": "dm-script-shop",
+   "title": "DM Script Shop",
+   "category": "instagram-social",
+   "description": "DM Script Shop: dukaandaar ko pehla DM. Jab user ko dukaandaar ko pehla DM ho, ye skill use karo.",
+   "path": "skills/instagram-social/dm-script-shop.md"
+  },
+  {
+   "name": "profile-audit",
+   "title": "Profile Audit",
+   "category": "instagram-social",
+   "description": "Profile Audit: profile ki pehli jhalak. Jab user ko profile ki pehli jhalak ho, ye skill use karo.",
+   "path": "skills/instagram-social/profile-audit.md"
+  },
+  {
+   "name": "reel-series-plan",
+   "title": "Reel Series Plan",
+   "category": "instagram-social",
+   "description": "Reel Series Plan: roz ki reel ka rotation. Jab user ko roz ki reel ka rotation ho, ye skill use karo.",
+   "path": "skills/instagram-social/reel-series-plan.md"
+  },
+  {
+   "name": "trending-audio-check",
+   "title": "Trending Audio Check",
+   "category": "instagram-social",
+   "description": "Trending Audio Check: audio use karna safe hai ya nahi. Jab user ko audio use karna safe hai ya nahi ho, ye skill use karo.",
+   "path": "skills/instagram-social/trending-audio-check.md"
+  },
+  {
+   "name": "collab-pitch",
+   "title": "Collab Pitch",
+   "category": "instagram-social",
+   "description": "Collab Pitch: dusre creator se collab maangna. Jab user ko dusre creator se collab maangna ho, ye skill use karo.",
+   "path": "skills/instagram-social/collab-pitch.md"
+  },
+  {
+   "name": "ugc-request",
+   "title": "UGC Request",
+   "category": "instagram-social",
+   "description": "UGC Request: customer se photo/video maangna. Jab user ko customer se photo/video maangna ho, ye skill use karo.",
+   "path": "skills/instagram-social/ugc-request.md"
+  },
+  {
+   "name": "giveaway-rules-saaf",
+   "title": "Giveaway Rules Saaf",
+   "category": "instagram-social",
+   "description": "Giveaway Rules Saaf: bina jhooth ke giveaway. Jab user ko bina jhooth ke giveaway ho, ye skill use karo.",
+   "path": "skills/instagram-social/giveaway-rules-saaf.md"
+  },
+  {
+   "name": "insight-samjho",
+   "title": "Insight Samjho",
+   "category": "instagram-social",
+   "description": "Insight Samjho: reach/saves padhna. Jab user ko reach/saves padhna ho, ye skill use karo.",
+   "path": "skills/instagram-social/insight-samjho.md"
+  },
+  {
+   "name": "caption-hook-lines",
+   "title": "Caption Hook Lines",
+   "category": "instagram-social",
+   "description": "Caption Hook Lines: caption ki pehli line. Jab user ko caption ki pehli line ho, ye skill use karo.",
+   "path": "skills/instagram-social/caption-hook-lines.md"
+  },
+  {
+   "name": "festival-post",
+   "title": "Festival Post",
+   "category": "instagram-social",
+   "description": "Festival Post: tyohar par post. Jab user ko tyohar par post ho, ye skill use karo.",
+   "path": "skills/instagram-social/festival-post.md"
+  },
+  {
+   "name": "behind-scenes",
+   "title": "Behind Scenes",
+   "category": "instagram-social",
+   "description": "Behind Scenes: kaam ke peeche ki jhalak. Jab user ko kaam ke peeche ki jhalak ho, ye skill use karo.",
+   "path": "skills/instagram-social/behind-scenes.md"
+  },
+  {
+   "name": "profile-link-page",
+   "title": "Profile Link Page",
+   "category": "instagram-social",
+   "description": "Profile Link Page: bio link ka sahi use. Jab user ko bio link ka sahi use ho, ye skill use karo.",
+   "path": "skills/instagram-social/profile-link-page.md"
+  },
+  {
+   "name": "gig-title-seo",
+   "title": "Gig Title SEO",
+   "category": "freelance-business",
+   "description": "Gig Title SEO: Fiverr gig ka title. Jab user ko Fiverr gig ka title ho, ye skill use karo.",
+   "path": "skills/freelance-business/gig-title-seo.md"
+  },
+  {
+   "name": "gig-description",
+   "title": "Gig Description",
+   "category": "freelance-business",
+   "description": "Gig Description: gig ki saaf description. Jab user ko gig ki saaf description ho, ye skill use karo.",
+   "path": "skills/freelance-business/gig-description.md"
+  },
+  {
+   "name": "package-pricing",
+   "title": "Package Pricing",
+   "category": "freelance-business",
+   "description": "Package Pricing: 3 package ke daam. Jab user ko 3 package ke daam ho, ye skill use karo.",
+   "path": "skills/freelance-business/package-pricing.md"
+  },
+  {
+   "name": "proposal-lekhan",
+   "title": "Proposal Lekhan",
+   "category": "freelance-business",
+   "description": "Proposal Lekhan: job par proposal. Jab user ko job par proposal ho, ye skill use karo.",
+   "path": "skills/freelance-business/proposal-lekhan.md"
+  },
+  {
+   "name": "client-sawal-jawab",
+   "title": "Client Sawal Jawab",
+   "category": "freelance-business",
+   "description": "Client Sawal Jawab: buyer ke sawaal. Jab user ko buyer ke sawaal ho, ye skill use karo.",
+   "path": "skills/freelance-business/client-sawal-jawab.md"
+  },
+  {
+   "name": "sample-portfolio",
+   "title": "Sample Portfolio",
+   "category": "freelance-business",
+   "description": "Sample Portfolio: kaam ke namoone sajana. Jab user ko kaam ke namoone sajana ho, ye skill use karo.",
+   "path": "skills/freelance-business/sample-portfolio.md"
+  },
+  {
+   "name": "rate-badhana",
+   "title": "Rate Badhana",
+   "category": "freelance-business",
+   "description": "Rate Badhana: daam badhane ki baat. Jab user ko daam badhane ki baat ho, ye skill use karo.",
+   "path": "skills/freelance-business/rate-badhana.md"
+  },
+  {
+   "name": "revision-handle",
+   "title": "Revision Handle",
+   "category": "freelance-business",
+   "description": "Revision Handle: baar-baar badlav sambhalna. Jab user ko baar-baar badlav sambhalna ho, ye skill use karo.",
+   "path": "skills/freelance-business/revision-handle.md"
+  },
+  {
+   "name": "scam-pehchan",
+   "title": "Scam Pehchan",
+   "category": "freelance-business",
+   "description": "Scam Pehchan: fake order pehchanna. Jab user ko fake order pehchanna ho, ye skill use karo.",
+   "path": "skills/freelance-business/scam-pehchan.md"
+  },
+  {
+   "name": "delivery-note",
+   "title": "Delivery Note",
+   "category": "freelance-business",
+   "description": "Delivery Note: kaam saunpne ka sandesh. Jab user ko kaam saunpne ka sandesh ho, ye skill use karo.",
+   "path": "skills/freelance-business/delivery-note.md"
+  },
+  {
+   "name": "review-maangna",
+   "title": "Review Maangna",
+   "category": "freelance-business",
+   "description": "Review Maangna: imaandari se review. Jab user ko imaandari se review ho, ye skill use karo.",
+   "path": "skills/freelance-business/review-maangna.md"
+  },
+  {
+   "name": "niche-choose",
+   "title": "Niche Choose",
+   "category": "freelance-business",
+   "description": "Niche Choose: kis kaam mein mahir banna. Jab user ko kis kaam mein mahir banna ho, ye skill use karo.",
+   "path": "skills/freelance-business/niche-choose.md"
+  },
+  {
+   "name": "competitor-dekho",
+   "title": "Competitor Dekho",
+   "category": "freelance-business",
+   "description": "Competitor Dekho: dusre sellers se seekhna. Jab user ko dusre sellers se seekhna ho, ye skill use karo.",
+   "path": "skills/freelance-business/competitor-dekho.md"
+  },
+  {
+   "name": "upwork-profile",
+   "title": "Upwork Profile",
+   "category": "freelance-business",
+   "description": "Upwork Profile: profile ka saar. Jab user ko profile ka saar ho, ye skill use karo.",
+   "path": "skills/freelance-business/upwork-profile.md"
+  },
+  {
+   "name": "truelancer-proposal",
+   "title": "Truelancer Proposal",
+   "category": "freelance-business",
+   "description": "Truelancer Proposal: Indian client ke liye. Jab user ko Indian client ke liye ho, ye skill use karo.",
+   "path": "skills/freelance-business/truelancer-proposal.md"
+  },
+  {
+   "name": "time-tracking",
+   "title": "Time Tracking",
+   "category": "freelance-business",
+   "description": "Time Tracking: kaam ka samay ginna. Jab user ko kaam ka samay ginna ho, ye skill use karo.",
+   "path": "skills/freelance-business/time-tracking.md"
+  },
+  {
+   "name": "invoice-banana",
+   "title": "Invoice Banana",
+   "category": "freelance-business",
+   "description": "Invoice Banana: saaf invoice. Jab user ko saaf invoice ho, ye skill use karo.",
+   "path": "skills/freelance-business/invoice-banana.md"
+  },
+  {
+   "name": "client-followup",
+   "title": "Client Followup",
+   "category": "freelance-business",
+   "description": "Client Followup: purane client ko yaad dilana. Jab user ko purane client ko yaad dilana ho, ye skill use karo.",
+   "path": "skills/freelance-business/client-followup.md"
+  },
+  {
+   "name": "skill-gap-plan",
+   "title": "Skill Gap Plan",
+   "category": "freelance-business",
+   "description": "Skill Gap Plan: nayi skill seekhne ka plan. Jab user ko nayi skill seekhne ka plan ho, ye skill use karo.",
+   "path": "skills/freelance-business/skill-gap-plan.md"
+  },
+  {
+   "name": "monthly-income-report",
+   "title": "Monthly Income Report",
+   "category": "freelance-business",
+   "description": "Monthly Income Report: mahine ki kamai ka hisaab. Jab user ko mahine ki kamai ka hisaab ho, ye skill use karo.",
+   "path": "skills/freelance-business/monthly-income-report.md"
+  },
+  {
+   "name": "dukaan-pitch-30s",
+   "title": "Dukaan Pitch 30s",
+   "category": "bolosite-shop-marketing",
+   "description": "Dukaan Pitch 30s: 30 second ki pitch. Jab user ko 30 second ki pitch ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/dukaan-pitch-30s.md"
+  },
+  {
+   "name": "whatsapp-status-copy",
+   "title": "WhatsApp Status Copy",
+   "category": "bolosite-shop-marketing",
+   "description": "WhatsApp Status Copy: status ke liye copy. Jab user ko status ke liye copy ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/whatsapp-status-copy.md"
+  },
+  {
+   "name": "market-visit-plan",
+   "title": "Market Visit Plan",
+   "category": "bolosite-shop-marketing",
+   "description": "Market Visit Plan: bazaar mein dukaan visit. Jab user ko bazaar mein dukaan visit ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/market-visit-plan.md"
+  },
+  {
+   "name": "objection-jawab-mehnga",
+   "title": "Objection Jawab Mehnga",
+   "category": "bolosite-shop-marketing",
+   "description": "Objection Jawab Mehnga: mehnga hai ka jawab. Jab user ko mehnga hai ka jawab ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/objection-jawab-mehnga.md"
+  },
+  {
+   "name": "objection-jawab-time",
+   "title": "Objection Jawab Time",
+   "category": "bolosite-shop-marketing",
+   "description": "Objection Jawab Time: time nahi hai ka jawab. Jab user ko time nahi hai ka jawab ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/objection-jawab-time.md"
+  },
+  {
+   "name": "demo-script",
+   "title": "Demo Script",
+   "category": "bolosite-shop-marketing",
+   "description": "Demo Script: 2 minute live demo. Jab user ko 2 minute live demo ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/demo-script.md"
+  },
+  {
+   "name": "qr-poster-copy",
+   "title": "QR Poster Copy",
+   "category": "bolosite-shop-marketing",
+   "description": "QR Poster Copy: counter poster ke shabd. Jab user ko counter poster ke shabd ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/qr-poster-copy.md"
+  },
+  {
+   "name": "mithai-shop-angle",
+   "title": "Mithai Shop Angle",
+   "category": "bolosite-shop-marketing",
+   "description": "Mithai Shop Angle: mithai dukaan ke liye reel. Jab user ko mithai dukaan ke liye reel ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/mithai-shop-angle.md"
+  },
+  {
+   "name": "kirana-angle",
+   "title": "Kirana Angle",
+   "category": "bolosite-shop-marketing",
+   "description": "Kirana Angle: kirana rate list angle. Jab user ko kirana rate list angle ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/kirana-angle.md"
+  },
+  {
+   "name": "salon-angle",
+   "title": "Salon Angle",
+   "category": "bolosite-shop-marketing",
+   "description": "Salon Angle: salon booking angle. Jab user ko salon booking angle ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/salon-angle.md"
+  },
+  {
+   "name": "dhaba-angle",
+   "title": "Dhaba Angle",
+   "category": "bolosite-shop-marketing",
+   "description": "Dhaba Angle: dhaba menu angle. Jab user ko dhaba menu angle ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/dhaba-angle.md"
+  },
+  {
+   "name": "boutique-angle",
+   "title": "Boutique Angle",
+   "category": "bolosite-shop-marketing",
+   "description": "Boutique Angle: boutique collection angle. Jab user ko boutique collection angle ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/boutique-angle.md"
+  },
+  {
+   "name": "clinic-angle",
+   "title": "Clinic Angle",
+   "category": "bolosite-shop-marketing",
+   "description": "Clinic Angle: clinic timing angle. Jab user ko clinic timing angle ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/clinic-angle.md"
+  },
+  {
+   "name": "pro-upsell-99",
+   "title": "Pro Upsell 99",
+   "category": "bolosite-shop-marketing",
+   "description": "Pro Upsell 99: ₹99 Pro samjhana. Jab user ko ₹99 Pro samjhana ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/pro-upsell-99.md"
+  },
+  {
+   "name": "partner-pitch",
+   "title": "Partner Pitch",
+   "category": "bolosite-shop-marketing",
+   "description": "Partner Pitch: partner kamai samjhana. Jab user ko partner kamai samjhana ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/partner-pitch.md"
+  },
+  {
+   "name": "google-profile-tip",
+   "title": "Google Profile Tip",
+   "category": "bolosite-shop-marketing",
+   "description": "Google Profile Tip: Google par dukaan + link. Jab user ko Google par dukaan + link ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/google-profile-tip.md"
+  },
+  {
+   "name": "festival-offer-page",
+   "title": "Festival Offer Page",
+   "category": "bolosite-shop-marketing",
+   "description": "Festival Offer Page: tyohar offer page copy. Jab user ko tyohar offer page copy ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/festival-offer-page.md"
+  },
+  {
+   "name": "price-board-photo",
+   "title": "Price Board Photo",
+   "category": "bolosite-shop-marketing",
+   "description": "Price Board Photo: rate board se website. Jab user ko rate board se website ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/price-board-photo.md"
+  },
+  {
+   "name": "referral-maangna",
+   "title": "Referral Maangna",
+   "category": "bolosite-shop-marketing",
+   "description": "Referral Maangna: dukaandaar se referral. Jab user ko dukaandaar se referral ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/referral-maangna.md"
+  },
+  {
+   "name": "shop-followup",
+   "title": "Shop Followup",
+   "category": "bolosite-shop-marketing",
+   "description": "Shop Followup: visit ke baad follow-up. Jab user ko visit ke baad follow-up ho, ye skill use karo.",
+   "path": "skills/bolosite-shop-marketing/shop-followup.md"
+  },
+  {
+   "name": "python-script-banana",
+   "title": "Python Script Banana",
+   "category": "coding",
+   "description": "Python Script Banana: roz ke kaam ki script. Jab user ko roz ke kaam ki script ho, ye skill use karo.",
+   "path": "skills/coding/python-script-banana.md"
+  },
+  {
+   "name": "bug-dhoondhna",
+   "title": "Bug Dhoondhna",
+   "category": "coding",
+   "description": "Bug Dhoondhna: error ki jad pakadna. Jab user ko error ki jad pakadna ho, ye skill use karo.",
+   "path": "skills/coding/bug-dhoondhna.md"
+  },
+  {
+   "name": "html-page-banana",
+   "title": "HTML Page Banana",
+   "category": "coding",
+   "description": "HTML Page Banana: simple web page. Jab user ko simple web page ho, ye skill use karo.",
+   "path": "skills/coding/html-page-banana.md"
+  },
+  {
+   "name": "css-styling",
+   "title": "CSS Styling",
+   "category": "coding",
+   "description": "CSS Styling: page sundar banana. Jab user ko page sundar banana ho, ye skill use karo.",
+   "path": "skills/coding/css-styling.md"
+  },
+  {
+   "name": "javascript-basics",
+   "title": "JavaScript Basics",
+   "category": "coding",
+   "description": "JavaScript Basics: button/click wala kaam. Jab user ko button/click wala kaam ho, ye skill use karo.",
+   "path": "skills/coding/javascript-basics.md"
+  },
+  {
+   "name": "api-samjho",
+   "title": "API Samjho",
+   "category": "coding",
+   "description": "API Samjho: API call karna seekho. Jab user ko API call karna seekho ho, ye skill use karo.",
+   "path": "skills/coding/api-samjho.md"
+  },
+  {
+   "name": "git-basics",
+   "title": "Git Basics",
+   "category": "coding",
+   "description": "Git Basics: commit/push ke steps. Jab user ko commit/push ke steps ho, ye skill use karo.",
+   "path": "skills/coding/git-basics.md"
+  },
+  {
+   "name": "github-readme",
+   "title": "GitHub README",
+   "category": "coding",
+   "description": "GitHub README: repo ka parichay. Jab user ko repo ka parichay ho, ye skill use karo.",
+   "path": "skills/coding/github-readme.md"
+  },
+  {
+   "name": "file-automate",
+   "title": "File Automate",
+   "category": "coding",
+   "description": "File Automate: files rename/sort. Jab user ko files rename/sort ho, ye skill use karo.",
+   "path": "skills/coding/file-automate.md"
+  },
+  {
+   "name": "web-scraping-saaf",
+   "title": "Web Scraping Saaf",
+   "category": "coding",
+   "description": "Web Scraping Saaf: ijazat wali site se data. Jab user ko ijazat wali site se data ho, ye skill use karo.",
+   "path": "skills/coding/web-scraping-saaf.md"
+  },
+  {
+   "name": "database-basics",
+   "title": "Database Basics",
+   "category": "coding",
+   "description": "Database Basics: table aur query. Jab user ko table aur query ho, ye skill use karo.",
+   "path": "skills/coding/database-basics.md"
+  },
+  {
+   "name": "test-likhna",
+   "title": "Test Likhna",
+   "category": "coding",
+   "description": "Test Likhna: code ki jaanch. Jab user ko code ki jaanch ho, ye skill use karo.",
+   "path": "skills/coding/test-likhna.md"
+  },
+  {
+   "name": "code-review",
+   "title": "Code Review",
+   "category": "coding",
+   "description": "Code Review: code ki kamzori. Jab user ko code ki kamzori ho, ye skill use karo.",
+   "path": "skills/coding/code-review.md"
+  },
+  {
+   "name": "regex-helper",
+   "title": "Regex Helper",
+   "category": "coding",
+   "description": "Regex Helper: pattern se text dhoondhna. Jab user ko pattern se text dhoondhna ho, ye skill use karo.",
+   "path": "skills/coding/regex-helper.md"
+  },
+  {
+   "name": "json-samjho",
+   "title": "JSON Samjho",
+   "category": "coding",
+   "description": "JSON Samjho: json padhna/likhna. Jab user ko json padhna/likhna ho, ye skill use karo.",
+   "path": "skills/coding/json-samjho.md"
+  },
+  {
+   "name": "bot-banana",
+   "title": "Bot Banana",
+   "category": "coding",
+   "description": "Bot Banana: telegram/whatsapp bot basics. Jab user ko telegram/whatsapp bot basics ho, ye skill use karo.",
+   "path": "skills/coding/bot-banana.md"
+  },
+  {
+   "name": "deploy-free",
+   "title": "Deploy Free",
+   "category": "coding",
+   "description": "Deploy Free: free hosting par site. Jab user ko free hosting par site ho, ye skill use karo.",
+   "path": "skills/coding/deploy-free.md"
+  },
+  {
+   "name": "performance-fix",
+   "title": "Performance Fix",
+   "category": "coding",
+   "description": "Performance Fix: slow code tez karna. Jab user ko slow code tez karna ho, ye skill use karo.",
+   "path": "skills/coding/performance-fix.md"
+  },
+  {
+   "name": "security-code-check",
+   "title": "Security Code Check",
+   "category": "coding",
+   "description": "Security Code Check: code mein suraksha chhed. Jab user ko code mein suraksha chhed ho, ye skill use karo.",
+   "path": "skills/coding/security-code-check.md"
+  },
+  {
+   "name": "project-idea-chhota",
+   "title": "Project Idea Chhota",
+   "category": "coding",
+   "description": "Project Idea Chhota: seekhne ke liye project. Jab user ko seekhne ke liye project ho, ye skill use karo.",
+   "path": "skills/coding/project-idea-chhota.md"
+  },
+  {
+   "name": "topic-research",
+   "title": "Topic Research",
+   "category": "web-research",
+   "description": "Topic Research: kisi vishay ki khoj. Jab user ko kisi vishay ki khoj ho, ye skill use karo.",
+   "path": "skills/web-research/topic-research.md"
+  },
+  {
+   "name": "price-compare",
+   "title": "Price Compare",
+   "category": "web-research",
+   "description": "Price Compare: daam tulna. Jab user ko daam tulna ho, ye skill use karo.",
+   "path": "skills/web-research/price-compare.md"
+  },
+  {
+   "name": "product-review-check",
+   "title": "Product Review Check",
+   "category": "web-research",
+   "description": "Product Review Check: review asli hai ya fake. Jab user ko review asli hai ya fake ho, ye skill use karo.",
+   "path": "skills/web-research/product-review-check.md"
+  },
+  {
+   "name": "news-verify",
+   "title": "News Verify",
+   "category": "web-research",
+   "description": "News Verify: khabar ki sachchai. Jab user ko khabar ki sachchai ho, ye skill use karo.",
+   "path": "skills/web-research/news-verify.md"
+  },
+  {
+   "name": "competitor-research",
+   "title": "Competitor Research",
+   "category": "web-research",
+   "description": "Competitor Research: bazaar ke khiladi. Jab user ko bazaar ke khiladi ho, ye skill use karo.",
+   "path": "skills/web-research/competitor-research.md"
+  },
+  {
+   "name": "keyword-research",
+   "title": "Keyword Research",
+   "category": "web-research",
+   "description": "Keyword Research: search shabd dhoondhna. Jab user ko search shabd dhoondhna ho, ye skill use karo.",
+   "path": "skills/web-research/keyword-research.md"
+  },
+  {
+   "name": "trend-dekho",
+   "title": "Trend Dekho",
+   "category": "web-research",
+   "description": "Trend Dekho: chal raha trend. Jab user ko chal raha trend ho, ye skill use karo.",
+   "path": "skills/web-research/trend-dekho.md"
+  },
+  {
+   "name": "source-quality",
+   "title": "Source Quality",
+   "category": "web-research",
+   "description": "Source Quality: source bharosemand hai. Jab user ko source bharosemand hai ho, ye skill use karo.",
+   "path": "skills/web-research/source-quality.md"
+  },
+  {
+   "name": "fact-check-claim",
+   "title": "Fact Check Claim",
+   "category": "web-research",
+   "description": "Fact Check Claim: daave ki jaanch. Jab user ko daave ki jaanch ho, ye skill use karo.",
+   "path": "skills/web-research/fact-check-claim.md"
+  },
+  {
+   "name": "market-size-samjho",
+   "title": "Market Size Samjho",
+   "category": "web-research",
+   "description": "Market Size Samjho: bazaar kitna bada. Jab user ko bazaar kitna bada ho, ye skill use karo.",
+   "path": "skills/web-research/market-size-samjho.md"
+  },
+  {
+   "name": "app-compare",
+   "title": "App Compare",
+   "category": "web-research",
+   "description": "App Compare: apps ki tulna. Jab user ko apps ki tulna ho, ye skill use karo.",
+   "path": "skills/web-research/app-compare.md"
+  },
+  {
+   "name": "course-dhoondhna",
+   "title": "Course Dhoondhna",
+   "category": "web-research",
+   "description": "Course Dhoondhna: free course khojna. Jab user ko free course khojna ho, ye skill use karo.",
+   "path": "skills/web-research/course-dhoondhna.md"
+  },
+  {
+   "name": "job-market-research",
+   "title": "Job Market Research",
+   "category": "web-research",
+   "description": "Job Market Research: naukri ka bazaar. Jab user ko naukri ka bazaar ho, ye skill use karo.",
+   "path": "skills/web-research/job-market-research.md"
+  },
+  {
+   "name": "local-shop-research",
+   "title": "Local Shop Research",
+   "category": "web-research",
+   "description": "Local Shop Research: ilaake ki dukaanen. Jab user ko ilaake ki dukaanen ho, ye skill use karo.",
+   "path": "skills/web-research/local-shop-research.md"
+  },
+  {
+   "name": "scheme-jaankari",
+   "title": "Scheme Jaankari",
+   "category": "web-research",
+   "description": "Scheme Jaankari: sarkari yojana ki jaankari. Jab user ko sarkari yojana ki jaankari ho, ye skill use karo.",
+   "path": "skills/web-research/scheme-jaankari.md"
+  },
+  {
+   "name": "exam-pattern-research",
+   "title": "Exam Pattern Research",
+   "category": "web-research",
+   "description": "Exam Pattern Research: pariksha ka pattern. Jab user ko pariksha ka pattern ho, ye skill use karo.",
+   "path": "skills/web-research/exam-pattern-research.md"
+  },
+  {
+   "name": "tool-dhoondhna",
+   "title": "Tool Dhoondhna",
+   "category": "web-research",
+   "description": "Tool Dhoondhna: free tool khojna. Jab user ko free tool khojna ho, ye skill use karo.",
+   "path": "skills/web-research/tool-dhoondhna.md"
+  },
+  {
+   "name": "book-summary-khoj",
+   "title": "Book Summary Khoj",
+   "category": "web-research",
+   "description": "Book Summary Khoj: kitab ka saar. Jab user ko kitab ka saar ho, ye skill use karo.",
+   "path": "skills/web-research/book-summary-khoj.md"
+  },
+  {
+   "name": "history-research",
+   "title": "History Research",
+   "category": "web-research",
+   "description": "History Research: itihaas ki jaankari. Jab user ko itihaas ki jaankari ho, ye skill use karo.",
+   "path": "skills/web-research/history-research.md"
+  },
+  {
+   "name": "research-report",
+   "title": "Research Report",
+   "category": "web-research",
+   "description": "Research Report: khoj ko report banana. Jab user ko khoj ko report banana ho, ye skill use karo.",
+   "path": "skills/web-research/research-report.md"
+  },
+  {
+   "name": "din-ki-planning",
+   "title": "Din Ki Planning",
+   "category": "productivity",
+   "description": "Din Ki Planning: aaj ka plan. Jab user ko aaj ka plan ho, ye skill use karo.",
+   "path": "skills/productivity/din-ki-planning.md"
+  },
+  {
+   "name": "todo-list-saaf",
+   "title": "Todo List Saaf",
+   "category": "productivity",
+   "description": "Todo List Saaf: bikhri list saaf karna. Jab user ko bikhri list saaf karna ho, ye skill use karo.",
+   "path": "skills/productivity/todo-list-saaf.md"
+  },
+  {
+   "name": "pomodoro-plan",
+   "title": "Pomodoro Plan",
+   "category": "productivity",
+   "description": "Pomodoro Plan: focus ke hisse. Jab user ko focus ke hisse ho, ye skill use karo.",
+   "path": "skills/productivity/pomodoro-plan.md"
+  },
+  {
+   "name": "hafta-planning",
+   "title": "Hafta Planning",
+   "category": "productivity",
+   "description": "Hafta Planning: hafte ka naksha. Jab user ko hafte ka naksha ho, ye skill use karo.",
+   "path": "skills/productivity/hafta-planning.md"
+  },
+  {
+   "name": "goal-todo",
+   "title": "Goal Todo",
+   "category": "productivity",
+   "description": "Goal Todo: bade goal ke chhote kadam. Jab user ko bade goal ke chhote kadam ho, ye skill use karo.",
+   "path": "skills/productivity/goal-todo.md"
+  },
+  {
+   "name": "time-audit",
+   "title": "Time Audit",
+   "category": "productivity",
+   "description": "Time Audit: samay kahan jata hai. Jab user ko samay kahan jata hai ho, ye skill use karo.",
+   "path": "skills/productivity/time-audit.md"
+  },
+  {
+   "name": "subah-routine",
+   "title": "Subah Routine",
+   "category": "productivity",
+   "description": "Subah Routine: subah ki aadat. Jab user ko subah ki aadat ho, ye skill use karo.",
+   "path": "skills/productivity/subah-routine.md"
+  },
+  {
+   "name": "raat-review",
+   "title": "Raat Review",
+   "category": "productivity",
+   "description": "Raat Review: din ka hisaab. Jab user ko din ka hisaab ho, ye skill use karo.",
+   "path": "skills/productivity/raat-review.md"
+  },
+  {
+   "name": "note-banana",
+   "title": "Note Banana",
+   "category": "productivity",
+   "description": "Note Banana: saaf notes. Jab user ko saaf notes ho, ye skill use karo.",
+   "path": "skills/productivity/note-banana.md"
+  },
+  {
+   "name": "meeting-notes",
+   "title": "Meeting Notes",
+   "category": "productivity",
+   "description": "Meeting Notes: baatcheet ke notes. Jab user ko baatcheet ke notes ho, ye skill use karo.",
+   "path": "skills/productivity/meeting-notes.md"
+  },
+  {
+   "name": "reminder-system",
+   "title": "Reminder System",
+   "category": "productivity",
+   "description": "Reminder System: yaad dilane ka tareeka. Jab user ko yaad dilane ka tareeka ho, ye skill use karo.",
+   "path": "skills/productivity/reminder-system.md"
+  },
+  {
+   "name": "file-organize",
+   "title": "File Organize",
+   "category": "productivity",
+   "description": "File Organize: files sajana. Jab user ko files sajana ho, ye skill use karo.",
+   "path": "skills/productivity/file-organize.md"
+  },
+  {
+   "name": "inbox-zero",
+   "title": "Inbox Zero",
+   "category": "productivity",
+   "description": "Inbox Zero: message/email saaf. Jab user ko message/email saaf ho, ye skill use karo.",
+   "path": "skills/productivity/inbox-zero.md"
+  },
+  {
+   "name": "habit-tracker",
+   "title": "Habit Tracker",
+   "category": "productivity",
+   "description": "Habit Tracker: aadat ginna. Jab user ko aadat ginna ho, ye skill use karo.",
+   "path": "skills/productivity/habit-tracker.md"
+  },
+  {
+   "name": "distraction-kam",
+   "title": "Distraction Kam",
+   "category": "productivity",
+   "description": "Distraction Kam: dhyaan bhatakna rokna. Jab user ko dhyaan bhatakna rokna ho, ye skill use karo.",
+   "path": "skills/productivity/distraction-kam.md"
+  },
+  {
+   "name": "deep-work-block",
+   "title": "Deep Work Block",
+   "category": "productivity",
+   "description": "Deep Work Block: gehra kaam ka samay. Jab user ko gehra kaam ka samay ho, ye skill use karo.",
+   "path": "skills/productivity/deep-work-block.md"
+  },
+  {
+   "name": "decision-matrix",
+   "title": "Decision Matrix",
+   "category": "productivity",
+   "description": "Decision Matrix: faisla lene ka tareeka. Jab user ko faisla lene ka tareeka ho, ye skill use karo.",
+   "path": "skills/productivity/decision-matrix.md"
+  },
+  {
+   "name": "weekly-review",
+   "title": "Weekly Review",
+   "category": "productivity",
+   "description": "Weekly Review: hafte ka review. Jab user ko hafte ka review ho, ye skill use karo.",
+   "path": "skills/productivity/weekly-review.md"
+  },
+  {
+   "name": "calendar-plan",
+   "title": "Calendar Plan",
+   "category": "productivity",
+   "description": "Calendar Plan: calendar sajana. Jab user ko calendar sajana ho, ye skill use karo.",
+   "path": "skills/productivity/calendar-plan.md"
+  },
+  {
+   "name": "energy-management",
+   "title": "Energy Management",
+   "category": "productivity",
+   "description": "Energy Management: taakat ke hisaab se kaam. Jab user ko taakat ke hisaab se kaam ho, ye skill use karo.",
+   "path": "skills/productivity/energy-management.md"
+  },
+  {
+   "name": "budget-banana",
+   "title": "Budget Banana",
+   "category": "money-finance",
+   "description": "Budget Banana: mahine ka budget. Jab user ko mahine ka budget ho, ye skill use karo.",
+   "path": "skills/money-finance/budget-banana.md"
+  },
+  {
+   "name": "kharch-track",
+   "title": "Kharch Track",
+   "category": "money-finance",
+   "description": "Kharch Track: kharch likhna. Jab user ko kharch likhna ho, ye skill use karo.",
+   "path": "skills/money-finance/kharch-track.md"
+  },
+  {
+   "name": "bachat-plan",
+   "title": "Bachat Plan",
+   "category": "money-finance",
+   "description": "Bachat Plan: bachat ka lakshya. Jab user ko bachat ka lakshya ho, ye skill use karo.",
+   "path": "skills/money-finance/bachat-plan.md"
+  },
+  {
+   "name": "udhaar-samjho",
+   "title": "Udhaar Samjho",
+   "category": "money-finance",
+   "description": "Udhaar Samjho: karz ka bojh. Jab user ko karz ka bojh ho, ye skill use karo.",
+   "path": "skills/money-finance/udhaar-samjho.md"
+  },
+  {
+   "name": "emi-samjho",
+   "title": "EMI Samjho",
+   "category": "money-finance",
+   "description": "EMI Samjho: kist ka hisaab. Jab user ko kist ka hisaab ho, ye skill use karo.",
+   "path": "skills/money-finance/emi-samjho.md"
+  },
+  {
+   "name": "upi-safety",
+   "title": "UPI Safety",
+   "category": "money-finance",
+   "description": "UPI Safety: online payment suraksha. Jab user ko online payment suraksha ho, ye skill use karo.",
+   "path": "skills/money-finance/upi-safety.md"
+  },
+  {
+   "name": "scam-call-pehchan",
+   "title": "Scam Call Pehchan",
+   "category": "money-finance",
+   "description": "Scam Call Pehchan: dhokha call pehchanna. Jab user ko dhokha call pehchanna ho, ye skill use karo.",
+   "path": "skills/money-finance/scam-call-pehchan.md"
+  },
+  {
+   "name": "bank-account-basics",
+   "title": "Bank Account Basics",
+   "category": "money-finance",
+   "description": "Bank Account Basics: khata samajhna. Jab user ko khata samajhna ho, ye skill use karo.",
+   "path": "skills/money-finance/bank-account-basics.md"
+  },
+  {
+   "name": "pan-aadhaar-kaam",
+   "title": "PAN Aadhaar Kaam",
+   "category": "money-finance",
+   "description": "PAN Aadhaar Kaam: dastavej ke kaam. Jab user ko dastavej ke kaam ho, ye skill use karo.",
+   "path": "skills/money-finance/pan-aadhaar-kaam.md"
+  },
+  {
+   "name": "tax-basics-india",
+   "title": "Tax Basics India",
+   "category": "money-finance",
+   "description": "Tax Basics India: tax ki buniyadi baat. Jab user ko tax ki buniyadi baat ho, ye skill use karo.",
+   "path": "skills/money-finance/tax-basics-india.md"
+  },
+  {
+   "name": "gst-samjho",
+   "title": "GST Samjho",
+   "category": "money-finance",
+   "description": "GST Samjho: GST kab chahiye. Jab user ko GST kab chahiye ho, ye skill use karo.",
+   "path": "skills/money-finance/gst-samjho.md"
+  },
+  {
+   "name": "invoice-hisab",
+   "title": "Invoice Hisab",
+   "category": "money-finance",
+   "description": "Invoice Hisab: bill ka hisaab. Jab user ko bill ka hisaab ho, ye skill use karo.",
+   "path": "skills/money-finance/invoice-hisab.md"
+  },
+  {
+   "name": "price-decide",
+   "title": "Price Decide",
+   "category": "money-finance",
+   "description": "Price Decide: cheez ka daam rakhna. Jab user ko cheez ka daam rakhna ho, ye skill use karo.",
+   "path": "skills/money-finance/price-decide.md"
+  },
+  {
+   "name": "profit-margin",
+   "title": "Profit Margin",
+   "category": "money-finance",
+   "description": "Profit Margin: munafa ginna. Jab user ko munafa ginna ho, ye skill use karo.",
+   "path": "skills/money-finance/profit-margin.md"
+  },
+  {
+   "name": "emergency-fund",
+   "title": "Emergency Fund",
+   "category": "money-finance",
+   "description": "Emergency Fund: mushkil ke liye paisa. Jab user ko mushkil ke liye paisa ho, ye skill use karo.",
+   "path": "skills/money-finance/emergency-fund.md"
+  },
+  {
+   "name": "insurance-samjho",
+   "title": "Insurance Samjho",
+   "category": "money-finance",
+   "description": "Insurance Samjho: beema ki buniyad. Jab user ko beema ki buniyad ho, ye skill use karo.",
+   "path": "skills/money-finance/insurance-samjho.md"
+  },
+  {
+   "name": "sip-samjho",
+   "title": "SIP Samjho",
+   "category": "money-finance",
+   "description": "SIP Samjho: SIP kya hai. Jab user ko SIP kya hai ho, ye skill use karo.",
+   "path": "skills/money-finance/sip-samjho.md"
+  },
+  {
+   "name": "share-bazaar-basics",
+   "title": "Share Bazaar Basics",
+   "category": "money-finance",
+   "description": "Share Bazaar Basics: bazaar ki buniyad. Jab user ko bazaar ki buniyad ho, ye skill use karo.",
+   "path": "skills/money-finance/share-bazaar-basics.md"
+  },
+  {
+   "name": "side-income-ideas",
+   "title": "Side Income Ideas",
+   "category": "money-finance",
+   "description": "Side Income Ideas: extra kamai ke vichaar. Jab user ko extra kamai ke vichaar ho, ye skill use karo.",
+   "path": "skills/money-finance/side-income-ideas.md"
+  },
+  {
+   "name": "monthly-money-report",
+   "title": "Monthly Money Report",
+   "category": "money-finance",
+   "description": "Monthly Money Report: mahine ka paisa report. Jab user ko mahine ka paisa report ho, ye skill use karo.",
+   "path": "skills/money-finance/monthly-money-report.md"
+  },
+  {
+   "name": "study-plan",
+   "title": "Study Plan",
+   "category": "learning-study",
+   "description": "Study Plan: padhai ka plan. Jab user ko padhai ka plan ho, ye skill use karo.",
+   "path": "skills/learning-study/study-plan.md"
+  },
+  {
+   "name": "notes-short",
+   "title": "Notes Short",
+   "category": "learning-study",
+   "description": "Notes Short: lambe chapter ke notes. Jab user ko lambe chapter ke notes ho, ye skill use karo.",
+   "path": "skills/learning-study/notes-short.md"
+  },
+  {
+   "name": "yaad-karna",
+   "title": "Yaad Karna",
+   "category": "learning-study",
+   "description": "Yaad Karna: yaad rakhne ki trick. Jab user ko yaad rakhne ki trick ho, ye skill use karo.",
+   "path": "skills/learning-study/yaad-karna.md"
+  },
+  {
+   "name": "english-seekho",
+   "title": "English Seekho",
+   "category": "learning-study",
+   "description": "English Seekho: roz ki English. Jab user ko roz ki English ho, ye skill use karo.",
+   "path": "skills/learning-study/english-seekho.md"
+  },
+  {
+   "name": "maths-practice",
+   "title": "Maths Practice",
+   "category": "learning-study",
+   "description": "Maths Practice: ganit abhyaas. Jab user ko ganit abhyaas ho, ye skill use karo.",
+   "path": "skills/learning-study/maths-practice.md"
+  },
+  {
+   "name": "science-samjho",
+   "title": "Science Samjho",
+   "category": "learning-study",
+   "description": "Science Samjho: vigyaan saral bhasha. Jab user ko vigyaan saral bhasha ho, ye skill use karo.",
+   "path": "skills/learning-study/science-samjho.md"
+  },
+  {
+   "name": "history-timeline",
+   "title": "History Timeline",
+   "category": "learning-study",
+   "description": "History Timeline: itihaas ki rekha. Jab user ko itihaas ki rekha ho, ye skill use karo.",
+   "path": "skills/learning-study/history-timeline.md"
+  },
+  {
+   "name": "geography-map",
+   "title": "Geography Map",
+   "category": "learning-study",
+   "description": "Geography Map: naksha samajhna. Jab user ko naksha samajhna ho, ye skill use karo.",
+   "path": "skills/learning-study/geography-map.md"
+  },
+  {
+   "name": "computer-basics",
+   "title": "Computer Basics",
+   "category": "learning-study",
+   "description": "Computer Basics: computer ki buniyad. Jab user ko computer ki buniyad ho, ye skill use karo.",
+   "path": "skills/learning-study/computer-basics.md"
+  },
+  {
+   "name": "typing-speed",
+   "title": "Typing Speed",
+   "category": "learning-study",
+   "description": "Typing Speed: typing tez karna. Jab user ko typing tez karna ho, ye skill use karo.",
+   "path": "skills/learning-study/typing-speed.md"
+  },
+  {
+   "name": "exam-revision",
+   "title": "Exam Revision",
+   "category": "learning-study",
+   "description": "Exam Revision: pariksha se pehle dohrana. Jab user ko pariksha se pehle dohrana ho, ye skill use karo.",
+   "path": "skills/learning-study/exam-revision.md"
+  },
+  {
+   "name": "question-practice",
+   "title": "Question Practice",
+   "category": "learning-study",
+   "description": "Question Practice: sawaal abhyaas. Jab user ko sawaal abhyaas ho, ye skill use karo.",
+   "path": "skills/learning-study/question-practice.md"
+  },
+  {
+   "name": "weak-topic-fix",
+   "title": "Weak Topic Fix",
+   "category": "learning-study",
+   "description": "Weak Topic Fix: kamzor vishay sudharna. Jab user ko kamzor vishay sudharna ho, ye skill use karo.",
+   "path": "skills/learning-study/weak-topic-fix.md"
+  },
+  {
+   "name": "book-reading-plan",
+   "title": "Book Reading Plan",
+   "category": "learning-study",
+   "description": "Book Reading Plan: kitab padhne ka plan. Jab user ko kitab padhne ka plan ho, ye skill use karo.",
+   "path": "skills/learning-study/book-reading-plan.md"
+  },
+  {
+   "name": "youtube-se-seekho",
+   "title": "YouTube Se Seekho",
+   "category": "learning-study",
+   "description": "YouTube Se Seekho: video se seekhna. Jab user ko video se seekhna ho, ye skill use karo.",
+   "path": "skills/learning-study/youtube-se-seekho.md"
+  },
+  {
+   "name": "language-practice",
+   "title": "Language Practice",
+   "category": "learning-study",
+   "description": "Language Practice: bhasha abhyaas. Jab user ko bhasha abhyaas ho, ye skill use karo.",
+   "path": "skills/learning-study/language-practice.md"
+  },
+  {
+   "name": "handwriting-sudhar",
+   "title": "Handwriting Sudhar",
+   "category": "learning-study",
+   "description": "Handwriting Sudhar: likhai saaf karna. Jab user ko likhai saaf karna ho, ye skill use karo.",
+   "path": "skills/learning-study/handwriting-sudhar.md"
+  },
+  {
+   "name": "concentration-badhao",
+   "title": "Concentration Badhao",
+   "category": "learning-study",
+   "description": "Concentration Badhao: dhyaan lagana. Jab user ko dhyaan lagana ho, ye skill use karo.",
+   "path": "skills/learning-study/concentration-badhao.md"
+  },
+  {
+   "name": "career-course-choose",
+   "title": "Career Course Choose",
+   "category": "learning-study",
+   "description": "Career Course Choose: course chunna. Jab user ko course chunna ho, ye skill use karo.",
+   "path": "skills/learning-study/career-course-choose.md"
+  },
+  {
+   "name": "self-test",
+   "title": "Self Test",
+   "category": "learning-study",
+   "description": "Self Test: khud ki jaanch. Jab user ko khud ki jaanch ho, ye skill use karo.",
+   "path": "skills/learning-study/self-test.md"
+  },
+  {
+   "name": "neend-sudhar",
+   "title": "Neend Sudhar",
+   "category": "health-habits",
+   "description": "Neend Sudhar: neend ki aadat. Jab user ko neend ki aadat ho, ye skill use karo.",
+   "path": "skills/health-habits/neend-sudhar.md"
+  },
+  {
+   "name": "paani-peena",
+   "title": "Paani Peena",
+   "category": "health-habits",
+   "description": "Paani Peena: roz paani ka hisaab. Jab user ko roz paani ka hisaab ho, ye skill use karo.",
+   "path": "skills/health-habits/paani-peena.md"
+  },
+  {
+   "name": "subah-walk",
+   "title": "Subah Walk",
+   "category": "health-habits",
+   "description": "Subah Walk: roz chalana. Jab user ko roz chalana ho, ye skill use karo.",
+   "path": "skills/health-habits/subah-walk.md"
+  },
+  {
+   "name": "ghar-exercise",
+   "title": "Ghar Exercise",
+   "category": "health-habits",
+   "description": "Ghar Exercise: bina saaman kasrat. Jab user ko bina saaman kasrat ho, ye skill use karo.",
+   "path": "skills/health-habits/ghar-exercise.md"
+  },
+  {
+   "name": "khana-plan-saaf",
+   "title": "Khana Plan Saaf",
+   "category": "health-habits",
+   "description": "Khana Plan Saaf: saaf khana plan. Jab user ko saaf khana plan ho, ye skill use karo.",
+   "path": "skills/health-habits/khana-plan-saaf.md"
+  },
+  {
+   "name": "weight-track",
+   "title": "Weight Track",
+   "category": "health-habits",
+   "description": "Weight Track: wazan ginna. Jab user ko wazan ginna ho, ye skill use karo.",
+   "path": "skills/health-habits/weight-track.md"
+  },
+  {
+   "name": "aankh-aaram",
+   "title": "Aankh Aaram",
+   "category": "health-habits",
+   "description": "Aankh Aaram: screen se aankh bachana. Jab user ko screen se aankh bachana ho, ye skill use karo.",
+   "path": "skills/health-habits/aankh-aaram.md"
+  },
+  {
+   "name": "peeth-dard-aadat",
+   "title": "Peeth Dard Aadat",
+   "category": "health-habits",
+   "description": "Peeth Dard Aadat: baithne ki aadat. Jab user ko baithne ki aadat ho, ye skill use karo.",
+   "path": "skills/health-habits/peeth-dard-aadat.md"
+  },
+  {
+   "name": "stress-kam",
+   "title": "Stress Kam",
+   "category": "health-habits",
+   "description": "Stress Kam: tanaav ghataana. Jab user ko tanaav ghataana ho, ye skill use karo.",
+   "path": "skills/health-habits/stress-kam.md"
+  },
+  {
+   "name": "mobile-kam",
+   "title": "Mobile Kam",
+   "category": "health-habits",
+   "description": "Mobile Kam: screen time ghataana. Jab user ko screen time ghataana ho, ye skill use karo.",
+   "path": "skills/health-habits/mobile-kam.md"
+  },
+  {
+   "name": "daant-saaf",
+   "title": "Daant Saaf",
+   "category": "health-habits",
+   "description": "Daant Saaf: munh ki safai. Jab user ko munh ki safai ho, ye skill use karo.",
+   "path": "skills/health-habits/daant-saaf.md"
+  },
+  {
+   "name": "haath-dhona",
+   "title": "Haath Dhona",
+   "category": "health-habits",
+   "description": "Haath Dhona: bimari se bachaav. Jab user ko bimari se bachaav ho, ye skill use karo.",
+   "path": "skills/health-habits/haath-dhona.md"
+  },
+  {
+   "name": "garmi-se-bachav",
+   "title": "Garmi Se Bachav",
+   "category": "health-habits",
+   "description": "Garmi Se Bachav: loo se bachaav. Jab user ko loo se bachaav ho, ye skill use karo.",
+   "path": "skills/health-habits/garmi-se-bachav.md"
+  },
+  {
+   "name": "barsaat-bimari",
+   "title": "Barsaat Bimari",
+   "category": "health-habits",
+   "description": "Barsaat Bimari: barsaat mein savdhani. Jab user ko barsaat mein savdhani ho, ye skill use karo.",
+   "path": "skills/health-habits/barsaat-bimari.md"
+  },
+  {
+   "name": "first-aid-basics",
+   "title": "First Aid Basics",
+   "category": "health-habits",
+   "description": "First Aid Basics: chhoti chot ka ilaaj. Jab user ko chhoti chot ka ilaaj ho, ye skill use karo.",
+   "path": "skills/health-habits/first-aid-basics.md"
+  },
+  {
+   "name": "dawa-yaad",
+   "title": "Dawa Yaad",
+   "category": "health-habits",
+   "description": "Dawa Yaad: dawa ka samay. Jab user ko dawa ka samay ho, ye skill use karo.",
+   "path": "skills/health-habits/dawa-yaad.md"
+  },
+  {
+   "name": "doctor-visit-taiyaari",
+   "title": "Doctor Visit Taiyaari",
+   "category": "health-habits",
+   "description": "Doctor Visit Taiyaari: doctor ko kya batana. Jab user ko doctor ko kya batana ho, ye skill use karo.",
+   "path": "skills/health-habits/doctor-visit-taiyaari.md"
+  },
+  {
+   "name": "report-samjho",
+   "title": "Report Samjho",
+   "category": "health-habits",
+   "description": "Report Samjho: test report ki bhasha. Jab user ko test report ki bhasha ho, ye skill use karo.",
+   "path": "skills/health-habits/report-samjho.md"
+  },
+  {
+   "name": "nashta-ideas",
+   "title": "Nashta Ideas",
+   "category": "health-habits",
+   "description": "Nashta Ideas: sehatmand nashta. Jab user ko sehatmand nashta ho, ye skill use karo.",
+   "path": "skills/health-habits/nashta-ideas.md"
+  },
+  {
+   "name": "weekly-health-review",
+   "title": "Weekly Health Review",
+   "category": "health-habits",
+   "description": "Weekly Health Review: hafte ki sehat. Jab user ko hafte ki sehat ho, ye skill use karo.",
+   "path": "skills/health-habits/weekly-health-review.md"
+  },
+  {
+   "name": "trip-plan",
+   "title": "Trip Plan",
+   "category": "travel",
+   "description": "Trip Plan: yatra ka naksha. Jab user ko yatra ka naksha ho, ye skill use karo.",
+   "path": "skills/travel/trip-plan.md"
+  },
+  {
+   "name": "train-jaankari",
+   "title": "Train Jaankari",
+   "category": "travel",
+   "description": "Train Jaankari: rail yatra ki taiyaari. Jab user ko rail yatra ki taiyaari ho, ye skill use karo.",
+   "path": "skills/travel/train-jaankari.md"
+  },
+  {
+   "name": "bus-yatra",
+   "title": "Bus Yatra",
+   "category": "travel",
+   "description": "Bus Yatra: bus safar plan. Jab user ko bus safar plan ho, ye skill use karo.",
+   "path": "skills/travel/bus-yatra.md"
+  },
+  {
+   "name": "hotel-chunna",
+   "title": "Hotel Chunna",
+   "category": "travel",
+   "description": "Hotel Chunna: rukne ki jagah. Jab user ko rukne ki jagah ho, ye skill use karo.",
+   "path": "skills/travel/hotel-chunna.md"
+  },
+  {
+   "name": "budget-trip",
+   "title": "Budget Trip",
+   "category": "travel",
+   "description": "Budget Trip: kam kharch yatra. Jab user ko kam kharch yatra ho, ye skill use karo.",
+   "path": "skills/travel/budget-trip.md"
+  },
+  {
+   "name": "packing-list",
+   "title": "Packing List",
+   "category": "travel",
+   "description": "Packing List: samaan ki list. Jab user ko samaan ki list ho, ye skill use karo.",
+   "path": "skills/travel/packing-list.md"
+  },
+  {
+   "name": "delhi-ghumna",
+   "title": "Delhi Ghumna",
+   "category": "travel",
+   "description": "Delhi Ghumna: Delhi darshan. Jab user ko Delhi darshan ho, ye skill use karo.",
+   "path": "skills/travel/delhi-ghumna.md"
+  },
+  {
+   "name": "pahad-trip",
+   "title": "Pahad Trip",
+   "category": "travel",
+   "description": "Pahad Trip: pahadi yatra. Jab user ko pahadi yatra ho, ye skill use karo.",
+   "path": "skills/travel/pahad-trip.md"
+  },
+  {
+   "name": "dharmik-yatra",
+   "title": "Dharmik Yatra",
+   "category": "travel",
+   "description": "Dharmik Yatra: teerth yatra taiyaari. Jab user ko teerth yatra taiyaari ho, ye skill use karo.",
+   "path": "skills/travel/dharmik-yatra.md"
+  },
+  {
+   "name": "gaon-jana",
+   "title": "Gaon Jana",
+   "category": "travel",
+   "description": "Gaon Jana: gaon ki yatra. Jab user ko gaon ki yatra ho, ye skill use karo.",
+   "path": "skills/travel/gaon-jana.md"
+  },
+  {
+   "name": "solo-travel-safety",
+   "title": "Solo Travel Safety",
+   "category": "travel",
+   "description": "Solo Travel Safety: akele safar suraksha. Jab user ko akele safar suraksha ho, ye skill use karo.",
+   "path": "skills/travel/solo-travel-safety.md"
+  },
+  {
+   "name": "family-trip",
+   "title": "Family Trip",
+   "category": "travel",
+   "description": "Family Trip: parivaar ke saath. Jab user ko parivaar ke saath ho, ye skill use karo.",
+   "path": "skills/travel/family-trip.md"
+  },
+  {
+   "name": "khana-khoj-yatra",
+   "title": "Khana Khoj Yatra",
+   "category": "travel",
+   "description": "Khana Khoj Yatra: safar mein khana. Jab user ko safar mein khana ho, ye skill use karo.",
+   "path": "skills/travel/khana-khoj-yatra.md"
+  },
+  {
+   "name": "map-route",
+   "title": "Map Route",
+   "category": "travel",
+   "description": "Map Route: raasta samajhna. Jab user ko raasta samajhna ho, ye skill use karo.",
+   "path": "skills/travel/map-route.md"
+  },
+  {
+   "name": "ticket-refund-samjho",
+   "title": "Ticket Refund Samjho",
+   "category": "travel",
+   "description": "Ticket Refund Samjho: refund ke niyam. Jab user ko refund ke niyam ho, ye skill use karo.",
+   "path": "skills/travel/ticket-refund-samjho.md"
+  },
+  {
+   "name": "luggage-kam",
+   "title": "Luggage Kam",
+   "category": "travel",
+   "description": "Luggage Kam: halka saaman. Jab user ko halka saaman ho, ye skill use karo.",
+   "path": "skills/travel/luggage-kam.md"
+  },
+  {
+   "name": "photo-spots",
+   "title": "Photo Spots",
+   "category": "travel",
+   "description": "Photo Spots: tasveer ki jagah. Jab user ko tasveer ki jagah ho, ye skill use karo.",
+   "path": "skills/travel/photo-spots.md"
+  },
+  {
+   "name": "local-transport",
+   "title": "Local Transport",
+   "category": "travel",
+   "description": "Local Transport: sthaniya sawari. Jab user ko sthaniya sawari ho, ye skill use karo.",
+   "path": "skills/travel/local-transport.md"
+  },
+  {
+   "name": "travel-kharch-hisab",
+   "title": "Travel Kharch Hisab",
+   "category": "travel",
+   "description": "Travel Kharch Hisab: safar kharch ginna. Jab user ko safar kharch ginna ho, ye skill use karo.",
+   "path": "skills/travel/travel-kharch-hisab.md"
+  },
+  {
+   "name": "emergency-yatra",
+   "title": "Emergency Yatra",
+   "category": "travel",
+   "description": "Emergency Yatra: mushkil mein madad. Jab user ko mushkil mein madad ho, ye skill use karo.",
+   "path": "skills/travel/emergency-yatra.md"
+  },
+  {
+   "name": "ghar-safai-plan",
+   "title": "Ghar Safai Plan",
+   "category": "home-family",
+   "description": "Ghar Safai Plan: safai ka calendar. Jab user ko safai ka calendar ho, ye skill use karo.",
+   "path": "skills/home-family/ghar-safai-plan.md"
+  },
+  {
+   "name": "rashan-list",
+   "title": "Rashan List",
+   "category": "home-family",
+   "description": "Rashan List: mahine ka rashan. Jab user ko mahine ka rashan ho, ye skill use karo.",
+   "path": "skills/home-family/rashan-list.md"
+  },
+  {
+   "name": "bijli-bill-kam",
+   "title": "Bijli Bill Kam",
+   "category": "home-family",
+   "description": "Bijli Bill Kam: bijli bachat. Jab user ko bijli bachat ho, ye skill use karo.",
+   "path": "skills/home-family/bijli-bill-kam.md"
+  },
+  {
+   "name": "paani-bachat",
+   "title": "Paani Bachat",
+   "category": "home-family",
+   "description": "Paani Bachat: paani ki bachat. Jab user ko paani ki bachat ho, ye skill use karo.",
+   "path": "skills/home-family/paani-bachat.md"
+  },
+  {
+   "name": "kitchen-organize",
+   "title": "Kitchen Organize",
+   "category": "home-family",
+   "description": "Kitchen Organize: rasoi sajana. Jab user ko rasoi sajana ho, ye skill use karo.",
+   "path": "skills/home-family/kitchen-organize.md"
+  },
+  {
+   "name": "kapde-dhona",
+   "title": "Kapde Dhona",
+   "category": "home-family",
+   "description": "Kapde Dhona: kapdon ki dekhbhaal. Jab user ko kapdon ki dekhbhaal ho, ye skill use karo.",
+   "path": "skills/home-family/kapde-dhona.md"
+  },
+  {
+   "name": "bachche-padhai-ghar",
+   "title": "Bachche Padhai Ghar",
+   "category": "home-family",
+   "description": "Bachche Padhai Ghar: ghar par padhai mahaul. Jab user ko ghar par padhai mahaul ho, ye skill use karo.",
+   "path": "skills/home-family/bachche-padhai-ghar.md"
+  },
+  {
+   "name": "buzurg-dekhbhaal",
+   "title": "Buzurg Dekhbhaal",
+   "category": "home-family",
+   "description": "Buzurg Dekhbhaal: bado ki seva. Jab user ko bado ki seva ho, ye skill use karo.",
+   "path": "skills/home-family/buzurg-dekhbhaal.md"
+  },
+  {
+   "name": "mehmaan-taiyaari",
+   "title": "Mehmaan Taiyaari",
+   "category": "home-family",
+   "description": "Mehmaan Taiyaari: mehmaan nawazi. Jab user ko mehmaan nawazi ho, ye skill use karo.",
+   "path": "skills/home-family/mehmaan-taiyaari.md"
+  },
+  {
+   "name": "tyohar-taiyaari",
+   "title": "Tyohar Taiyaari",
+   "category": "home-family",
+   "description": "Tyohar Taiyaari: tyohar ka plan. Jab user ko tyohar ka plan ho, ye skill use karo.",
+   "path": "skills/home-family/tyohar-taiyaari.md"
+  },
+  {
+   "name": "ghar-budget",
+   "title": "Ghar Budget",
+   "category": "home-family",
+   "description": "Ghar Budget: ghar kharch. Jab user ko ghar kharch ho, ye skill use karo.",
+   "path": "skills/home-family/ghar-budget.md"
+  },
+  {
+   "name": "mistri-bulana",
+   "title": "Mistri Bulana",
+   "category": "home-family",
+   "description": "Mistri Bulana: kaam karwana. Jab user ko kaam karwana ho, ye skill use karo.",
+   "path": "skills/home-family/mistri-bulana.md"
+  },
+  {
+   "name": "rent-samjho",
+   "title": "Rent Samjho",
+   "category": "home-family",
+   "description": "Rent Samjho: kiraya aur samjhota. Jab user ko kiraya aur samjhota ho, ye skill use karo.",
+   "path": "skills/home-family/rent-samjho.md"
+  },
+  {
+   "name": "ghar-shift",
+   "title": "Ghar Shift",
+   "category": "home-family",
+   "description": "Ghar Shift: ghar badalna. Jab user ko ghar badalna ho, ye skill use karo.",
+   "path": "skills/home-family/ghar-shift.md"
+  },
+  {
+   "name": "pooja-samaan",
+   "title": "Pooja Samaan",
+   "category": "home-family",
+   "description": "Pooja Samaan: pooja ki list. Jab user ko pooja ki list ho, ye skill use karo.",
+   "path": "skills/home-family/pooja-samaan.md"
+  },
+  {
+   "name": "pet-dekhbhaal",
+   "title": "Pet Dekhbhaal",
+   "category": "home-family",
+   "description": "Pet Dekhbhaal: paltu jaanwar. Jab user ko paltu jaanwar ho, ye skill use karo.",
+   "path": "skills/home-family/pet-dekhbhaal.md"
+  },
+  {
+   "name": "baag-baani",
+   "title": "Baag Baani",
+   "category": "home-family",
+   "description": "Baag Baani: ghar ke paudhe. Jab user ko ghar ke paudhe ho, ye skill use karo.",
+   "path": "skills/home-family/baag-baani.md"
+  },
+  {
+   "name": "chhat-barsaat",
+   "title": "Chhat Barsaat",
+   "category": "home-family",
+   "description": "Chhat Barsaat: barsaat taiyaari ghar. Jab user ko barsaat taiyaari ghar ho, ye skill use karo.",
+   "path": "skills/home-family/chhat-barsaat.md"
+  },
+  {
+   "name": "suraksha-ghar",
+   "title": "Suraksha Ghar",
+   "category": "home-family",
+   "description": "Suraksha Ghar: ghar ki suraksha. Jab user ko ghar ki suraksha ho, ye skill use karo.",
+   "path": "skills/home-family/suraksha-ghar.md"
+  },
+  {
+   "name": "parivaar-calendar",
+   "title": "Parivaar Calendar",
+   "category": "home-family",
+   "description": "Parivaar Calendar: ghar ke din yaad. Jab user ko ghar ke din yaad ho, ye skill use karo.",
+   "path": "skills/home-family/parivaar-calendar.md"
+  },
+  {
+   "name": "whatsapp-message-saaf",
+   "title": "WhatsApp Message Saaf",
+   "category": "communication",
+   "description": "WhatsApp Message Saaf: saaf sandesh likhna. Jab user ko saaf sandesh likhna ho, ye skill use karo.",
+   "path": "skills/communication/whatsapp-message-saaf.md"
+  },
+  {
+   "name": "email-lekhan",
+   "title": "Email Lekhan",
+   "category": "communication",
+   "description": "Email Lekhan: kaam ka email. Jab user ko kaam ka email ho, ye skill use karo.",
+   "path": "skills/communication/email-lekhan.md"
+  },
+  {
+   "name": "maafi-maangna",
+   "title": "Maafi Maangna",
+   "category": "communication",
+   "description": "Maafi Maangna: galti par maafi. Jab user ko galti par maafi ho, ye skill use karo.",
+   "path": "skills/communication/maafi-maangna.md"
+  },
+  {
+   "name": "dhanyavaad-note",
+   "title": "Dhanyavaad Note",
+   "category": "communication",
+   "description": "Dhanyavaad Note: shukriya kehna. Jab user ko shukriya kehna ho, ye skill use karo.",
+   "path": "skills/communication/dhanyavaad-note.md"
+  },
+  {
+   "name": "nimantran-sandesh",
+   "title": "Nimantran Sandesh",
+   "category": "communication",
+   "description": "Nimantran Sandesh: bulawa bhejna. Jab user ko bulawa bhejna ho, ye skill use karo.",
+   "path": "skills/communication/nimantran-sandesh.md"
+  },
+  {
+   "name": "shikayat-patra",
+   "title": "Shikayat Patra",
+   "category": "communication",
+   "description": "Shikayat Patra: shikayat likhna. Jab user ko shikayat likhna ho, ye skill use karo.",
+   "path": "skills/communication/shikayat-patra.md"
+  },
+  {
+   "name": "request-karna",
+   "title": "Request Karna",
+   "category": "communication",
+   "description": "Request Karna: vinamr maang. Jab user ko vinamr maang ho, ye skill use karo.",
+   "path": "skills/communication/request-karna.md"
+  },
+  {
+   "name": "na-kehna-seekho",
+   "title": "Na Kehna Seekho",
+   "category": "communication",
+   "description": "Na Kehna Seekho: mana karna bina bura lage. Jab user ko mana karna bina bura lage ho, ye skill use karo.",
+   "path": "skills/communication/na-kehna-seekho.md"
+  },
+  {
+   "name": "meeting-baat",
+   "title": "Meeting Baat",
+   "category": "communication",
+   "description": "Meeting Baat: baithak mein bolna. Jab user ko baithak mein bolna ho, ye skill use karo.",
+   "path": "skills/communication/meeting-baat.md"
+  },
+  {
+   "name": "phone-call-taiyaari",
+   "title": "Phone Call Taiyaari",
+   "category": "communication",
+   "description": "Phone Call Taiyaari: call se pehle sochna. Jab user ko call se pehle sochna ho, ye skill use karo.",
+   "path": "skills/communication/phone-call-taiyaari.md"
+  },
+  {
+   "name": "interview-baat",
+   "title": "Interview Baat",
+   "category": "communication",
+   "description": "Interview Baat: saakshatkaar jawab. Jab user ko saakshatkaar jawab ho, ye skill use karo.",
+   "path": "skills/communication/interview-baat.md"
+  },
+  {
+   "name": "public-speaking",
+   "title": "Public Speaking",
+   "category": "communication",
+   "description": "Public Speaking: logo ke saamne bolna. Jab user ko logo ke saamne bolna ho, ye skill use karo.",
+   "path": "skills/communication/public-speaking.md"
+  },
+  {
+   "name": "speech-lekhan",
+   "title": "Speech Lekhan",
+   "category": "communication",
+   "description": "Speech Lekhan: bhashan likhna. Jab user ko bhashan likhna ho, ye skill use karo.",
+   "path": "skills/communication/speech-lekhan.md"
+  },
+  {
+   "name": "birthday-wish",
+   "title": "Birthday Wish",
+   "category": "communication",
+   "description": "Birthday Wish: janmdin badhai. Jab user ko janmdin badhai ho, ye skill use karo.",
+   "path": "skills/communication/birthday-wish.md"
+  },
+  {
+   "name": "condolence-sandesh",
+   "title": "Condolence Sandesh",
+   "category": "communication",
+   "description": "Condolence Sandesh: dukh mein saath. Jab user ko dukh mein saath ho, ye skill use karo.",
+   "path": "skills/communication/condolence-sandesh.md"
+  },
+  {
+   "name": "negotiation-baat",
+   "title": "Negotiation Baat",
+   "category": "communication",
+   "description": "Negotiation Baat: mol-bhaav baatcheet. Jab user ko mol-bhaav baatcheet ho, ye skill use karo.",
+   "path": "skills/communication/negotiation-baat.md"
+  },
+  {
+   "name": "feedback-dena",
+   "title": "Feedback Dena",
+   "category": "communication",
+   "description": "Feedback Dena: sudhar ki baat kehna. Jab user ko sudhar ki baat kehna ho, ye skill use karo.",
+   "path": "skills/communication/feedback-dena.md"
+  },
+  {
+   "name": "feedback-lena",
+   "title": "Feedback Lena",
+   "category": "communication",
+   "description": "Feedback Lena: aalochan sunna. Jab user ko aalochan sunna ho, ye skill use karo.",
+   "path": "skills/communication/feedback-lena.md"
+  },
+  {
+   "name": "group-message",
+   "title": "Group Message",
+   "category": "communication",
+   "description": "Group Message: samuh ko sandesh. Jab user ko samuh ko sandesh ho, ye skill use karo.",
+   "path": "skills/communication/group-message.md"
+  },
+  {
+   "name": "formal-patra",
+   "title": "Formal Patra",
+   "category": "communication",
+   "description": "Formal Patra: aupcharik patra. Jab user ko aupcharik patra ho, ye skill use karo.",
+   "path": "skills/communication/formal-patra.md"
+  },
+  {
+   "name": "excel-sheet-banana",
+   "title": "Excel Sheet Banana",
+   "category": "data-spreadsheets",
+   "description": "Excel Sheet Banana: hisaab ki sheet. Jab user ko hisaab ki sheet ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/excel-sheet-banana.md"
+  },
+  {
+   "name": "formula-samjho",
+   "title": "Formula Samjho",
+   "category": "data-spreadsheets",
+   "description": "Formula Samjho: sum/average seekho. Jab user ko sum/average seekho ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/formula-samjho.md"
+  },
+  {
+   "name": "kharch-sheet",
+   "title": "Kharch Sheet",
+   "category": "data-spreadsheets",
+   "description": "Kharch Sheet: kharch ka hisaab. Jab user ko kharch ka hisaab ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/kharch-sheet.md"
+  },
+  {
+   "name": "stock-list",
+   "title": "Stock List",
+   "category": "data-spreadsheets",
+   "description": "Stock List: dukaan stock ginna. Jab user ko dukaan stock ginna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/stock-list.md"
+  },
+  {
+   "name": "customer-list",
+   "title": "Customer List",
+   "category": "data-spreadsheets",
+   "description": "Customer List: graahak suchi. Jab user ko graahak suchi ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/customer-list.md"
+  },
+  {
+   "name": "sales-report",
+   "title": "Sales Report",
+   "category": "data-spreadsheets",
+   "description": "Sales Report: bikri report. Jab user ko bikri report ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/sales-report.md"
+  },
+  {
+   "name": "chart-banana",
+   "title": "Chart Banana",
+   "category": "data-spreadsheets",
+   "description": "Chart Banana: graph se samjhana. Jab user ko graph se samjhana ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/chart-banana.md"
+  },
+  {
+   "name": "data-saaf-karna",
+   "title": "Data Saaf Karna",
+   "category": "data-spreadsheets",
+   "description": "Data Saaf Karna: galat entry sudharna. Jab user ko galat entry sudharna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/data-saaf-karna.md"
+  },
+  {
+   "name": "duplicate-dhoondhna",
+   "title": "Duplicate Dhoondhna",
+   "category": "data-spreadsheets",
+   "description": "Duplicate Dhoondhna: dohri entry. Jab user ko dohri entry ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/duplicate-dhoondhna.md"
+  },
+  {
+   "name": "sort-filter",
+   "title": "Sort Filter",
+   "category": "data-spreadsheets",
+   "description": "Sort Filter: sajana chhantna. Jab user ko sajana chhantna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/sort-filter.md"
+  },
+  {
+   "name": "pivot-samjho",
+   "title": "Pivot Samjho",
+   "category": "data-spreadsheets",
+   "description": "Pivot Samjho: saar nikaalna. Jab user ko saar nikaalna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/pivot-samjho.md"
+  },
+  {
+   "name": "csv-samjho",
+   "title": "CSV Samjho",
+   "category": "data-spreadsheets",
+   "description": "CSV Samjho: csv file padhna. Jab user ko csv file padhna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/csv-samjho.md"
+  },
+  {
+   "name": "google-sheet-share",
+   "title": "Google Sheet Share",
+   "category": "data-spreadsheets",
+   "description": "Google Sheet Share: sheet baantna. Jab user ko sheet baantna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/google-sheet-share.md"
+  },
+  {
+   "name": "attendance-sheet",
+   "title": "Attendance Sheet",
+   "category": "data-spreadsheets",
+   "description": "Attendance Sheet: haazri ginna. Jab user ko haazri ginna ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/attendance-sheet.md"
+  },
+  {
+   "name": "marks-sheet",
+   "title": "Marks Sheet",
+   "category": "data-spreadsheets",
+   "description": "Marks Sheet: ank suchi. Jab user ko ank suchi ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/marks-sheet.md"
+  },
+  {
+   "name": "loan-hisab-sheet",
+   "title": "Loan Hisab Sheet",
+   "category": "data-spreadsheets",
+   "description": "Loan Hisab Sheet: karz hisaab. Jab user ko karz hisaab ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/loan-hisab-sheet.md"
+  },
+  {
+   "name": "price-list-sheet",
+   "title": "Price List Sheet",
+   "category": "data-spreadsheets",
+   "description": "Price List Sheet: daam suchi. Jab user ko daam suchi ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/price-list-sheet.md"
+  },
+  {
+   "name": "survey-data",
+   "title": "Survey Data",
+   "category": "data-spreadsheets",
+   "description": "Survey Data: sarvekshan saar. Jab user ko sarvekshan saar ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/survey-data.md"
+  },
+  {
+   "name": "backup-data",
+   "title": "Backup Data",
+   "category": "data-spreadsheets",
+   "description": "Backup Data: data surakshit. Jab user ko data surakshit ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/backup-data.md"
+  },
+  {
+   "name": "report-dashboard",
+   "title": "Report Dashboard",
+   "category": "data-spreadsheets",
+   "description": "Report Dashboard: ek nazar report. Jab user ko ek nazar report ho, ye skill use karo.",
+   "path": "skills/data-spreadsheets/report-dashboard.md"
+  },
+  {
+   "name": "poster-banana",
+   "title": "Poster Banana",
+   "category": "design-creative",
+   "description": "Poster Banana: poster ka naksha. Jab user ko poster ka naksha ho, ye skill use karo.",
+   "path": "skills/design-creative/poster-banana.md"
+  },
+  {
+   "name": "logo-vichaar",
+   "title": "Logo Vichaar",
+   "category": "design-creative",
+   "description": "Logo Vichaar: logo ke vichaar. Jab user ko logo ke vichaar ho, ye skill use karo.",
+   "path": "skills/design-creative/logo-vichaar.md"
+  },
+  {
+   "name": "rang-chunna",
+   "title": "Rang Chunna",
+   "category": "design-creative",
+   "description": "Rang Chunna: rang jodi. Jab user ko rang jodi ho, ye skill use karo.",
+   "path": "skills/design-creative/rang-chunna.md"
+  },
+  {
+   "name": "font-chunna",
+   "title": "Font Chunna",
+   "category": "design-creative",
+   "description": "Font Chunna: akshar chunna. Jab user ko akshar chunna ho, ye skill use karo.",
+   "path": "skills/design-creative/font-chunna.md"
+  },
+  {
+   "name": "thumbnail-design",
+   "title": "Thumbnail Design",
+   "category": "design-creative",
+   "description": "Thumbnail Design: video thumbnail. Jab user ko video thumbnail ho, ye skill use karo.",
+   "path": "skills/design-creative/thumbnail-design.md"
+  },
+  {
+   "name": "banner-design",
+   "title": "Banner Design",
+   "category": "design-creative",
+   "description": "Banner Design: dukaan banner. Jab user ko dukaan banner ho, ye skill use karo.",
+   "path": "skills/design-creative/banner-design.md"
+  },
+  {
+   "name": "visiting-card",
+   "title": "Visiting Card",
+   "category": "design-creative",
+   "description": "Visiting Card: card ka design. Jab user ko card ka design ho, ye skill use karo.",
+   "path": "skills/design-creative/visiting-card.md"
+  },
+  {
+   "name": "menu-design",
+   "title": "Menu Design",
+   "category": "design-creative",
+   "description": "Menu Design: dhaba menu. Jab user ko dhaba menu ho, ye skill use karo.",
+   "path": "skills/design-creative/menu-design.md"
+  },
+  {
+   "name": "price-tag",
+   "title": "Price Tag",
+   "category": "design-creative",
+   "description": "Price Tag: daam tag. Jab user ko daam tag ho, ye skill use karo.",
+   "path": "skills/design-creative/price-tag.md"
+  },
+  {
+   "name": "social-post-design",
+   "title": "Social Post Design",
+   "category": "design-creative",
+   "description": "Social Post Design: post ki sajawat. Jab user ko post ki sajawat ho, ye skill use karo.",
+   "path": "skills/design-creative/social-post-design.md"
+  },
+  {
+   "name": "photo-sudhar",
+   "title": "Photo Sudhar",
+   "category": "design-creative",
+   "description": "Photo Sudhar: photo behtar karna. Jab user ko photo behtar karna ho, ye skill use karo.",
+   "path": "skills/design-creative/photo-sudhar.md"
+  },
+  {
+   "name": "background-hatana",
+   "title": "Background Hatana",
+   "category": "design-creative",
+   "description": "Background Hatana: photo background. Jab user ko photo background ho, ye skill use karo.",
+   "path": "skills/design-creative/background-hatana.md"
+  },
+  {
+   "name": "collage-banana",
+   "title": "Collage Banana",
+   "category": "design-creative",
+   "description": "Collage Banana: tasveeron ka sangrah. Jab user ko tasveeron ka sangrah ho, ye skill use karo.",
+   "path": "skills/design-creative/collage-banana.md"
+  },
+  {
+   "name": "invitation-design",
+   "title": "Invitation Design",
+   "category": "design-creative",
+   "description": "Invitation Design: nimantran card. Jab user ko nimantran card ho, ye skill use karo.",
+   "path": "skills/design-creative/invitation-design.md"
+  },
+  {
+   "name": "certificate-design",
+   "title": "Certificate Design",
+   "category": "design-creative",
+   "description": "Certificate Design: praman patra. Jab user ko praman patra ho, ye skill use karo.",
+   "path": "skills/design-creative/certificate-design.md"
+  },
+  {
+   "name": "t-shirt-print",
+   "title": "T-Shirt Print",
+   "category": "design-creative",
+   "description": "T-Shirt Print: kapde par design. Jab user ko kapde par design ho, ye skill use karo.",
+   "path": "skills/design-creative/t-shirt-print.md"
+  },
+  {
+   "name": "sticker-design",
+   "title": "Sticker Design",
+   "category": "design-creative",
+   "description": "Sticker Design: sticker banana. Jab user ko sticker banana ho, ye skill use karo.",
+   "path": "skills/design-creative/sticker-design.md"
+  },
+  {
+   "name": "wallpaper-banana",
+   "title": "Wallpaper Banana",
+   "category": "design-creative",
+   "description": "Wallpaper Banana: phone wallpaper. Jab user ko phone wallpaper ho, ye skill use karo.",
+   "path": "skills/design-creative/wallpaper-banana.md"
+  },
+  {
+   "name": "presentation-design",
+   "title": "Presentation Design",
+   "category": "design-creative",
+   "description": "Presentation Design: slide sajawat. Jab user ko slide sajawat ho, ye skill use karo.",
+   "path": "skills/design-creative/presentation-design.md"
+  },
+  {
+   "name": "brand-kit",
+   "title": "Brand Kit",
+   "category": "design-creative",
+   "description": "Brand Kit: dukaan ki pehchan. Jab user ko dukaan ki pehchan ho, ye skill use karo.",
+   "path": "skills/design-creative/brand-kit.md"
+  },
+  {
+   "name": "voice-recording",
+   "title": "Voice Recording",
+   "category": "audio-music",
+   "description": "Voice Recording: saaf awaaz record. Jab user ko saaf awaaz record ho, ye skill use karo.",
+   "path": "skills/audio-music/voice-recording.md"
+  },
+  {
+   "name": "podcast-plan",
+   "title": "Podcast Plan",
+   "category": "audio-music",
+   "description": "Podcast Plan: podcast shuru karna. Jab user ko podcast shuru karna ho, ye skill use karo.",
+   "path": "skills/audio-music/podcast-plan.md"
+  },
+  {
+   "name": "audio-edit-basics",
+   "title": "Audio Edit Basics",
+   "category": "audio-music",
+   "description": "Audio Edit Basics: awaaz kaatna jodna. Jab user ko awaaz kaatna jodna ho, ye skill use karo.",
+   "path": "skills/audio-music/audio-edit-basics.md"
+  },
+  {
+   "name": "background-shor-kam",
+   "title": "Background Shor Kam",
+   "category": "audio-music",
+   "description": "Background Shor Kam: shor ghataana. Jab user ko shor ghataana ho, ye skill use karo.",
+   "path": "skills/audio-music/background-shor-kam.md"
+  },
+  {
+   "name": "music-chunna-video",
+   "title": "Music Chunna Video",
+   "category": "audio-music",
+   "description": "Music Chunna Video: video ke liye dhun. Jab user ko video ke liye dhun ho, ye skill use karo.",
+   "path": "skills/audio-music/music-chunna-video.md"
+  },
+  {
+   "name": "jingle-vichaar",
+   "title": "Jingle Vichaar",
+   "category": "audio-music",
+   "description": "Jingle Vichaar: chhoti dhun. Jab user ko chhoti dhun ho, ye skill use karo.",
+   "path": "skills/audio-music/jingle-vichaar.md"
+  },
+  {
+   "name": "kahani-sunana",
+   "title": "Kahani Sunana",
+   "category": "audio-music",
+   "description": "Kahani Sunana: audio kahani. Jab user ko audio kahani ho, ye skill use karo.",
+   "path": "skills/audio-music/kahani-sunana.md"
+  },
+  {
+   "name": "interview-record",
+   "title": "Interview Record",
+   "category": "audio-music",
+   "description": "Interview Record: baatcheet record. Jab user ko baatcheet record ho, ye skill use karo.",
+   "path": "skills/audio-music/interview-record.md"
+  },
+  {
+   "name": "ringtone-banana",
+   "title": "Ringtone Banana",
+   "category": "audio-music",
+   "description": "Ringtone Banana: apni ringtone. Jab user ko apni ringtone ho, ye skill use karo.",
+   "path": "skills/audio-music/ringtone-banana.md"
+  },
+  {
+   "name": "volume-barabar",
+   "title": "Volume Barabar",
+   "category": "audio-music",
+   "description": "Volume Barabar: awaaz ka star. Jab user ko awaaz ka star ho, ye skill use karo.",
+   "path": "skills/audio-music/volume-barabar.md"
+  },
+  {
+   "name": "subtitle-audio-se",
+   "title": "Subtitle Audio Se",
+   "category": "audio-music",
+   "description": "Subtitle Audio Se: awaaz se upshirshak. Jab user ko awaaz se upshirshak ho, ye skill use karo.",
+   "path": "skills/audio-music/subtitle-audio-se.md"
+  },
+  {
+   "name": "gaana-seekho",
+   "title": "Gaana Seekho",
+   "category": "audio-music",
+   "description": "Gaana Seekho: gaana abhyaas. Jab user ko gaana abhyaas ho, ye skill use karo.",
+   "path": "skills/audio-music/gaana-seekho.md"
+  },
+  {
+   "name": "harmonium-basics",
+   "title": "Harmonium Basics",
+   "category": "audio-music",
+   "description": "Harmonium Basics: saaz ki buniyad. Jab user ko saaz ki buniyad ho, ye skill use karo.",
+   "path": "skills/audio-music/harmonium-basics.md"
+  },
+  {
+   "name": "tabla-taal",
+   "title": "Tabla Taal",
+   "category": "audio-music",
+   "description": "Tabla Taal: taal samajhna. Jab user ko taal samajhna ho, ye skill use karo.",
+   "path": "skills/audio-music/tabla-taal.md"
+  },
+  {
+   "name": "bhajan-list",
+   "title": "Bhajan List",
+   "category": "audio-music",
+   "description": "Bhajan List: bhajan sangrah. Jab user ko bhajan sangrah ho, ye skill use karo.",
+   "path": "skills/audio-music/bhajan-list.md"
+  },
+  {
+   "name": "old-songs-khoj",
+   "title": "Old Songs Khoj",
+   "category": "audio-music",
+   "description": "Old Songs Khoj: purane gaane dhoondhna. Jab user ko purane gaane dhoondhna ho, ye skill use karo.",
+   "path": "skills/audio-music/old-songs-khoj.md"
+  },
+  {
+   "name": "audio-file-chhota",
+   "title": "Audio File Chhota",
+   "category": "audio-music",
+   "description": "Audio File Chhota: file size ghataana. Jab user ko file size ghataana ho, ye skill use karo.",
+   "path": "skills/audio-music/audio-file-chhota.md"
+  },
+  {
+   "name": "mic-test",
+   "title": "Mic Test",
+   "category": "audio-music",
+   "description": "Mic Test: mic jaanchna. Jab user ko mic jaanchna ho, ye skill use karo.",
+   "path": "skills/audio-music/mic-test.md"
+  },
+  {
+   "name": "live-audio-setup",
+   "title": "Live Audio Setup",
+   "category": "audio-music",
+   "description": "Live Audio Setup: live awaaz setup. Jab user ko live awaaz setup ho, ye skill use karo.",
+   "path": "skills/audio-music/live-audio-setup.md"
+  },
+  {
+   "name": "audio-kahani-series",
+   "title": "Audio Kahani Series",
+   "category": "audio-music",
+   "description": "Audio Kahani Series: series ki yojana. Jab user ko series ki yojana ho, ye skill use karo.",
+   "path": "skills/audio-music/audio-kahani-series.md"
+  },
+  {
+   "name": "hindi-english-anuvaad",
+   "title": "Hindi English Anuvaad",
+   "category": "translation-language",
+   "description": "Hindi English Anuvaad: hindi se english. Jab user ko hindi se english ho, ye skill use karo.",
+   "path": "skills/translation-language/hindi-english-anuvaad.md"
+  },
+  {
+   "name": "english-hindi-anuvaad",
+   "title": "English Hindi Anuvaad",
+   "category": "translation-language",
+   "description": "English Hindi Anuvaad: english se hindi. Jab user ko english se hindi ho, ye skill use karo.",
+   "path": "skills/translation-language/english-hindi-anuvaad.md"
+  },
+  {
+   "name": "hinglish-saaf",
+   "title": "Hinglish Saaf",
+   "category": "translation-language",
+   "description": "Hinglish Saaf: hinglish ko saaf karna. Jab user ko hinglish ko saaf karna ho, ye skill use karo.",
+   "path": "skills/translation-language/hinglish-saaf.md"
+  },
+  {
+   "name": "devanagari-roman",
+   "title": "Devanagari Roman",
+   "category": "translation-language",
+   "description": "Devanagari Roman: lipi badalna. Jab user ko lipi badalna ho, ye skill use karo.",
+   "path": "skills/translation-language/devanagari-roman.md"
+  },
+  {
+   "name": "roman-devanagari",
+   "title": "Roman Devanagari",
+   "category": "translation-language",
+   "description": "Roman Devanagari: roman se hindi lipi. Jab user ko roman se hindi lipi ho, ye skill use karo.",
+   "path": "skills/translation-language/roman-devanagari.md"
+  },
+  {
+   "name": "subtitle-anuvaad",
+   "title": "Subtitle Anuvaad",
+   "category": "translation-language",
+   "description": "Subtitle Anuvaad: upshirshak badalna. Jab user ko upshirshak badalna ho, ye skill use karo.",
+   "path": "skills/translation-language/subtitle-anuvaad.md"
+  },
+  {
+   "name": "form-bharna-english",
+   "title": "Form Bharna English",
+   "category": "translation-language",
+   "description": "Form Bharna English: angrezi form samajhna. Jab user ko angrezi form samajhna ho, ye skill use karo.",
+   "path": "skills/translation-language/form-bharna-english.md"
+  },
+  {
+   "name": "letter-anuvaad",
+   "title": "Letter Anuvaad",
+   "category": "translation-language",
+   "description": "Letter Anuvaad: patra badalna. Jab user ko patra badalna ho, ye skill use karo.",
+   "path": "skills/translation-language/letter-anuvaad.md"
+  },
+  {
+   "name": "shabd-suchi",
+   "title": "Shabd Suchi",
+   "category": "translation-language",
+   "description": "Shabd Suchi: roz ke shabd. Jab user ko roz ke shabd ho, ye skill use karo.",
+   "path": "skills/translation-language/shabd-suchi.md"
+  },
+  {
+   "name": "muhavare-samjho",
+   "title": "Muhavare Samjho",
+   "category": "translation-language",
+   "description": "Muhavare Samjho: muhavare ka matlab. Jab user ko muhavare ka matlab ho, ye skill use karo.",
+   "path": "skills/translation-language/muhavare-samjho.md"
+  },
+  {
+   "name": "bhasha-abhyaas-roz",
+   "title": "Bhasha Abhyaas Roz",
+   "category": "translation-language",
+   "description": "Bhasha Abhyaas Roz: roz abhyaas. Jab user ko roz abhyaas ho, ye skill use karo.",
+   "path": "skills/translation-language/bhasha-abhyaas-roz.md"
+  },
+  {
+   "name": "uchchaaran-sudhar",
+   "title": "Uchchaaran Sudhar",
+   "category": "translation-language",
+   "description": "Uchchaaran Sudhar: bolna saaf karna. Jab user ko bolna saaf karna ho, ye skill use karo.",
+   "path": "skills/translation-language/uchchaaran-sudhar.md"
+  },
+  {
+   "name": "vyakaran-basics",
+   "title": "Vyakaran Basics",
+   "category": "translation-language",
+   "description": "Vyakaran Basics: vyakaran buniyad. Jab user ko vyakaran buniyad ho, ye skill use karo.",
+   "path": "skills/translation-language/vyakaran-basics.md"
+  },
+  {
+   "name": "kahani-anuvaad",
+   "title": "Kahani Anuvaad",
+   "category": "translation-language",
+   "description": "Kahani Anuvaad: kahani dusri bhasha. Jab user ko kahani dusri bhasha ho, ye skill use karo.",
+   "path": "skills/translation-language/kahani-anuvaad.md"
+  },
+  {
+   "name": "caption-anuvaad",
+   "title": "Caption Anuvaad",
+   "category": "translation-language",
+   "description": "Caption Anuvaad: social caption badalna. Jab user ko social caption badalna ho, ye skill use karo.",
+   "path": "skills/translation-language/caption-anuvaad.md"
+  },
+  {
+   "name": "menu-anuvaad",
+   "title": "Menu Anuvaad",
+   "category": "translation-language",
+   "description": "Menu Anuvaad: menu badalna. Jab user ko menu badalna ho, ye skill use karo.",
+   "path": "skills/translation-language/menu-anuvaad.md"
+  },
+  {
+   "name": "notice-anuvaad",
+   "title": "Notice Anuvaad",
+   "category": "translation-language",
+   "description": "Notice Anuvaad: soochna badalna. Jab user ko soochna badalna ho, ye skill use karo.",
+   "path": "skills/translation-language/notice-anuvaad.md"
+  },
+  {
+   "name": "sawaal-jawab-english",
+   "title": "Sawaal Jawab English",
+   "category": "translation-language",
+   "description": "Sawaal Jawab English: angrezi mein jawab. Jab user ko angrezi mein jawab ho, ye skill use karo.",
+   "path": "skills/translation-language/sawaal-jawab-english.md"
+  },
+  {
+   "name": "boli-samjho",
+   "title": "Boli Samjho",
+   "category": "translation-language",
+   "description": "Boli Samjho: kshetriya boli. Jab user ko kshetriya boli ho, ye skill use karo.",
+   "path": "skills/translation-language/boli-samjho.md"
+  },
+  {
+   "name": "bhasha-test",
+   "title": "Bhasha Test",
+   "category": "translation-language",
+   "description": "Bhasha Test: bhasha jaanch. Jab user ko bhasha jaanch ho, ye skill use karo.",
+   "path": "skills/translation-language/bhasha-test.md"
+  },
+  {
+   "name": "bug-bounty-shuruaat",
+   "title": "Bug Bounty Shuruaat",
+   "category": "security-authorized",
+   "description": "Bug Bounty Shuruaat: program chunna. Jab user ko program chunna ho, ye skill use karo.",
+   "path": "skills/security-authorized/bug-bounty-shuruaat.md"
+  },
+  {
+   "name": "scope-padhna",
+   "title": "Scope Padhna",
+   "category": "security-authorized",
+   "description": "Scope Padhna: niyam samajhna. Jab user ko niyam samajhna ho, ye skill use karo.",
+   "path": "skills/security-authorized/scope-padhna.md"
+  },
+  {
+   "name": "apna-account-test",
+   "title": "Apna Account Test",
+   "category": "security-authorized",
+   "description": "Apna Account Test: apne account ki jaanch. Jab user ko apne account ki jaanch ho, ye skill use karo.",
+   "path": "skills/security-authorized/apna-account-test.md"
+  },
+  {
+   "name": "idor-samjho",
+   "title": "IDOR Samjho",
+   "category": "security-authorized",
+   "description": "IDOR Samjho: adhikar jaanch apne data par. Jab user ko adhikar jaanch apne data par ho, ye skill use karo.",
+   "path": "skills/security-authorized/idor-samjho.md"
+  },
+  {
+   "name": "xss-samjho",
+   "title": "XSS Samjho",
+   "category": "security-authorized",
+   "description": "XSS Samjho: script ghusna samjho. Jab user ko script ghusna samjho ho, ye skill use karo.",
+   "path": "skills/security-authorized/xss-samjho.md"
+  },
+  {
+   "name": "password-suraksha",
+   "title": "Password Suraksha",
+   "category": "security-authorized",
+   "description": "Password Suraksha: majboot password. Jab user ko majboot password ho, ye skill use karo.",
+   "path": "skills/security-authorized/password-suraksha.md"
+  },
+  {
+   "name": "2fa-lagana",
+   "title": "2FA Lagana",
+   "category": "security-authorized",
+   "description": "2FA Lagana: do kadam suraksha. Jab user ko do kadam suraksha ho, ye skill use karo.",
+   "path": "skills/security-authorized/2fa-lagana.md"
+  },
+  {
+   "name": "phishing-pehchan",
+   "title": "Phishing Pehchan",
+   "category": "security-authorized",
+   "description": "Phishing Pehchan: nakli link pehchanna. Jab user ko nakli link pehchanna ho, ye skill use karo.",
+   "path": "skills/security-authorized/phishing-pehchan.md"
+  },
+  {
+   "name": "report-likhna-bug",
+   "title": "Report Likhna Bug",
+   "category": "security-authorized",
+   "description": "Report Likhna Bug: bug report. Jab user ko bug report ho, ye skill use karo.",
+   "path": "skills/security-authorized/report-likhna-bug.md"
+  },
+  {
+   "name": "cvss-samjho",
+   "title": "CVSS Samjho",
+   "category": "security-authorized",
+   "description": "CVSS Samjho: khatre ka star. Jab user ko khatre ka star ho, ye skill use karo.",
+   "path": "skills/security-authorized/cvss-samjho.md"
+  },
+  {
+   "name": "recon-apni-site",
+   "title": "Recon Apni Site",
+   "category": "security-authorized",
+   "description": "Recon Apni Site: apni site ki jaankari. Jab user ko apni site ki jaankari ho, ye skill use karo.",
+   "path": "skills/security-authorized/recon-apni-site.md"
+  },
+  {
+   "name": "api-suraksha-basics",
+   "title": "API Suraksha Basics",
+   "category": "security-authorized",
+   "description": "API Suraksha Basics: api suraksha. Jab user ko api suraksha ho, ye skill use karo.",
+   "path": "skills/security-authorized/api-suraksha-basics.md"
+  },
+  {
+   "name": "session-samjho",
+   "title": "Session Samjho",
+   "category": "security-authorized",
+   "description": "Session Samjho: login session. Jab user ko login session ho, ye skill use karo.",
+   "path": "skills/security-authorized/session-samjho.md"
+  },
+  {
+   "name": "file-upload-jaanch",
+   "title": "File Upload Jaanch",
+   "category": "security-authorized",
+   "description": "File Upload Jaanch: apni site par upload. Jab user ko apni site par upload ho, ye skill use karo.",
+   "path": "skills/security-authorized/file-upload-jaanch.md"
+  },
+  {
+   "name": "rate-limit-samjho",
+   "title": "Rate Limit Samjho",
+   "category": "security-authorized",
+   "description": "Rate Limit Samjho: baar-baar try rokna. Jab user ko baar-baar try rokna ho, ye skill use karo.",
+   "path": "skills/security-authorized/rate-limit-samjho.md"
+  },
+  {
+   "name": "account-recovery",
+   "title": "Account Recovery",
+   "category": "security-authorized",
+   "description": "Account Recovery: khata wapas paana. Jab user ko khata wapas paana ho, ye skill use karo.",
+   "path": "skills/security-authorized/account-recovery.md"
+  },
+  {
+   "name": "privacy-settings",
+   "title": "Privacy Settings",
+   "category": "security-authorized",
+   "description": "Privacy Settings: nijta setting. Jab user ko nijta setting ho, ye skill use karo.",
+   "path": "skills/security-authorized/privacy-settings.md"
+  },
+  {
+   "name": "backup-suraksha",
+   "title": "Backup Suraksha",
+   "category": "security-authorized",
+   "description": "Backup Suraksha: backup surakshit. Jab user ko backup surakshit ho, ye skill use karo.",
+   "path": "skills/security-authorized/backup-suraksha.md"
+  },
+  {
+   "name": "wifi-suraksha",
+   "title": "WiFi Suraksha",
+   "category": "security-authorized",
+   "description": "WiFi Suraksha: ghar wifi. Jab user ko ghar wifi ho, ye skill use karo.",
+   "path": "skills/security-authorized/wifi-suraksha.md"
+  },
+  {
+   "name": "ethics-hacker",
+   "title": "Ethics Hacker",
+   "category": "security-authorized",
+   "description": "Ethics Hacker: imaandaar niyam. Jab user ko imaandaar niyam ho, ye skill use karo.",
+   "path": "skills/security-authorized/ethics-hacker.md"
+  },
+  {
+   "name": "aadhaar-sudhar",
+   "title": "Aadhaar Sudhar",
+   "category": "legal-admin",
+   "description": "Aadhaar Sudhar: aadhaar mein badlav. Jab user ko aadhaar mein badlav ho, ye skill use karo.",
+   "path": "skills/legal-admin/aadhaar-sudhar.md"
+  },
+  {
+   "name": "pan-card-kaam",
+   "title": "PAN Card Kaam",
+   "category": "legal-admin",
+   "description": "PAN Card Kaam: pan banana/sudhar. Jab user ko pan banana/sudhar ho, ye skill use karo.",
+   "path": "skills/legal-admin/pan-card-kaam.md"
+  },
+  {
+   "name": "voter-id",
+   "title": "Voter ID",
+   "category": "legal-admin",
+   "description": "Voter ID: matdata pehchan. Jab user ko matdata pehchan ho, ye skill use karo.",
+   "path": "skills/legal-admin/voter-id.md"
+  },
+  {
+   "name": "ration-card",
+   "title": "Ration Card",
+   "category": "legal-admin",
+   "description": "Ration Card: rashan card jaankari. Jab user ko rashan card jaankari ho, ye skill use karo.",
+   "path": "skills/legal-admin/ration-card.md"
+  },
+  {
+   "name": "bank-kyc",
+   "title": "Bank KYC",
+   "category": "legal-admin",
+   "description": "Bank KYC: kyc kagaz. Jab user ko kyc kagaz ho, ye skill use karo.",
+   "path": "skills/legal-admin/bank-kyc.md"
+  },
+  {
+   "name": "rent-agreement-samjho",
+   "title": "Rent Agreement Samjho",
+   "category": "legal-admin",
+   "description": "Rent Agreement Samjho: kiraya samjhota. Jab user ko kiraya samjhota ho, ye skill use karo.",
+   "path": "skills/legal-admin/rent-agreement-samjho.md"
+  },
+  {
+   "name": "police-complaint-likho",
+   "title": "Police Complaint Likho",
+   "category": "legal-admin",
+   "description": "Police Complaint Likho: shikayat darj. Jab user ko shikayat darj ho, ye skill use karo.",
+   "path": "skills/legal-admin/police-complaint-likho.md"
+  },
+  {
+   "name": "consumer-shikayat",
+   "title": "Consumer Shikayat",
+   "category": "legal-admin",
+   "description": "Consumer Shikayat: graahak shikayat. Jab user ko graahak shikayat ho, ye skill use karo.",
+   "path": "skills/legal-admin/consumer-shikayat.md"
+  },
+  {
+   "name": "rti-samjho",
+   "title": "RTI Samjho",
+   "category": "legal-admin",
+   "description": "RTI Samjho: jaankari ka adhikar. Jab user ko jaankari ka adhikar ho, ye skill use karo.",
+   "path": "skills/legal-admin/rti-samjho.md"
+  },
+  {
+   "name": "court-date-note",
+   "title": "Court Date Note",
+   "category": "legal-admin",
+   "description": "Court Date Note: tareekh yaad rakhna. Jab user ko tareekh yaad rakhna ho, ye skill use karo.",
+   "path": "skills/legal-admin/court-date-note.md"
+  },
+  {
+   "name": "property-kagaz",
+   "title": "Property Kagaz",
+   "category": "legal-admin",
+   "description": "Property Kagaz: zameen kagaz samajhna. Jab user ko zameen kagaz samajhna ho, ye skill use karo.",
+   "path": "skills/legal-admin/property-kagaz.md"
+  },
+  {
+   "name": "bijli-connection",
+   "title": "Bijli Connection",
+   "category": "legal-admin",
+   "description": "Bijli Connection: bijli ke kaam. Jab user ko bijli ke kaam ho, ye skill use karo.",
+   "path": "skills/legal-admin/bijli-connection.md"
+  },
+  {
+   "name": "paani-connection",
+   "title": "Paani Connection",
+   "category": "legal-admin",
+   "description": "Paani Connection: paani ke kaam. Jab user ko paani ke kaam ho, ye skill use karo.",
+   "path": "skills/legal-admin/paani-connection.md"
+  },
+  {
+   "name": "driving-license",
+   "title": "Driving License",
+   "category": "legal-admin",
+   "description": "Driving License: license banana. Jab user ko license banana ho, ye skill use karo.",
+   "path": "skills/legal-admin/driving-license.md"
+  },
+  {
+   "name": "passport-taiyaari",
+   "title": "Passport Taiyaari",
+   "category": "legal-admin",
+   "description": "Passport Taiyaari: passport kagaz. Jab user ko passport kagaz ho, ye skill use karo.",
+   "path": "skills/legal-admin/passport-taiyaari.md"
+  },
+  {
+   "name": "janm-praman",
+   "title": "Janm Praman",
+   "category": "legal-admin",
+   "description": "Janm Praman: janm praman patra. Jab user ko janm praman patra ho, ye skill use karo.",
+   "path": "skills/legal-admin/janm-praman.md"
+  },
+  {
+   "name": "aay-praman",
+   "title": "Aay Praman",
+   "category": "legal-admin",
+   "description": "Aay Praman: aay praman patra. Jab user ko aay praman patra ho, ye skill use karo.",
+   "path": "skills/legal-admin/aay-praman.md"
+  },
+  {
+   "name": "jati-praman",
+   "title": "Jati Praman",
+   "category": "legal-admin",
+   "description": "Jati Praman: jati praman patra. Jab user ko jati praman patra ho, ye skill use karo.",
+   "path": "skills/legal-admin/jati-praman.md"
+  },
+  {
+   "name": "scholarship-form",
+   "title": "Scholarship Form",
+   "category": "legal-admin",
+   "description": "Scholarship Form: chhatravritti form. Jab user ko chhatravritti form ho, ye skill use karo.",
+   "path": "skills/legal-admin/scholarship-form.md"
+  },
+  {
+   "name": "sarkari-form-bharna",
+   "title": "Sarkari Form Bharna",
+   "category": "legal-admin",
+   "description": "Sarkari Form Bharna: form bharne ki jaanch. Jab user ko form bharne ki jaanch ho, ye skill use karo.",
+   "path": "skills/legal-admin/sarkari-form-bharna.md"
+  },
+  {
+   "name": "resume-banana",
+   "title": "Resume Banana",
+   "category": "career-jobs",
+   "description": "Resume Banana: resume taiyaar. Jab user ko resume taiyaar ho, ye skill use karo.",
+   "path": "skills/career-jobs/resume-banana.md"
+  },
+  {
+   "name": "cover-letter",
+   "title": "Cover Letter",
+   "category": "career-jobs",
+   "description": "Cover Letter: saath patra. Jab user ko saath patra ho, ye skill use karo.",
+   "path": "skills/career-jobs/cover-letter.md"
+  },
+  {
+   "name": "interview-taiyaari",
+   "title": "Interview Taiyaari",
+   "category": "career-jobs",
+   "description": "Interview Taiyaari: sawaal abhyaas. Jab user ko sawaal abhyaas ho, ye skill use karo.",
+   "path": "skills/career-jobs/interview-taiyaari.md"
+  },
+  {
+   "name": "job-khojna",
+   "title": "Job Khojna",
+   "category": "career-jobs",
+   "description": "Job Khojna: naukri dhoondhna. Jab user ko naukri dhoondhna ho, ye skill use karo.",
+   "path": "skills/career-jobs/job-khojna.md"
+  },
+  {
+   "name": "linkedin-profile",
+   "title": "LinkedIn Profile",
+   "category": "career-jobs",
+   "description": "LinkedIn Profile: profile sajana. Jab user ko profile sajana ho, ye skill use karo.",
+   "path": "skills/career-jobs/linkedin-profile.md"
+  },
+  {
+   "name": "skill-seekhna-kaam",
+   "title": "Skill Seekhna Kaam",
+   "category": "career-jobs",
+   "description": "Skill Seekhna Kaam: kaam ki skill. Jab user ko kaam ki skill ho, ye skill use karo.",
+   "path": "skills/career-jobs/skill-seekhna-kaam.md"
+  },
+  {
+   "name": "salary-baat",
+   "title": "Salary Baat",
+   "category": "career-jobs",
+   "description": "Salary Baat: vetan par baat. Jab user ko vetan par baat ho, ye skill use karo.",
+   "path": "skills/career-jobs/salary-baat.md"
+  },
+  {
+   "name": "internship-khoj",
+   "title": "Internship Khoj",
+   "category": "career-jobs",
+   "description": "Internship Khoj: prashikshan khojna. Jab user ko prashikshan khojna ho, ye skill use karo.",
+   "path": "skills/career-jobs/internship-khoj.md"
+  },
+  {
+   "name": "freelance-shuruaat",
+   "title": "Freelance Shuruaat",
+   "category": "career-jobs",
+   "description": "Freelance Shuruaat: freelance pehla kadam. Jab user ko freelance pehla kadam ho, ye skill use karo.",
+   "path": "skills/career-jobs/freelance-shuruaat.md"
+  },
+  {
+   "name": "portfolio-banana",
+   "title": "Portfolio Banana",
+   "category": "career-jobs",
+   "description": "Portfolio Banana: kaam dikhana. Jab user ko kaam dikhana ho, ye skill use karo.",
+   "path": "skills/career-jobs/portfolio-banana.md"
+  },
+  {
+   "name": "email-job-apply",
+   "title": "Email Job Apply",
+   "category": "career-jobs",
+   "description": "Email Job Apply: email se aavedan. Jab user ko email se aavedan ho, ye skill use karo.",
+   "path": "skills/career-jobs/email-job-apply.md"
+  },
+  {
+   "name": "walkin-taiyaari",
+   "title": "Walkin Taiyaari",
+   "category": "career-jobs",
+   "description": "Walkin Taiyaari: seedha interview. Jab user ko seedha interview ho, ye skill use karo.",
+   "path": "skills/career-jobs/walkin-taiyaari.md"
+  },
+  {
+   "name": "govt-job-taiyaari",
+   "title": "Govt Job Taiyaari",
+   "category": "career-jobs",
+   "description": "Govt Job Taiyaari: sarkari naukri. Jab user ko sarkari naukri ho, ye skill use karo.",
+   "path": "skills/career-jobs/govt-job-taiyaari.md"
+  },
+  {
+   "name": "typing-job",
+   "title": "Typing Job",
+   "category": "career-jobs",
+   "description": "Typing Job: typing ka kaam. Jab user ko typing ka kaam ho, ye skill use karo.",
+   "path": "skills/career-jobs/typing-job.md"
+  },
+  {
+   "name": "data-entry-samjho",
+   "title": "Data Entry Samjho",
+   "category": "career-jobs",
+   "description": "Data Entry Samjho: data entry kaam. Jab user ko data entry kaam ho, ye skill use karo.",
+   "path": "skills/career-jobs/data-entry-samjho.md"
+  },
+  {
+   "name": "sales-job-skills",
+   "title": "Sales Job Skills",
+   "category": "career-jobs",
+   "description": "Sales Job Skills: bikri ka kaam. Jab user ko bikri ka kaam ho, ye skill use karo.",
+   "path": "skills/career-jobs/sales-job-skills.md"
+  },
+  {
+   "name": "customer-support-skills",
+   "title": "Customer Support Skills",
+   "category": "career-jobs",
+   "description": "Customer Support Skills: graahak seva. Jab user ko graahak seva ho, ye skill use karo.",
+   "path": "skills/career-jobs/customer-support-skills.md"
+  },
+  {
+   "name": "work-from-home-jaanch",
+   "title": "Work From Home Jaanch",
+   "category": "career-jobs",
+   "description": "Work From Home Jaanch: ghar baithe kaam asli. Jab user ko ghar baithe kaam asli ho, ye skill use karo.",
+   "path": "skills/career-jobs/work-from-home-jaanch.md"
+  },
+  {
+   "name": "promotion-taiyaari",
+   "title": "Promotion Taiyaari",
+   "category": "career-jobs",
+   "description": "Promotion Taiyaari: tarraki ki baat. Jab user ko tarraki ki baat ho, ye skill use karo.",
+   "path": "skills/career-jobs/promotion-taiyaari.md"
+  },
+  {
+   "name": "career-badlav",
+   "title": "Career Badlav",
+   "category": "career-jobs",
+   "description": "Career Badlav: kaam badalna. Jab user ko kaam badalna ho, ye skill use karo.",
+   "path": "skills/career-jobs/career-badlav.md"
+  },
+  {
+   "name": "phone-chunna",
+   "title": "Phone Chunna",
+   "category": "shopping-consumer",
+   "description": "Phone Chunna: mobile chunna. Jab user ko mobile chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/phone-chunna.md"
+  },
+  {
+   "name": "laptop-chunna",
+   "title": "Laptop Chunna",
+   "category": "shopping-consumer",
+   "description": "Laptop Chunna: laptop chunna. Jab user ko laptop chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/laptop-chunna.md"
+  },
+  {
+   "name": "tv-chunna",
+   "title": "TV Chunna",
+   "category": "shopping-consumer",
+   "description": "TV Chunna: tv chunna. Jab user ko tv chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/tv-chunna.md"
+  },
+  {
+   "name": "fridge-chunna",
+   "title": "Fridge Chunna",
+   "category": "shopping-consumer",
+   "description": "Fridge Chunna: fridge chunna. Jab user ko fridge chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/fridge-chunna.md"
+  },
+  {
+   "name": "kapde-size",
+   "title": "Kapde Size",
+   "category": "shopping-consumer",
+   "description": "Kapde Size: size samajhna. Jab user ko size samajhna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/kapde-size.md"
+  },
+  {
+   "name": "jute-chunna",
+   "title": "Jute Chunna",
+   "category": "shopping-consumer",
+   "description": "Jute Chunna: joote chunna. Jab user ko joote chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/jute-chunna.md"
+  },
+  {
+   "name": "online-order-safety",
+   "title": "Online Order Safety",
+   "category": "shopping-consumer",
+   "description": "Online Order Safety: online kharid suraksha. Jab user ko online kharid suraksha ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/online-order-safety.md"
+  },
+  {
+   "name": "return-refund",
+   "title": "Return Refund",
+   "category": "shopping-consumer",
+   "description": "Return Refund: wapas karna. Jab user ko wapas karna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/return-refund.md"
+  },
+  {
+   "name": "warranty-samjho",
+   "title": "Warranty Samjho",
+   "category": "shopping-consumer",
+   "description": "Warranty Samjho: guarantee niyam. Jab user ko guarantee niyam ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/warranty-samjho.md"
+  },
+  {
+   "name": "sale-jaanch",
+   "title": "Sale Jaanch",
+   "category": "shopping-consumer",
+   "description": "Sale Jaanch: chhoot asli hai. Jab user ko chhoot asli hai ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/sale-jaanch.md"
+  },
+  {
+   "name": "coupon-use",
+   "title": "Coupon Use",
+   "category": "shopping-consumer",
+   "description": "Coupon Use: coupon lagana. Jab user ko coupon lagana ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/coupon-use.md"
+  },
+  {
+   "name": "emi-kharid-samjho",
+   "title": "EMI Kharid Samjho",
+   "category": "shopping-consumer",
+   "description": "EMI Kharid Samjho: kist par kharid. Jab user ko kist par kharid ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/emi-kharid-samjho.md"
+  },
+  {
+   "name": "dukaan-mol-bhaav",
+   "title": "Dukaan Mol Bhaav",
+   "category": "shopping-consumer",
+   "description": "Dukaan Mol Bhaav: mol bhaav karna. Jab user ko mol bhaav karna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/dukaan-mol-bhaav.md"
+  },
+  {
+   "name": "second-hand-jaanch",
+   "title": "Second Hand Jaanch",
+   "category": "shopping-consumer",
+   "description": "Second Hand Jaanch: purani cheez jaanchna. Jab user ko purani cheez jaanchna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/second-hand-jaanch.md"
+  },
+  {
+   "name": "bike-scooter-chunna",
+   "title": "Bike Scooter Chunna",
+   "category": "shopping-consumer",
+   "description": "Bike Scooter Chunna: do pahiya chunna. Jab user ko do pahiya chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/bike-scooter-chunna.md"
+  },
+  {
+   "name": "cycle-chunna",
+   "title": "Cycle Chunna",
+   "category": "shopping-consumer",
+   "description": "Cycle Chunna: cycle chunna. Jab user ko cycle chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/cycle-chunna.md"
+  },
+  {
+   "name": "kitchen-samaan",
+   "title": "Kitchen Samaan",
+   "category": "shopping-consumer",
+   "description": "Kitchen Samaan: rasoi saaman chunna. Jab user ko rasoi saaman chunna ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/kitchen-samaan.md"
+  },
+  {
+   "name": "bachche-samaan",
+   "title": "Bachche Samaan",
+   "category": "shopping-consumer",
+   "description": "Bachche Samaan: bachcho ka saaman. Jab user ko bachcho ka saaman ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/bachche-samaan.md"
+  },
+  {
+   "name": "gift-ideas",
+   "title": "Gift Ideas",
+   "category": "shopping-consumer",
+   "description": "Gift Ideas: tohfa vichaar. Jab user ko tohfa vichaar ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/gift-ideas.md"
+  },
+  {
+   "name": "price-history-dekho",
+   "title": "Price History Dekho",
+   "category": "shopping-consumer",
+   "description": "Price History Dekho: daam ka itihaas. Jab user ko daam ka itihaas ho, ye skill use karo.",
+   "path": "skills/shopping-consumer/price-history-dekho.md"
+  },
+  {
+   "name": "aadat-banana",
+   "title": "Aadat Banana",
+   "category": "personal-growth",
+   "description": "Aadat Banana: nayi aadat. Jab user ko nayi aadat ho, ye skill use karo.",
+   "path": "skills/personal-growth/aadat-banana.md"
+  },
+  {
+   "name": "buri-aadat-chhodna",
+   "title": "Buri Aadat Chhodna",
+   "category": "personal-growth",
+   "description": "Buri Aadat Chhodna: aadat todna. Jab user ko aadat todna ho, ye skill use karo.",
+   "path": "skills/personal-growth/buri-aadat-chhodna.md"
+  },
+  {
+   "name": "confidence-badhana",
+   "title": "Confidence Badhana",
+   "category": "personal-growth",
+   "description": "Confidence Badhana: aatmavishwas. Jab user ko aatmavishwas ho, ye skill use karo.",
+   "path": "skills/personal-growth/confidence-badhana.md"
+  },
+  {
+   "name": "bolna-seekho",
+   "title": "Bolna Seekho",
+   "category": "personal-growth",
+   "description": "Bolna Seekho: saaf bolna. Jab user ko saaf bolna ho, ye skill use karo.",
+   "path": "skills/personal-growth/bolna-seekho.md"
+  },
+  {
+   "name": "gussa-sambhalna",
+   "title": "Gussa Sambhalna",
+   "category": "personal-growth",
+   "description": "Gussa Sambhalna: gussa kam karna. Jab user ko gussa kam karna ho, ye skill use karo.",
+   "path": "skills/personal-growth/gussa-sambhalna.md"
+  },
+  {
+   "name": "samay-ki-kadar",
+   "title": "Samay Ki Kadar",
+   "category": "personal-growth",
+   "description": "Samay Ki Kadar: samay bachaana. Jab user ko samay bachaana ho, ye skill use karo.",
+   "path": "skills/personal-growth/samay-ki-kadar.md"
+  },
+  {
+   "name": "padhne-ki-aadat",
+   "title": "Padhne Ki Aadat",
+   "category": "personal-growth",
+   "description": "Padhne Ki Aadat: roz padhna. Jab user ko roz padhna ho, ye skill use karo.",
+   "path": "skills/personal-growth/padhne-ki-aadat.md"
+  },
+  {
+   "name": "likhne-ki-aadat",
+   "title": "Likhne Ki Aadat",
+   "category": "personal-growth",
+   "description": "Likhne Ki Aadat: roz likhna. Jab user ko roz likhna ho, ye skill use karo.",
+   "path": "skills/personal-growth/likhne-ki-aadat.md"
+  },
+  {
+   "name": "diary-likhna",
+   "title": "Diary Likhna",
+   "category": "personal-growth",
+   "description": "Diary Likhna: roz ka lekha. Jab user ko roz ka lekha ho, ye skill use karo.",
+   "path": "skills/personal-growth/diary-likhna.md"
+  },
+  {
+   "name": "lakshya-tay",
+   "title": "Lakshya Tay",
+   "category": "personal-growth",
+   "description": "Lakshya Tay: goal chunna. Jab user ko goal chunna ho, ye skill use karo.",
+   "path": "skills/personal-growth/lakshya-tay.md"
+  },
+  {
+   "name": "dar-se-ladna",
+   "title": "Dar Se Ladna",
+   "category": "personal-growth",
+   "description": "Dar Se Ladna: darr kam karna. Jab user ko darr kam karna ho, ye skill use karo.",
+   "path": "skills/personal-growth/dar-se-ladna.md"
+  },
+  {
+   "name": "dost-banana",
+   "title": "Dost Banana",
+   "category": "personal-growth",
+   "description": "Dost Banana: naye dost. Jab user ko naye dost ho, ye skill use karo.",
+   "path": "skills/personal-growth/dost-banana.md"
+  },
+  {
+   "name": "parivaar-samay",
+   "title": "Parivaar Samay",
+   "category": "personal-growth",
+   "description": "Parivaar Samay: ghar walo ko samay. Jab user ko ghar walo ko samay ho, ye skill use karo.",
+   "path": "skills/personal-growth/parivaar-samay.md"
+  },
+  {
+   "name": "maafi-aur-bhoolna",
+   "title": "Maafi Aur Bhoolna",
+   "category": "personal-growth",
+   "description": "Maafi Aur Bhoolna: man halka karna. Jab user ko man halka karna ho, ye skill use karo.",
+   "path": "skills/personal-growth/maafi-aur-bhoolna.md"
+  },
+  {
+   "name": "shukr-ada",
+   "title": "Shukr Ada",
+   "category": "personal-growth",
+   "description": "Shukr Ada: dhanyavaad ki aadat. Jab user ko dhanyavaad ki aadat ho, ye skill use karo.",
+   "path": "skills/personal-growth/shukr-ada.md"
+  },
+  {
+   "name": "mobile-se-doori",
+   "title": "Mobile Se Doori",
+   "category": "personal-growth",
+   "description": "Mobile Se Doori: phone kam karna. Jab user ko phone kam karna ho, ye skill use karo.",
+   "path": "skills/personal-growth/mobile-se-doori.md"
+  },
+  {
+   "name": "subah-jaldi-uthna",
+   "title": "Subah Jaldi Uthna",
+   "category": "personal-growth",
+   "description": "Subah Jaldi Uthna: jaldi uthna. Jab user ko jaldi uthna ho, ye skill use karo.",
+   "path": "skills/personal-growth/subah-jaldi-uthna.md"
+  },
+  {
+   "name": "safai-aadat",
+   "title": "Safai Aadat",
+   "category": "personal-growth",
+   "description": "Safai Aadat: aaspas saaf. Jab user ko aaspas saaf ho, ye skill use karo.",
+   "path": "skills/personal-growth/safai-aadat.md"
+  },
+  {
+   "name": "paise-ki-aadat",
+   "title": "Paise Ki Aadat",
+   "category": "personal-growth",
+   "description": "Paise Ki Aadat: bachat aadat. Jab user ko bachat aadat ho, ye skill use karo.",
+   "path": "skills/personal-growth/paise-ki-aadat.md"
+  },
+  {
+   "name": "saal-ka-review",
+   "title": "Saal Ka Review",
+   "category": "personal-growth",
+   "description": "Saal Ka Review: saal peeche dekho. Jab user ko saal peeche dekho ho, ye skill use karo.",
+   "path": "skills/personal-growth/saal-ka-review.md"
+  },
+  {
+   "name": "phone-slow-fix",
+   "title": "Phone Slow Fix",
+   "category": "tech-devices",
+   "description": "Phone Slow Fix: phone dheema. Jab user ko phone dheema ho, ye skill use karo.",
+   "path": "skills/tech-devices/phone-slow-fix.md"
+  },
+  {
+   "name": "storage-khali",
+   "title": "Storage Khali",
+   "category": "tech-devices",
+   "description": "Storage Khali: jagah banana. Jab user ko jagah banana ho, ye skill use karo.",
+   "path": "skills/tech-devices/storage-khali.md"
+  },
+  {
+   "name": "whatsapp-storage",
+   "title": "WhatsApp Storage",
+   "category": "tech-devices",
+   "description": "WhatsApp Storage: whatsapp bhar gaya. Jab user ko whatsapp bhar gaya ho, ye skill use karo.",
+   "path": "skills/tech-devices/whatsapp-storage.md"
+  },
+  {
+   "name": "photo-backup",
+   "title": "Photo Backup",
+   "category": "tech-devices",
+   "description": "Photo Backup: tasveer surakshit. Jab user ko tasveer surakshit ho, ye skill use karo.",
+   "path": "skills/tech-devices/photo-backup.md"
+  },
+  {
+   "name": "password-manager",
+   "title": "Password Manager",
+   "category": "tech-devices",
+   "description": "Password Manager: password sambhalna. Jab user ko password sambhalna ho, ye skill use karo.",
+   "path": "skills/tech-devices/password-manager.md"
+  },
+  {
+   "name": "app-permission",
+   "title": "App Permission",
+   "category": "tech-devices",
+   "description": "App Permission: ijazat jaanchna. Jab user ko ijazat jaanchna ho, ye skill use karo.",
+   "path": "skills/tech-devices/app-permission.md"
+  },
+  {
+   "name": "wifi-problem",
+   "title": "WiFi Problem",
+   "category": "tech-devices",
+   "description": "WiFi Problem: wifi nahi chal raha. Jab user ko wifi nahi chal raha ho, ye skill use karo.",
+   "path": "skills/tech-devices/wifi-problem.md"
+  },
+  {
+   "name": "printer-setup",
+   "title": "Printer Setup",
+   "category": "tech-devices",
+   "description": "Printer Setup: printer jodna. Jab user ko printer jodna ho, ye skill use karo.",
+   "path": "skills/tech-devices/printer-setup.md"
+  },
+  {
+   "name": "bluetooth-jodna",
+   "title": "Bluetooth Jodna",
+   "category": "tech-devices",
+   "description": "Bluetooth Jodna: bluetooth jodna. Jab user ko bluetooth jodna ho, ye skill use karo.",
+   "path": "skills/tech-devices/bluetooth-jodna.md"
+  },
+  {
+   "name": "screen-record",
+   "title": "Screen Record",
+   "category": "tech-devices",
+   "description": "Screen Record: screen record karna. Jab user ko screen record karna ho, ye skill use karo.",
+   "path": "skills/tech-devices/screen-record.md"
+  },
+  {
+   "name": "pdf-banana",
+   "title": "PDF Banana",
+   "category": "tech-devices",
+   "description": "PDF Banana: pdf banana. Jab user ko pdf banana ho, ye skill use karo.",
+   "path": "skills/tech-devices/pdf-banana.md"
+  },
+  {
+   "name": "pdf-chhota",
+   "title": "PDF Chhota",
+   "category": "tech-devices",
+   "description": "PDF Chhota: pdf size ghataana. Jab user ko pdf size ghataana ho, ye skill use karo.",
+   "path": "skills/tech-devices/pdf-chhota.md"
+  },
+  {
+   "name": "photo-scan",
+   "title": "Photo Scan",
+   "category": "tech-devices",
+   "description": "Photo Scan: kagaz scan. Jab user ko kagaz scan ho, ye skill use karo.",
+   "path": "skills/tech-devices/photo-scan.md"
+  },
+  {
+   "name": "email-setup",
+   "title": "Email Setup",
+   "category": "tech-devices",
+   "description": "Email Setup: email banana. Jab user ko email banana ho, ye skill use karo.",
+   "path": "skills/tech-devices/email-setup.md"
+  },
+  {
+   "name": "google-account-safety",
+   "title": "Google Account Safety",
+   "category": "tech-devices",
+   "description": "Google Account Safety: khata suraksha. Jab user ko khata suraksha ho, ye skill use karo.",
+   "path": "skills/tech-devices/google-account-safety.md"
+  },
+  {
+   "name": "phone-chori-taiyaari",
+   "title": "Phone Chori Taiyaari",
+   "category": "tech-devices",
+   "description": "Phone Chori Taiyaari: phone kho jaye to. Jab user ko phone kho jaye to ho, ye skill use karo.",
+   "path": "skills/tech-devices/phone-chori-taiyaari.md"
+  },
+  {
+   "name": "data-transfer",
+   "title": "Data Transfer",
+   "category": "tech-devices",
+   "description": "Data Transfer: naye phone mein data. Jab user ko naye phone mein data ho, ye skill use karo.",
+   "path": "skills/tech-devices/data-transfer.md"
+  },
+  {
+   "name": "battery-bachat",
+   "title": "Battery Bachat",
+   "category": "tech-devices",
+   "description": "Battery Bachat: battery lambi. Jab user ko battery lambi ho, ye skill use karo.",
+   "path": "skills/tech-devices/battery-bachat.md"
+  },
+  {
+   "name": "update-samjho",
+   "title": "Update Samjho",
+   "category": "tech-devices",
+   "description": "Update Samjho: update kyun. Jab user ko update kyun ho, ye skill use karo.",
+   "path": "skills/tech-devices/update-samjho.md"
+  },
+  {
+   "name": "computer-slow-fix",
+   "title": "Computer Slow Fix",
+   "category": "tech-devices",
+   "description": "Computer Slow Fix: computer dheema. Jab user ko computer dheema ho, ye skill use karo.",
+   "path": "skills/tech-devices/computer-slow-fix.md"
+  },
+  {
+   "name": "prompt-likhna",
+   "title": "Prompt Likhna",
+   "category": "ai-agent-ops",
+   "description": "Prompt Likhna: achha nirdesh. Jab user ko achha nirdesh ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/prompt-likhna.md"
+  },
+  {
+   "name": "agent-memory",
+   "title": "Agent Memory",
+   "category": "ai-agent-ops",
+   "description": "Agent Memory: yaad rakhwana. Jab user ko yaad rakhwana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-memory.md"
+  },
+  {
+   "name": "agent-personality",
+   "title": "Agent Personality",
+   "category": "ai-agent-ops",
+   "description": "Agent Personality: agent ka swabhav. Jab user ko agent ka swabhav ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-personality.md"
+  },
+  {
+   "name": "skill-chunna",
+   "title": "Skill Chunna",
+   "category": "ai-agent-ops",
+   "description": "Skill Chunna: sahi skill lagana. Jab user ko sahi skill lagana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/skill-chunna.md"
+  },
+  {
+   "name": "kaam-todo-agent",
+   "title": "Kaam Todo Agent",
+   "category": "ai-agent-ops",
+   "description": "Kaam Todo Agent: bada kaam baantna. Jab user ko bada kaam baantna ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/kaam-todo-agent.md"
+  },
+  {
+   "name": "natija-jaanch",
+   "title": "Natija Jaanch",
+   "category": "ai-agent-ops",
+   "description": "Natija Jaanch: jawab jaanchna. Jab user ko jawab jaanchna ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/natija-jaanch.md"
+  },
+  {
+   "name": "galti-sudhar-agent",
+   "title": "Galti Sudhar Agent",
+   "category": "ai-agent-ops",
+   "description": "Galti Sudhar Agent: agent sudharna. Jab user ko agent sudharna ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/galti-sudhar-agent.md"
+  },
+  {
+   "name": "roz-ka-agent-kaam",
+   "title": "Roz Ka Agent Kaam",
+   "category": "ai-agent-ops",
+   "description": "Roz Ka Agent Kaam: roz ke kaam. Jab user ko roz ke kaam ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/roz-ka-agent-kaam.md"
+  },
+  {
+   "name": "agent-se-likhwana",
+   "title": "Agent Se Likhwana",
+   "category": "ai-agent-ops",
+   "description": "Agent Se Likhwana: lekhan karwana. Jab user ko lekhan karwana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-se-likhwana.md"
+  },
+  {
+   "name": "agent-se-research",
+   "title": "Agent Se Research",
+   "category": "ai-agent-ops",
+   "description": "Agent Se Research: khoj karwana. Jab user ko khoj karwana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-se-research.md"
+  },
+  {
+   "name": "agent-se-code",
+   "title": "Agent Se Code",
+   "category": "ai-agent-ops",
+   "description": "Agent Se Code: code likhwana. Jab user ko code likhwana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-se-code.md"
+  },
+  {
+   "name": "agent-se-plan",
+   "title": "Agent Se Plan",
+   "category": "ai-agent-ops",
+   "description": "Agent Se Plan: yojana banwana. Jab user ko yojana banwana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-se-plan.md"
+  },
+  {
+   "name": "voice-agent",
+   "title": "Voice Agent",
+   "category": "ai-agent-ops",
+   "description": "Voice Agent: bolkar kaam. Jab user ko bolkar kaam ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/voice-agent.md"
+  },
+  {
+   "name": "file-agent",
+   "title": "File Agent",
+   "category": "ai-agent-ops",
+   "description": "File Agent: files sambhalna. Jab user ko files sambhalna ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/file-agent.md"
+  },
+  {
+   "name": "reminder-agent",
+   "title": "Reminder Agent",
+   "category": "ai-agent-ops",
+   "description": "Reminder Agent: yaad dilana. Jab user ko yaad dilana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/reminder-agent.md"
+  },
+  {
+   "name": "summary-agent",
+   "title": "Summary Agent",
+   "category": "ai-agent-ops",
+   "description": "Summary Agent: saar nikaalna. Jab user ko saar nikaalna ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/summary-agent.md"
+  },
+  {
+   "name": "data-agent",
+   "title": "Data Agent",
+   "category": "ai-agent-ops",
+   "description": "Data Agent: data samjhana. Jab user ko data samjhana ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/data-agent.md"
+  },
+  {
+   "name": "suraksha-agent",
+   "title": "Suraksha Agent",
+   "category": "ai-agent-ops",
+   "description": "Suraksha Agent: agent suraksha. Jab user ko agent suraksha ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/suraksha-agent.md"
+  },
+  {
+   "name": "nayi-skill-banana",
+   "title": "Nayi Skill Banana",
+   "category": "ai-agent-ops",
+   "description": "Nayi Skill Banana: apni skill likhna. Jab user ko apni skill likhna ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/nayi-skill-banana.md"
+  },
+  {
+   "name": "agent-review-hafta",
+   "title": "Agent Review Hafta",
+   "category": "ai-agent-ops",
+   "description": "Agent Review Hafta: hafte ka review. Jab user ko hafte ka review ho, ye skill use karo.",
+   "path": "skills/ai-agent-ops/agent-review-hafta.md"
+  }
+ ]
+}

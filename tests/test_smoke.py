@@ -91,3 +91,41 @@ class SmokeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SkillsTest(unittest.TestCase):
+    """500-skill catalog merged into the repo and wired into the agent."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def test_exactly_500_skills_indexed(self):
+        from dost_agent.skills import load_index
+
+        index = load_index(self.ROOT / "skills")
+        self.assertEqual(len(index), 500)
+        self.assertEqual(len({e["name"] for e in index}), 500)
+        self.assertEqual(len({e["category"] for e in index}), 25)
+        for e in index:
+            self.assertTrue((self.ROOT / e["path"]).exists(), e["path"])
+
+    def test_hindi_story_request_matches_hindi_writing_skill(self):
+        from dost_agent.skills import match_skills
+
+        matched = match_skills(
+            self.ROOT / "skills",
+            "meri hindi suspense kahani ke liye pehli line ka hook banao",
+        )
+        self.assertTrue(matched)
+        self.assertEqual(matched[0]["name"], "suspense-kahani-hook")
+        self.assertEqual(matched[0]["category"], "hindi-writing")
+        self.assertIn("Steps", matched[0]["content"])
+        self.assertIn("Safety limits", matched[0]["content"])
+
+    def test_matched_skill_reaches_system_prompt(self):
+        with tempfile.TemporaryDirectory() as td:
+            cfg = make_cfg(Path(td))
+            cfg.skills_dir = self.ROOT / "skills"
+            agent = Agent(cfg, provider=DemoProvider())
+            prompt = agent.system_prompt("hindi suspense kahani ka hook chahiye")
+            self.assertIn("Suspense Kahani Hook", prompt)
+            self.assertIn("Safety limits", prompt)

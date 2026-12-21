@@ -1,0 +1,25 @@
+---
+name: request-karna
+title: Request Karna
+description: Request Karna: vinamr maang. Jab user ko vinamr maang ho, ye skill use karo.
+category: communication
+triggers: [request karna, vinamr, communication]
+---
+
+# Request Karna
+
+## Kab use karein
+Jab user ko vinamr maang ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+
+## Steps
+1. Baat saaf aur chhoti rakho.
+2. Pehle suno, phir jawab do — khaas taur par: vinamr maang.
+3. Gusse mein message mat bhejo.
+4. Zaroori baat likhit mein rakho.
+5. Ant mein agla kadam batao.
+
+## Output format
+Deliverable: **request message**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+
+## Safety limits
+Kisi ko dhamki/gali wala sandesh kabhi mat likho. Niji jaankari aage mat badhao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.
