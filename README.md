@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.2.0)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.3.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-314%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-337%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 800 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -599,6 +599,28 @@ Ye weights ko −1/0/+1 mein badalkar size aur error (MSE/cosine)
 dikhata hai — aur sach bhi: sirf round karne se quality girti hai,
 Loyal jaisi quality quantization-aware training mangti hai.
 
+## 🗜️ Quantization pipeline — bada model chhota karke chalao
+
+Ready bade open model ko GGUF quantize karke kam RAM mein chalana hai?
+Size/plan hisaab pehle karo — tool kuch download/run nahi karta, sirf
+commands print karta hai (explicit `--run` par hi chalta hai):
+
+```bash
+python3 tools/quantize_pipeline.py table
+python3 tools/quantize_pipeline.py size 40B --quant Q4_K_M
+python3 tools/quantize_pipeline.py plan Qwen/Qwen2.5-7B-Instruct --ram 16
+python3 tools/quantize_pipeline.py check mera-model-q4_k_m.gguf
+```
+
+40B ka hisaab: F16 ~80GB → Q8_0 ~42.5GB → Q4_K_M ~24.25GB (RAM ~30.1GB
+andaza) → Q2_K ~14.8GB (quality kaafi giri hui). Sach: ye Loyal 6GB wali
+ternary training nahi hai — 40B ko 6GB mein quality ke saath laana
+quantize se nahi hoga, aur 40B quantize karne ke liye ~80GB download +
+disk/RAM chahiye (free GPU par 7B–14B realistic hai). Free GPU notebook:
+[`training/quantize-free-gpu.ipynb`](training/quantize-free-gpu.ipynb).
+Poora guide: **[docs/quantization-pipeline.md](docs/quantization-pipeline.md)**
+
+
 ## Safety notes
 
 - Agent sirf apne `workspace/` folder ke andar file padh/likh sakta hai.
@@ -623,10 +645,11 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 dost_agent/   config, providers (Ollama/local llama.cpp/Groq/Gemini/OpenRouter/HF/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       800 skills (25 categories × 32) + index.json/index.md
-tools/        generate_skills.py, verify_skills.py, ternary_quantize.py
+tools/        generate_skills.py, verify_skills.py, ternary_quantize.py, quantize_pipeline.py
 training/     apna chhota LLM free GPU par train karne ki notebook
 docs/free-big-model.md  free cloud big model ka sach wala guide
 docs/loyal-6gb-jaisa-model.md  Loyal 6GB local big model guide + ternary sach
+docs/quantization-pipeline.md  GGUF quantization pipeline guide + size table
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)

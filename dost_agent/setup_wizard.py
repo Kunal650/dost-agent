@@ -134,6 +134,9 @@ def setup_report(cfg: Config, ram_gb: float | None = None,
         ]
     lines += [
         "",
+        "🗜️ Bada open model quantize karke chalana hai? Pehle size/plan "
+        "hisaab karo: python3 tools/quantize_pipeline.py table "
+        "(guide: docs/quantization-pipeline.md).",
         f"🧩 Apni skill jodni ho to .md file yahan daalo: {my_skills}",
         "   Example file wahi rakhi hai (example-dukaan-offer.md) — "
         "copy karke apni banao, restart bhi nahi chahiye.",

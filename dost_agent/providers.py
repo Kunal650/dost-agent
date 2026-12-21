@@ -55,6 +55,9 @@ def local_model_lines(cfg: Config) -> list[str]:
         f"DOST_LOCAL_MODEL={cfg.local_model}",
         "    Koi bhi GGUF model llama.cpp server par chal raha ho to wahi "
         "raasta chalega — DOST_LOCAL_MODEL mein uska naam daal do.",
+        "    Apna model quantize karna hai? Size/plan hisaab: "
+        "python3 tools/quantize_pipeline.py plan <owner/model> --ram 16 "
+        "(guide docs/quantization-pipeline.md).",
         f"    Poora guide: docs/loyal-6gb-jaisa-model.md · "
         f"source {LOYAL_6GB['source']} (checked {LOYAL_6GB['checked']})",
     ]
