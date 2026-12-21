@@ -1,5 +1,28 @@
 # Changelog — Dost Agent
 
+## v3.1.0 — 2026-12-22
+
+- 🚀 **Launch-ready pack** — Product Hunt launch wale din ke liye:
+  naya feature nahi, naye user ke liye try karna easy aur bharosa pakka.
+- ✅ **GitHub Actions CI** — har push/pull request par Ubuntu
+  (Python 3.10 + 3.12) aur Windows (Python 3.12) par poore tests +
+  skills verify auto-chalte hain (`.github/workflows/tests.yml`).
+  Koi `pip install` nahi — stdlib-only hai. README mein CI badge.
+- 🪟 **Windows one-click start** — `start.bat` ab Python dhoondhta hai
+  (`python`, na mile to `py` launcher), na mile to Hinglish message +
+  python.org link + "Add python.exe to PATH" wala tick yaad dilata hai.
+  Phir setup check chalata hai; Ollama/model na ho to wahi se demo mode
+  ka option milta hai taaki bina model ke bhi agent khul jaye.
+  Seedha demo chahiye to naya `start-demo.bat`.
+- 🩺 **Setup check** — `python -m dost_agent.setup_check`: Python
+  version (3.10+), Ollama chal raha hai ya nahi, aur model
+  (default `qwen2.5:7b`) pull hai ya nahi — Hinglish next-steps ke
+  saath. Exit codes: 0 sab theek, 2 demo suggested, 3 Python purana.
+  Network fail par crash nahi, koi secret/env value print nahi hoti.
+- Tests 472/472 (453 + 19 naye test_v310: setup check ke
+  Ollama-band/model-missing/purana-Python cases fake lister se,
+  CI workflow + start.bat/start-demo.bat file jaanch).
+
 ## v3.0.0 — 2026-12-21
 
 - 🖼️ **YouTube thumbnail upload** — official API `thumbnails.set` se

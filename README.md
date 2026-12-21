@@ -2,11 +2,12 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.0.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.1.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-453%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-472%20passing-brightgreen)](#tests)
+[![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -42,6 +43,13 @@ local model se chalta hai. No subscription, no API bill, data tumhare paas.
    ollama pull qwen2.5:7b
    python -m dost_agent
    ```
+
+**Windows par sabse easy:** repo folder mein **`start.bat`** double-click
+karo — Python (`python` ya `py` launcher), Ollama aur model khud check
+karke bata dega kya baki hai. Ollama/model na ho to wahi se **demo mode**
+mein khul jayega (skills, notes, reminders, kharcha sab chalte hain), ya
+seedha **`start-demo.bat`** chalao. Python hi na mile to install link bhi
+wahi milega.
 
 Koi `pip install` nahi chahiye — sirf Python standard library use hoti hai.
 
@@ -348,6 +356,7 @@ python -m dost_agent --web --host 0.0.0.0   :: phone se, ghar ke Wi-Fi par
 python -m dost_agent --model qwen2.5:3b     :: 8 GB RAM wala model
 python -m dost_agent --setup      :: RAM check + model sujhao
 python -m dost_agent --demo       :: bina model ke check
+python -m dost_agent.setup_check  :: Python/Ollama/model check + next steps
 ```
 
 ## 🔒 Privacy aur safety
@@ -392,7 +401,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-453 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+472 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -407,7 +416,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        453 tests
+tests/        472 tests
 ```
 
 ## License

@@ -1,0 +1,36 @@
+name: Tests
+
+"on":
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # Dost Agent sirf Python standard library use karta hai —
+      # koi pip install nahi chahiye.
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Verify skills catalog
+        run: python tools/verify_skills.py
