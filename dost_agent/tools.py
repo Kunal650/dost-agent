@@ -1,16 +1,21 @@
-"""Agent tools — registry, validation aur safe dispatch (v2.4.0).
+"""Agent tools — registry, validation aur safe dispatch (v2.5.0).
 
 No shell execution at all — by design. Files sirf `workspace/` sandbox
 ke andar, writes par human confirmation ho sakta hai, delete tool hai
 hi nahi. Har tool registry mein hai: category, saaf description, args
-schema aur example — /tools list aur model instructions yahin se bante
-hain, isliye dono hamesha sync rehte hain.
+schema, example, timeout aur read-only jaankari — /tools list aur model
+instructions yahin se bante hain, isliye dono hamesha sync rehte hain.
+Session ke tool results yaad rehte hain (/tools history), safe read
+tools ek baar retry hote hain, aur bada output summary + file mein
+save hokar milta hai.
 """
 from __future__ import annotations
 
 import difflib
 import json
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from pathlib import Path
 from typing import Callable
 
@@ -24,9 +29,10 @@ MAX_OUTPUT_CHARS = 6_000
 TOOL_SPECS: dict[str, dict] = {}
 
 
-def _spec(name, category, desc, args, example):
+def _spec(name, category, desc, args, example, timeout=10.0, read_only=False):
     TOOL_SPECS[name] = {"category": category, "desc": desc,
-                        "args": args, "example": example}
+                        "args": args, "example": example,
+                        "timeout": float(timeout), "read_only": bool(read_only)}
 
 
 _S = ("str", True)
@@ -153,6 +159,57 @@ _spec("transliterate", "🔢 Hisaab/Text", "Devanagari <-> Roman badlo",
       {"text": "राम घर गया", "direction": "to_roman"})
 _spec("dictionary", "🔢 Hisaab/Text", "Offline Hindi-English shabd matlab",
       {"word": _S + ("shabd",)}, {"word": "friend"})
+_spec("image_info", "📁 File", "PNG/JPG/GIF/BMP ki size aur dimensions",
+      {"path": _S + ("image file ka path",)}, {"path": "photo.jpg"})
+_spec("zip_list", "📁 File", "Zip ke andar ki files dekho, bina extract kiye",
+      {"path": _S + ("zip file ka path",)}, {"path": "backup.zip"})
+_spec("zip_extract", "📁 File", "Zip surakshit extract karo (zip-slip guard)",
+      {"path": _S + ("zip file ka path",),
+       "destination": _O + ("folder, default zip ke naam ka",)},
+      {"path": "backup.zip", "destination": "backup-khula"})
+_spec("markdown_table", "🔢 Hisaab/Text", "JSON/CSV data se Markdown table banao",
+      {"data": _S + ("JSON list ya CSV lines",),
+       "headers": _O + ("comma wale headers",)},
+      {"data": "naam,rakam\nchai,200\ndoodh,300"})
+_spec("json_format", "🔢 Hisaab/Text", "JSON validate + saaf pretty format",
+      {"text": _S + ("JSON text",),
+       "indent": ("int", False, "indent, default 2")},
+      {"text": "{\"naam\":\"Kunal\",\"kaam\":\"kahani\"}", "indent": 2})
+_spec("regex_test", "🔢 Hisaab/Text", "Regex pattern test karo (timeout guard)",
+      {"pattern": _S + ("regex pattern",), "text": _S + ("test wala text",),
+       "flags": _O + ("i/m/s/x",)},
+      {"pattern": r"\d+", "text": "kharcha 200 aur 300", "flags": ""})
+_spec("clean_text", "🔢 Hisaab/Text", "Duplicate lines hatao ya lines sort karo",
+      {"text": _S + ("lines wala text",),
+       "action": _O + ("dedupe/sort/sort_desc/dedupe_sort/trim",)},
+      {"text": "chai\ndoodh\nchai", "action": "dedupe"})
+_spec("tool_history", "🛠️ Tools", "Is session mein chale tools aur unke results dekho",
+      {}, {})
+
+# Safe read-only tools: timeout/error par ek baar retry ho sakta hai.
+# Kuch save/badlav karne wale tools kabhi auto-retry nahi hote.
+_READ_ONLY_TOOLS = {
+    "read_file", "list_files", "file_search", "summarize_file", "csv_summary",
+    "web_search", "url_title", "mausam", "currency_convert", "list_notes",
+    "list_reminders", "briefing", "list_todos", "journal_week",
+    "countdown_list", "list_habits", "habit_chart", "expense_report",
+    "mood_report", "paani_report", "neend_report", "wazan_report",
+    "bmi_calc", "health_report", "calculator", "unit_convert", "date_calc",
+    "age_calc", "days_between", "text_stats", "format_text", "proofread",
+    "transliterate", "dictionary", "emi_calc", "emi_compare", "image_info",
+    "zip_list", "markdown_table", "json_format", "regex_test", "clean_text",
+    "tool_history",
+}
+# Network/model wale tools ko zyada samay; baaki sab par default timeout.
+_LONG_TIMEOUTS = {
+    "web_search": 20.0, "url_title": 12.0, "mausam": 20.0,
+    "currency_convert": 20.0, "summarize_file": 60.0, "journal_week": 60.0,
+    "briefing": 30.0, "regex_test": 3.0, "zip_extract": 30.0,
+}
+for _name, _tool_spec in TOOL_SPECS.items():
+    _tool_spec["read_only"] = _name in _READ_ONLY_TOOLS
+    if _name in _LONG_TIMEOUTS:
+        _tool_spec["timeout"] = _LONG_TIMEOUTS[_name]
 
 
 def tool_names() -> list[str]:
@@ -175,6 +232,9 @@ def tools_help(name: str = "") -> str:
         else:
             lines.append("  (koi arg nahi chahiye)")
         lines.append(f"Example: TOOL: {name} {json.dumps(spec['example'], ensure_ascii=False)}")
+        kind = "sirf padhta hai (ek retry safe)" if spec.get("read_only") \
+            else "kuch save/badlav kar sakta hai (auto-retry nahi)"
+        lines.append(f"Timeout: {spec.get('timeout', 10):g} second · {kind}")
         return "\n".join(lines)
     lines = [f"🛠️ Dost Agent ke {len(TOOL_SPECS)} tools "
              f"(detail: /tools <naam>, jaise /tools mausam)"]
@@ -187,6 +247,10 @@ def tools_help(name: str = "") -> str:
             lines.append(f"  {tool} — {TOOL_SPECS[tool]['desc']}")
     lines.append("\nChat mein bas kaam bolo — agent sahi tool khud chalayega. "
                  "Ek request mein 5 tool steps tak chain ho sakte hain.")
+    lines.append("Bada kaam ho to /plan <kaam> ya \"plan bana kar karo\" bolo — "
+                 "pehle chhota plan dikhega, phir steps chalenge.")
+    lines.append("Pichhle tool results: /tools history "
+                 "(ya bolo \"usi file ko phir kholo\", \"woh wala total\").")
     return "\n".join(lines)
 
 
@@ -221,6 +285,16 @@ Rules:
   emi_calc — khud mann se hisaab/rate mat banao.
 - Shabd ka matlab dictionary se; na mile to saaf bolo. File summary
   summarize_file se, Hindi sudhaar proofread se, lipi badalna transliterate se.
+- Image ki size/dimensions image_info se, zip dekhna zip_list se aur
+  kholna zip_extract se (unsafe zip rukegi — sach batao). Table ke liye
+  markdown_table, JSON jaanch json_format, regex regex_test, duplicate/
+  sort lines clean_text se karo.
+- Pichhle tool results session mein yaad rehte hain. User "usi file",
+  "woh wala total" ya "pichhla result" kahe to tool_history ya pichhle
+  TOOL RESULT se jawab do — naya number/file invent mat karo.
+- Bade kaam par user plan maange to pehle chhota plan banao, phir ek-ek
+  step chalao. Koi step fail ho to replan ya sach report — aadha kaam
+  pura mat bolo.
 - "Aaj ka plan/briefing" maange to briefing tool.""")
     return "\n".join(lines)
 
@@ -300,6 +374,35 @@ def validate_args(name: str, args: dict) -> tuple[dict | None, str]:
     return clean, ""
 
 
+def _history_args(args: dict) -> dict:
+    """History ke liye args ka chhota, secret-masked roop."""
+    out = {}
+    for key, value in (args or {}).items():
+        text = mask_secrets(str(value))
+        out[str(key)] = text[:200] + ("…" if len(text) > 200 else "")
+    return out
+
+
+def format_tool_history(history: list[dict]) -> str:
+    """Session tool history ka saaf Hinglish roop (/tools history)."""
+    if not history:
+        return ("Abhi is session mein koi tool nahi chala dost. "
+                "Koi kaam bolo, phir /tools history mein dikhega.")
+    lines = [f"🛠️ Tool history — is session ke {len(history)} tool steps:"]
+    for item in history[-20:]:
+        mark = "✅" if item.get("ok") else "❌"
+        attempts = item.get("attempts") or 1
+        retry = f" (retry ke saath {attempts} koshish)" if attempts > 1 else ""
+        args = item.get("args") or {}
+        args_text = f" {json.dumps(args, ensure_ascii=False)}" if args else ""
+        preview = " ".join(str(item.get("result", "")).split())[:180]
+        lines.append(f"{item.get('seq', '?')}. {mark} {item.get('name', '?')}"
+                     f"{args_text}{retry}\n   → {preview}")
+    if len(history) > 20:
+        lines.append(f"…pehle ke {len(history) - 20} steps aur hain.")
+    return "\n".join(lines)
+
+
 class ToolBox:
     def __init__(
         self,
@@ -308,6 +411,7 @@ class ToolBox:
         confirm_write: Callable[[Path, str], bool] | None = None,
         search_fn: Callable[[str], str] | None = None,
         chat_fn: Callable[[list[dict]], str] | None = None,
+        timeout_seconds: float | None = None,
     ):
         self.workspace = workspace.resolve()
         self.workspace.mkdir(parents=True, exist_ok=True)
@@ -316,6 +420,10 @@ class ToolBox:
         self.confirm_write = confirm_write or (lambda path, content: True)
         self.search_fn = search_fn  # tests inject a fake; default = real search
         self.chat_fn = chat_fn  # summarize ke liye model; None = extractive
+        # Tests chhota timeout dete hain; default registry wala per-tool.
+        self.timeout_seconds = timeout_seconds
+        # Session tool-result memory: "usi file", "woh wala total" ke liye.
+        self.history: list[dict] = []
 
     def _safe_path(self, raw: str) -> Path:
         candidate = (self.workspace / str(raw)).resolve()
@@ -324,19 +432,99 @@ class ToolBox:
         return candidate
 
     def run(self, name: str, args: dict) -> str:
-        """Validate -> dispatch -> output limit + secret mask. Hamesha str."""
+        """Validate -> timeout/retry ke saath dispatch -> saaf output."""
+        return self.run_with_status(name, args)[0]
+
+    def run_with_status(self, name: str, args: dict) -> tuple[str, bool, int]:
+        """(result, ok, attempts). History mein har koshish ka aakhri
+        natija yaad rehta hai; safe read tool ek baar retry hota hai."""
+        name = str(name)
         if not isinstance(args, dict):
             args = {}
-        clean, error = validate_args(str(name), args)
+        clean, error = validate_args(name, args)
         if error:
-            return error
-        result = self._dispatch(str(name), clean or {})
-        result = mask_secrets(str(result))
-        if len(result) > MAX_OUTPUT_CHARS:
-            result = (result[:MAX_OUTPUT_CHARS]
-                      + f"\n…(output lamba tha, pehle {MAX_OUTPUT_CHARS} "
-                        "character dikhaye)")
-        return result
+            self._remember(name, args, error, False, 0)
+            return error, False, 0
+        clean = clean or {}
+        spec = TOOL_SPECS.get(name, {})
+        attempts = 0
+        result, ok = "", False
+        while True:
+            attempts += 1
+            result, ok, timed_out = self._run_once(name, clean, spec)
+            result = mask_secrets(str(result))
+            retryable = bool(spec.get("read_only")) and attempts < 2 and (
+                timed_out or result.startswith("Tool error"))
+            if not retryable:
+                break
+        result = self._shape_output(name, result)
+        self._remember(name, clean, result, ok, attempts)
+        return result, ok, attempts
+
+    def _run_once(self, name: str, args: dict,
+                  spec: dict) -> tuple[str, bool, bool]:
+        timeout = self.timeout_seconds
+        if timeout is None:
+            timeout = float(spec.get("timeout") or 10.0)
+        executor = ThreadPoolExecutor(max_workers=1,
+                                      thread_name_prefix="dost-tool")
+        try:
+            future = executor.submit(self._dispatch, name, args)
+            try:
+                result = str(future.result(timeout=max(0.01, float(timeout))))
+            except FutureTimeout:
+                return (f"⏱️ Tool timeout: {name} {timeout:g} second mein "
+                        "pura nahi hua dost. Kaam pura hua ye nahi keh "
+                        "sakta — chhota kaam karke phir try karo.",
+                        False, True)
+        finally:
+            # Timeout par thread ko zabardasti maar nahi sakte (Python ki
+            # limit) — isliye write tools retry nahi hote aur timeout ka
+            # jawab sach bolta hai ki natija pakka nahi hai.
+            executor.shutdown(wait=False, cancel_futures=True)
+        ok = not result.startswith(
+            ("Tool error", "Unknown tool", "⏱️ Tool timeout"))
+        return result, ok, False
+
+    def _remember(self, name: str, args: dict, result: str,
+                  ok: bool, attempts: int) -> None:
+        self.history.append({
+            "seq": len(self.history) + 1,
+            "name": name,
+            "args": _history_args(args),
+            "ok": bool(ok),
+            "attempts": attempts,
+            "result": mask_secrets(str(result))[:1000],
+        })
+        # Session memory chhoti rakho — aakhri 100 steps kaafi hain.
+        if len(self.history) > 100:
+            self.history = self.history[-100:]
+            for index, item in enumerate(self.history, 1):
+                item["seq"] = index
+
+    def _shape_output(self, name: str, result: str) -> str:
+        """Bada output: summary dikhao, poora workspace file mein save karo."""
+        if len(result) <= MAX_OUTPUT_CHARS:
+            return result
+        lines = result.splitlines()
+        saved = ""
+        try:
+            folder = self.workspace / "tool-outputs"
+            folder.mkdir(parents=True, exist_ok=True)
+            safe_name = re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-") or "tool"
+            target = folder / f"{safe_name}-{time.time_ns()}.txt"
+            target.write_text(result, encoding="utf-8")
+            saved = target.relative_to(self.workspace).as_posix()
+        except OSError:
+            saved = ""
+        head = result[:2200]
+        tail = result[-900:]
+        save_line = (f"Poora output save hai: {saved} "
+                     "(read_file se kholo)." if saved else
+                     "Poora output save nahi ho paya dost.")
+        return (f"{head}\n…(output lamba tha — kul {len(result)} character, "
+                f"{len(lines)} lines; shuru aur aakhir ka hissa dikhaya)\n"
+                f"{tail}\n💾 {save_line}")
 
     def _dispatch(self, name: str, args: dict) -> str:
         try:
@@ -588,6 +776,42 @@ class ToolBox:
 
                 return format_text(str(args.get("text", "")),
                                    str(args.get("style", "bullets")))
+            if name == "image_info":
+                from .worktools import image_info
+
+                return image_info(self.workspace, str(args.get("path", "")))
+            if name == "zip_list":
+                from .worktools import zip_list
+
+                return zip_list(self.workspace, str(args.get("path", "")))
+            if name == "zip_extract":
+                from .worktools import zip_extract
+
+                return zip_extract(self.workspace, str(args.get("path", "")),
+                                   str(args.get("destination", "")))
+            if name == "markdown_table":
+                from .worktools import markdown_table
+
+                return markdown_table(str(args.get("data", "")),
+                                      str(args.get("headers", "")))
+            if name == "json_format":
+                from .worktools import json_format
+
+                return json_format(str(args.get("text", "")),
+                                   args.get("indent", 2))
+            if name == "regex_test":
+                from .worktools import regex_test
+
+                return regex_test(str(args.get("pattern", "")),
+                                  str(args.get("text", "")),
+                                  str(args.get("flags", "")))
+            if name == "clean_text":
+                from .worktools import clean_text
+
+                return clean_text(str(args.get("text", "")),
+                                  str(args.get("action", "dedupe")))
+            if name == "tool_history":
+                return format_tool_history(self.history)
             return f"Unknown tool: {name}"
         except (ValueError, OSError) as exc:
             return f"Tool error: {exc}"

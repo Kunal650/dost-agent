@@ -193,7 +193,7 @@ class WebV07Tests(unittest.TestCase):
             self.assertIn(marker, PAGE)
 
     def test_version(self):
-        self.assertEqual(__version__, "2.4.0")
+        self.assertEqual(__version__, "2.5.0")
 
 
 if __name__ == "__main__":

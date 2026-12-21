@@ -28,7 +28,7 @@ NOW = datetime(2026, 12, 21, 21, 0)
 
 class Skills800Tests(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "2.4.0")
+        self.assertEqual(__version__, "2.5.0")
 
     def test_exactly_800_25x32(self):
         data = json.loads((ROOT / "skills" / "index.json")

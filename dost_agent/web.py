@@ -124,6 +124,9 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 .histrow .mini{flex:0 0 auto}
 .retry{display:inline-block;margin-top:6px;margin-left:6px;padding:2px 8px;font-size:12px;
 background:transparent;color:var(--bar-fg);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.toolstatus{font-size:13px;opacity:.85;margin-top:6px;white-space:pre-wrap}
+.plansteps{font-size:13px;margin-top:6px;white-space:pre-wrap;border-top:1px solid var(--border);padding-top:6px}
+.toolhistory{white-space:pre-wrap;margin:4px 0;font-size:13px}
 @media (max-width:600px){
   .msg{max-width:94%}
   form{padding:8px 10px 12px}
@@ -194,11 +197,21 @@ if(cls==='me'){const ed=document.createElement('button');ed.className='edit';ed.
 ed.title='Message badal kar phir bhejo';
 ed.onclick=()=>{box.value=span.textContent;box.focus();};d.appendChild(ed);}
 chat.appendChild(d);window.scrollTo(0,document.body.scrollHeight);return span;}
+function planIcon(status){return status==='done'?'✅':status==='failed'?'❌':status==='skipped'?'⏭️':'⏳';}
+function renderPlan(el,steps){if(!steps||!steps.length){el.textContent='';return;}
+el.textContent='🗺️ Plan steps:\n'+steps.map((s,i)=>(i+1)+'. '+planIcon(s.status)+' '+s.title+' ('+s.name+')').join('\n');}
 form.onsubmit=async e=>{e.preventDefault();const text=box.value.trim();if(!text)return;box.value='';lastUser=text;add(text,'me');
 const wait=add('Soch raha hoon','dost');wait.classList.add('typing');
+const planEl=document.createElement('div');planEl.className='plansteps';wait.parentElement.appendChild(planEl);
+// Live plan status: jawab aane tak /api/tool-status poll karo.
+const poll=setInterval(async()=>{try{const s=await (await fetch('/api/tool-status')).json();
+renderPlan(planEl,s.plan_steps);}catch(err){}},500);
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
-const data=await r.json();wait.textContent=data.reply||data.error||'Kuch gadbad ho gayi.';if(data.tools_used&&data.tools_used.length){const t=document.createElement('div');t.className='toolstatus';t.textContent='🛠️ Tools chale: '+data.tools_used.map(x=>(x.ok?'✅ ':'❌ ')+x.name).join(' → ');wait.parentElement.appendChild(t);}}
+const data=await r.json();wait.textContent=data.reply||data.error||'Kuch gadbad ho gayi.';
+renderPlan(planEl,data.plan_steps);
+if(data.tools_used&&data.tools_used.length){const t=document.createElement('div');t.className='toolstatus';t.textContent='🛠️ Tools chale: '+data.tools_used.map(x=>(x.ok?'✅ ':'❌ ')+x.name).join(' → ');wait.parentElement.appendChild(t);}}
 catch(err){wait.textContent='Server se jawab nahi aaya: '+err;}
+clearInterval(poll);
 wait.classList.remove('typing');window.scrollTo(0,document.body.scrollHeight);
 if(speakOn&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(wait.textContent);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u);}};
 // Voice help card: bolkar dene wale commands, click = box mein bhar jayega.
@@ -220,7 +233,12 @@ const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.styl
 pre.textContent=data.help||'Tools list nahi mili.';
 toolscard.innerHTML='';const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.style.margin='4px 0';h.textContent='🛠️ Agent ke tools — chat mein bas kaam bolo, sahi tool khud chalega';
-card.appendChild(h);card.appendChild(pre);toolscard.appendChild(card);}
+card.appendChild(h);card.appendChild(pre);toolscard.appendChild(card);
+const hcard=document.createElement('div');hcard.className='card';
+const hh=document.createElement('h3');hh.style.margin='4px 0';hh.textContent='🕘 Tool history — is session mein chale tools';
+const hpre=document.createElement('pre');hpre.className='toolhistory';
+hpre.textContent=data.history||'Abhi koi tool nahi chala.';
+hcard.appendChild(hh);hcard.appendChild(hpre);toolscard.appendChild(hcard);}
 catch(e){toolscard.textContent='Tools list nahi mili dost.';}
 toolscard.style.display='block';};
 // Voice: browser ka free Web Speech API — koi server/paid API nahi.
@@ -616,7 +634,7 @@ const reply=await focusApi('start',ans.trim()||'25');
 if(reply)add(reply,'dost');
 startCountdown('focus',Math.max(1,Math.min(180,parseInt(ans)||25)));};
 // Ctrl+K quick commands palette.
-const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahine ka kharcha'],
+const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/plan Delhi ka mausam dekho, kal 10 baje reminder lagao, note likho','🗺️ Plan bana kar kaam karo'],['/tools history','🕘 Tool history'],['/kharcha report','💸 Mahine ka kharcha'],
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
@@ -729,7 +747,14 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             elif self.path == "/api/tools":
                 self._json({"help": tools_help(),
                             "tools": sorted(TOOL_SPECS),
-                            "count": len(TOOL_SPECS)})
+                            "count": len(TOOL_SPECS),
+                            "history": agent.tool_history_text(),
+                            "plan_steps": list(agent.last_plan_steps)})
+            elif self.path == "/api/tool-status":
+                self._json({"running": bool(agent.tool_running),
+                            "plan_steps": list(agent.last_plan_steps),
+                            "tools_used": list(agent.last_tool_steps),
+                            "history": agent.tool_history_text()})
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})
             elif self.path in ("/", "/index.html"):
@@ -867,7 +892,9 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             try:
                 reply = agent.chat(str(payload.get("message", ""))[:8000])
                 out = {"reply": reply,
-                       "tools_used": list(agent.last_tool_steps)}
+                       "tools_used": list(agent.last_tool_steps),
+                       "plan_steps": list(agent.last_plan_steps),
+                       "tool_history": agent.tool_history_text()}
             except Exception:  # keep UI alive, andar ki baat bahar nahi
                 out = {"error": "Kuch gadbad ho gayi dost, phir try karo."}
             self._json(out)

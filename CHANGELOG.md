@@ -1,5 +1,39 @@
 # Changelog — Dost Agent
 
+## v2.5.0 — 2026-12-21
+
+- 🗺️ **Tool-use round 2 — plan karke kaam, tool memory, reliability**
+  (Kunal: "Now Need More Improvement To Doing Work To Using Other Tools").
+  - **Tool planning** — `/plan <kaam>` ya "plan bana kar karo" bolo to
+    agent pehle chhota plan banata hai (zyada se zyada 5 steps), phir
+    ek-ek step chalata hai aur aakhir mein plan report (✅/❌) ke saath
+    summary deta hai. Koi step fail ho to baaki kaam ke liye ek replan
+    koshish; replan na bane to sach report — aadha kaam pura nahi bola
+    jata. Plan format na aaye to koi tool nahi chalta.
+  - **Tool result memory** — session ke tool results yaad rehte hain:
+    `/tools history` poori list, "usi file ko phir kholo" wahi file
+    kholta hai, "woh wala total" pichhla total batata hai, "pichhla
+    result" aakhri natija deta hai. Yaad na ho to saaf mana, invent nahi.
+    Purani chat resume karne par tool memory wapas ban jati hai.
+  - **7 naye work tools + tool_history (kul 66 tools)** — `image_info`
+    (PNG/JPG/GIF/BMP size + dimensions, bina library), `zip_list`,
+    `zip_extract` (zip-slip/symlink guard, size limits, purani file
+    overwrite nahi), `markdown_table` (JSON/CSV se), `json_format`
+    (validate + pretty, galti par line/column), `regex_test`
+    (alag process + 1 second timeout), `clean_text` (duplicate hatao/
+    sort), `tool_history`.
+  - **Reliability** — har tool par timeout (registry mein per-tool;
+    network/model wale ko zyada samay), safe read-only tool fail/timeout
+    par ek baar retry, save/badlav wale tools kabhi auto-retry nahi.
+    Bada output summary ke saath poora `workspace/tool-outputs/` file
+    mein save hota hai.
+  - **Web UI** — plan steps jawab ke dauraan live ⏳/✅/❌ dikhte hain
+    (`/api/tool-status` polling), Tools card mein tool history panel,
+    `/api/chat` mein `plan_steps` + `tool_history`.
+- Tests 353/353 (335 + 18 naye test_v250: planning/replan mock,
+  tool memory, naye tools, zip-slip, regex timeout, timeout/retry,
+  bada output save, web markers), verify_skills PASS 800.
+
 ## v2.4.0 — 2026-12-21
 
 - 🛠️ **Tool-use improvement — agent ab doosre tools se kaam aur achhe se

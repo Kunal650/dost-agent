@@ -108,6 +108,8 @@ HELP = """Commands:
   /wazan 70          Wazan likho kg mein (/wazan report · /bmi 70 175 BMI hisaab)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
   /tools [naam]      Agent ke saare tools category ke saath (/tools mausam = detail)
+  /tools history     Is session mein chale tools + results ("usi file ko phir kholo" bhi chalega)
+  /plan <kaam>       Bada kaam plan karke karo (pehle plan, phir steps; "plan bana kar karo" bhi)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -187,7 +189,12 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 print(voice_help_text())
                 continue
             if _cmd(text, "/tools", "/tool"):
-                print(tools_help(text.split(None, 1)[1] if " " in text else ""))
+                arg = text.split(None, 1)[1].strip() if " " in text else ""
+                print(agent.tool_history_text() if arg.lower() == "history"
+                      else tools_help(arg))
+                continue
+            if _cmd(text, "/plan", "/plan-karo"):
+                print(f"\nDost: {agent.chat(text)}\n")
                 continue
             if text == "/memory":
                 try:
