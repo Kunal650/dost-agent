@@ -49,7 +49,8 @@ from .health import (bmi_command, health_report, neend_command,
 from .countdown import countdown_command, din_command, umar_command
 from .money import currency_command, emi_command, set_currency_pair
 from .extras import daily_suvichar, generate_password, password_strength
-from .weekly import weekly_review
+from .weekly import report_command, weekly_review
+from .planpack import caption_helper, search_save_command
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
 from .websearch import page_read, search_command, web_search
@@ -116,6 +117,10 @@ HELP = """Commands:
   /publish status    YouTube/Instagram publish setup hai ya nahi (official API, password login nahi)
   /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
   /publish instagram <video-url> <caption>  Reel preview (asal: confirm jodo; public https URL chahiye)
+  /publish queue add youtube <file> <title> kal 20:00  Publish queue (time par yaad, auto-publish nahi; confirm: /publish queue confirm 1)
+  /search save <query>  Search save karo (roz briefing mein taaza result; /search saved · /search hatao 1)
+  /caption caption.txt  YouTube title/description/tags + Instagram caption ek saath (hashtag limit jaanch)
+  /report hafta [whatsapp]  Hafta saar ek command: kharcha+aadat+focus+mood+paani+neend+todo
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -230,7 +235,18 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 print(remember(cfg.memory_file, text[len("/remember "):]))
                 continue
             if text == "/search" or text.startswith("/search "):
-                print(search_command(text[len("/search"):].strip()))
+                saved = search_save_command(
+                    cfg.workspace, text[len("/search"):].strip())
+                print(saved if saved is not None else
+                      search_command(text[len("/search"):].strip()))
+                continue
+            if _cmd(text, "/caption"):
+                print(caption_helper(cfg.workspace,
+                                     text[len("/caption"):].strip()))
+                continue
+            if _cmd(text, "/report"):
+                print(report_command(cfg.workspace,
+                                     text[len("/report"):].strip()))
                 continue
             if text == "/news" or text.startswith("/news "):
                 print(web_search(text[len("/news"):].strip() or "aaj ki khabar",

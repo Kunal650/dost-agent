@@ -530,6 +530,11 @@ def publish_command(workspace: Path, text: str,
                     http_fn: HttpFn | None = None) -> str:
     """/publish ... — status / youtube / instagram, confirm shabd ke saath."""
     parts = str(text or "").strip().split(None, 2)
+    if parts and parts[0].lower() == "queue":
+        from .planpack import publish_queue_command
+
+        return publish_queue_command(
+            workspace, " ".join(parts[1:]), http_fn=http_fn)
     if not parts or parts[0].lower() in ("status", "haal", "check"):
         return publish_status()
     platform = parts[0].lower()
@@ -570,5 +575,7 @@ def publish_command(workspace: Path, text: str,
             "  /publish youtube confirm <file> <title> — asal upload\n"
             "  /publish instagram <video-url> <caption> — dry-run preview\n"
             "  /publish instagram confirm <video-url> <caption> — asal Reel\n"
+            "  /publish queue add youtube <file> <title> kal 20:00 — queue\n"
+            "  /publish queue list|confirm <n>|hatao <n> — queue sambhalo\n"
             "Password login wala raasta nahi hai dost — official API hi "
             "surakshit hai. " + GUIDE_HINT)

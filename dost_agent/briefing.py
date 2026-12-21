@@ -15,7 +15,8 @@ from .todos import due_label, open_todos, todo_due
 
 def briefing(workspace: Path, now: datetime | None = None,
              skills_dir: Path | None = None, mausam_fetch=None,
-             currency_fetch=None) -> str:
+             currency_fetch=None,
+             search_fetch=None) -> str:
     now = now or datetime.now()
     data = _load(workspace)
     reminders = [r for r in data["reminders"] if not r.get("done")]
@@ -197,6 +198,20 @@ def briefing(workspace: Path, now: datetime | None = None,
         mood_line = mood_briefing_line(workspace, now)
         if mood_line:
             lines.append("\n" + mood_line)
+    except Exception:
+        pass
+    # Publish queue (time aa gaya ho to yaad; auto-publish kabhi nahi)
+    # + saved search ka taaza result (fail ho to line hi nahi).
+    try:
+        from .planpack import queue_briefing_line, \
+            saved_search_briefing_lines
+
+        queue_line = queue_briefing_line(workspace, now)
+        if queue_line:
+            lines.append("\n" + queue_line)
+        for line in saved_search_briefing_lines(workspace,
+                                                fetch=search_fetch):
+            lines.append("\n" + line)
     except Exception:
         pass
     try:

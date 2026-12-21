@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.7.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-2.8.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-386%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-408%20passing-brightgreen)](#tests)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -80,7 +80,7 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
 - **Chat history** — har chat auto-save; `/history`, `/resume`, rename, pin,
   tags, Markdown export, confirm ke saath delete
 - **Internet search** — free, bina API key (DuckDuckGo lite/html);
-  `/search <query>`, `/news cricket`, ya bas bolo "internet par dhoondho …"
+  `/search <query>`, `/news cricket`; `/search save cricket score` se search save karo — roz briefing mein taaza result (sources+date) aayega, search fail ho to line hi nahi aati, ya bas bolo "internet par dhoondho …"
   / "cricket ki taaza khabar batao". Har result ke saath source domain +
   date (date na mile to saaf likha aata hai, purani khabar taaza nahi
   banti), Hindi/Devanagari query chalti hai. Result wala page
@@ -98,12 +98,17 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   `/publish instagram <public-https-video-url> caption` — Business/
   Creator account aur public video URL chahiye, ye Meta ka rule hai.
   Model khud confirm karke publish nahi kar sakta; asal publish sirf
-  tumhari haan ke baad. Setup guide:
+  tumhari haan ke baad. **Publish queue** bhi hai:
+  `/publish queue add youtube video.mp4 Title kal 20:00` — time aane
+  par briefing yaad dilayegi, lekin auto-publish kabhi nahi hoga; asal
+  publish `/publish queue confirm 1` se. `/caption caption.txt` se
+  YouTube title/description/tags + Instagram caption ek saath banta hai
+  (hashtag limit jaanch ke saath). Setup guide:
   [docs/publish-youtube-instagram.md](docs/publish-youtube-instagram.md)
 - **Voice** — web chat mein mic se Hindi mein bolo, jawab suno (browser ki
   free Web Speech API); Hindi voice commands Devanagari/Roman dono chalte
   hain, `/voice-help` poori list deta hai
-- **70 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
+- **74 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
   sahi tool khud chalata hai; ek request mein 5 tool steps tak chain
   (jaise mausam dekho → reminder lagao → note likho). Bada kaam ho to
   `/plan <kaam>` ya "plan bana kar karo" bolo — pehle chhota plan
@@ -139,8 +144,11 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   🔴 sabse pehle; web panel se bhi done/add
 - **Journal** — `/journal <baat>`, `/journal week` hafta summary
 - **Briefing + hafta review** — `/briefing` subah ka plan ek nazar mein
-  (reminders, todo, mausam, kharcha, streaks, skill of the day, suvichar);
-  `/week` poora hafta review
+  (reminders, todo, mausam, kharcha, streaks, publish queue, saved
+  search ka taaza result, skill of the day, suvichar); `/week` poora
+  hafta review; `/report hafta` ek command mein kharcha + aadat +
+  focus + mood + paani + neend + todo saar (`/report hafta whatsapp`
+  WhatsApp copy-paste format)
 - **Countdown** — `/countdown add 2026-12-22 Product Hunt launch`, briefing
   mein din gin kar batata hai
 - **Hindi commands bina slash** — "yaad dilao kal 10 baje video",
@@ -288,7 +296,7 @@ Chat ke andar `/help` likho to poori list milegi. Main wale:
 
 | Kaam | Command |
 |---|---|
-| Din ka plan / hafta review | `/briefing` · `/week` |
+| Din ka plan / hafta review | `/briefing` · `/week` · `/report hafta [whatsapp]` |
 | Reminder / note / todo | `/remind kal 10:00 video` · `/note <baat>` · `/todo add kal video` |
 | Yaad rakho | `/remember <baat>` · `/memory` |
 | Skills | `/skills` · `/skill <name>` · `/why` |
@@ -303,7 +311,8 @@ Chat ke andar `/help` likho to poori list milegi. Main wale:
 | Backup | `/export` · `/import <file>` |
 | Voice commands | `/voice-help` |
 | Tools / plan | `/tools` · `/tools history` · `/plan <bada kaam>` |
-| Publish | `/publish status` · `/publish youtube <file> <title>` (confirm = asal) · `/publish instagram <url> <caption>` |
+| Publish | `/publish status` · `/publish youtube <file> <title>` (confirm = asal) · `/publish instagram <url> <caption>` · `/publish queue add youtube <file> <title> kal 20:00` · `/caption caption.txt` |
+| Saved search | `/search save <query>` · `/search saved` · `/search hatao 1` |
 
 Chalane ke tareeke:
 
@@ -358,7 +367,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-386 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+408 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -373,7 +382,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        386 tests
+tests/        408 tests
 ```
 
 ## License

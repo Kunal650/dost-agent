@@ -178,7 +178,7 @@ class IntentAndToolTest(unittest.TestCase):
         self.assertIn("web_page", TOOL_SPECS)
         self.assertTrue(TOOL_SPECS["web_search"]["read_only"])
         self.assertTrue(TOOL_SPECS["web_page"]["read_only"])
-        self.assertEqual(len(TOOL_SPECS), 70)
+        self.assertEqual(len(TOOL_SPECS), 74)
         self.assertIn("web_page", tools_help())
 
     def test_web_ui_markers(self):

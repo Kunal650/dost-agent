@@ -200,6 +200,26 @@ _spec("publish_youtube", "📤 Publish",
        "privacy": _O + ("private/unlisted/public, default private",),
        "confirm": _O + ("confirm = user se poochhkar asal upload",)},
       {"file": "video.mp4", "title": "Meri Kahani", "privacy": "private"})
+_spec("publish_queue", "📤 Publish",
+      "Publish queue sambhalo: add/list/hatao (time par yaad, auto-publish kabhi nahi; asal publish user /publish queue confirm se karega)",
+      {"action": _S + ("add / list / hatao",),
+       "platform": _O + ("add ke liye youtube/instagram",),
+       "details": _O + ("add: '<file/url> <title/caption> kal 20:00' · hatao: number",)},
+      {"action": "add", "platform": "youtube",
+       "details": "video.mp4 Meri Kahani kal 20:00"})
+_spec("saved_search", "🌐 Internet",
+      "Saved search sambhalo: save/list/hatao (roz briefing mein taaza result)",
+      {"action": _S + ("save / list / hatao",),
+       "query": _O + ("save ke liye query, hatao ke liye number/query",)},
+      {"action": "save", "query": "cricket score"})
+_spec("caption_helper", "📤 Publish",
+      "caption.txt se YouTube title/description/tags + Instagram caption banao (hashtag limit jaanch)",
+      {"path": _S + ("caption .txt/.md file workspace mein",)},
+      {"path": "caption.txt"})
+_spec("weekly_report", "📝 Din ka plan",
+      "Hafta report ek saar: kharcha, aadat, focus, mood, paani, neend, todo (whatsapp format bhi)",
+      {"format": _O + ("whatsapp = WhatsApp copy-paste format",)},
+      {"format": "whatsapp"})
 _spec("publish_instagram", "📤 Publish",
       "Instagram Reel official Graph API se (public https video URL chahiye, bina user confirm sirf dry-run preview)",
       {"video_url": _S + ("public https:// video URL (.mp4/.mov)",),
@@ -219,7 +239,8 @@ _READ_ONLY_TOOLS = {
     "age_calc", "days_between", "text_stats", "format_text", "proofread",
     "transliterate", "dictionary", "emi_calc", "emi_compare", "image_info",
     "zip_list", "markdown_table", "json_format", "regex_test", "clean_text",
-    "tool_history", "publish_status",
+    "tool_history", "publish_status", "caption_helper",
+    "weekly_report",
 }
 # Network/model wale tools ko zyada samay; baaki sab par default timeout.
 _LONG_TIMEOUTS = {
@@ -332,7 +353,12 @@ Rules:
   YouTube privacy default private rakho, public tabhi jab user saaf
   kahe. Instagram ke liye public https video URL chahiye, local file
   nahi chalegi — ye sach user ko batao. Setup na ho to publish_status
-  se haalat dikhao aur docs/publish-youtube-instagram.md ka ishara do.""")
+  se haalat dikhao aur docs/publish-youtube-instagram.md ka ishara do.
+  Baad ke liye publish taiyaar rakhna ho to publish_queue add karo —
+  time par yaad aayegi, auto-publish kabhi nahi hoga, asal publish user
+  khud /publish queue confirm se karega. Roz taaza result chahiye ho to
+  saved_search save karo. Caption file se title/tags/caption banana ho
+  to caption_helper, hafta saar maange to weekly_report tool.""")
     return "\n".join(lines)
 
 
@@ -868,6 +894,47 @@ class ToolBox:
                 from .publish import publish_status
 
                 return publish_status()
+            if name == "publish_queue":
+                from .planpack import queue_add, queue_list, queue_remove
+
+                action = str(args.get("action", "list")).strip().lower()
+                if action in ("add", "jodo"):
+                    return queue_add(self.workspace,
+                                     str(args.get("platform", "")),
+                                     str(args.get("details", "")))
+                if action in ("hatao", "remove", "delete"):
+                    return queue_remove(self.workspace,
+                                        str(args.get("details", "")))
+                if action in ("confirm", "publish", "pakka"):
+                    return ("📤 Queue se asal publish main khud nahi kar "
+                            "sakta dost — user khud likhega: "
+                            "/publish queue confirm <n>. Bina user confirm "
+                            "auto-publish kabhi nahi hota.")
+                return queue_list(self.workspace)
+            if name == "saved_search":
+                from .planpack import saved_search_add, \
+                    saved_search_list, saved_search_remove
+
+                action = str(args.get("action", "list")).strip().lower()
+                if action in ("save", "jodo", "add"):
+                    return saved_search_add(self.workspace,
+                                            str(args.get("query", "")))
+                if action in ("hatao", "remove", "delete"):
+                    return saved_search_remove(self.workspace,
+                                               str(args.get("query", "")))
+                return saved_search_list(self.workspace)
+            if name == "caption_helper":
+                from .planpack import caption_helper
+
+                return caption_helper(self.workspace,
+                                      str(args.get("path", "")))
+            if name == "weekly_report":
+                from .weekly import weekly_report
+
+                return weekly_report(
+                    self.workspace,
+                    whatsapp=str(args.get("format", "")).strip().lower()
+                    == "whatsapp")
             if name in ("publish_youtube", "publish_instagram"):
                 return self._publish(name, args)
             return f"Unknown tool: {name}"

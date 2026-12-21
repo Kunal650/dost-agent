@@ -1,5 +1,41 @@
 # Changelog — Dost Agent
 
+## v2.8.0 — 2026-12-21
+
+- 📤 **Publish schedule queue** — `/publish queue add youtube
+  video.mp4 Title kal 20:00` (Instagram bhi: public https URL +
+  caption). Time aane par briefing yaad dilati hai aur publish taiyaar
+  rehta hai, lekin **bina user confirm auto-publish kabhi nahi** hota —
+  asal publish sirf `/publish queue confirm <n>` se, woh shabd user
+  khud likhta hai. `/publish queue list|hatao <n>`, briefing line,
+  web panel card. Agent background mein nahi chalta, isliye time par
+  khud kuch nahi hota — ye sach command jawab mein bhi likha hai.
+- 🔎 **Search + save** — `/search save cricket score` (news bhi:
+  `/search save news cricket`), `/search saved`, `/search hatao <n>`.
+  Roz briefing mein saved search ka taaza result sources+date ke saath;
+  search fail ho to woh line hi nahi aati — khabar invent nahi hoti.
+  Zyada se zyada 10 saved, briefing mein pehle 3.
+- ✍️ **Video caption helper** — `/caption caption.txt` se YouTube
+  title/description/tags + Instagram caption ek saath. Section wali
+  file (`Title:`/`Description:`/`Caption:`) bhi samajhta hai. Hashtag
+  limit jaanch: Instagram 30, caption 2200 character, YouTube title
+  100, tags kul 500 character, description mein 3 hashtag — zyada ho
+  to chetaavni ke saath kaat deta hai.
+- 📅 **Weekly report ek command** — `/report hafta` kharcha, aadat,
+  focus, mood, paani, neend, todo sab ek saar; `/report hafta
+  whatsapp` WhatsApp copy-paste format (*bold* headings). Jo data
+  nahi hai woh saaf "nahi likha" — number invent nahi.
+- 🛠️ **4 naye tools (kul 74)** — `publish_queue` (add/list/hatao;
+  confirm tool se kabhi nahi — model khud publish nahi kar sakta),
+  `saved_search`, `caption_helper`, `weekly_report`.
+- 🌐 Web panel mein 📤 Publish queue · 🔎 Saved search card, quick
+  commands mein queue/report. Backup zip mein `publish-queue.json` +
+  `saved-searches.json` bhi.
+- Tests 408/408 (386 + 22 naye test_v280: queue add/due/confirm mock
+  publish, saved search briefing mock + fail par line nahi, caption
+  limits, weekly report + WhatsApp format, tools/web markers),
+  verify_skills PASS 800.
+
 ## v2.7.0 — 2026-12-21
 
 - 📤 **YouTube/Instagram publish pack — official API raasta** (Kunal:
