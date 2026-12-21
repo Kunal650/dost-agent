@@ -7,10 +7,20 @@ from pathlib import Path
 from .agent import Agent
 from .config import Config
 from .memory import remember
+from .backup import export_backup, import_backup
 from .briefing import briefing
+from .calc import calc_command
 from .hindi import proofread, transliterate
 from .history import format_history
-from .notes import add_note, add_reminder, due_reminders, list_notes, list_reminders
+from .notes import (
+    add_note,
+    add_reminder,
+    done_reminder,
+    due_reminders,
+    list_notes,
+    list_reminders,
+    snooze_reminder,
+)
 from .summarize import summarize_file
 from .providers import DemoProvider
 from .skills import list_categories, show_skill
@@ -23,7 +33,9 @@ HELP = """Commands:
   /note <baat>       Note save karo
   /notes             Saare notes dekho
   /remind <kab> <kaam>  Reminder set karo (jaise: /remind kal 10:00 video banana)
-  /reminders         Saare reminders dekho
+  /reminders         Saare reminders dekho (number ke saath)
+  /done <number>     Reminder pura ho gaya mark karo
+  /snooze <number> <kab>  Reminder aage dhakelo (30 minute / 2 ghante / kal)
   /briefing          Aaj ka plan: due reminders + notes
   /history           Purani chats ki list
   /resume <number>   Purani chat wapas kholo
@@ -31,6 +43,10 @@ HELP = """Commands:
   /summarize <file>  workspace ki txt/md/csv file ka summary
   /hindi <text>      Devanagari <-> Roman badlo (approximate)
   /proofread <text>  Hinglish spelling/spacing sudhaaro
+  /calc <hisaab>     Calculator + unit convert (jaise /calc 10 km to miles)
+  /export            Memory+notes+chats ka backup zip banao
+  /import <file>     Backup restore karo (pehle safety backup banta hai)
+  /why [baat]        Kaunsi skill kyun chuni — score aur wajah
   /skills            500 skills ki categories aur count
   /skill <name>      Ek skill ki poori detail
   /help              Ye help
@@ -99,6 +115,36 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text == "/reminders":
             print(list_reminders(cfg.workspace))
+            continue
+        if text.startswith("/done"):
+            print(done_reminder(cfg.workspace, text[len("/done"):].strip()))
+            continue
+        if text.startswith("/snooze"):
+            parts = text[len("/snooze"):].strip().split(None, 1)
+            print(snooze_reminder(cfg.workspace, parts[0] if parts else "",
+                                  parts[1] if len(parts) > 1 else "kal"))
+            continue
+        if text.startswith("/calc"):
+            print(calc_command(text[len("/calc"):].strip()))
+            continue
+        if text.startswith("/export"):
+            print(export_backup(cfg.workspace, cfg.memory_file,
+                                text[len("/export"):].strip()))
+            continue
+        if text.startswith("/import"):
+            target = text[len("/import"):].strip()
+            if not target:
+                print("Backup file ka path do: /import backups/dost-backup-....zip")
+                continue
+            print(f"⚠️ Import se memory aur notes backup wale ho jayenge "
+                  f"(purana data safety backup mein save hoga): {target}")
+            if input("Pakka import karun? [y/N] ").strip().lower() in ("y", "yes", "haan"):
+                print(import_backup(cfg.workspace, cfg.memory_file, target))
+            else:
+                print("Import cancel kar diya.")
+            continue
+        if text.startswith("/why"):
+            print(agent.why(text[len("/why"):].strip()))
             continue
         if text == "/briefing":
             print(briefing(cfg.workspace))

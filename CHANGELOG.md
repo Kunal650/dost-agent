@@ -1,5 +1,30 @@
 # Changelog — Dost Agent
 
+## v0.4.0 — 2026-12-21
+
+- 🎯 **Better skill matching + /why** — Hinglish↔English synonyms
+  ("story"→kahani, "saving"→bachat, "dukan"→dukaan) aur spelling variants
+  ab match hote hain. `/why` (ya `/why <baat>`) batata hai kaunsi skill
+  chuni, score kitna, wajah kya — trigger/matched shabd/synonym ke saath.
+- 🌙 **Web UI polish** — dark mode toggle (yaad rehta hai, pehli baar
+  device setting follow karta hai), mobile-friendly layout + sticky
+  message bar, har jawab par 📋 Copy button, 📝 Notes/Reminders panel,
+  typing indicator.
+- 📦 **Export/import backup** — `/export` memory+notes/reminders+chats ki
+  zip `workspace/backups/` mein banata hai; `/import <file>` restore karta
+  hai. Import se pehle validation (anjaan file/path-traversal/size/format
+  reject) aur purane data ka safety backup apne aap banta hai.
+- ✅ **Reminder done/snooze** — `/reminders` number ke saath; `/done <number>`,
+  `/snooze <number> 30 minute|2 ghante|kal|kal 10:00`. Briefing mein pure
+  hue reminders ka count. Agent tools bhi hain.
+- 🧮 **Calculator + unit converter** — `/calc 1250*3+499`, `/calc 15% of 2000`,
+  `/calc 10 km to miles`, kg/pounds, GB/MB, °C/°F, ghante/minute. Safe
+  ast-based (eval nahi, code nahi chal sakta). Currency ke liye rate user
+  ko dena hoga (`/calc 100 usd to inr @ 83.5`) — live rate invent nahi hota.
+  Agent tools: `calculator`, `unit_convert`.
+- Tests: 47/47 (synonyms//why, calc safety, units, currency-rate rule,
+  done/snooze, backup roundtrip + evil-zip rejection, web polish).
+
 ## v0.3.0 — 2026-12-21
 
 - 🕘 **Chat history save/resume** — har chat apne aap local

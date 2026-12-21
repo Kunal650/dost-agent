@@ -7,7 +7,7 @@ from .config import Config
 from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
 from .providers import ProviderError, make_provider
-from .skills import skills_prompt
+from .skills import explain_match, skills_prompt
 from .tools import ToolBox, parse_tool_call
 
 
@@ -22,6 +22,7 @@ class Agent:
         )
         self.history: list[dict] = []
         self.session_id = new_session_id()
+        self.last_user_text = ""
 
     def new_chat(self) -> str:
         self.history = []
@@ -46,7 +47,15 @@ class Agent:
         matched = skills_prompt(self.cfg.skills_dir, user_text) if user_text else ""
         return prompt + ("\n\n" + matched if matched else "")
 
+    def why(self, text: str = "") -> str:
+        """/why: pichhle (ya diye gaye) message par kaunsi skill kyun chuni."""
+        target = text.strip() or self.last_user_text
+        if not target:
+            return "Pehle kuch poochho dost, phir /why se bataunga kaunsi skill chuni aur kyun."
+        return explain_match(self.cfg.skills_dir, target)
+
     def chat(self, user_text: str) -> str:
+        self.last_user_text = user_text
         self.history.append({"role": "user", "content": user_text})
         reply = ""
         for _ in range(self.cfg.max_tool_steps + 1):

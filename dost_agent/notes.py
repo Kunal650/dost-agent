@@ -115,16 +115,27 @@ def add_reminder(workspace: Path, text: str, now: datetime | None = None) -> str
     return f"Reminder set: {when.strftime('%d %b %Y, %I:%M %p')} — {what}"
 
 
+def data_reminders(workspace: Path) -> list[dict]:
+    return _load(workspace)["reminders"]
+
+
+def _pending_sorted(reminders: list[dict]) -> list[dict]:
+    """Pending reminders time-order mein — /reminders ke number isi order ke hain."""
+    pending = [r for r in reminders if not r.get("done")]
+    return sorted(pending, key=lambda r: r["when"])
+
+
 def list_reminders(workspace: Path, now: datetime | None = None) -> str:
     now = now or datetime.now()
     reminders = [r for r in _load(workspace)["reminders"] if not r.get("done")]
     if not reminders:
         return "Koi reminder nahi hai. /remind kal 10:00 <kaam> se set karo."
     lines = []
-    for r in sorted(reminders, key=lambda r: r["when"]):
+    for i, r in enumerate(_pending_sorted(data_reminders(workspace)), 1):
         when = datetime.fromisoformat(r["when"])
         tag = "⏰ DUE" if when <= now else "🗓️"
-        lines.append(f"{tag} {when.strftime('%d %b, %I:%M %p')} — {r['text']}")
+        lines.append(f"{i}. {tag} {when.strftime('%d %b, %I:%M %p')} — {r['text']}")
+    lines.append("Ho gaya ho to /done <number>, aage dhakelna ho to /snooze <number> kal")
     return "\n".join(lines)
 
 
@@ -135,3 +146,74 @@ def due_reminders(workspace: Path, now: datetime | None = None) -> list[str]:
         if not r.get("done") and datetime.fromisoformat(r["when"]) <= now:
             out.append(r["text"])
     return out
+
+
+def _pick(workspace: Path, number_text: str) -> tuple[dict, dict | None, str]:
+    """Number (/reminders wala) se reminder chuno. (data, reminder, error)"""
+    data = _load(workspace)
+    try:
+        idx = int(str(number_text).strip()) - 1
+    except ValueError:
+        return data, None, "Number likho, jaise /done 1 — number /reminders mein dikhta hai."
+    pending = _pending_sorted(data["reminders"])
+    if not (0 <= idx < len(pending)):
+        return data, None, f"Reminder number {idx + 1} nahi hai. /reminders se list dekho."
+    return data, pending[idx], ""
+
+
+def done_reminder(workspace: Path, number_text: str) -> str:
+    data, reminder, error = _pick(workspace, number_text)
+    if reminder is None:
+        return error
+    reminder["done"] = True
+    reminder["done_at"] = datetime.now().isoformat(timespec="seconds")
+    _save(workspace, data)
+    return f"✅ Ho gaya dost: {reminder['text']}"
+
+
+_SNOOZE_DURATION_RE = re.compile(
+    r"^(\d+)\s*(minute|minutes|min|ghanta|ghante|hour|hours|din|day|days|h|m)$"
+)
+
+
+def snooze_reminder(
+    workspace: Path, number_text: str, when_text: str, now: datetime | None = None
+) -> str:
+    """Reminder aage dhakelo: '30 minute', '2 ghante', 'kal', 'kal 10:00', '1 din'."""
+    now = now or datetime.now()
+    data, reminder, error = _pick(workspace, number_text)
+    if reminder is None:
+        return error
+    text = " ".join(str(when_text or "").strip().lower().split())
+    new_when = None
+    m = _SNOOZE_DURATION_RE.match(text)
+    if m:
+        amount, unit = int(m.group(1)), m.group(2)
+        if unit in ("minute", "minutes", "min", "m"):
+            delta = timedelta(minutes=amount)
+        elif unit in ("ghanta", "ghante", "hour", "hours", "h"):
+            delta = timedelta(hours=amount)
+        else:
+            delta = timedelta(days=amount)
+        base = max(now, datetime.fromisoformat(reminder["when"]))
+        new_when = base + delta
+    elif text in ("kal", "tomorrow"):
+        new_when = datetime.fromisoformat(reminder["when"]) + timedelta(days=1)
+        if new_when <= now:
+            new_when = now.replace(hour=9, minute=0, second=0, microsecond=0) + timedelta(days=1)
+    else:
+        parsed, rest = parse_when(text, now=now)
+        if parsed is not None and not rest:
+            new_when = parsed
+    if new_when is None:
+        return (
+            "Snooze samajh nahi aaya. Aise likho: /snooze 1 30 minute · "
+            "/snooze 1 2 ghante · /snooze 1 kal · /snooze 1 kal 10:00"
+        )
+    reminder["when"] = new_when.isoformat(timespec="minutes")
+    _save(workspace, data)
+    return f"😴 Snooze ho gaya: {new_when.strftime('%d %b, %I:%M %p')} — {reminder['text']}"
+
+
+def done_count(workspace: Path) -> int:
+    return sum(1 for r in _load(workspace)["reminders"] if r.get("done"))

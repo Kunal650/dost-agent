@@ -96,6 +96,24 @@ class ToolBox:
                 from .hindi import proofread
 
                 return proofread(str(args.get("text", "")))
+            if name == "calculator":
+                from .calc import calculate
+
+                return calculate(str(args.get("expression", "")))
+            if name == "unit_convert":
+                from .calc import calc_command
+
+                return calc_command(str(args.get("text", "")))
+            if name == "done_reminder":
+                from .notes import done_reminder
+
+                return done_reminder(self.workspace, str(args.get("number", "")))
+            if name == "snooze_reminder":
+                from .notes import snooze_reminder
+
+                return snooze_reminder(
+                    self.workspace, str(args.get("number", "")), str(args.get("when", "kal"))
+                )
             if name == "transliterate":
                 from .hindi import transliterate
 

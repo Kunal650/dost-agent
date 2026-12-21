@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .notes import _load
+from .notes import _load, done_count
 
 
 def briefing(workspace: Path, now: datetime | None = None) -> str:
@@ -63,4 +63,7 @@ def briefing(workspace: Path, now: datetime | None = None) -> str:
         lines.append("\n✅ Aaj ka simple plan: " + " → ".join(plan[:5]))
     else:
         lines.append("\n✅ Aaj ka plan khaali hai — ek chhota kaam chuno aur shuru karo.")
+    done = done_count(workspace)
+    if done:
+        lines.append(f"🏆 Ab tak {done} reminder pure ho chuke hain. Lage raho dost!")
     return "\n".join(lines)

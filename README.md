@@ -25,6 +25,10 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 - 📄 **File summary** — `/summarize kahani.txt` (txt/md/csv)
 - ✏️ **Hindi helper** — `/hindi` Devanagari↔Roman, `/proofread` spelling sudhaar
 - 🎙️ **Voice** — web chat mein mic se bolo, jawab suno (browser ki free voice)
+- 🧮 **Calculator + unit convert** — `/calc 1250*3+499`, `/calc 10 km to miles`
+  (currency rate tumhe dena hoga — live rate invent nahi hota)
+- 📦 **Backup** — `/export` se memory+notes+chats ki zip, `/import` se restore
+- 🌙 **Web UI** — dark mode, mobile layout, copy button, notes panel
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
@@ -72,7 +76,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -115,6 +119,31 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   awaaz mein sunega. Ye browser ka free Web Speech API hai — koi paid
   service nahi. Chrome mein sabse achha chalta hai; support na ho to
   button apne aap chhup jata hai, chat normal chalti hai.
+
+## 🧮📦🌙 v0.4 — calc, backup, done/snooze, dark mode, /why
+
+- **Calculator:** `/calc 1250*3+499` · `/calc 15% of 2000` · `/calc sqrt(144)`.
+  Safe ast-based hisaab hai, `eval` nahi — code chal hi nahi sakta.
+  **Unit convert:** `/calc 10 km to miles` · `/calc 5 kg to pounds` ·
+  `/calc 1 gb to mb` · `/calc 100 c to f` · `/calc 2 ghante to minute`.
+  Currency ke liye rate khud do: `/calc 100 usd to inr @ 83.5` — bina rate
+  ke Dost mana kar dega, live rate kabhi invent nahi karega.
+  > Safe calculator + unit converter. Currency needs your own rate —
+  > no made-up live rates, ever.
+- **Backup:** `/export` → `workspace/backups/` mein zip (memory + notes/
+  reminders + chats). PC badlo to zip naye PC ke workspace mein rakho aur
+  `/import backups/dost-backup-....zip` — import se pehle purane data ka
+  safety backup apne aap banta hai, aur kharab/anjaan zip reject ho jati hai.
+- **Reminder done/snooze:** `/reminders` ab number ke saath aata hai.
+  `/done 1` pura mark karo, `/snooze 1 30 minute` / `/snooze 1 kal` aage
+  dhakelo. Briefing mein pure hue reminders ka count bhi dikhta hai.
+- **Web UI polish:** 🌙 dark mode (yaad rehta hai, pehli baar phone/PC ki
+  setting follow karta hai), mobile-friendly layout, har jawab par 📋 Copy
+  button, 📝 Notes/Reminders panel, typing indicator.
+- **/why:** skill matching ab Hinglish↔English synonyms samajhta hai
+  ("story" → kahani wali skill, "saving" → bachat). `/why` bata deta hai
+  kaunsi skill chuni gayi, score kitna, aur wajah kya — trigger, matched
+  shabd, synonym sab saaf dikhta hai.
 
 ## 🎯 500 Skills / The skill catalog
 
@@ -183,7 +212,7 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, hindi, agent, cli, web
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, hindi, calc, backup, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       500 skills (25 categories) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py

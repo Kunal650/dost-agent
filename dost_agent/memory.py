@@ -47,6 +47,10 @@ TOOL: briefing {}
 TOOL: summarize_file {"path": "kahani.txt"}
 TOOL: proofread {"text": "sudhaarne wala text"}
 TOOL: transliterate {"text": "राम घर गया", "direction": "to_roman"}
+TOOL: calculator {"expression": "1250*3+499"}
+TOOL: unit_convert {"text": "10 km to miles"}
+TOOL: done_reminder {"number": 1}
+TOOL: snooze_reminder {"number": 1, "when": "kal"}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
@@ -60,4 +64,8 @@ Rules:
 - "Aaj ka plan/briefing" maange to briefing tool; file ka summary maange to
   summarize_file (sirf workspace ki .txt/.md/.csv); Hindi sudhaar maange to
   proofread; Devanagari<->Roman badalna ho to transliterate.
+- Hisaab ho to calculator, unit badalna ho to unit_convert — khud mann se
+  hisaab mat karo. Currency ka live rate kabhi mat banao; rate user se maango.
+- Reminder ho gaya/aage dhakelna ho to done_reminder/snooze_reminder
+  (number /reminders wali list ka hota hai).
 """

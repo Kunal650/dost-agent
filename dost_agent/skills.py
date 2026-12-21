@@ -17,6 +17,67 @@ STOPWORDS = {
     "skill", "use", "ho", "hoga", "wala", "wali", "liye",
 }
 
+
+# Hinglish <-> English synonyms: user "story" bole to "kahani" wali skill
+# bhi mile, "paise bachana" bole to bachat/money skill bhi. Spelling
+# variants (kahaani/dukan/awaz) bhi yahin canonical ho jate hain.
+SYNONYMS: dict[str, set[str]] = {
+    "story": {"kahani"}, "kahani": {"story"}, "kahaani": {"kahani", "story"},
+    "money": {"paisa", "paise"}, "paisa": {"money"}, "paise": {"money", "paisa"},
+    "saving": {"bachat"}, "bachat": {"saving", "save"}, "save": {"bachat"},
+    "expense": {"kharch", "kharcha"}, "kharch": {"expense"}, "kharcha": {"expense", "kharch"},
+    "income": {"kamai", "earning"}, "kamai": {"income", "earning"},
+    "earning": {"kamai", "income"}, "budget": {"hisaab", "hisab"},
+    "hisaab": {"budget", "hisab"}, "hisab": {"budget", "hisaab"},
+    "shop": {"dukaan"}, "dukaan": {"shop"}, "dukan": {"dukaan", "shop"},
+    "customer": {"graahak"}, "graahak": {"customer"}, "grahak": {"graahak", "customer"},
+    "sell": {"bechna", "sales"}, "bechna": {"sell", "sales"}, "sales": {"bechna"},
+    "buy": {"kharidna", "shopping"}, "kharidna": {"buy", "shopping"},
+    "marketing": {"prachaar", "promotion"}, "prachaar": {"marketing"},
+    "advertisement": {"vigyapan", "ad"}, "vigyapan": {"advertisement"},
+    "job": {"naukri", "career"}, "naukri": {"job", "career"},
+    "health": {"sehat"}, "sehat": {"health"},
+    "travel": {"safar", "yatra"}, "safar": {"travel"}, "yatra": {"travel"},
+    "image": {"tasveer", "photo"}, "tasveer": {"image", "photo"}, "photo": {"tasveer", "image"},
+    "voice": {"awaaz", "audio"}, "awaaz": {"voice", "audio"}, "awaz": {"awaaz", "voice"},
+    "song": {"gaana", "music"}, "gaana": {"song", "music"}, "gana": {"gaana", "song"},
+    "study": {"padhai", "learning"}, "padhai": {"study", "learning"},
+    "language": {"bhasha"}, "bhasha": {"language"},
+    "translation": {"anuvaad", "translate"}, "anuvaad": {"translation"},
+    "home": {"ghar"}, "ghar": {"home"},
+    "family": {"parivaar"}, "parivaar": {"family"}, "parivar": {"parivaar", "family"},
+    "friend": {"dost"}, "work": {"kaam"}, "kaam": {"work"},
+    "time": {"samay"}, "samay": {"time"},
+    "question": {"sawaal"}, "sawaal": {"question"}, "sawal": {"sawaal", "question"},
+    "answer": {"jawaab"}, "jawaab": {"answer"}, "jawab": {"jawaab", "answer"},
+    "help": {"madad"}, "madad": {"help"},
+    "beginner": {"shuruaat", "shuru"}, "shuruaat": {"beginner"},
+    "growth": {"badhaana", "grow"}, "badhaana": {"growth", "grow"},
+    "grow": {"badhaana", "growth"},
+    "famous": {"mashhoor", "viral"}, "mashhoor": {"famous", "viral"},
+    "mashur": {"mashhoor", "famous"},
+    "writing": {"likhna", "lekhan"}, "likhna": {"writing"}, "lekhan": {"writing"},
+    "food": {"khana"}, "khana": {"food"},
+    "city": {"sheher"}, "sheher": {"city"},
+    "price": {"keemat", "daam"}, "keemat": {"price"}, "daam": {"price", "keemat"},
+    "free": {"muft"}, "muft": {"free"},
+    "fast": {"tez", "jaldi"}, "tez": {"fast"}, "jaldi": {"fast", "tez"},
+    "new": {"naya", "nayi"}, "naya": {"new"}, "nayi": {"new"},
+    "video": {"reel", "shorts"}, "reel": {"video"}, "shorts": {"video"},
+}
+
+
+def expand_tokens(words: set[str]) -> tuple[set[str], dict[str, str]]:
+    """Synonyms jodo. Returns (expanded, {synonym: kis shabd se aaya})."""
+    expanded = set(words)
+    origin: dict[str, str] = {}
+    for word in words:
+        for syn in SYNONYMS.get(word, set()):
+            if syn not in expanded:
+                expanded.add(syn)
+                origin[syn] = word
+    return expanded, origin
+
 _cache: dict[Path, list[dict]] = {}
 
 
@@ -51,27 +112,41 @@ def _triggers(skills_dir: Path, entry: dict) -> list[str]:
 
 
 def match_skills(skills_dir: Path, user_text: str, limit: int = 3) -> list[dict]:
-    """Return best-matching skill entries (with 'content' body loaded)."""
+    """Return best-matching skill entries (with 'content' body + 'why' reasons).
+
+    Score: trigger phrase +6, name shabd +3, title +2, description/category
+    +1. Hinglish<->English synonyms (SYNONYMS) bhi match hote hain, aur har
+    match ke saath 'why' mein wajah save hoti hai (/why command ke liye).
+    """
     skills_dir = Path(skills_dir)
     text = user_text.lower()
-    words = _tokens(user_text)
-    if not words:
+    raw_words = _tokens(user_text)
+    if not raw_words:
         return []
+    words, origin = expand_tokens(raw_words)
     scored = []
     for entry in load_index(skills_dir):
+        why: dict[str, list[str]] = {"triggers": [], "name": [], "title": [],
+                                     "description": [], "category": [], "synonyms": []}
         score = 0
         for trig in _triggers(skills_dir, entry):
             if trig and trig in text:
                 score += 6
-        score += 3 * len(words & _tokens(entry.get("name", "").replace("-", " ")))
-        score += 2 * len(words & _tokens(entry.get("title", "")))
-        score += len(words & _tokens(entry.get("description", "")))
-        score += len(words & _tokens(entry.get("category", "").replace("-", " ")))
+                why["triggers"].append(trig)
+        for field, weight, key in (
+            ("name", 3, "name"), ("title", 2, "title"),
+            ("description", 1, "description"), ("category", 1, "category"),
+        ):
+            hits = words & _tokens(str(entry.get(field, "")).replace("-", " "))
+            score += weight * len(hits)
+            why[key] = sorted(hits)
+            why["synonyms"] += [f"{origin[h]}→{h}" for h in sorted(hits) if h in origin]
         if score >= 3:
-            scored.append((score, entry))
+            why["synonyms"] = sorted(set(why["synonyms"]))
+            scored.append((score, entry, why))
     scored.sort(key=lambda pair: -pair[0])
     out = []
-    for score, entry in scored[:limit]:
+    for score, entry, why in scored[:limit]:
         path = skills_dir.parent / entry.get("path", "")
         try:
             body = path.read_text(encoding="utf-8")
@@ -79,8 +154,35 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3) -> list[dict]
             continue
         if body.startswith("---"):  # strip frontmatter, keep the guidance
             body = body.split("---", 2)[-1].strip()
-        out.append({**entry, "score": score, "content": body})
+        out.append({**entry, "score": score, "content": body, "why": why})
     return out
+
+
+def explain_match(skills_dir: Path, user_text: str, limit: int = 3) -> str:
+    """/why: kaunsi skill kyun chuni — score aur matched shabd saaf dikhao."""
+    matched = match_skills(skills_dir, user_text, limit)
+    if not matched:
+        return (
+            f"\"{user_text}\" ke liye koi skill match nahi hui — "
+            "agent normal jawab dega. /skills se categories dekho."
+        )
+    lines = [f"🎯 \"{user_text}\" ke liye ye skills chuni gayi:"]
+    for s in matched:
+        why = s["why"]
+        reasons = []
+        if why["triggers"]:
+            reasons.append("trigger: " + ", ".join(f'\"{t}\"' for t in why["triggers"]))
+        for key, label in (("name", "naam"), ("title", "title"),
+                           ("description", "description"), ("category", "category")):
+            if why[key]:
+                reasons.append(f"{label} mein: " + ", ".join(why[key]))
+        if why["synonyms"]:
+            reasons.append("synonym se: " + ", ".join(why["synonyms"]))
+        lines.append(
+            f"• {s['title']} ({s['name']}, {s['category']}) — score {s['score']}"
+            + (f"\n  wajah: {'; '.join(reasons)}" if reasons else "")
+        )
+    return "\n".join(lines)
 
 
 def skills_prompt(skills_dir: Path, user_text: str, limit: int = 3) -> str:
