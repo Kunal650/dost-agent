@@ -1,5 +1,37 @@
 # Changelog — Dost Agent
 
+## v2.2.0 — 2026-12-21
+
+- 💻 **Local big model — Loyal 6GB jaisa raasta** (Kunal: "Build Like
+  This", https://loyal.ai/6gb checked 2026-12-21). Sach pehle: 27B
+  model humne train/compress nahi kiya — Loyal 6GB Loyal team ka
+  model hai (27B ternary −1/0/+1 weights, 6.16GB, Qwen 3.8 27B base,
+  Apache 2.0, 262K context, tool calling, abhi first checkpoint).
+  Humne banaya:
+  - **Local provider** (`DOST_PROVIDER=local`) — OpenAI-compatible
+    local server (llama.cpp, default `http://127.0.0.1:8080/v1`,
+    env `DOST_LOCAL_URL`/`DOST_LOCAL_MODEL`) se Loyal 6GB ya koi bhi
+    GGUF model chalao. Koi API key/limit nahi. Server band ho to
+    Hinglish guidance + download/server steps. `DOST_LOCAL_URL` set
+    ho to `auto` chain mein bhi aata hai.
+  - `/model` list mein **Loyal 6GB (27B ternary, 6.16GB, local)**
+    entry — requirements (6.16GB download, 16GB+ RAM aaram ke liye,
+    patched llama.cpp HF model card se, Mac app option), sach ke
+    saath.
+  - **Ternary quantization toolkit** (`tools/ternary_quantize.py`,
+    stdlib only) — chhote model ke weights (JSON/CSV) ko scale ke
+    saath −1/0/+1 mein badlo, size hisaab (16-bit vs ternary packed
+    ~10x; Loyal asal ~8.7x) aur dequantize error (MSE/cosine) dekho.
+    Demo: 1000 weights par cosine 0.897 — sach dikhata hai ki sirf
+    round karne se quality girti hai, Loyal jaisi quality
+    quantization-aware training mangti hai.
+  - **Guide** `docs/loyal-6gb-jaisa-model.md` — ternary simple
+    bhasha mein, chalane ke steps, PC requirements, cloud 120B se
+    tulna table.
+  - Setup wizard RAM 16GB+ ho to Loyal 6GB local option sujhata hai.
+- 22 naye tests (`tests/test_v220.py`, mock network — live server
+  nahi), kul **314 tests**.
+
 ## v2.1.0 — 2026-12-21
 
 - ☁️ **Free Cloud Big Model pack** — PC bina bada model, free tier par

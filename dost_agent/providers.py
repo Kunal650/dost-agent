@@ -25,6 +25,40 @@ from .config import Config
 
 FREE_TIER_CHECKED = "2026-12-21"
 
+# Local big model — Loyal 6GB (https://loyal.ai/6gb, checked 2026-12-21).
+# Sach: ye model Loyal team ne train/compress kiya hai, humne nahi.
+# Dost Agent sirf use chalane ka raasta deta hai (local server se judkar).
+LOYAL_6GB = {
+    "label": "Loyal 6GB (27B ternary, 6.16GB, local)",
+    "source": "https://loyal.ai/6gb",
+    "hf": "https://huggingface.co/LoyalAI/loyal-6gb",
+    "download": "hf download LoyalAI/loyal-6gb --local-dir loyal-6gb",
+    "checked": "2026-12-21",
+}
+
+
+def local_model_lines(cfg: Config) -> list[str]:
+    """'/model' ke liye local big-model (Loyal 6GB / GGUF) ki jaankari."""
+    return [
+        "💻 Local big model (PC par chalega, koi API key/limit nahi):",
+        f"  {LOYAL_6GB['label']} — Qwen 3.8 27B base, Apache 2.0, "
+        "262K context, tool calling",
+        "    Sach: model Loyal team ne banaya hai (ternary -1/0/+1 weights, "
+        "53.8GB wala model 6.16GB mein); abhi first checkpoint hai, "
+        "training chal rahi hai — quality badal sakti hai.",
+        f"    Chahiye: 6.16GB download + aaram ke liye 16GB+ RAM; "
+        f"patched llama.cpp HF model card se banana padta hai "
+        f"({LOYAL_6GB['hf']}); Mac ho to Loyal app mein seedha milta hai.",
+        f"    Download: {LOYAL_6GB['download']}",
+        "    Server chalao (model card ke patched llama.cpp se), phir:",
+        f"      DOST_PROVIDER=local  DOST_LOCAL_URL={cfg.local_url}  "
+        f"DOST_LOCAL_MODEL={cfg.local_model}",
+        "    Koi bhi GGUF model llama.cpp server par chal raha ho to wahi "
+        "raasta chalega — DOST_LOCAL_MODEL mein uska naam daal do.",
+        f"    Poora guide: docs/loyal-6gb-jaisa-model.md · "
+        f"source {LOYAL_6GB['source']} (checked {LOYAL_6GB['checked']})",
+    ]
+
 # /model list ke liye catalog. Model naam env se badal sakte ho —
 # free list badalti rehti hai, isliye naam hardcode par bharosa mat karo.
 CLOUD_PROVIDERS = [
@@ -329,6 +363,79 @@ class HuggingFaceProvider(OpenAICompatProvider):
         return self.cfg.hf_model
 
 
+def local_server_help(cfg: Config) -> str:
+    """Local server band ho to Hinglish guidance + start ke steps."""
+    return (
+        f"Local model server se connect nahi ho paya dost ({cfg.local_url}).\n"
+        "Ye cloud nahi hai — model tumhare PC par chalta hai, server pehle "
+        "chalana padta hai:\n"
+        "1. Loyal 6GB download karo (6.16GB):\n"
+        f"   {LOYAL_6GB['download']}\n"
+        "2. HF model card se patched llama.cpp banao aur server chalao "
+        f"(card: {LOYAL_6GB['hf']}) — aam taur par:\n"
+        "   llama-server -m <model-file> --port 8080\n"
+        "   (exact command model card mein hai; Mac ho to Loyal app "
+        "sabse aasan hai)\n"
+        f"3. Phir chalao: DOST_PROVIDER=local "
+        f"DOST_LOCAL_URL={cfg.local_url} DOST_LOCAL_MODEL={cfg.local_model} "
+        "python -m dost_agent\n"
+        "PC par model nahi chalana to free cloud big model lagao — "
+        "/model list mein Groq (120B class) ka raasta diya hai. "
+        "Poora guide: docs/loyal-6gb-jaisa-model.md"
+    )
+
+
+class LocalServerProvider(OpenAICompatProvider):
+    """Local OpenAI-compatible server (llama.cpp) — Loyal 6GB / koi GGUF.
+
+    Default http://127.0.0.1:8080/v1 (env DOST_LOCAL_URL), model naam
+    env DOST_LOCAL_MODEL. Koi API key nahi — server apne PC par hai.
+    """
+
+    name = "local"
+
+    @property
+    def url(self) -> str:  # type: ignore[override]
+        base = str(self.cfg.local_url).rstrip("/")
+        if base.endswith("/chat/completions"):
+            return base
+        return base + "/chat/completions"
+
+    @property
+    def api_key(self) -> str:
+        return "local"  # llama.cpp server key nahi mangta; kuch server khaali mana karte hain
+
+    @property
+    def model(self) -> str:
+        return self.cfg.local_model
+
+    def chat(self, messages: list[dict]) -> str:
+        headers = {"Authorization": f"Bearer {self.api_key}"}
+        try:
+            result = _post_json(
+                self.url,
+                {"model": self.model, "messages": messages},
+                headers=headers,
+            )
+        except ProviderError as exc:
+            if exc.status is None:  # server band / connect nahi hua
+                raise ProviderError(local_server_help(self.cfg)) from exc
+            raise ProviderError(
+                f"Local server ne mana kiya dost (HTTP {exc.status}). "
+                f"DOST_LOCAL_MODEL='{self.model}' server ke model naam se "
+                "milta hai kya check karo, server log dekho. "
+                "Guide: docs/loyal-6gb-jaisa-model.md"
+            ) from exc
+        try:
+            text = str(result["choices"][0]["message"]["content"]).strip()
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
+            raise ProviderError(
+                f"Local server ka jawab ajeeb hai dost: {str(result)[:300]}") from exc
+        if not text:
+            raise ProviderError("Local model se khaali jawab aaya dost, phir try karo.")
+        return text
+
+
 class DemoProvider:
     """No model needed. Proves the chat loop works; replies are canned."""
 
@@ -364,6 +471,8 @@ def make_provider(cfg: Config):
         return DemoProvider()
     if choice == "ollama":
         return OllamaProvider(cfg)
+    if choice in ("local", "llamacpp", "llama.cpp"):
+        return LocalServerProvider(cfg)
     if choice in _CLOUD_CLASSES:
         cls, attr, env_key, signup = _CLOUD_CLASSES[choice]
         if not getattr(cfg, attr):
@@ -377,7 +486,7 @@ def make_provider(cfg: Config):
         return AutoProvider(cfg)
     raise ProviderError(
         f"Unknown DOST_PROVIDER: {choice!r} "
-        "(auto/ollama/groq/gemini/openrouter/huggingface/demo)")
+        "(auto/ollama/local/groq/gemini/openrouter/huggingface/demo)")
 
 
 class AutoProvider:
@@ -392,6 +501,8 @@ class AutoProvider:
     def __init__(self, cfg: Config):
         self.cfg = cfg
         self.chain = [OllamaProvider(cfg)]
+        if cfg.local_url_set:  # user ne local server khud set kiya hai
+            self.chain.append(LocalServerProvider(cfg))
         for pid in ("groq", "gemini", "openrouter", "huggingface"):
             cls, attr, _env, _signup = _CLOUD_CLASSES[pid]
             if getattr(cfg, attr):

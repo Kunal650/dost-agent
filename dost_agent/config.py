@@ -10,9 +10,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 @dataclass
 class Config:
-    provider: str = "auto"  # auto | ollama | groq | gemini | openrouter | huggingface | demo
+    provider: str = "auto"  # auto | ollama | local | groq | gemini | openrouter | huggingface | demo
     model: str = "qwen2.5:7b"
     ollama_host: str = "http://localhost:11434"
+    # Local big model (llama.cpp server / koi bhi OpenAI-compatible local
+    # server, jaise Loyal 6GB). Koi key nahi chahiye — model PC par chalta hai.
+    local_url: str = "http://127.0.0.1:8080/v1"
+    local_model: str = "loyal-6gb"
+    local_url_set: bool = False  # env se set hua ho tabhi auto chain mein aata hai
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.1-flash-lite"
     groq_api_key: str = ""
@@ -35,6 +40,9 @@ class Config:
             provider=os.environ.get("DOST_PROVIDER", "auto").lower(),
             model=os.environ.get("DOST_MODEL", "qwen2.5:7b"),
             ollama_host=os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/"),
+            local_url=os.environ.get("DOST_LOCAL_URL", "http://127.0.0.1:8080/v1").rstrip("/"),
+            local_model=os.environ.get("DOST_LOCAL_MODEL", "loyal-6gb"),
+            local_url_set=bool(os.environ.get("DOST_LOCAL_URL")),
             gemini_api_key=os.environ.get("GEMINI_API_KEY", ""),
             gemini_model=os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"),
             groq_api_key=os.environ.get("GROQ_API_KEY", ""),

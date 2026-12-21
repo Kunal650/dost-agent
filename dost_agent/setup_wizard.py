@@ -122,6 +122,16 @@ def setup_report(cfg: Config, ram_gb: float | None = None,
     lines.append(f"   python -m dost_agent --model {model}")
     lines.append("   Browser chat:  python -m dost_agent --web")
     lines.append("   Bina model check:  python -m dost_agent --demo")
+    if ram_gb and ram_gb >= 16:
+        lines += [
+            "",
+            f"💻 {ram_gb:g} GB RAM hai — bada local model bhi chal sakta hai: "
+            "Loyal 6GB (27B ternary, 6.16GB download, Qwen 3.8 27B base, "
+            "Apache 2.0). Sach: model Loyal team ne banaya hai, abhi first "
+            "checkpoint hai. Patched llama.cpp server chalakar "
+            "DOST_PROVIDER=local lagao — poora guide: "
+            "docs/loyal-6gb-jaisa-model.md (source https://loyal.ai/6gb)",
+        ]
     lines += [
         "",
         f"🧩 Apni skill jodni ho to .md file yahan daalo: {my_skills}",

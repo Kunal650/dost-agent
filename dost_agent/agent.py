@@ -7,7 +7,10 @@ from .config import Config
 from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
 from . import __version__
-from .providers import ProviderError, cloud_model_lines, list_ollama_models, make_provider
+from .providers import (
+    ProviderError, cloud_model_lines, list_ollama_models, local_model_lines,
+    make_provider,
+)
 from .skills import (
     explain_match,
     load_custom_skills,
@@ -98,6 +101,8 @@ class Agent:
             return self.cfg.openrouter_model
         if name == "huggingface":
             return self.cfg.hf_model
+        if name == "local":
+            return f"{self.cfg.local_model} (local server {self.cfg.local_url})"
         if name == "demo":
             return "(demo — koi model nahi)"
         return self.cfg.model
@@ -126,7 +131,8 @@ class Agent:
         except ProviderError as exc:
             models, error = [], str(exc)
         if not arg:
-            cloud = "\n".join(cloud_model_lines(self.cfg))
+            cloud = "\n".join(local_model_lines(self.cfg)
+                              + [""] + cloud_model_lines(self.cfg))
             if error:
                 return f"Abhi model: {self.cfg.model}\n⚠️ {error}\n\n{cloud}"
             if not models:
@@ -141,6 +147,8 @@ class Agent:
                 size = f" ({m['size_gb']} GB)" if m.get("size_gb") else ""
                 lines.append(f"  {m['name']}{size}{mark}")
             lines.append("Badalna ho to: /model <naam> (restart nahi chahiye)")
+            lines.append("")
+            lines.extend(local_model_lines(self.cfg))
             lines.append("")
             lines.extend(cloud_model_lines(self.cfg))
             return "\n".join(lines)

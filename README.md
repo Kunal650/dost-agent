@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.1.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.1.0)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.2.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-292%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-314%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 800 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -566,6 +566,39 @@ badal sakte ho (`GROQ_MODEL`, `GEMINI_MODEL`, `OPENROUTER_MODEL`,
 (10M–100M parameter realistic hai; 40B train free mein nahi hota —
 wajah docs mein sach ke saath likhi hai).
 
+## 💻 Local big model — Loyal 6GB jaisa (27B, sirf 6.16GB)
+
+Taakatwar PC hai (16GB+ RAM) aur bada model bina limit/privacy ke
+chalana hai? **Loyal 6GB** (https://loyal.ai/6gb, checked 2026-12-21)
+ek 27B ternary model hai — har weight sirf −1/0/+1, isliye 53.8GB
+wala model 6.16GB mein. Qwen 3.8 27B base, Apache 2.0, 262K context,
+tool calling. Sach: model Loyal team ne banaya hai (abhi first
+checkpoint, training chal rahi hai) — humne sirf use Dost Agent se
+jodne ka raasta banaya hai:
+
+```bash
+hf download LoyalAI/loyal-6gb --local-dir loyal-6gb
+# HF model card se patched llama.cpp banao, server chalao (port 8080), phir:
+export DOST_PROVIDER=local
+export DOST_LOCAL_URL=http://127.0.0.1:8080/v1
+export DOST_LOCAL_MODEL=loyal-6gb
+python -m dost_agent
+```
+
+Koi bhi GGUF model llama.cpp server par ho to wahi raasta chalega.
+Poora guide, PC requirements aur cloud 120B se tulna:
+**[docs/loyal-6gb-jaisa-model.md](docs/loyal-6gb-jaisa-model.md)**
+
+Ternary technique khud samajhna hai? Chhota demo toolkit:
+
+```bash
+python3 tools/ternary_quantize.py demo
+```
+
+Ye weights ko −1/0/+1 mein badalkar size aur error (MSE/cosine)
+dikhata hai — aur sach bhi: sirf round karne se quality girti hai,
+Loyal jaisi quality quantization-aware training mangti hai.
+
 ## Safety notes
 
 - Agent sirf apne `workspace/` folder ke andar file padh/likh sakta hai.
@@ -587,12 +620,13 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Groq/Gemini/OpenRouter/HF/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
+dost_agent/   config, providers (Ollama/local llama.cpp/Groq/Gemini/OpenRouter/HF/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
 skills/       800 skills (25 categories × 32) + index.json/index.md
-tools/        generate_skills.py, verify_skills.py
+tools/        generate_skills.py, verify_skills.py, ternary_quantize.py
 training/     apna chhota LLM free GPU par train karne ki notebook
 docs/free-big-model.md  free cloud big model ka sach wala guide
+docs/loyal-6gb-jaisa-model.md  Loyal 6GB local big model guide + ternary sach
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
