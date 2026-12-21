@@ -3,23 +3,53 @@ name: barsaat-bimari
 title: Barsaat Bimari
 description: Barsaat Bimari: barsaat mein savdhani. Jab user ko barsaat mein savdhani ho, ye skill use karo.
 category: health-habits
-triggers: [barsaat bimari, barsaat, health habits]
+triggers: [barsaat bimari, barsaat mein savdhani, barsaat, barsat, bimari, savdhani, health habits, health, habits]
 ---
 
 # Barsaat Bimari
 
 ## Kab use karein
-Jab user ko barsaat mein savdhani ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+Jab user ko **barsaat mein savdhani** ki zaroorat ho. Ye skill usi kaam ke liye hai — agar user ka kaam isse alag hai to dusri skill chuno, zabardasti ye mat lagao.
 
-## Steps
-1. Chhoti aadat se shuru karo.
-2. Neend, paani aur chalana pehle theek karo — khaas taur par: barsaat mein savdhani.
-3. Roz ka record rakho.
-4. Dard/bimari mein doctor ko dikhao.
-5. Ek hafte baad badlav dekho.
+## Pehle ye jaano (input)
+- Sabse badi pareshaani kya hai (neend/thakaan/wazan)?
+- Din bhar ka routine kaisa hai?
+- Koi bimari/dawa chal rahi hai kya?
+Jo jaankari na mile, ek chhota sawaal poochho. Bina pooche andaza lagakar lamba jawab mat do.
+
+## Workflow (kadam-dar-kadam)
+1. Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): Sabse badi pareshaani kya hai (neend/thakaan/wazan)?
+2. Chhoti aadat se shuru karo — khaas taur par barsaat mein savdhani par dhyaan do.
+3. Neend, paani aur chalana pehle theek karo — ye kadam barsaat mein savdhani ko seedha asar karta hai.
+4. Roz ka record rakho — yahan barsaat bimari ki asal taakat hai.
+5. Dard/bimari mein doctor ko dikhao — monsoon checklist ki neev yahi kadam hai.
+6. Ek hafte baad badlav dekho — ant mein barsaat mein savdhani dobara jaancho.
+7. Deliverable taiyaar karo: **monsoon checklist**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.
+
+## Ready template / example
+Chhoti aadat: [ek hi badlav, 7 din]
+Record: [roz tick karo]
+Neend/paani/chalana: [pehle ye teen]
+Hafta baad: [badlav dekho, phir agla kadam]
+
+Namuna bharav — "Barsaat Bimari" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **monsoon checklist**.
+
+## Quality checklist (jawab se pehle jaancho)
+- [ ] Badlav itna chhota hai ki roz ho sake?
+- [ ] Record rakha ja raha hai?
+- [ ] Dard/bimari mein doctor ko dikhaya?
+- [ ] Dawa apne mann se to nahi badli?
+- [ ] Deliverable poora hai: monsoon checklist?
+- [ ] Kaam barsaat mein savdhani par kendrit hai, idhar-udhar to nahi bhatka?
+
+## Aam galtiyan (inse bacho)
+- Ek saath sab aadat badalne ki koshish
+- YouTube dekh kar dawa lena
+- Dard ko lambe samay tak taalna
+- Crash diet se kamzori laana
 
 ## Output format
-Deliverable: **monsoon checklist**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+Deliverable: **monsoon checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
 
 ## Safety limits
 Ye doctor ki salah nahi hai. Bimari, dard ya dawa ke liye hamesha doctor se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

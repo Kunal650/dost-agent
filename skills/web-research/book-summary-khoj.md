@@ -3,23 +3,53 @@ name: book-summary-khoj
 title: Book Summary Khoj
 description: Book Summary Khoj: kitab ka saar. Jab user ko kitab ka saar ho, ye skill use karo.
 category: web-research
-triggers: [book summary khoj, kitab, web research]
+triggers: [book summary khoj, kitab ka saar, book, buk, summary, khoj, kitab, saar, sar, web research, web, research]
 ---
 
 # Book Summary Khoj
 
 ## Kab use karein
-Jab user ko kitab ka saar ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+Jab user ko **kitab ka saar** ki zaroorat ho. Ye skill usi kaam ke liye hai — agar user ka kaam isse alag hai to dusri skill chuno, zabardasti ye mat lagao.
 
-## Steps
-1. Sawaal ko saaf shabdon mein likho.
-2. Kam se kam 2-3 source dekho — khaas taur par: kitab ka saar.
-3. Tareekh aur source ki vishwasniyata jaancho.
-4. Tathya aur raay alag rakho.
-5. Jawab ke saath source link do.
+## Pehle ye jaano (input)
+- Asal sawaal kya hai, ek line mein?
+- Kitni taaza jaankari chahiye?
+- Faisla kis cheez par lena hai?
+Jo jaankari na mile, ek chhota sawaal poochho. Bina pooche andaza lagakar lamba jawab mat do.
+
+## Workflow (kadam-dar-kadam)
+1. Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): Asal sawaal kya hai, ek line mein?
+2. Sawaal ko saaf shabdon mein likho — khaas taur par kitab ka saar par dhyaan do.
+3. Kam se kam 2-3 source dekho — ye kadam kitab ka saar ko seedha asar karta hai.
+4. Tareekh aur source ki vishwasniyata jaancho — yahan book summary khoj ki asal taakat hai.
+5. Tathya aur raay alag rakho — book summary ki neev yahi kadam hai.
+6. Jawab ke saath source link do — ant mein kitab ka saar dobara jaancho.
+7. Deliverable taiyaar karo: **book summary**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.
+
+## Ready template / example
+Sawaal: [saaf shabdon mein]
+Source 1/2/3: [naam + tareekh + link]
+Tathya: [jo pakka hai] | Raay: [jo andaza hai]
+Natija: [faisle ke liye saar]
+
+Namuna bharav — "Book Summary Khoj" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **book summary**.
+
+## Quality checklist (jawab se pehle jaancho)
+- [ ] Kam se kam 2-3 source mile?
+- [ ] Tareekh dekhi, purani khabar to nahi?
+- [ ] Tathya aur raay alag rakhe?
+- [ ] Har bade daave ke saath source hai?
+- [ ] Deliverable poora hai: book summary?
+- [ ] Kaam kitab ka saar par kendrit hai, idhar-udhar to nahi bhatka?
+
+## Aam galtiyan (inse bacho)
+- Ek hi video/post par bharosa karna
+- Afwaah ko tathya ki tarah likhna
+- Purani keemat/niyam ko naya batana
+- Source link diye bina daava karna
 
 ## Output format
-Deliverable: **book summary**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+Deliverable: **book summary**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
 
 ## Safety limits
 Afwaah ko tathya mat bano. Purani jaankari ko nayi mat batao; tareekh hamesha dekho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

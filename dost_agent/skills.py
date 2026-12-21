@@ -97,12 +97,17 @@ def load_index(skills_dir: Path) -> list[dict]:
 
 
 def _triggers(skills_dir: Path, entry: dict) -> list[str]:
-    """Triggers live in each skill file's frontmatter; read lazily, cache on entry."""
+    """Triggers index.json mein hain (v0.10: Hinglish+English+spelling
+    variants); purane index ke liye skill file ke frontmatter se padho."""
     if "_triggers" not in entry:
+        from_index = entry.get("triggers")
+        if isinstance(from_index, list) and from_index:
+            entry["_triggers"] = [str(t).strip().lower() for t in from_index if str(t).strip()]
+            return entry["_triggers"]
         entry["_triggers"] = []
         path = skills_dir.parent / entry.get("path", "")
         try:
-            head = path.read_text(encoding="utf-8")[:600]
+            head = path.read_text(encoding="utf-8")[:2000]
         except OSError:
             return entry["_triggers"]
         m = re.search(r"^triggers:\s*\[(.*?)\]\s*$", head, re.M)

@@ -2,7 +2,7 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.9.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.9.0)
+[![Version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.10.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
@@ -93,7 +93,7 @@ https://github.com/Kunal650/dost-agent
 - 📖 **Offline dictionary** — `/shabd dost` · `/shabd friend` · `/shabd दोस्त` (bina internet)
 - 🎯 **Kharcha budget** — `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, 80% par ⚠️ chetaavni
 - ✏️ **Web message edit + export** — bheja message badal kar phir bhejo, chat Markdown download
-- 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
+- 🎯 **500 Skills (v0.10 upgraded)** — 25 categories; har skill mein input sawaal, kadam-dar-kadam workflow, ready template/example, quality checklist aur aam galtiyan. Hinglish + English + spelling-variant triggers se matching aur sahi ("kahaani", "dukan", "story" sab chalta hai)
 - ✅ **Todo due date** — `/todo add kal video`, overdue 🔴 briefing mein pehle
 - 🎨 **Theme rang** — web UI mein Narangi/Hara/Neela/Baingani, yaad rehta hai
 - 📊 **Skill stats** — `/skills stats` kaunsi skill kitni baar chuni
@@ -367,10 +367,18 @@ data-spreadsheets, design-creative, audio-music, translation-language,
 security-authorized (sirf authorized testing), legal-admin, career-jobs,
 shopping-consumer, personal-growth, tech-devices, ai-agent-ops.
 
+**Har skill ke andar (v0.10):** Kab use karein · Pehle ye jaano (input
+sawaal) · Workflow (7 kadam, usi skill ke focus se jude) · Ready
+template/example · Quality checklist (jawab se pehle khud jaancho) ·
+Aam galtiyan · Output format · Safety limits. Security skills sirf
+authorized testing ke liye; paisa/sehat/kanoon = jaankari, professional
+salah nahi.
+
 **Matching kaise hota hai:** har message par agent `skills/index.json` ke
-naam, description aur har skill file ke `triggers` se match karke best
-1–3 skills chun leta hai, unke Steps / Output format / Safety limits usi
-turn ke system prompt mein jod deta hai. Kuch match na ho to normal jawab.
+naam, description aur `triggers` (Hinglish + English + spelling variants,
+jaise kahaani/dukan/story) se match karke best 1–3 skills chun leta hai,
+unka poora workflow/checklist/safety usi turn ke system prompt mein jod
+deta hai. Kuch match na ho to normal jawab.
 Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
 
 > The agent matches each message against the 500-skill index
@@ -380,8 +388,8 @@ Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
 
 **Apni skill jodo / regenerate karo:**
 - Nayi skill: `skills/<category>/<slug>.md` banao (frontmatter: `name`,
-  `title`, `description`, `category`, `triggers`; body: Kab use karein,
-  Steps, Output format, Safety limits) aur `skills/index.json` mein entry jodo.
+  `title`, `description`, `category`, `triggers`; body: Kab use karein, Pehle ye jaano, Workflow, Ready template,
+  Quality checklist, Aam galtiyan, Output format, Safety limits) aur `skills/index.json` mein entry jodo.
 - Poora catalog dobara banana ho: `python3 tools/generate_skills.py`
   (generator + verifier `tools/` mein hain), phir check:
   `python3 tools/verify_skills.py` — exactly 500, unique slugs, index match.

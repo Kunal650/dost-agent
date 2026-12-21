@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generate exactly 500 agent skills (25 categories x 20) for Kunal's free open-source agent.
-Each entry: "Title|specific focus|deliverable". Bodies are built from a per-category
-workflow plus the skill's own focus/deliverable, so every skill stays distinct and usable.
+Each entry: "Title|specific focus|deliverable". v0.10: har skill mein input sawaal,
+kadam-dar-kadam workflow, ready template/example, quality checklist, aam galtiyan
+aur Hinglish+English+spelling-variant triggers — sab per-category EXTRA data aur
+skill ke apne focus/deliverable se banta hai, isliye gehrai bhi hai aur regenerable bhi.
 Run: python3 tools/generate_skills.py   (regenerates skills/, skills/index.json, skills/index.md)
 """
 import json, re, shutil
@@ -595,6 +597,164 @@ DATA.update({
   "Agent Review Hafta|hafte ka review|agent review"]),
 })
 
+
+# --- v0.10 skills upgrade -------------------------------------------------
+# Har category ke liye: (input sawaal, template lines, quality checklist,
+# aam galtiyan). Generator inhe har skill ke apne focus/deliverable se
+# jodta hai, isliye 500 skills gehri bhi hain aur regenerable bhi.
+EXTRA = {
+"hindi-writing": (["Kahani ka mood aur audience kya hai?","Kitni lambai chahiye (shabd/episode)?","Pichhla hissa ya kirdaar pehle se tay hai kya?"],
+ ["Hook: [pehli line mein sawaal/raaz]","Scene: [jagah + kirdaar + takraav]","Mod: [nayi jaankari jo sab badal de]","Ant: [adhoora sawaal — agla hissa sunna pade]"],
+ ["Pehli 3 line mein sawaal khada hua?","Har scene mein kuch naya hua, sirf baatein nahi?","Dialogue bolne par natural lagta hai?","Ant par rukna mushkil hai (cliffhanger/payoff)?"],
+ ["Shuruaat mein lamba parichay dekar bore karna","Har kirdaar ka ek jaisa bolna","Twist bina setup ke achanak laana","Ek hi baat dohra kar lambai badhana"]),
+"youtube-video": (["Video kis ke liye hai aur kitna lamba?","Topic par pehle se kuch bana hai kya?","Face dikhana hai ya faceless?"],
+ ["0:00 Hook: [2 second mein vaada/sawaal]","0:30 Setup: [masla saaf shabdon mein]","Beech: [har 20-30 sec mein naya mod/visual]","Ant: [payoff + agle video ka ishara]"],
+ ["Pehle 2 second mein rukne ki wajah hai?","Title aur thumbnail ek hi vaada karte hain?","Captions bade, saaf, Roman Hindi mein hain?","AI disclosure aur copyright check hua?"],
+ ["Lamba intro/logo animation se shuru karna","Title mein jhootha clickbait jo video mein nahi","Ek hi visual par minute bhar rukna","Publish se pehle audio/caption na jaanchna"]),
+"instagram-social": (["Account kis cheez ka hai (dukaan/creator)?","Audience kaun hai, kis sheher/bhasha ki?","Maqsad kya hai — order, follower, ya jaankari?"],
+ ["Pehla frame: [bada text hook]","Beech: [ek idea, 3 chhote point]","Ant: [sawaal jiska jawab comment mein aaye]","Caption: [hook line + fayda + link/CTA]"],
+ ["Pehla frame bina awaaz ke bhi samajh aata hai?","Ek reel mein sirf ek idea hai?","Caption mein sawaal ya CTA hai?","Hashtag kam aur relevant hain?"],
+ ["Har reel mein sab kuch ek saath bechna","Fake follower/like kharidna","Dusro ki reel bina ijazat uthana","Post karke comments ka jawab na dena"]),
+"freelance-business": (["Kaunsi service bechni hai aur kis platform par?","Pehle kaam ka koi namoona hai kya?","Kitna samay roz de sakte ho?"],
+ ["Title: [service + kis ke liye + natija]","Package: Basic/Standard/Premium — farq saaf","Sample: [chhota namoona pehle]","Delivery: [samay + revision ki hadd likhit mein]"],
+ ["Daam kaam ke hisaab se hai, andaze se nahi?","Sample asli kaam dikhata hai?","Revision ki hadd pehle se likhi hai?","Payment platform ke andar hi rahega?"],
+ ["Bahut kam daam rakhkar khud ko thakana","Bina sample ke bade vaade karna","Platform ke bahar payment par raazi hona","Har baat munh-zabaani rakhna, likhit nahi"]),
+"bolosite-shop-marketing": (["Dukaan kis cheez ki hai aur kahan hai?","Dukaandaar ki sabse badi pareshaani kya hai?","WhatsApp number aur rate list ready hai kya?"],
+ ["Pitch: 'Bhaiya, 2 minute mein aapki dukaan online — bolne se website banegi'","Demo: [unki dukaan ka naam bolkar site banao]","Fayda: [WhatsApp order + QR counter par]","Bandobast: [link unke WhatsApp status par lagao]"],
+ ["Demo unki apni dukaan par dikhaya?","Har daava bolosite.in se mel khata hai?","Example ko example hi bola, jhootha customer nahi?","QR aur WhatsApp order samjhaya?"],
+ ["Tech shabd jhaad kar dukaandaar ko darana","Jhoothe customer/testimonial ginana","Pehle Pro bechna, free fayda baad mein","Visit ka record na rakhna"]),
+"coding": (["Kya banana hai, ek line mein?","Kaunsi bhasha/tool chal raha hai?","Error aa raha hai to poora message kya hai?"],
+ ["Problem: [input -> output saaf likho]","Chhota version: [sabse chhota chalta hua hissa]","Test: [2-3 example par jaancho]","README: [chalane ke steps]"],
+ ["Code chalakar test kiya, sirf likha nahi?","Error aane par saaf message aata hai?","Password/key code mein to nahi?","Ek baar mein ek badlav test kiya?"],
+ ["Poora bada program ek saath likhne ki koshish","Error message padhe bina andaza lagana","Dusre ka code bina license copy karna","Backup/commit bina bada badlav karna"]),
+"web-research": (["Asal sawaal kya hai, ek line mein?","Kitni taaza jaankari chahiye?","Faisla kis cheez par lena hai?"],
+ ["Sawaal: [saaf shabdon mein]","Source 1/2/3: [naam + tareekh + link]","Tathya: [jo pakka hai] | Raay: [jo andaza hai]","Natija: [faisle ke liye saar]"],
+ ["Kam se kam 2-3 source mile?","Tareekh dekhi, purani khabar to nahi?","Tathya aur raay alag rakhe?","Har bade daave ke saath source hai?"],
+ ["Ek hi video/post par bharosa karna","Afwaah ko tathya ki tarah likhna","Purani keemat/niyam ko naya batana","Source link diye bina daava karna"]),
+"productivity": (["Aaj ke 3 sabse zaroori kaam kaun se hain?","Kitna samay asal mein milega?","Sabse badi rukawat kya hai?"],
+ ["Subah: [3 zaroori kaam, pehla sabse mushkil]","Focus block: [25 min kaam, 5 min aaram]","Shaam: [tick karo jo hua, kal ki list]","Hafta: [ek din halka rakho]"],
+ ["List mein 3 se zyada 'zaroori' to nahi?","Bada kaam chhote hisso mein tota hai?","Phone door rakhne ka bandobast hai?","Neend/aaram plan mein hai?"],
+ ["20 kaam ki list banakar kuch na karna","Har kaam ek saath shuru karna","Thakaan mein bhi zabardasti karna","Kal ki list raat ko na banana"]),
+"money-finance": (["Mahine ki aamdani lagbhag kitni hai?","Sabse bada kharch kahan hota hai?","Koi karz/EMI chal raha hai kya?"],
+ ["Aamdani: [kul] | Zaroorat: [kiraya/rashan/bill]","Bachat pehle: [chhoti rakam alag]","Shauk: [bacha hua hi]","Mahina ant: [hisaab milao]"],
+ ["Aamdani-kharch likha hua hai, andaza nahi?","Bachat kharch se pehle alag hui?","Koi scheme bina jaanche to nahi li?","Emergency ke liye kuch bacha hai?"],
+ ["Dikhave ke liye karz lena","'Double paisa' wali scheme mein phasna","Kharch likhna band kar dena","OTP kisi ko batana"]),
+"learning-study": (["Kya seekhna hai aur kis liye (exam/kaam)?","Roz kitna samay mil sakta hai?","Abhi kis star par ho?"],
+ ["Naksha: [poora syllabus/vishay ek page par]","Roz: [thoda padho + bina dekhe yaad karo]","Galti list: [jo bhoolte ho wahi dohrao]","Hafta test: [khud ko jaancho]"],
+ ["Padhne ke baad bina dekhe suna sakte ho?","Galtiyon ki list ban rahi hai?","Roz thoda ho raha hai, ek din mein sab nahi?","Seekha hua kisi ko samjhaya?"],
+ ["Sirf video dekhna, abhyaas na karna","Ratna bina samjhe","Exam se ek raat pehle sab karna","Nakal ki taiyaari karna"]),
+"health-habits": (["Sabse badi pareshaani kya hai (neend/thakaan/wazan)?","Din bhar ka routine kaisa hai?","Koi bimari/dawa chal rahi hai kya?"],
+ ["Chhoti aadat: [ek hi badlav, 7 din]","Record: [roz tick karo]","Neend/paani/chalana: [pehle ye teen]","Hafta baad: [badlav dekho, phir agla kadam]"],
+ ["Badlav itna chhota hai ki roz ho sake?","Record rakha ja raha hai?","Dard/bimari mein doctor ko dikhaya?","Dawa apne mann se to nahi badli?"],
+ ["Ek saath sab aadat badalne ki koshish","YouTube dekh kar dawa lena","Dard ko lambe samay tak taalna","Crash diet se kamzori laana"]),
+"travel": (["Kahan jana hai aur kab?","Budget kul kitna hai?","Saath mein kaun-kaun hai?"],
+ ["Aana-jaana: [train/bus + samay]","Rukna: [jagah + keemat + check-in]","Din plan: [roz 2-3 jagah, ek din halka]","Wapsi: [pehle se tay]"],
+ ["Ticket/hotel ki keemat booking se pehle jaanchi?","Dastavej ki photo phone mein hai?","Ek din aaram ke liye khaali hai?","Emergency number/naqdi saath hai?"],
+ ["Har din mein 6 jagah bhar dena","Anjaan link par ticket payment karna","Wapsi ka plan na banana","Saara paisa ek hi jagah rakhna"]),
+"home-family": (["Ghar mein kitne log hain?","Sabse zyada pareshaani kis kaam mein hai?","Mahine ka ghar-budget kitna hai?"],
+ ["List: [kaam + din + zimmedaar]","Rashan: [khatm hone se pehle list]","Hafta: [ek din bada saaf-safai]","Mahina: [bill/budget review]"],
+ ["Kaam likhe hue hain, yaad par nahi?","Zimmedaari baanti hui hai?","Bill ki tareekh yaad rakhne ka bandobast hai?","Bijli/gas ka kaam mistri ko diya?"],
+ ["Sab kaam ek hi insaan par daalna","Rashan khatm hone par bhaagna","Bill ki aakhri tareekh bhoolna","Chhote kaam taal-taal kar pahad banana"]),
+"communication": (["Kise aur kya kehna hai?","Rishta kaisa hai (dost/afsar/graahak)?","Natija kya chahiye is baat se?"],
+ ["Shuruaat: [salaam + maksad ek line mein]","Baat: [tathya, ilzaam nahi]","Maang: [saaf agla kadam]","Ant: [dhanyavaad + samay]"],
+ ["Baat chhoti aur saaf hai?","Gusse mein to nahi bheja ja raha?","Agla kadam saaf likha hai?","Niji jaankari to nahi ja rahi?"],
+ ["Lambe ghuma-phira kar asal baat chhupana","Gusse mein message bhej dena","Sabke saamne kisi ko neecha dikhana","Zaroori baat likhit mein na rakhna"]),
+"data-spreadsheets": (["Data kis cheez ka hai aur kitna bada?","Report kis ko dikhani hai?","Galti kahan sabse zyada hoti hai?"],
+ ["Column: [naam saaf, ek row = ek record]","Formula: [total/average, jaanch ke saath]","Chart: [ek nazar mein saar]","Backup: [copy alag jagah]"],
+ ["Total haath ke hisaab se milta hai?","Duplicate entry jaanchi?","Sheet kis-kis ko dikh rahi hai pata hai?","Backup copy hai?"],
+ ["Ek cell mein sab kuch bhar dena","Formula bina jaanche aage badhana","Niji data sabke saath share karna","Original file par hi prayog karna"]),
+"design-creative": (["Design kahan lagega (poster/thumbnail/card)?","Dekhne wala kaun hai, kitni door se dekhega?","Kya shabd zaroor aane chahiye?"],
+ ["Bada text: [3-4 shabd, pehle padha jaye]","Rang: [2-3 rang, tez farq]","Tasveer: [ek hi dhyaan kheenchne wali]","Khaali jagah: [bheed nahi]"],
+ ["Chhote size mein bhi padha jata hai?","Rang 3 se zyada to nahi?","Dusre ka design copy to nahi?","Font/photo ka license dekha?"],
+ ["Har khaali jagah bhar dena","Halke rang par halka text","10 font ek saath use karna","Print se pehle size na jaanchna"]),
+"audio-music": (["Record kahan aur kis se karoge?","Awaaz kis kaam ke liye hai (kahani/video)?","Background mein shor kitna hai?"],
+ ["Jagah: [shant kamra, pankha band]","Doori: [phone munh se ek haath door]","Take: [chhote hisso mein record]","Sunna: [headphone se galti pakdo]"],
+ ["Awaaz saaf hai, goonj to nahi?","Music awaaz se halka hai?","Copyrighted gaana to nahi use hua?","File ka naam aur backup hai?"],
+ ["Shor wali jagah record karna","Phone munh se chipka lena","Poora lamba take ek saans mein","Bina sune publish kar dena"]),
+"translation-language": (["Kis bhasha se kis bhasha mein badalna hai?","Padhne wala kaun hai?","Naam/number/tareekh khaas hain kya?"],
+ ["Pehle poora matlab samjho","Bhaav badlo, shabd-dar-shabd nahi","Naam/number dobara milao","Zor se padhkar natural jaancho"],
+ ["Matlab wahi hai jo asal mein tha?","Naam, number, tareekh sahi hain?","Padhne par natural lagta hai?","Kanooni/medical hai to expert jaanch hui?"],
+ ["Shabd-dar-shabd anuvaad se matlab bigaadna","Muhavare ko seedha badal dena","Number galat likh dena","Bina padhe bhej dena"]),
+"security-authorized": (["Test apne account/site par hai ya likhit ijazat wala program?","Scope mein kya-kya allowed hai?","Saboot kaise rakhoge (screenshot/steps)?"],
+ ["Scope padho: [allowed / not allowed alag likho]","Apna test account banao, asli user data kabhi nahi","Ek jaanch, ek record — tareekh ke saath","Report: [kadam + saboot + asar saaf shabdon mein]"],
+ ["Har test scope ke andar hai?","Asli user ka data chhua to nahi?","Saboot dohraaya ja sakta hai?","Report mein asar saaf samjhaya?"],
+ ["Bina ijazat dusre ke system mein ghusna","Asli user ka data nikaalna/dikhana","Scope se bahar jaanch karna","Bug mile to dhamki dekar paisa maangna"]),
+"legal-admin": (["Kaam kis daftar/yojana ka hai?","Kaun se kagaz pehle se hain?","Aakhri tareekh kya hai?"],
+ ["Kagaz list: [asal + photo + copy]","Form: [nirdesh padhkar bharo]","Jama: [raseed/number lo]","Record: [tareekh aur sthiti note karo]"],
+ ["Asal kagaz ki copy surakshit hai?","Naam/tareekh har jagah ek jaisi hai?","Raseed mili aur sambhali?","Dalal ko paisa to nahi diya?"],
+ ["Jhootha kagaz banana","Bina raseed paisa dena","Aakhri tareekh par bhaagna","OTP kisi ko batana"]),
+"career-jobs": (["Kaunsi naukri/kaam chahiye?","Abhi kaunsi skill pakki hai?","Sheher ya ghar baithe kaam?"],
+ ["Resume: [skill + kaam + natija, ek page]","Har job ke liye thoda badlav","Interview: [company jaano, sawaal abhyaas]","Record: [kahan apply kiya, kab]"],
+ ["Resume mein sach hai, badha-chadha nahi?","Har application ka record hai?","Naukri ke naam par paisa to nahi manga gaya?","Interview se pehle company jaani?"],
+ ["Ek hi resume har jagah bhejna","Jhootha anubhav likhna","Naukri ke liye pehle paisa dena","Apply karke bhool jana, follow-up nahi"]),
+"shopping-consumer": (["Kya kharidna hai aur budget kitna?","Kis kaam ke liye chahiye?","Purana wala kyun badalna hai?"],
+ ["Zaroorat list: [jo chahiye hi chahiye]","2-3 jagah daam milao","Return/warranty niyam padho","Bill sambhal kar rakho"],
+ ["Daam 2-3 jagah milaya?","Review ki tareekh/photo dekhi?","Return niyam saaf hai?","Anjaan link par payment to nahi?"],
+ ["Sale dekh kar bina zaroorat kharidna","Bahut saste ke chakkar mein dhokha khana","Bill phenk dena","EMI ka kul kharch na ginna"]),
+"personal-growth": (["Kaunsi ek aadat badalni hai?","Roz kitna samay de sakte ho?","Pehle kya rukawat aayi thi?"],
+ ["Ek chhota badlav: [itna chhota ki roz ho]","Record: [roz tick]","Sangat: [achhe log/content]","Mahina review: [kya badla, agla kadam]"],
+ ["Badlav roz ho sakta hai, bojh to nahi?","Record chal raha hai?","Khud ko dusro se tolna band hai?","Man bhaari ho to baat ki kisi se?"],
+ ["Ek saath 10 aadat badalna","Ek din chootne par sab chhod dena","Dusro se tulna karke himmat todna","Sirf sochna, chhota kadam na uthana"]),
+"tech-devices": (["Device kaunsi hai aur masla kya hai?","Masla kab se hai, kuch badla tha kya?","Backup hai kya photo/data ka?"],
+ ["Pehle restart karke dekho","Setting badlo to pehle note karo","Backup: [photo/data surakshit]","Update: [samay par karo]"],
+ ["Backup liya badlav se pehle?","Anjaan app/link to nahi khola?","OTP/password kisi ko to nahi diya?","Masla theek hua, jaanch liya?"],
+ ["OTP bank/company ke naam par dena","Anjaan APK install karna","Bina backup factory reset karna","Har setting ek saath badal dena"]),
+"ai-agent-ops": (["Agent se kya kaam karwana hai?","Natija kaisa dikhna chahiye?","Kaunsi jaankari agent ko nahi deni?"],
+ ["Brief: [kaam + maksad + hadd saaf likho]","Chhota test pehle, phir bada kaam","Natija khud jaancho","Achha prompt save kar lo"],
+ ["Brief mein maksad aur hadd saaf hai?","Natija jaancha, andha bharosa nahi?","Password/OTP agent ko to nahi diya?","Paisa/publish wala kadam khud jaancha?"],
+ ["Agent ko password/OTP dena","Bina jaanche natija aage bhej dena","Ek saath bahut bada kaam dena","Galti par niyam na sudharna"]),
+}
+
+# Hindi shabd -> English trigger shabd (matching behtar karne ke liye)
+EN_TRIGGER = {
+ "kahani":"story","hook":"hook","kirdaar":"character","dialogue":"dialogue",
+ "episode":"episode","khalnayak":"villain","twist":"twist","scene":"scene",
+ "video":"video","thumbnail":"thumbnail","title":"title","caption":"caption",
+ "reel":"reel","dukaan":"shop","graahak":"customer","bikri":"sales",
+ "paisa":"money","bachat":"saving","kharch":"expense","budget":"budget",
+ "naukri":"job","resume":"resume","interview":"interview","padhai":"study",
+ "sehat":"health","neend":"sleep","safar":"travel","yatra":"travel",
+ "ghar":"home","parivaar":"family","photo":"photo","tasveer":"image",
+ "awaaz":"voice","gaana":"song","anuvaad":"translation","bhasha":"language",
+ "suraksha":"security","password":"password","kagaz":"document",
+ "form":"form","khana":"food","samay":"time","kaam":"work",
+ "likhna":"writing","seekho":"learn","banana":"make","samjho":"understand",
+ "jaanch":"check","report":"report","list":"list","plan":"plan",
+ "shuruaat":"beginner","sudhar":"improve","galti":"mistake",
+}
+STOP = {"kya","kaise","karo","karna","wala","wali","liye","aur","bhi","hai",
+        "hain","mein","par","se","ko","ka","ki","ke","ek","ye","woh","apna",
+        "apni","roz","kuch","bahut","bina","saath","pehle","baad","khaas"}
+
+def spelling_variants(word):
+    """Aam Hinglish spelling variants: kahaani->kahani, duukaan->dukaan..."""
+    out = set()
+    v = re.sub(r"aa+", "a", word); v = re.sub(r"ee+", "i", v)
+    v = re.sub(r"oo+", "u", v)
+    if v != word: out.add(v)
+    if word.endswith("a") and len(word) > 3: out.add(word + "a")
+    return out
+
+def make_triggers(title, focus, category):
+    words = [w for w in re.findall(r"[a-z]+", (title + " " + focus).lower())
+             if len(w) > 2 and w not in STOP]
+    triggers = [title.lower()]
+    seen = {title.lower()}
+    phrase = focus.lower().strip()
+    if 2 <= len(phrase.split()) <= 5 and phrase not in seen:
+        triggers.append(phrase); seen.add(phrase)
+    for w in words:
+        for cand in [w, EN_TRIGGER.get(w, "")] + sorted(spelling_variants(w)):
+            if cand and cand not in seen and len(triggers) < 14:
+                seen.add(cand); triggers.append(cand)
+    cat = category.replace("-", " ")
+    if cat not in seen: triggers.append(cat); seen.add(cat)
+    for w in category.split("-"):  # chhote title wali skill mein bhi kaafi triggers
+        if w not in seen and len(triggers) < 14:
+            seen.add(w); triggers.append(w)
+    return triggers
+
+
 def slugify(text):
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s
@@ -609,6 +769,7 @@ def main():
     seen = set()
     for category, (steps, safety, items) in DATA.items():
         assert len(items) == 20, (category, len(items))
+        inputs, template, checklist, mistakes = EXTRA[category]
         cat_dir = skills_dir / category
         cat_dir.mkdir(parents=True)
         for entry in items:
@@ -617,8 +778,26 @@ def main():
             assert slug not in seen, slug
             seen.add(slug)
             desc = f"{title}: {focus}. Jab user ko {focus} ho, ye skill use karo."
-            triggers = [title.lower(), focus.split()[0].lower(), category.replace("-", " ")]
-            steps_md = "\n".join(f"{i+1}. {s} — khaas taur par: {focus}." if i == 1 else f"{i+1}. {s}." for i, s in enumerate(steps))
+            triggers = make_triggers(title, focus, category)
+            inputs_md = "\n".join(f"- {q}" for q in inputs)
+            workflow = [
+                f"Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): {inputs[0]}",
+            ]
+            for i, s in enumerate(steps):
+                tie = [f"khaas taur par {focus} par dhyaan do",
+                       f"ye kadam {focus} ko seedha asar karta hai",
+                       f"yahan {title.lower()} ki asal taakat hai",
+                       f"{deliverable} ki neev yahi kadam hai",
+                       f"ant mein {focus} dobara jaancho"][i % 5]
+                workflow.append(f"{s} — {tie}.")
+            workflow.append(f"Deliverable taiyaar karo: **{deliverable}**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.")
+            steps_md = "\n".join(f"{i+1}. {s}" for i, s in enumerate(workflow))
+            template_md = "\n".join(template)
+            checklist_md = "\n".join(f"- [ ] {c}" for c in checklist + [
+                f"Deliverable poora hai: {deliverable}?",
+                f"Kaam {focus} par kendrit hai, idhar-udhar to nahi bhatka?",
+            ])
+            mistakes_md = "\n".join(f"- {m}" for m in mistakes)
             body = f"""---
 name: {slug}
 title: {title}
@@ -630,20 +809,36 @@ triggers: [{", ".join(triggers)}]
 # {title}
 
 ## Kab use karein
-Jab user ko {focus} ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+Jab user ko **{focus}** ki zaroorat ho. Ye skill usi kaam ke liye hai — agar user ka kaam isse alag hai to dusri skill chuno, zabardasti ye mat lagao.
 
-## Steps
+## Pehle ye jaano (input)
+{inputs_md}
+Jo jaankari na mile, ek chhota sawaal poochho. Bina pooche andaza lagakar lamba jawab mat do.
+
+## Workflow (kadam-dar-kadam)
 {steps_md}
 
+## Ready template / example
+{template_md}
+
+Namuna bharav — "{title}" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **{deliverable}**.
+
+## Quality checklist (jawab se pehle jaancho)
+{checklist_md}
+
+## Aam galtiyan (inse bacho)
+{mistakes_md}
+
 ## Output format
-Deliverable: **{deliverable}**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+Deliverable: **{deliverable}**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
 
 ## Safety limits
 {safety} Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.
 """
             (cat_dir / f"{slug}.md").write_text(body, encoding="utf-8")
             index.append({"name": slug, "title": title, "category": category,
-                          "description": desc, "path": f"skills/{category}/{slug}.md"})
+                          "description": desc, "triggers": triggers,
+                          "path": f"skills/{category}/{slug}.md"})
     assert len(index) == 500, len(index)
     (skills_dir / "index.json").write_text(json.dumps(
         {"total": len(index), "categories": {c: 20 for c in DATA}, "skills": index},

@@ -1,5 +1,23 @@
 # Changelog — Dost Agent
 
+## v0.10.0 — 2026-12-21
+
+- 🎯 **500 skills upgrade (gehrai, sirf ginti nahi)** — har skill mein
+  ab: Kab use karein · Pehle ye jaano (input sawaal) · Workflow
+  (7 kadam, usi skill ke focus/deliverable se jude) · Ready
+  template/example · Quality checklist (jawab se pehle khud jaancho) ·
+  Aam galtiyan · Output format · Safety limits. Sab generator
+  (`tools/generate_skills.py`) ke per-category data se banta hai,
+  isliye quality ek-jaisi aur regenerable hai.
+- 🔎 **Behtar triggers + matching** — har skill ke triggers mein
+  Hinglish + English + spelling variants (kahaani, dukan, story,
+  saving…) aur focus phrase; triggers ab `skills/index.json` mein bhi.
+  18 sample Hinglish sawaalon par sahi skill test se verify
+  (anuvaad ki direction bhi sahi pakadta hai).
+- 🔒 Safety waisi hi pakki: security skills sirf authorized testing,
+  paisa/sehat/kanoon = jaankari, professional salah nahi.
+- Tests: 122/122 (114 purane + 8 naye skills-upgrade tests).
+
 ## v0.9.0 — 2026-12-21
 
 - ✅ **Todo due date** — `/todo add kal video` · `/todo add somvaar

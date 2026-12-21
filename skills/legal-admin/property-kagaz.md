@@ -3,23 +3,53 @@ name: property-kagaz
 title: Property Kagaz
 description: Property Kagaz: zameen kagaz samajhna. Jab user ko zameen kagaz samajhna ho, ye skill use karo.
 category: legal-admin
-triggers: [property kagaz, zameen, legal admin]
+triggers: [property kagaz, zameen kagaz samajhna, property, kagaz, document, zameen, zamin, samajhna, samajhnaa, legal admin, legal, admin]
 ---
 
 # Property Kagaz
 
 ## Kab use karein
-Jab user ko zameen kagaz samajhna ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+Jab user ko **zameen kagaz samajhna** ki zaroorat ho. Ye skill usi kaam ke liye hai — agar user ka kaam isse alag hai to dusri skill chuno, zabardasti ye mat lagao.
 
-## Steps
-1. Kagaz ki photo aur copy dono rakho.
-2. Tareekh aur number note karo — khaas taur par: zameen kagaz samajhna.
-3. Form bharne se pehle nirdesh padho.
-4. Raseed hamesha lo.
-5. Samajh na aaye to daftar/expert se poochho.
+## Pehle ye jaano (input)
+- Kaam kis daftar/yojana ka hai?
+- Kaun se kagaz pehle se hain?
+- Aakhri tareekh kya hai?
+Jo jaankari na mile, ek chhota sawaal poochho. Bina pooche andaza lagakar lamba jawab mat do.
+
+## Workflow (kadam-dar-kadam)
+1. Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): Kaam kis daftar/yojana ka hai?
+2. Kagaz ki photo aur copy dono rakho — khaas taur par zameen kagaz samajhna par dhyaan do.
+3. Tareekh aur number note karo — ye kadam zameen kagaz samajhna ko seedha asar karta hai.
+4. Form bharne se pehle nirdesh padho — yahan property kagaz ki asal taakat hai.
+5. Raseed hamesha lo — document checklist ki neev yahi kadam hai.
+6. Samajh na aaye to daftar/expert se poochho — ant mein zameen kagaz samajhna dobara jaancho.
+7. Deliverable taiyaar karo: **document checklist**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.
+
+## Ready template / example
+Kagaz list: [asal + photo + copy]
+Form: [nirdesh padhkar bharo]
+Jama: [raseed/number lo]
+Record: [tareekh aur sthiti note karo]
+
+Namuna bharav — "Property Kagaz" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **document checklist**.
+
+## Quality checklist (jawab se pehle jaancho)
+- [ ] Asal kagaz ki copy surakshit hai?
+- [ ] Naam/tareekh har jagah ek jaisi hai?
+- [ ] Raseed mili aur sambhali?
+- [ ] Dalal ko paisa to nahi diya?
+- [ ] Deliverable poora hai: document checklist?
+- [ ] Kaam zameen kagaz samajhna par kendrit hai, idhar-udhar to nahi bhatka?
+
+## Aam galtiyan (inse bacho)
+- Jhootha kagaz banana
+- Bina raseed paisa dena
+- Aakhri tareekh par bhaagna
+- OTP kisi ko batana
 
 ## Output format
-Deliverable: **document checklist**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+Deliverable: **document checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
 
 ## Safety limits
 Ye kanooni salah nahi hai. Bade mamle mein vakil se salah lo. Jhootha kagaz kabhi mat banao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

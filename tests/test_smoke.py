@@ -118,7 +118,7 @@ class SkillsTest(unittest.TestCase):
         self.assertTrue(matched)
         self.assertEqual(matched[0]["name"], "suspense-kahani-hook")
         self.assertEqual(matched[0]["category"], "hindi-writing")
-        self.assertIn("Steps", matched[0]["content"])
+        self.assertIn("Workflow", matched[0]["content"])
         self.assertIn("Safety limits", matched[0]["content"])
 
     def test_matched_skill_reaches_system_prompt(self):

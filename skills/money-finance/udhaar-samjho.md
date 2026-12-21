@@ -3,23 +3,53 @@ name: udhaar-samjho
 title: Udhaar Samjho
 description: Udhaar Samjho: karz ka bojh. Jab user ko karz ka bojh ho, ye skill use karo.
 category: money-finance
-triggers: [udhaar samjho, karz, money finance]
+triggers: [udhaar samjho, karz ka bojh, udhaar, udhar, samjho, understand, karz, bojh, money finance, money, finance]
 ---
 
 # Udhaar Samjho
 
 ## Kab use karein
-Jab user ko karz ka bojh ki zaroorat ho. Pehle uski asal sthiti ek-do sawaal mein samjho, phir kaam shuru karo — bina pooche andaza mat lagao.
+Jab user ko **karz ka bojh** ki zaroorat ho. Ye skill usi kaam ke liye hai — agar user ka kaam isse alag hai to dusri skill chuno, zabardasti ye mat lagao.
 
-## Steps
-1. Aamdani aur kharch alag likho.
-2. Pehle zaroorat, phir shauk — khaas taur par: karz ka bojh.
-3. Chhoti bachat roz ki aadat banao.
-4. Koi bhi scheme mein paisa lagane se pehle jaancho.
-5. Har mahine hisaab dekho.
+## Pehle ye jaano (input)
+- Mahine ki aamdani lagbhag kitni hai?
+- Sabse bada kharch kahan hota hai?
+- Koi karz/EMI chal raha hai kya?
+Jo jaankari na mile, ek chhota sawaal poochho. Bina pooche andaza lagakar lamba jawab mat do.
+
+## Workflow (kadam-dar-kadam)
+1. Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): Mahine ki aamdani lagbhag kitni hai?
+2. Aamdani aur kharch alag likho — khaas taur par karz ka bojh par dhyaan do.
+3. Pehle zaroorat, phir shauk — ye kadam karz ka bojh ko seedha asar karta hai.
+4. Chhoti bachat roz ki aadat banao — yahan udhaar samjho ki asal taakat hai.
+5. Koi bhi scheme mein paisa lagane se pehle jaancho — debt payoff plan ki neev yahi kadam hai.
+6. Har mahine hisaab dekho — ant mein karz ka bojh dobara jaancho.
+7. Deliverable taiyaar karo: **debt payoff plan**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.
+
+## Ready template / example
+Aamdani: [kul] | Zaroorat: [kiraya/rashan/bill]
+Bachat pehle: [chhoti rakam alag]
+Shauk: [bacha hua hi]
+Mahina ant: [hisaab milao]
+
+Namuna bharav — "Udhaar Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **debt payoff plan**.
+
+## Quality checklist (jawab se pehle jaancho)
+- [ ] Aamdani-kharch likha hua hai, andaza nahi?
+- [ ] Bachat kharch se pehle alag hui?
+- [ ] Koi scheme bina jaanche to nahi li?
+- [ ] Emergency ke liye kuch bacha hai?
+- [ ] Deliverable poora hai: debt payoff plan?
+- [ ] Kaam karz ka bojh par kendrit hai, idhar-udhar to nahi bhatka?
+
+## Aam galtiyan (inse bacho)
+- Dikhave ke liye karz lena
+- 'Double paisa' wali scheme mein phasna
+- Kharch likhna band kar dena
+- OTP kisi ko batana
 
 ## Output format
-Deliverable: **debt payoff plan**. Jawab Hinglish mein, saaf headings ke saath. Ant mein ek chhota "agla kadam" batao.
+Deliverable: **debt payoff plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
 
 ## Safety limits
 Nivesh ki guarantee kabhi mat do. Ye jaankari hai, financial salah nahi; bada faisla expert se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.
