@@ -190,13 +190,22 @@ def list_reminders(workspace: Path, now: datetime | None = None) -> str:
     return "\n".join(lines)
 
 
-def due_reminders(workspace: Path, now: datetime | None = None) -> list[str]:
+def due_reminder_items(workspace: Path, now: datetime | None = None) -> list[dict]:
+    """Due reminders detail ke saath (web notification ke liye)."""
     now = now or datetime.now()
     out = []
     for r in _load(workspace)["reminders"]:
-        if not r.get("done") and datetime.fromisoformat(r["when"]) <= now:
-            out.append(r["text"])
+        try:
+            when = datetime.fromisoformat(r["when"])
+        except (ValueError, KeyError):
+            continue
+        if not r.get("done") and when <= now:
+            out.append({"text": r["text"], "when": r["when"]})
     return out
+
+
+def due_reminders(workspace: Path, now: datetime | None = None) -> list[str]:
+    return [item["text"] for item in due_reminder_items(workspace, now)]
 
 
 def _pick(workspace: Path, number_text: str) -> tuple[dict, dict | None, str]:

@@ -91,7 +91,9 @@ class ToolBox:
             if name == "summarize_file":
                 from .summarize import summarize_file
 
-                return summarize_file(self.workspace, str(args.get("path", "")), chat_fn=self.chat_fn)
+                return summarize_file(self.workspace, str(args.get("path", "")),
+                                      chat_fn=self.chat_fn,
+                                      pages=str(args.get("pages", "")))
             if name == "proofread":
                 from .hindi import proofread
 

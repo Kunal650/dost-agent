@@ -73,6 +73,70 @@ WORDS: dict[str, tuple[str, str]] = {
     "strong": ("मज़बूत", "mazboot"), "weak": ("कमज़ोर", "kamzor"),
     "easy": ("आसान", "aasaan"), "difficult": ("मुश्किल", "mushkil"),
     "important": ("ज़रूरी", "zaroori"), "careful": ("सावधान", "saavdhaan"),
+    # v0.8: aur aam shabd — parivaar, shareer, prakriti, kaam, bhaav.
+    "grandmother": ("दादी", "daadi"), "grandfather": ("दादा", "daada"),
+    "daughter": ("बेटी", "beti"), "son": ("बेटा", "beta"),
+    "wife": ("पत्नी", "patni"), "husband": ("पति", "pati"),
+    "uncle": ("चाचा", "chaacha"), "aunt": ("चाची", "chaachi"),
+    "guest": ("मेहमान", "mehmaan"), "neighbour": ("पड़ोसी", "padosi"),
+    "hand": ("हाथ", "haath"), "eye": ("आँख", "aankh"),
+    "ear": ("कान", "kaan"), "nose": ("नाक", "naak"),
+    "mouth": ("मुँह", "munh"), "heart": ("दिल", "dil"),
+    "head": ("सिर", "sir"), "hair": ("बाल", "baal"),
+    "blood": ("खून", "khoon"), "pain": ("दर्द", "dard"),
+    "tired": ("थका", "thaka"), "hungry": ("भूखा", "bhookha"),
+    "thirsty": ("प्यासा", "pyaasa"), "sleep": ("नींद", "neend"),
+    "wake up": ("जागना", "jaagna"), "walk": ("चलना", "chalna"),
+    "run": ("दौड़ना", "daudna"), "sit": ("बैठना", "baithna"),
+    "stand": ("खड़ा होना", "khada hona"), "come": ("आना", "aana"),
+    "go": ("जाना", "jaana"), "give": ("देना", "dena"),
+    "take": ("लेना", "lena"), "make": ("बनाना", "banaana"),
+    "open": ("खोलना", "kholna"), "close": ("बंद करना", "band karna"),
+    "wait": ("इंतज़ार", "intezaar"), "meet": ("मिलना", "milna"),
+    "ask": ("पूछना", "poochhna"), "tell": ("बताना", "bataana"),
+    "remember": ("याद करना", "yaad karna"), "forget": ("भूलना", "bhoolna"),
+    "try": ("कोशिश", "koshish"), "win": ("जीत", "jeet"),
+    "lose": ("हार", "haar"), "play": ("खेलना", "khelna"),
+    "game": ("खेल", "khel"), "exercise": ("व्यायाम", "vyaayaam"),
+    "morning walk": ("सुबह की सैर", "subah ki sair"),
+    "breakfast": ("नाश्ता", "naashta"), "lunch": ("दोपहर का खाना", "dopahar ka khana"),
+    "dinner": ("रात का खाना", "raat ka khana"), "milk": ("दूध", "doodh"),
+    "rice": ("चावल", "chaawal"), "bread": ("रोटी", "roti"),
+    "vegetable": ("सब्ज़ी", "sabzi"), "fruit": ("फल", "phal"),
+    "sweet": ("मीठा", "meetha"), "salt": ("नमक", "namak"),
+    "sugar": ("चीनी", "cheeni"), "oil": ("तेल", "tel"),
+    "clothes": ("कपड़े", "kapde"), "shoes": ("जूते", "joote"),
+    "bag": ("थैला", "thaila"), "key": ("चाबी", "chaabi"),
+    "door": ("दरवाज़ा", "darwaaza"), "window": ("खिड़की", "khidki"),
+    "room": ("कमरा", "kamra"), "kitchen": ("रसोई", "rasoi"),
+    "bathroom": ("गुसलख़ाना", "gusalkhaana"), "roof": ("छत", "chhat"),
+    "wall": ("दीवार", "deewaar"), "ground": ("ज़मीन", "zameen"),
+    "weather": ("मौसम", "mausam"), "cold": ("ठंडा", "thanda"),
+    "hot": ("गरम", "garam"), "cloud": ("बादल", "baadal"),
+    "storm": ("तूफ़ान", "toofaan"), "winter": ("सर्दी", "sardi"),
+    "summer": ("गर्मी", "garmi"), "season": ("मौसम", "mausam"),
+    "week": ("हफ़्ता", "hafta"), "month": ("महीना", "mahina"),
+    "year": ("साल", "saal"), "hour": ("घंटा", "ghanta"),
+    "minute": ("मिनट", "minute"), "early": ("जल्दी", "jaldi"),
+    "late": ("देर", "der"), "soon": ("जल्द", "jald"),
+    "again": ("फिर", "phir"), "also": ("भी", "bhi"),
+    "very": ("बहुत", "bahut"), "little": ("थोड़ा", "thoda"),
+    "more": ("और", "aur"), "less": ("कम", "kam"),
+    "all": ("सब", "sab"), "some": ("कुछ", "kuchh"),
+    "nothing": ("कुछ नहीं", "kuchh nahi"), "everything": ("सब कुछ", "sab kuchh"),
+    "here": ("यहाँ", "yahaan"), "there": ("वहाँ", "wahaan"),
+    "where": ("कहाँ", "kahaan"), "when": ("कब", "kab"),
+    "why": ("क्यों", "kyon"), "how": ("कैसे", "kaise"),
+    "who": ("कौन", "kaun"), "what": ("क्या", "kya"),
+    "money saving": ("बचत", "bachat"), "expense": ("खर्चा", "kharcha"),
+    "budget": ("बजट", "budget"), "salary": ("तनख़्वाह", "tankhwaah"),
+    "business": ("धंधा", "dhandha"), "channel": ("चैनल", "channel"),
+    "subscriber": ("दर्शक", "darshak"), "viewer": ("देखने वाला", "dekhne wala"),
+    "script": ("पटकथा", "patkatha"), "episode": ("भाग", "bhaag"),
+    "chapter": ("अध्याय", "adhyaay"), "mystery": ("रहस्य", "rahasya"),
+    "ghost": ("भूत", "bhoot"), "darkness": ("अँधेरा", "andhera"),
+    "shadow": ("परछाई", "parchhaai"), "voice": ("आवाज़", "aawaaz"),
+    "silence": ("ख़ामोशी", "khaamoshi"), "secret": ("राज़", "raaz"),
 }
 
 # roman hindi -> english (WORDS se ulta; pehla match jeet-ta hai)
@@ -80,6 +144,18 @@ _REVERSE: dict[str, str] = {}
 for _en, (_dev, _roman) in WORDS.items():
     _REVERSE.setdefault(_roman, _en)
     _REVERSE.setdefault(_dev, _en)
+
+
+def daily_words(day, count: int = 5) -> str:
+    """Roz ke 5 shabd — date se fixed, kal naye (briefing ke liye)."""
+    keys = sorted(WORDS)
+    start = (day.toordinal() * count) % len(keys)
+    chosen = [keys[(start + i) % len(keys)] for i in range(count)]
+    lines = ["📖 Aaj ke 5 shabd seekho:"]
+    for en in chosen:
+        dev, roman = WORDS[en]
+        lines.append(f"   {en} = {dev} ({roman})")
+    return "\n".join(lines)
 
 
 def lookup(word: str) -> str:

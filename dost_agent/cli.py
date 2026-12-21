@@ -16,6 +16,7 @@ from .history import (
     delete_session,
     export_chat_markdown,
     format_history,
+    format_search_chats,
     load_session,
     pin_session,
     rename_session,
@@ -50,12 +51,13 @@ HELP = """Commands:
   /snooze <number> <kab>  Reminder aage dhakelo (30 minute / 2 ghante / kal)
   /briefing          Aaj ka plan: due reminders + notes
   /history           Purani chats ki list (📌 pinned upar)
+  /search-chat <shabd>  Saari saved chats mein shabd dhoondho
   /rename-chat <n> <naam>  Chat ka naam badlo
   /pin-chat <n>      Chat pin karo (/unpin-chat <n> hatata hai)
   /shabd <word>      Offline dictionary (dost/friend/दोस्त)
   /resume <number>   Purani chat wapas kholo
   /new               Nayi chat shuru karo
-  /summarize <file>  workspace ki txt/md/csv/pdf file ka summary
+  /summarize <file> [3-5]  txt/md/csv/pdf summary (PDF ke page chun sakte ho)
   /hindi <text>      Devanagari <-> Roman badlo (approximate)
   /proofread <text>  Hinglish spelling/spacing sudhaaro
   /calc <hisaab>     Calculator + unit convert (jaise /calc 10 km to miles)
@@ -67,7 +69,7 @@ HELP = """Commands:
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list (/todos bhi chalega)
-  /kharcha 200 chai  Kharcha likho (/kharcha report · /kharcha budget 5000)
+  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta chart · budget 5000)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan"
@@ -185,6 +187,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text == "/history":
             print(format_history(cfg.workspace))
+            continue
+        if text.startswith("/search-chat"):
+            print(format_search_chats(cfg.workspace, text[len("/search-chat"):].strip()))
             continue
         if text.startswith("/resume"):
             print(agent.resume(text[len("/resume"):].strip()))

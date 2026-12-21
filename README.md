@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.7.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.7.0)
+[![Version](https://img.shields.io/badge/version-0.8.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.8.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-94%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-105%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -91,7 +91,7 @@ https://github.com/Kunal650/dost-agent
 - 📌 **Chat rename + pin** — `/rename-chat 1 Meri kahani`, `/pin-chat 1` (pinned upar, web mein bhi)
 - 🎯 **Skill of the day** — `/briefing` mein roz ek nayi skill ka intro
 - 📖 **Offline dictionary** — `/shabd dost` · `/shabd friend` · `/shabd दोस्त` (bina internet)
-- 🎯 **Kharcha budget** — `/kharcha budget 5000`, 80% par ⚠️ chetaavni
+- 🎯 **Kharcha budget** — `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, 80% par ⚠️ chetaavni
 - ✏️ **Web message edit + export** — bheja message badal kar phir bhejo, chat Markdown download
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
@@ -140,7 +140,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -275,6 +275,31 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   ✅ Todo/Journal/Kharcha panel.
 
 
+## 🔔📄📊 v0.8 — reminder alert, PDF pages, hafta chart, chat search
+
+- **Reminder alert (web):** upar **🔔 Reminder alert** button dabao —
+  browser permission maangega, allow karne par due reminder par
+  notification aayega (har minute check, ek reminder ek hi baar).
+  Permission na do to saaf message milega, chat waise hi chalegi.
+  > Browser Notification API, permission-gated, graceful if denied.
+- **PDF page select:** `/summarize kahani.pdf 3-5` sirf page 3 se 5
+  ka summary dega. `3` (ek page), `3,5`, `3-` (3 se aakhir tak) bhi
+  chalega. **Sach wali limit:** page gin-ti PDF ke text-streams se
+  hoti hai — aam PDF mein ek stream = ek page, kuch PDF mein farak
+  pad sakta hai. Galat range par saaf error, chup-chaap kuch aur
+  nahi padhta. Agent tool `summarize_file` mein `pages` bhi hai.
+- **Hafta kharcha chart:** `/kharcha hafta` pichhle 7 din ka text
+  chart (█ bar, din-wise rakam). `/kharcha report` aur `/briefing`
+  mein bhi chart aata hai jab pichhle 7 din mein kharcha ho.
+- **Dictionary bada + roz 5 shabd:** `/shabd` wordlist ab 250+ aam
+  shabd (parivaar, shareer, khana, mausam, kahani/video wale shabd
+  bhi). `/briefing` mein **📖 Aaj ke 5 shabd** — date se fixed, kal
+  naye. Matlab ab bhi invent nahi hota.
+- **Chat search sab chats mein:** `/search-chat kahani` saari saved
+  chats mein shabd dhoondh kar result + `/resume <number>` dega.
+  Web UI mein 🔍 search kholkar **🔎 Saari chats** button — result
+  par click karte hi woh chat khul jayegi.
+
 ## 📌🎯📖 v0.7 — chat rename/pin, skill of the day, dictionary, budget
 
 - **Chat rename + pin:** `/history` se number dekho, phir
@@ -294,7 +319,7 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   nahi karega. Agent tool: `dictionary`.
   > Small built-in offline Hindi/English dictionary; unknown words
   > get an honest "not in my list", never an invented meaning.
-- **Kharcha budget:** `/kharcha budget 5000` mahine ki limit lagata
+- **Kharcha budget:** `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>` mahine ki limit lagata
   hai. `/kharcha report` mein progress dikhega (kitna bacha), 80%
   paar hote hi kharcha likhne par ⚠️ chetaavni, 100% paar to 🚨 saaf
   warning. `/kharcha budget band` hatata hai. Agent tool: `set_budget`.

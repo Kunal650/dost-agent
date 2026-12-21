@@ -11,10 +11,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .agent import Agent
 from .config import Config
-from .history import chat_markdown, list_sessions, pin_session, rename_session
+from .history import chat_markdown, list_sessions, pin_session, rename_session, search_chats
 from .expenses import expense_report
 from .journal import format_journal
-from .notes import list_notes, list_reminders
+from .notes import due_reminder_items, list_notes, list_reminders
 from .todos import list_todos
 from .providers import DemoProvider
 
@@ -57,6 +57,8 @@ form button{padding:12px 18px;border:0;border-radius:12px;background:var(--accen
 color:var(--accent-fg);font-weight:700;cursor:pointer}
 #searchbar{padding:8px 16px 0;display:none;gap:8px}
 #searchbar input{flex:1}
+#searchbar button{background:var(--accent);color:var(--accent-fg);border:0;
+padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
 #palette{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;
 align-items:flex-start;justify-content:center;padding:12vh 16px 0;z-index:10}
 #palette .box{background:var(--card);color:var(--fg);border:1px solid var(--border);
@@ -90,9 +92,10 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <button type="button" id="exportbtn" title="Current chat Markdown file mein download karo">📄 Export chat</button>
 <button type="button" id="palettebtn" title="Quick commands (Ctrl+K)">⌨️ Commands</button>
 <button type="button" id="speak" title="Jawab awaaz mein suno (browser ki free voice)">🔊 Sunao: band</button>
+<button type="button" id="notifybtn" title="Due reminder par browser notification">🔔 Reminder alert: band</button>
 <button type="button" id="theme" title="Dark/light mode">🌙 Dark</button>
 </div>
-<div id="searchbar"><input id="search" placeholder="Chat mein dhoondho…" autocomplete="off"></div>
+<div id="searchbar"><input id="search" placeholder="Chat mein dhoondho…" autocomplete="off"><button type="button" id="allsearch">🔎 Saari chats</button></div>
 <div id="palette"><div class="box"><input id="palinput" placeholder="Command dhoondho… (Esc band)" autocomplete="off"><div id="pallist"></div></div></div>
 <div id="hist"></div>
 <div id="panel"></div>
@@ -186,6 +189,41 @@ function filterChat(q){q=q.trim().toLowerCase();
 chat.querySelectorAll('.msg').forEach(m=>{
 m.style.display=(!q||m.textContent.toLowerCase().includes(q))?'':'none';});}
 search.oninput=()=>filterChat(search.value);
+// Saari saved chats mein search — result par click = woh chat khul jayegi.
+document.getElementById('allsearch').onclick=async()=>{
+const q=search.value.trim();if(!q){search.focus();return;}
+const data=await (await fetch('/api/search-chats?q='+encodeURIComponent(q))).json();
+panel.innerHTML='';panel.dataset.kind='search';
+const card=document.createElement('div');card.className='card';
+const h=document.createElement('h3');
+h.textContent='🔎 "'+q+'" — '+(data.results.length?data.results.length+' chat mili':'koi chat nahi mili');
+card.appendChild(h);panel.appendChild(card);
+data.results.forEach(r=>{const b=document.createElement('button');
+b.textContent='🕘 '+r.title+' — '+r.snippet;
+b.style.cssText='background:var(--card);color:var(--fg);border:1px solid var(--border);text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer';
+b.onclick=async()=>{const res=await (await fetch('/api/resume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:r.id})})).json();
+chat.innerHTML='';(res.messages||[]).forEach(m=>{if(!m.content.startsWith('TOOL RESULT'))add(m.content,m.role==='user'?'me':'dost');});
+panel.style.display='none';filterChat('');search.value='';};
+panel.appendChild(b);});
+panel.style.display='flex';};
+// Reminder alert: browser Notification API, permission ke saath hi.
+// Permission na mile to saaf message — chat phir bhi normal chalegi.
+const notifyBtn=document.getElementById('notifybtn');
+let notifyOn=false,notifyTimer=null;const notified=new Set();
+if(!('Notification' in window)){notifyBtn.style.display='none';}
+async function checkDue(){try{
+const data=await (await fetch('/api/due-reminders')).json();
+(data.due||[]).forEach(r=>{const key=r.when+'|'+r.text;
+if(!notified.has(key)){notified.add(key);
+new Notification('⏰ Dost Agent reminder',{body:r.text});}});}catch(e){}}
+notifyBtn.onclick=async()=>{
+if(notifyOn){notifyOn=false;clearInterval(notifyTimer);
+notifyBtn.textContent='🔔 Reminder alert: band';notifyBtn.classList.remove('on');return;}
+let perm=Notification.permission;
+if(perm==='default'){perm=await Notification.requestPermission();}
+if(perm!=='granted'){add('🔔 Notification ki permission nahi mili dost — browser settings mein allow karo, tabhi due reminder par alert aayega. Chat waise hi chalegi.','dost');return;}
+notifyOn=true;notifyBtn.textContent='🔔 Reminder alert: chalu';notifyBtn.classList.add('on');
+checkDue();notifyTimer=setInterval(checkDue,60000);};
 // Todo/Journal/Kharcha panel.
 document.getElementById('todobtn').onclick=async()=>{
 if(panel.style.display==='flex'&&panel.dataset.kind==='todo'){panel.style.display='none';return;}
@@ -209,7 +247,8 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/shabd dost','📖 Shabd ka matlab'],
-['/kharcha budget 5000','🎯 Budget lagao'],['/status','🧠 Status'],['/help','❓ Help']];
+['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -245,7 +284,14 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             self.wfile.write(body)
 
         def do_GET(self):
-            if self.path == "/api/notes":
+            if self.path.startswith("/api/search-chats"):
+                from urllib.parse import parse_qs, urlparse
+
+                query = parse_qs(urlparse(self.path).query).get("q", [""])[0]
+                self._json({"results": search_chats(cfg.workspace, query)})
+            elif self.path == "/api/due-reminders":
+                self._json({"due": due_reminder_items(cfg.workspace)})
+            elif self.path == "/api/notes":
                 self._json({
                     "notes": list_notes(cfg.workspace),
                     "reminders": list_reminders(cfg.workspace),

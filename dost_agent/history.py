@@ -164,6 +164,70 @@ def pin_session(workspace: Path, ref: str, pinned: bool = True) -> str:
     return f"📌 Pin hat gaya: {data.get('title', '')}"
 
 
+def search_chats(workspace: Path, query: str, limit: int = 10) -> list[dict]:
+    """Saari saved chats mein shabd dhoondho (title + messages).
+
+    Har result: {id, title, number (/history wala, na ho to None),
+    snippet}. TOOL RESULT wali andar ki lines search nahi hoti.
+    """
+    needle = " ".join(str(query or "").strip().lower().split())
+    if not needle:
+        return []
+    numbers = {s["id"]: i + 1 for i, s in enumerate(list_sessions(workspace))}
+    folder = _chats_dir(workspace)
+    results = []
+    if not folder.is_dir():
+        return []
+    for path in sorted(folder.glob("*.json"), reverse=True)[:200]:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        if not isinstance(data, dict) or not data.get("id"):
+            continue
+        title = str(data.get("title", ""))
+        snippet = ""
+        if needle in title.lower():
+            snippet = title
+        else:
+            for msg in data.get("messages", []):
+                content = str(msg.get("content", ""))
+                if content.startswith("TOOL RESULT"):
+                    continue
+                idx = content.lower().find(needle)
+                if idx >= 0:
+                    start = max(0, idx - 40)
+                    snippet = ("…" if start else "") + " ".join(
+                        content[start:idx + len(needle) + 60].split()) + "…"
+                    break
+        if snippet:
+            results.append({
+                "id": data["id"], "title": title,
+                "number": numbers.get(data["id"]),
+                "updated": str(data.get("updated", "")),
+                "snippet": snippet,
+            })
+        if len(results) >= limit:
+            break
+    results.sort(key=lambda r: r["updated"], reverse=True)
+    return results
+
+
+def format_search_chats(workspace: Path, query: str) -> str:
+    """/search-chat <shabd> — result list, /resume number ke saath."""
+    if not str(query or "").strip():
+        return "Shabd do dost: /search-chat kahani"
+    results = search_chats(workspace, query)
+    if not results:
+        return (f"🔎 '{query.strip()}' kisi saved chat mein nahi mila dost. "
+                "Doosra shabd try karo.")
+    lines = [f"🔎 '{query.strip()}' in {len(results)} chat mein mila:"]
+    for r in results:
+        ref = f"/resume {r['number']}" if r["number"] else f"id {r['id']}"
+        lines.append(f"   [{ref}] {r['title']}\n      {r['snippet']}")
+    return "\n".join(lines)
+
+
 def chat_markdown(workspace: Path, ref: str = "1") -> tuple[str, str] | None:
     """(filename, markdown) — web download aur file export dono ke liye.
 

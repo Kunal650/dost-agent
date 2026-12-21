@@ -84,6 +84,22 @@ def briefing(workspace: Path, now: datetime | None = None,
     done = done_count(workspace)
     if done:
         lines.append(f"🏆 Ab tak {done} reminder pure ho chuke hain. Lage raho dost!")
+    # Hafta kharcha chart (sirf jab pichhle 7 din mein kharcha ho).
+    try:
+        from .expenses import weekly_chart
+
+        chart = weekly_chart(workspace, now)
+        if chart:
+            lines.append("\n" + chart)
+    except Exception:
+        pass
+    # Roz ke 5 shabd seekho (date se fixed, kal naye).
+    try:
+        from .dictionary import daily_words
+
+        lines.append("\n" + daily_words(now.date()))
+    except Exception:
+        pass
     # Skill of the day: roz ek nayi skill ka chhota intro (date se fixed).
     try:
         from .config import PROJECT_ROOT

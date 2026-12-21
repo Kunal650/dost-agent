@@ -99,14 +99,45 @@ def _stream_text(content: bytes) -> str:
     return "".join(pieces)
 
 
-def extract_pdf_text(data: bytes) -> tuple[str, str]:
-    """(text, error) — error khaali ho to text mila. Invent kabhi nahi."""
+def parse_page_range(spec: str, total: int) -> tuple[list[int], str]:
+    """'3' · '3-5' · '3,5' · '3-' -> 0-based page index list + error.
+
+    Galat range par saaf error — chup-chaap kuch aur nahi padhta.
+    """
+    spec = str(spec or "").strip().replace(" ", "")
+    if not spec:
+        return list(range(total)), ""
+    chosen: list[int] = []
+    for part in spec.split(","):
+        match = re.fullmatch(r"(\d+)(?:-(\d*))?", part)
+        if not match:
+            return [], (f"Page range samajh nahi aaya: '{spec}'. "
+                        "Aise likho: 3 · 3-5 · 3,5 · 3-")
+        start = int(match.group(1))
+        end = int(match.group(2)) if match.group(2) else (
+            total if "-" in part else start)
+        if start < 1 or end < start or start > total:
+            return [], (f"Page {part} is PDF mein nahi hai dost — "
+                        f"kul {total} page mile. Range 1-{total} mein do.")
+        end = min(end, total)
+        chosen += [i for i in range(start - 1, end) if i not in chosen]
+    return chosen, ""
+
+
+def extract_pdf_pages(data: bytes) -> tuple[list[str], str]:
+    """(pages, error) — har text-stream ek page jaisa hissa.
+
+    Sach: stdlib extractor asal PDF page-tree nahi padhta, isliye page
+    gin-ti text wale streams se hoti hai. Aam PDF mein ek stream = ek
+    page hota hai; kuch PDF mein farak pad sakta hai — isliye summary
+    mein page number ke saath ye baat saaf likhi jati hai.
+    """
     if not data.startswith(b"%PDF"):
-        return "", "Ye PDF file nahi lagti (header match nahi hua)."
+        return [], "Ye PDF file nahi lagti (header match nahi hua)."
     if b"/Encrypt" in data:
-        return "", ("Ye PDF password/encrypted hai dost — main use khol nahi "
+        return [], ("Ye PDF password/encrypted hai dost — main use khol nahi "
                     "sakta. Bina password wali copy workspace mein rakho.")
-    texts: list[str] = []
+    pages: list[str] = []
     for match in _STREAM_RE.finditer(data):
         raw = match.group(1)
         try:
@@ -117,9 +148,24 @@ def extract_pdf_text(data: bytes) -> tuple[str, str]:
             continue
         piece = _stream_text(content).strip()
         if piece:
-            texts.append(piece)
-        if sum(len(t) for t in texts) > MAX_TEXT_CHARS:
+            pages.append(piece)
+        if sum(len(p) for p in pages) > MAX_TEXT_CHARS:
             break
+    return pages, ""
+
+
+def extract_pdf_text(data: bytes, pages: str = "") -> tuple[str, str]:
+    """(text, error) — error khaali ho to text mila. Invent kabhi nahi.
+
+    pages='3-5' do to sirf wahi pages ka text milega.
+    """
+    all_pages, error = extract_pdf_pages(data)
+    if error:
+        return "", error
+    chosen, error = parse_page_range(pages, len(all_pages)) if all_pages else ([], "")
+    if error:
+        return "", error
+    texts = [all_pages[i] for i in chosen]
     text = "\n\n".join(texts).strip()[:MAX_TEXT_CHARS]
     # Kachra (font tables waghera) filter: asli shabdon ka ratio dekho.
     letters = sum(ch.isalpha() for ch in text)

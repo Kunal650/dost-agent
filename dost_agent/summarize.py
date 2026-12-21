@@ -71,12 +71,34 @@ def _extractive(text: str, suffix: str) -> str:
     return "\n\n".join(out)
 
 
+def split_pages_arg(raw: str) -> tuple[str, str]:
+    """'file.pdf 3-5' -> ('file.pdf', '3-5'); bina range ke pages khaali.
+
+    Sirf .pdf ke saath aakhri token page-range jaisa ho tabhi kaat-ta hai,
+    taaki 'meri file.txt' jaise naam na tootein.
+    """
+    import re
+
+    parts = str(raw or "").strip().rsplit(None, 1)
+    if (len(parts) == 2 and parts[0].lower().endswith(".pdf")
+            and re.fullmatch(r"\d+(?:-\d*)?(?:,\d+(?:-\d*)?)*", parts[1])):
+        return parts[0], parts[1]
+    return str(raw or "").strip(), ""
+
+
 def summarize_file(
     workspace: Path,
     raw_path: str,
     chat_fn: Callable[[list[dict]], str] | None = None,
+    pages: str = "",
 ) -> str:
-    """chat_fn = provider.chat jaisa callable; None/demo ho to extractive."""
+    """chat_fn = provider.chat jaisa callable; None/demo ho to extractive.
+
+    PDF ke liye pages='3-5' (ya raw_path ke aakhir mein 'file.pdf 3-5')
+    do to sirf wahi pages summarize honge.
+    """
+    raw_path, trailing = split_pages_arg(raw_path)
+    pages = pages or trailing
     try:
         path = _safe_path(workspace, raw_path)
     except ValueError as exc:
@@ -91,7 +113,7 @@ def summarize_file(
     if path.suffix.lower() == ".pdf":
         from .pdf import extract_pdf_text
 
-        text, error = extract_pdf_text(path.read_bytes())
+        text, error = extract_pdf_text(path.read_bytes(), pages=pages)
         if error:
             return f"📄 {path.name}: {error}"
     else:
@@ -100,6 +122,10 @@ def summarize_file(
         return "File khaali hai, summary kya banau?"
 
     header = f"📄 {path.name} ka summary:"
+    if pages and path.suffix.lower() == ".pdf":
+        header = (f"📄 {path.name} (page {pages}) ka summary:"
+                  "\n(Page gin-ti text-streams se hai — aam PDF mein ek "
+                  "stream = ek page.)")
     if chat_fn is None:
         return header + "\n" + _extractive(text, path.suffix.lower())
 

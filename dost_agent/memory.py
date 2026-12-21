@@ -44,7 +44,7 @@ TOOL: list_notes {}
 TOOL: add_reminder {"text": "kal 10:00 video banana"}
 TOOL: list_reminders {}
 TOOL: briefing {}
-TOOL: summarize_file {"path": "kahani.txt"}
+TOOL: summarize_file {"path": "kahani.pdf", "pages": "3-5"}
 TOOL: proofread {"text": "sudhaarne wala text"}
 TOOL: transliterate {"text": "राम घर गया", "direction": "to_roman"}
 TOOL: calculator {"expression": "1250*3+499"}

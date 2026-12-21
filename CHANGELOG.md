@@ -1,5 +1,28 @@
 # Changelog — Dost Agent
 
+## v0.8.0 — 2026-12-21
+
+- 🔔 **Reminder alert (web)** — 🔔 button se browser notification
+  chalu karo (permission ke saath); due reminder par alert, har
+  minute check, ek reminder ek hi baar. Permission na mile to saaf
+  message, chat normal chalti hai. Naya endpoint `/api/due-reminders`.
+- 📄 **PDF page select** — `/summarize kahani.pdf 3-5` sirf wahi
+  pages; `3`, `3,5`, `3-` bhi. Page gin-ti text-streams se (aam PDF
+  mein ek stream = ek page, summary mein ye baat likhi aati hai).
+  Galat range par saaf error. Tool `summarize_file` mein `pages`.
+- 📊 **Hafta kharcha chart** — `/kharcha hafta` pichhle 7 din ka
+  text chart (█ bar); `/kharcha report` aur `/briefing` mein bhi
+  jab pichhle 7 din mein kharcha ho.
+- 📖 **Dictionary bada + roz 5 shabd** — `/shabd` wordlist 250+
+  aam shabd; `/briefing` mein 📖 Aaj ke 5 shabd (date se fixed,
+  kal naye). Matlab invent ab bhi nahi hota.
+- 🔎 **Chat search sab chats mein** — `/search-chat <shabd>` saari
+  saved chats mein dhoondh kar snippet + `/resume` number deta hai;
+  web UI mein 🔎 Saari chats button, result click = chat khul gayi
+  (`/api/search-chats`). TOOL RESULT wali andar ki lines nahi milti.
+- Tests: 105/105 (PDF pages/range/summarize, hafta chart + briefing,
+  dictionary 250+ + daily words, chat search, due items + web markers).
+
 ## v0.7.0 — 2026-12-21
 
 - 📌 **Chat rename + pin** — `/rename-chat <number> <naam>` (custom
