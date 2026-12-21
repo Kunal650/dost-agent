@@ -14,6 +14,8 @@ from pathlib import Path
 
 DEFAULT_MINUTES = 25
 MAX_MINUTES = 180
+DEFAULT_BREAK_MINUTES = 5
+MAX_BREAK_MINUTES = 30
 
 
 def _store_path(workspace: Path) -> Path:
@@ -25,10 +27,11 @@ def _load(workspace: Path) -> dict:
         data = json.loads(_store_path(workspace).read_text(encoding="utf-8"))
         if isinstance(data, dict):
             data.setdefault("sessions", [])
+            data.setdefault("breaks", [])
             return data
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         pass
-    return {"sessions": []}
+    return {"sessions": [], "breaks": []}
 
 
 def _save(workspace: Path, data: dict) -> None:
@@ -64,6 +67,10 @@ def start_focus(workspace: Path, arg: str = "",
         ends = datetime.fromisoformat(active["ends"])
         if ends > now:
             left = max(1, round((ends - now).total_seconds() / 60))
+            if active.get("kind") == "break":
+                return (f"☕ Break chalu hai dost — lagbhag {left} minute baaki. "
+                        f"Break khatam karke focus shuru karna ho to pehle "
+                        f"/focus band, phir /focus 25 <kaam>.")
             return (f"⏱️ Focus pehle se chalu hai dost: {active.get('task') or 'kaam'}"
                     f" — lagbhag {left} minute baaki. Pura ho to /focus done, "
                     f"rokna ho to /focus band.")
@@ -71,6 +78,7 @@ def start_focus(workspace: Path, arg: str = "",
     minutes, task = _parse_minutes(arg)
     ends = now + timedelta(minutes=minutes)
     data["active"] = {
+        "kind": "focus",
         "minutes": minutes,
         "task": task,
         "started": now.isoformat(timespec="seconds"),
@@ -84,6 +92,44 @@ def start_focus(workspace: Path, arg: str = "",
             f"(haalat: /focus · pura: /focus done · rokna: /focus band)")
 
 
+def start_break(workspace: Path, arg: str = "",
+                now: datetime | None = None) -> str:
+    """Focus ke baad chhota break — default 5 minute, zyada se zyada 30."""
+    now = now or datetime.now()
+    data = _load(workspace)
+    active = _active(data)
+    if active is not None:
+        ends = datetime.fromisoformat(active["ends"])
+        if ends > now:
+            left = max(1, round((ends - now).total_seconds() / 60))
+            if active.get("kind") == "break":
+                return (f"☕ Break pehle se chalu hai dost — lagbhag {left} "
+                        f"minute baaki. Haalat: /focus · rokna: /focus band")
+            return (f"⏱️ Focus abhi chalu hai dost ({active.get('task') or 'kaam'})"
+                    f" — lagbhag {left} minute baaki. Pehle /focus done ya "
+                    f"/focus band karo, phir /focus break.")
+        return complete_focus(workspace, now) + "\n" + start_break(workspace, arg, now)
+    # "5" / "5 chai" / "chai 5 minute"; bina number ke default 5.
+    minutes, task = _parse_minutes(arg)
+    if not re.search(r"\d", str(arg or "")):
+        minutes = DEFAULT_BREAK_MINUTES
+    minutes = max(1, min(MAX_BREAK_MINUTES, minutes))
+    ends = now + timedelta(minutes=minutes)
+    data["active"] = {
+        "kind": "break",
+        "minutes": minutes,
+        "task": task,
+        "started": now.isoformat(timespec="seconds"),
+        "ends": ends.isoformat(timespec="seconds"),
+    }
+    _save(workspace, data)
+    what = f" — {task}" if task else ""
+    return (f"☕ Break shuru: {minutes} minute{what}. "
+            f"{ends.strftime('%I:%M %p')} par pura hoga. "
+            f"Paani piyo, aankhein aaram do dost. "
+            f"(haalat: /focus · pura: /focus done · rokna: /focus band)")
+
+
 def complete_focus(workspace: Path, now: datetime | None = None,
                    force: bool = False) -> str:
     """Session pura mark karo + journal entry. force = time se pehle done."""
@@ -93,13 +139,29 @@ def complete_focus(workspace: Path, now: datetime | None = None,
     if active is None:
         return "⏱️ Koi focus session chalu nahi hai. Shuru karo: /focus 25 video banana"
     ends = datetime.fromisoformat(active["ends"])
+    is_break = active.get("kind") == "break"
     if ends > now and not force:
         left = max(1, round((ends - now).total_seconds() / 60))
+        if is_break:
+            return (f"☕ Break mein lagbhag {left} minute baaki hai dost. "
+                    f"Aaram karo — jaldi khatam karna ho to /focus done.")
         return (f"⏱️ Abhi lagbhag {left} minute baaki hai dost "
                 f"({active.get('task') or 'kaam'}). Lage raho — "
                 f"jaldi pura karna ho to /focus done.")
     minutes = int(active.get("minutes", DEFAULT_MINUTES))
     task = str(active.get("task", "")).strip()
+    if is_break:
+        data.setdefault("breaks", []).append({
+            "minutes": minutes,
+            "task": task,
+            "completed": now.isoformat(timespec="seconds"),
+        })
+        data["breaks"] = data["breaks"][-500:]
+        data.pop("active", None)
+        _save(workspace, data)
+        return (f"☕ Break pura dost: {minutes} minute"
+                + (f" — {task}" if task else "")
+                + ". Ab taaza man se agla focus: /focus 25 <kaam>")
     data["sessions"].append({
         "minutes": minutes,
         "task": task,
@@ -122,7 +184,7 @@ def complete_focus(workspace: Path, now: datetime | None = None,
     return (f"🎉 Focus pura dost: {minutes} minute"
             + (f" — {task}" if task else "")
             + f". Aaj kul {len(today)} session, {total} minute focus. "
-              f"Journal mein likh diya 📔 Ab 5 minute break lo.")
+              f"Journal mein likh diya 📔 Ab /focus break se 5 minute break lo.")
 
 
 def cancel_focus(workspace: Path) -> str:
@@ -130,8 +192,11 @@ def cancel_focus(workspace: Path) -> str:
     if _active(data) is None:
         return "⏱️ Koi focus session chalu nahi hai."
     task = str(data["active"].get("task", "")).strip()
+    is_break = data["active"].get("kind") == "break"
     data.pop("active", None)
     _save(workspace, data)
+    if is_break:
+        return f"☕ Break rok diya{(' — ' + task) if task else ''}. Agla focus: /focus 25 <kaam>"
     return f"⏱️ Focus rok diya{(' — ' + task) if task else ''}. Jab man kare /focus 25 se phir shuru karo."
 
 
@@ -144,6 +209,9 @@ def focus_status(workspace: Path, now: datetime | None = None) -> str:
         if ends <= now:
             return complete_focus(workspace, now)
         left = max(1, round((ends - now).total_seconds() / 60))
+        if active.get("kind") == "break":
+            return (f"☕ Break chalu hai{(' — ' + active['task']) if active.get('task') else ''}"
+                    f" — lagbhag {left} minute baaki ({ends.strftime('%I:%M %p')} tak).")
         return (f"⏱️ Focus chalu hai: {active.get('task') or 'kaam'} — "
                 f"lagbhag {left} minute baaki ({ends.strftime('%I:%M %p')} tak).")
     today = [s for s in data["sessions"]
@@ -158,8 +226,14 @@ def focus_status(workspace: Path, now: datetime | None = None) -> str:
 
 def focus_report(workspace: Path, now: datetime | None = None) -> str:
     now = now or datetime.now()
-    sessions = _load(workspace)["sessions"]
+    data = _load(workspace)
+    sessions = data["sessions"]
+    breaks = data.get("breaks", [])
     if not sessions:
+        if breaks:
+            return (f"☕ Abhi focus session pura nahi hua; {len(breaks)} break, "
+                    f"{sum(int(b.get('minutes', 0)) for b in breaks)} minute ho chuke hain. "
+                    f"/focus 25 <kaam> se pehla focus shuru karo.")
         return "⏱️ Abhi koi focus session pura nahi hua. /focus 25 <kaam> se pehla shuru karo."
     week_start = (now - timedelta(days=6)).strftime("%Y-%m-%d")
     week = [s for s in sessions if str(s.get("completed", ""))[:10] >= week_start]
@@ -170,6 +244,9 @@ def focus_report(workspace: Path, now: datetime | None = None) -> str:
     lines += [f"   {str(s.get('completed', ''))[:10]} · {s.get('minutes')} minute"
               + (f" — {s['task']}" if s.get("task") else "")
               for s in sessions[-7:]]
+    if breaks:
+        lines.append(f"☕ Break hisaab: kul {len(breaks)} break, "
+                     f"{sum(int(b.get('minutes', 0)) for b in breaks)} minute.")
     return "\n".join(lines)
 
 
@@ -185,4 +262,7 @@ def focus_command(workspace: Path, arg: str = "",
         return cancel_focus(workspace)
     if low in ("report", "hisaab", "hisab", "history"):
         return focus_report(workspace, now)
+    if low == "break" or low.startswith(("break ", "aaram ", "rest ")):
+        rest = arg.split(None, 1)[1] if " " in arg else ""
+        return start_break(workspace, rest, now)
     return start_focus(workspace, arg, now)

@@ -17,13 +17,14 @@ from .journal import format_journal
 from .notes import (
     done_reminder,
     due_reminder_items,
+    edit_reminder,
     list_notes,
     list_reminders,
     pending_reminder_items,
     snooze_reminder,
 )
 from .focus import focus_command
-from .habits import list_habits
+from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .providers import DemoProvider
 
@@ -74,6 +75,8 @@ input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--bar-border);
 background:var(--card);color:var(--fg);min-width:0}
 form button{padding:12px 18px;border:0;border-radius:12px;background:var(--accent);
 color:var(--accent-fg);font-weight:700;cursor:pointer}
+#mic{font-size:20px;padding:10px 14px}
+#mic.listening{background:#dc2626;color:#fff}
 #searchbar{padding:8px 16px 0;display:none;gap:8px}
 #searchbar input{flex:1}
 #searchbar button{background:var(--accent);color:var(--accent-fg);border:0;
@@ -122,7 +125,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <div id="panel"></div>
 <div id="chat"><div class="msg dost">Namaste dost! Main tumhara free personal agent hoon. Kuch bhi poochho.</div></div>
 </div>
-<form id="f"><input id="t" placeholder="Yahan likho…" autocomplete="off"><button type="button" id="mic" title="Bolkar likho (browser ki free voice, Hindi)">🎙️</button><button>Bhejo</button></form>
+<form id="f"><input id="t" placeholder="Likho ya 🎙️ bolo: yaad dilao kal 10 baje…" autocomplete="off"><button type="button" id="mic" title="Bolkar command do — yaad dilao, kharcha, aadat, focus, break (browser ki free Hindi voice)">🎙️</button><button>Bhejo</button></form>
 <script>
 const chat=document.getElementById('chat'),form=document.getElementById('f'),box=document.getElementById('t');
 // Dark mode: yaad rakho, pehli baar phone/PC ki setting follow karo.
@@ -171,10 +174,26 @@ if(!window.speechSynthesis){speakBtn.style.display='none';}
 speakBtn.onclick=()=>{speakOn=!speakOn;speakBtn.textContent=speakOn?'🔊 Sunao: chalu':'🔊 Sunao: band';speakBtn.classList.toggle('on',speakOn);if(!speakOn&&window.speechSynthesis)speechSynthesis.cancel();};
 const mic=document.getElementById('mic');
 const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+// Voice transcript saaf karo: Devanagari ank -> English ank, ant ka
+// viram chinh hatao. Asli command routing server ke intents karte hain
+// (yaad dilao / खर्चा / आदत / फोकस / ब्रेक sab samajhte hain).
+function normalizeVoice(text){
+const digits={'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
+return text.replace(/[०-९]/g,d=>digits[d]).replace(/[।.!?]+$/,'').trim();}
 if(!Rec){mic.style.display='none';}
-else{mic.onclick=()=>{const r=new Rec();r.lang='hi-IN';r.interimResults=false;
-mic.textContent='⏺️';r.onresult=e=>{box.value=e.results[0][0].transcript;form.requestSubmit();};
-r.onend=()=>{mic.textContent='🎙️';};r.onerror=()=>{mic.textContent='🎙️';};r.start();};}
+else{mic.onclick=()=>{const r=new Rec();r.lang='hi-IN';r.interimResults=true;
+mic.textContent='⏺️';mic.classList.add('listening');
+box.placeholder='Sun raha hoon… bolo: yaad dilao kal 10 baje video';
+let finalText='';
+r.onresult=e=>{let interim='';
+for(const res of e.results){if(res.isFinal)finalText+=res[0].transcript;else interim+=res[0].transcript;}
+box.value=normalizeVoice(finalText||interim);};
+r.onend=()=>{mic.textContent='🎙️';mic.classList.remove('listening');
+box.placeholder='Likho ya 🎙️ bolo: yaad dilao kal 10 baje…';
+if(finalText.trim()){box.value=normalizeVoice(finalText);form.requestSubmit();}};
+r.onerror=e=>{mic.textContent='🎙️';mic.classList.remove('listening');
+if(e.error!=='aborted')add('🎙️ Voice sun nahi paya dost ('+e.error+'). Mic permission check karke phir bolo, ya likh kar bhejo.','dost');};
+try{r.start();}catch(e){mic.textContent='🎙️';mic.classList.remove('listening');}};}
 // History: purani chats list + resume + nayi chat.
 const hist=document.getElementById('hist');
 document.getElementById('newchat').onclick=async()=>{await fetch('/api/new',{method:'POST'});chat.innerHTML='';add('Nayi chat shuru ho gayi dost. Bolo, kya kaam hai?','dost');hist.style.display='none';};
@@ -205,10 +224,10 @@ hist.appendChild(row);});
 hist.style.display='flex';};
 // Notes/reminders panel.
 const panel=document.getElementById('panel');
-async function reminderAction(number,action,when){
+async function reminderAction(number,action,when,change){
 const r=await (await fetch('/api/reminder-action',{method:'POST',
 headers:{'Content-Type':'application/json'},
-body:JSON.stringify({number:number,action:action,when:when||''})})).json();
+body:JSON.stringify({number:number,action:action,when:when||'',change:change||''})})).json();
 if(r.reply)add(r.reply,'dost');
 panel.style.display='none';document.getElementById('notesbtn').click();}
 document.getElementById('notesbtn').onclick=async()=>{
@@ -235,6 +254,13 @@ snz.title='Kal tak snooze karo';
 snz.onclick=()=>reminderAction(r.number,'snooze','kal');row.appendChild(snz);
 const snz2=document.createElement('button');snz2.textContent='😴 1 ghanta';
 snz2.onclick=()=>reminderAction(r.number,'snooze','1 ghanta');row.appendChild(snz2);
+const edt=document.createElement('button');edt.textContent='✏️ Edit';
+edt.title='Time ya kaam badlo';
+edt.onclick=()=>{const change=prompt(
+'Reminder badlo — time, kaam ya dono (jaise: kal 11:30 video banana):',
+r.edit_text||r.text);
+if(change&&change.trim())reminderAction(r.number,'edit','',change.trim());};
+row.appendChild(edt);
 rcard.appendChild(row);});
 panel.appendChild(rcard);
 panel.style.display='flex';};
@@ -328,35 +354,45 @@ const a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([data.markdown],{type:'text/markdown'}));
 a.download=data.filename||'dost-chat.md';a.click();URL.revokeObjectURL(a.href);};
 
-// Focus timer: asli countdown browser mein, pura hone par server journal
-// entry likhta hai (/api/focus). Band karna ho to button phir dabao.
+// Focus + break timer: asli countdown browser mein. Focus pura hone par
+// server journal entry likhta hai aur 5 minute ka break countdown apne
+// aap shuru ho jata hai (/api/focus). Band karna ho to button phir dabao.
 const focusBtn=document.getElementById('focusbtn');
-let focusTimer=null,focusEnds=0;
+let focusTimer=null,focusEnds=0,focusKind='focus';
 function focusLabel(){const left=Math.max(0,Math.round((focusEnds-Date.now())/1000));
 const mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
-focusBtn.textContent='⏱️ Focus '+mm+':'+ss;}
+focusBtn.textContent=(focusKind==='break'?'☕ Break ':'⏱️ Focus ')+mm+':'+ss;}
 async function focusApi(action,arg){try{
 const r=await (await fetch('/api/focus',{method:'POST',
 headers:{'Content-Type':'application/json'},
 body:JSON.stringify({action:action,arg:arg||''})})).json();
 return r.reply||'';}catch(e){return '';}}
-focusBtn.onclick=async()=>{
-if(focusTimer){clearInterval(focusTimer);focusTimer=null;
-focusBtn.textContent='⏱️ Focus';focusBtn.classList.remove('on');
-const reply=await focusApi('band');if(reply)add(reply,'dost');return;}
-const ans=prompt('Kitne minute focus? Kaam bhi likh sakte ho (jaise: 25 video banana)','25');
-if(ans===null)return;
-const reply=await focusApi('start',ans.trim()||'25');
-if(reply)add(reply,'dost');
-const mins=Math.max(1,Math.min(180,parseInt(ans)||25));
+function startCountdown(kind,mins){focusKind=kind;
 focusEnds=Date.now()+mins*60000;focusBtn.classList.add('on');focusLabel();
 focusTimer=setInterval(async()=>{focusLabel();
 if(Date.now()>=focusEnds){clearInterval(focusTimer);focusTimer=null;
+const wasBreak=focusKind==='break';
 focusBtn.textContent='⏱️ Focus';focusBtn.classList.remove('on');
 const done=await focusApi('done');
 if(done)add(done,'dost');
 if('Notification' in window&&Notification.permission==='granted'){
-new Notification('🎉 Focus pura dost!',{body:mins+' minute ho gaye. Break lo.'});}}},1000);};
+new Notification(wasBreak?'☕ Break pura dost!':'🎉 Focus pura dost!',
+{body:wasBreak?'Ab agla focus shuru karo.':mins+' minute ho gaye. Break shuru.'});}
+if(!wasBreak){const br=await focusApi('break','5');
+if(br)add(br,'dost');startCountdown('break',5);}}},1000);}
+focusBtn.onclick=async()=>{
+if(focusTimer){clearInterval(focusTimer);focusTimer=null;
+focusBtn.textContent='⏱️ Focus';focusBtn.classList.remove('on');
+const reply=await focusApi('band');if(reply)add(reply,'dost');return;}
+const ans=prompt('Kitne minute focus? Kaam bhi likh sakte ho (jaise: 25 video banana). Sirf break chahiye to "break" likho.','25');
+if(ans===null)return;
+if(ans.trim().toLowerCase().startsWith('break')){
+const reply=await focusApi('break',ans.trim().slice(5).trim()||'5');
+if(reply)add(reply,'dost');
+startCountdown('break',Math.max(1,Math.min(30,parseInt(ans.replace(/\\D/g,''))||5)));return;}
+const reply=await focusApi('start',ans.trim()||'25');
+if(reply)add(reply,'dost');
+startCountdown('focus',Math.max(1,Math.min(180,parseInt(ans)||25)));};
 // Ctrl+K quick commands palette.
 const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahine ka kharcha'],
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
@@ -364,7 +400,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/aadat list','🌱 Aadatein'],['/kharcha export','📄 Kharcha CSV'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -419,7 +455,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "todo_items": todo_items(cfg.workspace),
                     "journal": format_journal(cfg.workspace),
                     "kharcha": expense_report(cfg.workspace, "mahina"),
-                    "habits": list_habits(cfg.workspace),
+                    "habits": habit_report(cfg.workspace),
                 })
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})
@@ -457,6 +493,10 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                             reply = focus_command(
                                 cfg.workspace,
                                 str(payload.get("arg", "25"))[:200])
+                        elif action == "break":
+                            reply = focus_command(
+                                cfg.workspace,
+                                "break " + str(payload.get("arg", "5"))[:100])
                         elif action in ("done", "band", "report"):
                             reply = focus_command(cfg.workspace, action)
                         else:
@@ -464,7 +504,11 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                         self._json({"reply": reply})
                     elif self.path == "/api/reminder-action":
                         number = str(payload.get("number", ""))
-                        if payload.get("action") == "snooze":
+                        if payload.get("action") == "edit":
+                            reply = edit_reminder(
+                                cfg.workspace, number,
+                                str(payload.get("change", ""))[:300])
+                        elif payload.get("action") == "snooze":
                             reply = snooze_reminder(
                                 cfg.workspace, number,
                                 str(payload.get("when", "kal") or "kal"))

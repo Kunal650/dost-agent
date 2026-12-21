@@ -58,7 +58,14 @@ TOOL: add_journal {"text": "aaj ki journal baat"}
 TOOL: journal_week {}
 TOOL: add_expense {"text": "200 chai"}
 TOOL: expense_report {"scope": "mahina"}
+TOOL: expense_csv_import {"path": "exports/kharcha-sab.csv"}
 TOOL: set_budget {"amount": "5000"}
+TOOL: focus_timer {"text": "25 video banana"}
+TOOL: focus_timer {"text": "break"}
+TOOL: add_habit {"name": "gym"}
+TOOL: done_habit {"name": "gym"}
+TOOL: habit_chart {}
+TOOL: edit_reminder {"number": 1, "change": "kal 11:30"}
 TOOL: dictionary {"word": "friend"}
 
 Rules:

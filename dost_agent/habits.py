@@ -139,6 +139,49 @@ def list_habits(workspace: Path, now: datetime | None = None) -> str:
     return "\n".join(lines)
 
 
+_DIN_NAAM = ("Som", "Mangal", "Budh", "Guru", "Shukra", "Shani", "Ravi")
+
+
+def weekly_chart(workspace: Path, now: datetime | None = None) -> str:
+    """Pichhle 7 din ka aadat chart — har aadat ke ✅/⬜ + █ bar.
+
+    Aadat hi na ho to khaali string, taaki briefing mein shor na ho.
+    Aaj baaki hai to ⏳ dikhega, use chhoota hua din nahi maana jayega.
+    """
+    now = now or datetime.now()
+    habits = _load(workspace)["habits"]
+    if not habits:
+        return ""
+    days = [(now - timedelta(days=i)).date() for i in range(6, -1, -1)]
+    header = " ".join(_DIN_NAAM[day.weekday()] for day in days)
+    lines = ["📊 Aadat hafta chart (pichhle 7 din):", f"   Din: {header}"]
+    for habit in habits:
+        done = {str(d) for d in habit.get("done_dates", [])}
+        marks = []
+        count = 0
+        for day in days:
+            if day.isoformat() in done:
+                marks.append("✅")
+                count += 1
+            elif day == now.date():
+                marks.append("⏳")
+            else:
+                marks.append("⬜")
+        bar = "█" * count if count else "·"
+        lines.append(
+            f"   {habit['name']}: {' '.join(marks)} · {count}/7 {bar}"
+            f" · 🔥 streak {streak_of(habit, now)} din")
+    return "\n".join(lines)
+
+
+def habit_report(workspace: Path, now: datetime | None = None) -> str:
+    """Aadat list + hafta chart ek saath (/aadat report)."""
+    chart = weekly_chart(workspace, now)
+    if not chart:
+        return list_habits(workspace, now)
+    return list_habits(workspace, now) + "\n\n" + chart
+
+
 def habit_lines(workspace: Path, now: datetime | None = None) -> list[str]:
     """Briefing ke liye: streak + aaj baaki wali aadatein (khaali = [])."""
     now = now or datetime.now()
@@ -162,6 +205,9 @@ def aadat_command(workspace: Path, arg: str,
     low = arg.lower()
     if not arg or low in ("list", "dikhao", "batao", "sab"):
         return list_habits(workspace, now)
+    if low in ("hafta", "week", "weekly", "chart", "graph", "report",
+               "hisaab", "hisab"):
+        return habit_report(workspace, now)
     for prefix in ("add ", "jodo ", "nayi ", "shuru "):
         if low.startswith(prefix):
             return add_habit(workspace, arg[len(prefix):], now)

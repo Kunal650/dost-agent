@@ -260,14 +260,155 @@ def export_csv(workspace: Path, scope: str = "mahina",
             f"Excel/Google Sheets mein khul jayega.")
 
 
+_IMPORT_HEADERS = {
+    "date": ("date", "created", "din", "tarikh", "तारीख"),
+    "amount": ("amount_inr", "amount", "rakam", "rupaye", "rupees", "rs",
+               "रकम", "रुपये"),
+    "text": ("text", "what", "description", "kharcha", "detail", "note",
+             "विवरण"),
+    "category": ("category", "cat", "shreni", "श्रेणी"),
+}
+_MAX_IMPORT_BYTES = 1_000_000
+_MAX_IMPORT_ROWS = 5_000
+_MAX_IMPORT_AMOUNT = 1_000_000
+
+
+def _import_key(expense: dict) -> tuple[str, float, str, str]:
+    return (
+        str(expense.get("created", ""))[:10],
+        round(float(expense.get("amount", 0)), 2),
+        " ".join(str(expense.get("text", "")).lower().split()),
+        str(expense.get("category", "anya")).strip().lower(),
+    )
+
+
+def import_csv(workspace: Path, raw_path: str,
+               now: datetime | None = None) -> str:
+    """Workspace ke andar ki CSV se kharcha import karo, surakshit tareeke se.
+
+    Format wahi jo /kharcha export banata hai:
+    date,amount_inr,text,category. Exact duplicate (date + rakam + text +
+    category) dobara nahi judta. Galat rows skip hoti hain aur report mein
+    gin-ti ke saath batayi jati hain — aadha-adhoora data chupke se nahi
+    ghusta. File workspace ke bahar ki ho to saaf mana.
+    """
+    now = now or datetime.now()
+    raw = str(raw_path or "").strip().strip('"\'')
+    if not raw:
+        return ("CSV file ka path do dost: /kharcha import exports/kharcha-sab.csv "
+                "(file pehle workspace folder ke andar rakho)")
+    workspace = Path(workspace).resolve()
+    target = (workspace / raw).resolve()
+    if target != workspace and workspace not in target.parents:
+        return "🚫 Import mana hai: CSV file agent ke workspace folder ke andar hi honi chahiye."
+    if target.suffix.lower() != ".csv":
+        return "🚫 Sirf .csv file import hogi dost. Example: /kharcha import exports/kharcha-sab.csv"
+    if not target.is_file():
+        return (f"CSV file nahi mili: {raw}. File ko workspace folder mein rakho, "
+                f"phir likho: /kharcha import {raw}")
+    if target.stat().st_size > _MAX_IMPORT_BYTES:
+        return "🚫 CSV bahut badi hai (1 MB se zyada). Chhoti file banao, phir import karo."
+    try:
+        text = target.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError):
+        return "🚫 CSV padh nahi paya — file UTF-8 text CSV honi chahiye."
+    try:
+        rows = list(csv.reader(io.StringIO(text)))
+    except csv.Error:
+        return "🚫 CSV format gadbad hai — header aisa rakho: date,amount_inr,text,category"
+    if not rows:
+        return "CSV khaali hai dost, import karne ko kuch nahi."
+    if len(rows) - 1 > _MAX_IMPORT_ROWS:
+        return f"🚫 CSV mein {_MAX_IMPORT_ROWS} se zyada rows hain — pehle file chhoti karo."
+    header = [" ".join(str(cell).strip().lower().split()) for cell in rows[0]]
+    columns: dict[str, int] = {}
+    for field, names in _IMPORT_HEADERS.items():
+        for name in names:
+            if name in header:
+                columns[field] = header.index(name)
+                break
+    missing = [f for f in ("date", "amount", "text") if f not in columns]
+    if missing:
+        return ("🚫 CSV header samajh nahi aaya (date/amount/text chahiye). "
+                "Sahi format: date,amount_inr,text,category")
+
+    data = _load(workspace)
+    seen = {_import_key(e) for e in data["expenses"]}
+    imported: list[dict] = []
+    duplicates = 0
+    invalid: list[int] = []
+    for row_number, row in enumerate(rows[1:], start=2):
+        if not row or not any(str(cell).strip() for cell in row):
+            continue
+        try:
+            date_raw = str(row[columns["date"]]).strip()
+            amount_raw = str(row[columns["amount"]]).strip()
+            what = " ".join(str(row[columns["text"]]).split())[:200]
+            category = ""
+            if "category" in columns and columns["category"] < len(row):
+                category = " ".join(
+                    str(row[columns["category"]]).lower().split())[:40]
+            # Date: 2026-12-21 ya poora ISO datetime dono chalega.
+            day = datetime.fromisoformat(date_raw.replace("Z", "+00:00")).date()
+            if day > now.date():
+                raise ValueError("future date")
+            amount = float(amount_raw.replace("₹", "").replace(",", "")
+                           .replace("rs.", "").replace("rs", "").strip())
+            if not (0 < amount <= _MAX_IMPORT_AMOUNT) or not what:
+                raise ValueError("amount/text")
+        except (IndexError, ValueError, OverflowError):
+            invalid.append(row_number)
+            continue
+        expense = {
+            "amount": round(amount, 2),
+            "text": what,
+            "category": category or guess_category(what),
+            "created": datetime(day.year, day.month, day.day).isoformat(
+                timespec="seconds"),
+        }
+        key = _import_key(expense)
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        imported.append(expense)
+
+    if imported:
+        data["expenses"].extend(imported)
+        data["expenses"].sort(key=lambda e: str(e.get("created", "")))
+        _save(workspace, data)
+    total = sum(e["amount"] for e in imported)
+    lines = [f"📥 Kharcha CSV import ho gaya: {len(imported)} naye kharche "
+             f"(kul ₹{total:g}) {raw} se."]
+    if duplicates:
+        lines.append(f"♻️ {duplicates} duplicate skip hue — wahi date/rakam/text/category "
+                     f"pehle se tha, dobara nahi joda.")
+    if invalid:
+        shown = ", ".join(str(n) for n in invalid[:8])
+        more = "…" if len(invalid) > 8 else ""
+        lines.append(f"⚠️ {len(invalid)} galat rows skip hui (row {shown}{more}) — "
+                     f"date YYYY-MM-DD, rakam 0 se zyada aur text zaroor rakho.")
+    if not imported and not duplicates and not invalid:
+        lines.append("File mein koi kharcha row nahi mili.")
+    line = budget_line(data, now)
+    if line and ("⚠️" in line or "🚨" in line):
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def kharcha_command(workspace: Path, arg: str, now: datetime | None = None) -> str:
     arg = " ".join(str(arg or "").split())
     if not arg or arg.lower() in ("report", "mahina", "month", "total", "summary"):
         return expense_report(workspace, "mahina", now=now)
     if arg.lower() in ("export", "csv", "export csv", "csv export") or \
-            arg.lower().startswith(("export ", "csv ")):
-        rest = arg.lower().split(None, 1)[1] if " " in arg else ""
-        return export_csv(workspace, rest or "mahina", now=now)
+            arg.lower().startswith(("export ", "csv export")):
+        words = arg.lower().split()
+        rest = words[-1] if words and words[-1] in ("mahina", "aaj", "sab") else "mahina"
+        return export_csv(workspace, rest, now=now)
+    if arg.lower() == "import" or arg.lower().startswith(("import ", "csv import")):
+        parts = arg.split(None, 2 if arg.lower().startswith("csv import") else 1)
+        path = parts[-1] if len(parts) > (2 if arg.lower().startswith("csv import") else 1) else ""
+        return import_csv(workspace, path, now=now)
     if arg.lower() in ("aaj", "today", "list", "sab", "dikhao",
                        "hafta", "week", "chart", "graph"):
         return expense_report(workspace, arg.lower(), now=now)

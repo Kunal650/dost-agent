@@ -78,12 +78,13 @@ HELP = """Commands:
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list, due date bhi (/todo add kal video)
-  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta · budget 5000 · export CSV)
-  /focus 25 <kaam>   Pomodoro timer (/focus done · band · report; pura = journal entry)
-  /aadat add gym     Aadat tracker (/aadat done gym · /aadat list; streak briefing mein)
+  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta · budget 5000 · export/import CSV)
+  /focus 25 <kaam>   Pomodoro timer (/focus break = 5 minute break · done · band · report)
+  /aadat add gym     Aadat tracker (/aadat done gym · /aadat hafta chart; streak briefing mein)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
-"note karo ...", "kharcha 200 chai", "aaj ka plan"
+"note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
+"आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
   /why [baat]        Kaunsi skill kyun chuni — score aur wajah
   /skills            Skills ki categories aur count, tumhari apni bhi (/skills stats)
   /skill <name>      Ek skill ki poori detail

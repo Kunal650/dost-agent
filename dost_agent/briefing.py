@@ -81,12 +81,15 @@ def briefing(workspace: Path, now: datetime | None = None,
         lines.append("\n✅ Aaj ka plan khaali hai — ek chhota kaam chuno aur shuru karo.")
     # Aadatein: streak + aaj baaki (sirf jab aadat track ho rahi ho).
     try:
-        from .habits import habit_lines
+        from .habits import habit_lines, weekly_chart as habit_weekly_chart
 
         habits = habit_lines(workspace, now)
         if habits:
             lines.append("\n🌱 Aadatein (streak todo mat!):")
             lines += habits
+            chart = habit_weekly_chart(workspace, now)
+            if chart:
+                lines.append("\n" + chart)
     except Exception:
         pass
     streaks = repeat_streaks(workspace)

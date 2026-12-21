@@ -217,11 +217,20 @@ def pending_reminder_items(workspace: Path,
             when = datetime.fromisoformat(r["when"])
         except (ValueError, KeyError):
             continue
+        repeat_prefix = ""
+        if r.get("repeat") == "daily":
+            repeat_prefix = "roz "
+        elif r.get("repeat") == "weekly":
+            repeat_prefix = "har hafte "
         out.append({
             "number": i, "text": r["text"], "when": r["when"],
             "when_label": when.strftime("%d %b, %I:%M %p"),
             "due": when <= now, "repeat": r.get("repeat", ""),
             "streak": int(r.get("streak", 0)),
+            # Web panel ke ✏️ Edit prompt ke liye ready text — user time
+            # ya kaam badal kar wapas bhejta hai, edit_reminder parse karta hai.
+            "edit_text": (f"{repeat_prefix}{when.strftime('%Y-%m-%d %H:%M')} "
+                          f"{r['text']}"),
         })
     return out
 

@@ -1,5 +1,37 @@
 # Changelog — Dost Agent
 
+## v1.3.0 — 2026-12-21
+
+- ☕ **Focus break timer** — `/focus break` (default 5 minute, `/focus
+  break 10 chai` bhi, zyada se zyada 30). Focus chalu ho to break nahi
+  lagega, break chalu ho to focus nahi — pehle done/band. Break pura
+  hone par journal/focus-session count nahi badhta, `/focus report`
+  mein break hisaab alag dikhta hai. Web UI mein focus pura hote hi
+  5 minute break countdown apne aap shuru + notification.
+- 📊 **Aadat weekly chart** — `/aadat hafta` (week/chart/report bhi)
+  pichhle 7 din ka ✅/⬜/⏳ chart + █ bar + streak, har aadat ke liye.
+  `/briefing` aur web Todo/Journal panel mein bhi chart dikhta hai.
+  Tool: `habit_chart`.
+- 📥 **Kharcha CSV import** — `/kharcha import exports/kharcha-sab.csv`
+  (export wala format: date,amount_inr,text,category; header ke aam
+  doosre naam bhi chalte hain). Safety: file sirf workspace ke andar,
+  sirf .csv, 1 MB / 5000 rows limit, date/rakam/text validation,
+  future date reject. Exact duplicate (date+rakam+text+category)
+  dobara nahi judta — duplicate aur galat rows gin-ti ke saath report
+  hoti hain. Tool: `expense_csv_import`.
+- ✏️ **Reminder edit web panel se** — Notes/Reminders panel ke har
+  reminder par ✏️ Edit button; time/kaam badal kar save karo, repeat
+  (roz/har hafte) aur streak bane rehte hain (`/api/reminder-action`
+  action=edit).
+- 🎙️ **Hindi voice commands web polish** — mic ab bolte waqt live text
+  dikhata hai (interim results), Devanagari ank (१०) aur ant ke viram
+  chinh saaf hote hain, voice fail ho to saaf message. Intents ab
+  Devanagari + Roman dono samajhte hain: "याद दिलाओ कल १० बजे वीडियो",
+  "खर्चा २०० चाय", "आदत जोड़ो/हो गया जिम", "फोकस करो 25 वीडियो",
+  "ब्रेक लो", "आदत हफ्ता दिखाओ", "reminder badlo 1 kal 11 baje ...".
+  Normal chat hijack nahi hoti.
+- Tests: 176/176 (162 purane + 14 naye v1.3 tests), verify_skills PASS.
+
 ## v1.2.0 — 2026-12-21
 
 - ⏱️ **Focus / pomodoro timer** — `/focus 25 video banana` session shuru,

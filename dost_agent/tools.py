@@ -163,6 +163,10 @@ class ToolBox:
 
                 return export_csv(self.workspace,
                                   str(args.get("scope", "mahina")))
+            if name == "expense_csv_import":
+                from .expenses import import_csv
+
+                return import_csv(self.workspace, str(args.get("path", "")))
             if name == "focus_timer":
                 from .focus import focus_command
 
@@ -179,6 +183,10 @@ class ToolBox:
                 from .habits import list_habits
 
                 return list_habits(self.workspace)
+            if name == "habit_chart":
+                from .habits import habit_report
+
+                return habit_report(self.workspace)
             if name == "transliterate":
                 from .hindi import transliterate
 
