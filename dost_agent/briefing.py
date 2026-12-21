@@ -13,7 +13,8 @@ from .notes import REPEAT_LABELS, _load, done_count, repeat_streaks
 from .todos import open_todos
 
 
-def briefing(workspace: Path, now: datetime | None = None) -> str:
+def briefing(workspace: Path, now: datetime | None = None,
+             skills_dir: Path | None = None) -> str:
     now = now or datetime.now()
     data = _load(workspace)
     reminders = [r for r in data["reminders"] if not r.get("done")]
@@ -83,4 +84,14 @@ def briefing(workspace: Path, now: datetime | None = None) -> str:
     done = done_count(workspace)
     if done:
         lines.append(f"🏆 Ab tak {done} reminder pure ho chuke hain. Lage raho dost!")
+    # Skill of the day: roz ek nayi skill ka chhota intro (date se fixed).
+    try:
+        from .config import PROJECT_ROOT
+        from .skills import format_skill_of_the_day
+
+        line = format_skill_of_the_day(skills_dir or (PROJECT_ROOT / "skills"), now.date())
+        if line:
+            lines.append("\n" + line)
+    except Exception:
+        pass  # skill na mile to briefing phir bhi chale
     return "\n".join(lines)

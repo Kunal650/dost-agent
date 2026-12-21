@@ -142,6 +142,14 @@ class ToolBox:
                 from .expenses import expense_report
 
                 return expense_report(self.workspace, str(args.get("scope", "mahina")))
+            if name == "dictionary":
+                from .dictionary import lookup
+
+                return lookup(str(args.get("word", "")))
+            if name == "set_budget":
+                from .expenses import set_budget
+
+                return set_budget(self.workspace, str(args.get("amount", "")))
             if name == "transliterate":
                 from .hindi import transliterate
 

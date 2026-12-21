@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .agent import Agent
 from .config import Config
-from .history import list_sessions
+from .history import chat_markdown, list_sessions, pin_session, rename_session
 from .expenses import expense_report
 from .journal import format_journal
 from .notes import list_notes, list_reminders
@@ -64,6 +64,11 @@ border-radius:14px;max-width:520px;width:100%;padding:12px;display:flex;flex-dir
 #palette button{background:transparent;color:var(--fg);border:0;text-align:left;
 padding:10px;border-radius:10px;cursor:pointer;font-size:15px}
 #palette button:hover,#palette button.sel{background:var(--me)}
+.edit{display:inline-block;margin-top:6px;padding:2px 8px;font-size:12px;
+background:transparent;color:var(--bar-fg);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.histrow{display:flex;gap:6px}
+.histrow .main{flex:1}
+.histrow .mini{flex:0 0 auto}
 .retry{display:inline-block;margin-top:6px;margin-left:6px;padding:2px 8px;font-size:12px;
 background:transparent;color:var(--bar-fg);border:1px solid var(--border);border-radius:8px;cursor:pointer}
 @media (max-width:600px){
@@ -82,6 +87,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <button type="button" id="notesbtn">📝 Notes/Reminders</button>
 <button type="button" id="todobtn">✅ Todo/Journal</button>
 <button type="button" id="searchbtn">🔍 Chat search</button>
+<button type="button" id="exportbtn" title="Current chat Markdown file mein download karo">📄 Export chat</button>
 <button type="button" id="palettebtn" title="Quick commands (Ctrl+K)">⌨️ Commands</button>
 <button type="button" id="speak" title="Jawab awaaz mein suno (browser ki free voice)">🔊 Sunao: band</button>
 <button type="button" id="theme" title="Dark/light mode">🌙 Dark</button>
@@ -112,6 +118,9 @@ catch(e){c.textContent='Copy nahi hua';}setTimeout(()=>c.textContent='📋 Copy'
 const rt=document.createElement('button');rt.className='retry';rt.textContent='🔁 Phir bhejo';
 rt.title='Pichhla sawal dobara bhejo';rt.onclick=()=>{if(lastUser){box.value=lastUser;form.requestSubmit();}};
 d.appendChild(rt);}
+if(cls==='me'){const ed=document.createElement('button');ed.className='edit';ed.textContent='✏️ Edit';
+ed.title='Message badal kar phir bhejo';
+ed.onclick=()=>{box.value=span.textContent;box.focus();};d.appendChild(ed);}
 chat.appendChild(d);window.scrollTo(0,document.body.scrollHeight);return span;}
 form.onsubmit=async e=>{e.preventDefault();const text=box.value.trim();if(!text)return;box.value='';lastUser=text;add(text,'me');
 const wait=add('Soch raha hoon','dost');wait.classList.add('typing');
@@ -139,10 +148,21 @@ if(hist.style.display==='flex'){hist.style.display='none';return;}
 const data=await (await fetch('/api/history')).json();
 hist.innerHTML='';
 if(!data.sessions.length){hist.textContent='Abhi koi purani chat save nahi hai.';}
-data.sessions.forEach(s=>{const b=document.createElement('button');b.textContent='🕘 '+s.title+' ('+s.count+' messages)';
+data.sessions.forEach(s=>{const row=document.createElement('div');row.className='histrow';
+const b=document.createElement('button');b.className='main';
+b.textContent=(s.pinned?'📌 ':'🕘 ')+s.title+' ('+s.count+' messages)';
 b.onclick=async()=>{const r=await (await fetch('/api/resume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id})})).json();
 chat.innerHTML='';(r.messages||[]).forEach(m=>{if(!m.content.startsWith('TOOL RESULT'))add(m.content,m.role==='user'?'me':'dost');});
-hist.style.display='none';};hist.appendChild(b);});
+hist.style.display='none';};row.appendChild(b);
+const pin=document.createElement('button');pin.className='mini';pin.textContent=s.pinned?'📌✓':'📌';
+pin.title=s.pinned?'Pin hatao':'Pin karo (upar rakho)';
+pin.onclick=async()=>{await fetch('/api/pin-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id,pinned:!s.pinned})});
+hist.style.display='none';document.getElementById('histbtn').click();};row.appendChild(pin);
+const ren=document.createElement('button');ren.className='mini';ren.textContent='✏️';ren.title='Naam badlo';
+ren.onclick=async()=>{const name=prompt('Chat ka naya naam:',s.title);if(!name)return;
+await fetch('/api/rename-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id,title:name})});
+hist.style.display='none';document.getElementById('histbtn').click();};row.appendChild(ren);
+hist.appendChild(row);});
 hist.style.display='flex';};
 // Notes/reminders panel.
 const panel=document.getElementById('panel');
@@ -176,12 +196,20 @@ const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
 card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
 panel.style.display='flex';};
+// Export current chat as Markdown download.
+document.getElementById('exportbtn').onclick=async()=>{
+const data=await (await fetch('/api/export-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json();
+if(!data.markdown){alert(data.error||'Pehle kuch chat karo, phir export hoga.');return;}
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([data.markdown],{type:'text/markdown'}));
+a.download=data.filename||'dost-chat.md';a.click();URL.revokeObjectURL(a.href);};
 // Ctrl+K quick commands palette.
 const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahine ka kharcha'],
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
-['/skills','🎯 500 skills'],['/status','🧠 Status'],['/help','❓ Help']];
+['/skills','🎯 500 skills'],['/shabd dost','📖 Shabd ka matlab'],
+['/kharcha budget 5000','🎯 Budget lagao'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -245,11 +273,33 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             if self.path == "/api/new":
                 self._json({"reply": agent.new_chat()})
                 return
-            if self.path not in ("/api/chat", "/api/resume"):
+            if self.path not in ("/api/chat", "/api/resume", "/api/pin-chat",
+                                 "/api/rename-chat", "/api/export-chat"):
                 self.send_response(404)
                 self.end_headers()
                 return
             length = min(int(self.headers.get("Content-Length", 0)), 100_000)
+            if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat"):
+                try:
+                    payload = json.loads(self.rfile.read(length) or b"{}")
+                    if self.path == "/api/pin-chat":
+                        self._json({"reply": pin_session(
+                            cfg.workspace, str(payload.get("id", "")),
+                            bool(payload.get("pinned", True)))})
+                    elif self.path == "/api/rename-chat":
+                        self._json({"reply": rename_session(
+                            cfg.workspace, str(payload.get("id", "")),
+                            str(payload.get("title", "")))})
+                    else:
+                        ref = str(payload.get("id", "") or agent.session_id)
+                        got = chat_markdown(cfg.workspace, ref)
+                        if got is None:
+                            self._json({"error": "Pehle kuch chat karo, phir export hoga."})
+                        else:
+                            self._json({"filename": got[0], "markdown": got[1]})
+                except Exception as exc:
+                    self._json({"error": str(exc)})
+                return
             if self.path == "/api/resume":
                 try:
                     payload = json.loads(self.rfile.read(length) or b"{}")

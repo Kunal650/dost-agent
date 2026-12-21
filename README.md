@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.6.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.6.0)
+[![Version](https://img.shields.io/badge/version-0.7.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.7.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-77%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-94%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -88,6 +88,11 @@ https://github.com/Kunal650/dost-agent
 - 🔁 **Repeat reminder** — `/remind roz 9:00 gym`, streak 🔥 briefing mein
 - 🗣️ **Hindi commands bina slash** — "hisaab karo 200*3", "yaad dilao kal 10 baje video", "note karo ...", "aaj ka plan"
 - ⌨️ **Web UI** — chat search, 🔁 retry, Ctrl+K quick commands, todo/journal/kharcha panel
+- 📌 **Chat rename + pin** — `/rename-chat 1 Meri kahani`, `/pin-chat 1` (pinned upar, web mein bhi)
+- 🎯 **Skill of the day** — `/briefing` mein roz ek nayi skill ka intro
+- 📖 **Offline dictionary** — `/shabd dost` · `/shabd friend` · `/shabd दोस्त` (bina internet)
+- 🎯 **Kharcha budget** — `/kharcha budget 5000`, 80% par ⚠️ chetaavni
+- ✏️ **Web message edit + export** — bheja message badal kar phir bhejo, chat Markdown download
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
@@ -135,7 +140,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file>`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -269,6 +274,33 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   🔁 "Phir bhejo" retry, **Ctrl+K** quick-commands palette, aur
   ✅ Todo/Journal/Kharcha panel.
 
+
+## 📌🎯📖 v0.7 — chat rename/pin, skill of the day, dictionary, budget
+
+- **Chat rename + pin:** `/history` se number dekho, phir
+  `/rename-chat 1 Meri kahani wali chat` naam badal dega (phir auto
+  nahi badlega), `/pin-chat 1` chat ko 📌 pin karke hamesha upar
+  rakhega, `/unpin-chat 1` hatayega. Web UI ki "Purani chats" list
+  mein bhi 📌 aur ✏️ button hain.
+  > Rename chats (custom title sticks) and pin important ones on top,
+  > in CLI and web UI.
+- **Skill of the day:** `/briefing` ke ant mein roz ek skill ka chhota
+  intro — date se fixed hai, isliye same din wahi skill, kal nayi.
+  500 din mein saari skills ek baar ghum jayengi.
+- **Offline dictionary:** `/shabd dost` · `/shabd friend` ·
+  `/shabd दोस्त` — bina internet, built-in chhota Hindi↔English
+  wordlist (roz ke aam shabd). **Sach wali limit:** ye poora
+  dictionary nahi hai; shabd na mile to saaf bolega, matlab invent
+  nahi karega. Agent tool: `dictionary`.
+  > Small built-in offline Hindi/English dictionary; unknown words
+  > get an honest "not in my list", never an invented meaning.
+- **Kharcha budget:** `/kharcha budget 5000` mahine ki limit lagata
+  hai. `/kharcha report` mein progress dikhega (kitna bacha), 80%
+  paar hote hi kharcha likhne par ⚠️ chetaavni, 100% paar to 🚨 saaf
+  warning. `/kharcha budget band` hatata hai. Agent tool: `set_budget`.
+- **Web message edit + export:** apne bheje message par ✏️ Edit —
+  badal kar phir bhejo. Upar **📄 Export chat** button current chat
+  ko Markdown file mein download karta hai.
 
 ## 🎯 500 Skills / The skill catalog
 

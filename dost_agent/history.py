@@ -41,14 +41,25 @@ def save_session(workspace: Path, session_id: str, messages: list[dict]) -> None
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / f"{session_id}.json"
         created = datetime.now().isoformat(timespec="seconds")
+        title = _title_from(messages)
+        custom_title = False
+        pinned = False
         if path.exists():
             try:
-                created = json.loads(path.read_text(encoding="utf-8")).get("created", created)
+                old = json.loads(path.read_text(encoding="utf-8"))
+                created = old.get("created", created)
+                # Rename/pin chat aage badhne par bhi bane rahein.
+                pinned = bool(old.get("pinned"))
+                if old.get("custom_title") and old.get("title"):
+                    title = str(old["title"])
+                    custom_title = True
             except (json.JSONDecodeError, OSError):
                 pass
         data = {
             "id": session_id,
-            "title": _title_from(messages),
+            "title": title,
+            "custom_title": custom_title,
+            "pinned": pinned,
             "created": created,
             "updated": datetime.now().isoformat(timespec="seconds"),
             "messages": messages,
@@ -74,9 +85,11 @@ def list_sessions(workspace: Path) -> list[dict]:
                         "title": data.get("title", "(bina title)"),
                         "updated": data.get("updated", ""),
                         "count": len(data.get("messages", [])),
+                        "pinned": bool(data.get("pinned")),
                     }
                 )
-    sessions.sort(key=lambda s: s["updated"], reverse=True)
+    # Pinned chats sabse upar, phir nayi pehle.
+    sessions.sort(key=lambda s: (s["pinned"], s["updated"]), reverse=True)
     return sessions[:MAX_SESSIONS_LISTED]
 
 
@@ -108,22 +121,57 @@ def format_history(workspace: Path) -> str:
     sessions = list_sessions(workspace)
     if not sessions:
         return "Abhi koi purani chat save nahi hai. Chat karo, apne aap save ho jayegi."
-    lines = ["Purani chats (nayi pehle) — /resume <number> se kholo:"]
+    lines = ["Purani chats (📌 pinned upar, phir nayi) — /resume <number> se kholo:"]
     for i, s in enumerate(sessions, 1):
         when = s["updated"][:16].replace("T", " ")
-        lines.append(f"{i}. [{when}] {s['title']}  ({s['count']} messages)")
+        pin = "📌 " if s.get("pinned") else ""
+        lines.append(f"{i}. {pin}[{when}] {s['title']}  ({s['count']} messages)")
+    lines.append("Naam badlo: /rename-chat <number> <naya naam> · Pin karo: /pin-chat <number>")
     return "\n".join(lines)
 
 
-def export_chat_markdown(workspace: Path, ref: str = "1") -> str:
-    """Ek saved chat ko workspace/exports/chat-<id>.md mein likho.
+def _update_session(workspace: Path, ref: str, **changes) -> dict | None:
+    data = load_session(workspace, ref)
+    if data is None or not _ID_RE.match(str(data.get("id", ""))):
+        return None
+    data.update(changes)
+    path = _chats_dir(workspace) / f"{data['id']}.json"
+    try:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except OSError:
+        return None
+    return data
 
-    ref = /history wala number ya session id. TOOL RESULT wali andar ki
-    lines export mein nahi jati — sirf Tum/Dost ki asli baat-cheet.
+
+def rename_session(workspace: Path, ref: str, new_title: str) -> str:
+    """/rename-chat <number> <naya naam> — title phir auto nahi badlega."""
+    title = " ".join(str(new_title or "").split())[:80]
+    if not title:
+        return "Naya naam do dost: /rename-chat 1 Meri kahani wali chat"
+    data = _update_session(workspace, ref, title=title, custom_title=True)
+    if data is None:
+        return "Ye chat nahi mili. /history se number dekho, phir /rename-chat <number> <naam>."
+    return f"✏️ Chat ka naam badal gaya: {title}"
+
+
+def pin_session(workspace: Path, ref: str, pinned: bool = True) -> str:
+    """/pin-chat <number> — pinned chat /history mein sabse upar rahegi."""
+    data = _update_session(workspace, ref, pinned=bool(pinned))
+    if data is None:
+        return "Ye chat nahi mili. /history se number dekho, phir /pin-chat <number>."
+    if pinned:
+        return f"📌 Pin ho gayi: {data.get('title', '')} — ab /history mein sabse upar milegi."
+    return f"📌 Pin hat gaya: {data.get('title', '')}"
+
+
+def chat_markdown(workspace: Path, ref: str = "1") -> tuple[str, str] | None:
+    """(filename, markdown) — web download aur file export dono ke liye.
+
+    TOOL RESULT wali andar ki lines nahi jati — sirf asli baat-cheet.
     """
     data = load_session(workspace, ref or "1")
     if data is None:
-        return "Ye chat nahi mili. /history se number dekho, phir /export-chat <number>."
+        return None
     title = str(data.get("title", "(bina title wali chat)"))
     created = str(data.get("created", ""))[:16].replace("T", " ")
     lines = [f"# {title}", "", f"- Dost Agent chat export · {created} · id `{data['id']}`", ""]
@@ -133,11 +181,20 @@ def export_chat_markdown(workspace: Path, ref: str = "1") -> str:
             continue
         who = "🧑 Tum" if msg.get("role") == "user" else "🤝 Dost"
         lines += [f"**{who}:**", "", content, ""]
+    return f"chat-{data['id']}.md", "\n".join(lines)
+
+
+def export_chat_markdown(workspace: Path, ref: str = "1") -> str:
+    """Ek saved chat ko workspace/exports/chat-<id>.md mein likho."""
+    got = chat_markdown(workspace, ref)
+    if got is None:
+        return "Ye chat nahi mili. /history se number dekho, phir /export-chat <number>."
+    filename, markdown = got
     folder = Path(workspace) / "exports"
     folder.mkdir(parents=True, exist_ok=True)
-    target = folder / f"chat-{data['id']}.md"
-    target.write_text("\n".join(lines), encoding="utf-8")
-    return f"📄 Chat export ho gayi: exports/{target.name} — {title}"
+    (folder / filename).write_text(markdown, encoding="utf-8")
+    title = markdown.splitlines()[0].lstrip("# ").strip()
+    return f"📄 Chat export ho gayi: exports/{filename} — {title}"
 
 
 def delete_session(workspace: Path, ref: str) -> str:

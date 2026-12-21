@@ -43,6 +43,51 @@ def _load(workspace: Path) -> dict:
     return {"expenses": []}
 
 
+def month_total(data: dict, now: datetime) -> float:
+    return sum(
+        e["amount"] for e in data["expenses"]
+        if str(e.get("created", ""))[:7] == now.strftime("%Y-%m")
+    )
+
+
+def budget_line(data: dict, now: datetime) -> str:
+    """Budget set ho to progress line; 80% par chetaavni, 100% par saaf warning."""
+    budget = data.get("budget")
+    if not isinstance(budget, (int, float)) or budget <= 0:
+        return ""
+    total = month_total(data, now)
+    pct = total / budget * 100
+    left = budget - total
+    if pct >= 100:
+        return (f"🚨 Budget khatam: ₹{total:g} / ₹{budget:g} ({pct:.0f}%) — "
+                f"₹{abs(left):g} zyada ho gaya dost!")
+    if pct >= 80:
+        return (f"⚠️ Chetaavni: budget ka {pct:.0f}% kharch ho gaya "
+                f"(₹{total:g} / ₹{budget:g}) — sirf ₹{left:g} bacha hai.")
+    return f"🎯 Budget: ₹{total:g} / ₹{budget:g} ({pct:.0f}%) — ₹{left:g} bacha hai."
+
+
+def set_budget(workspace: Path, arg: str, now: datetime | None = None) -> str:
+    """/kharcha budget 5000 · /kharcha budget band (hatao)."""
+    now = now or datetime.now()
+    arg = " ".join(str(arg or "").split()).lower()
+    data = _load(workspace)
+    if arg in ("band", "off", "hatao", "remove", "0"):
+        data.pop("budget", None)
+        _save(workspace, data)
+        return "🎯 Kharcha budget hata diya."
+    if not arg:
+        line = budget_line(data, now)
+        return line or ("Abhi koi budget set nahi hai. Lagao: /kharcha budget 5000 "
+                        "(mahine ki limit).")
+    amount, _ = parse_expense(arg)
+    if amount is None or amount <= 0:
+        return "Budget rakam samajh nahi aayi. Aise likho: /kharcha budget 5000"
+    data["budget"] = amount
+    _save(workspace, data)
+    return f"🎯 Mahine ka budget set: ₹{amount:g}\n{budget_line(data, now)}"
+
+
 def _save(workspace: Path, data: dict) -> None:
     path = _store_path(workspace)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -83,12 +128,13 @@ def add_expense(workspace: Path, text: str, now: datetime | None = None) -> str:
         "created": now.isoformat(timespec="seconds"),
     })
     _save(workspace, data)
-    month_total = sum(
-        e["amount"] for e in data["expenses"]
-        if str(e.get("created", ""))[:7] == now.strftime("%Y-%m")
-    )
-    return (f"💸 Kharcha likh diya: ₹{amount:g} — {what} ({category}). "
-            f"Is mahine ka total: ₹{month_total:g}")
+    total = month_total(data, now)
+    out = (f"💸 Kharcha likh diya: ₹{amount:g} — {what} ({category}). "
+           f"Is mahine ka total: ₹{total:g}")
+    line = budget_line(data, now)
+    if line and ("⚠️" in line or "🚨" in line):
+        out += f"\n{line}"
+    return out
 
 
 def expense_report(workspace: Path, scope: str = "mahina",
@@ -113,7 +159,9 @@ def expense_report(workspace: Path, scope: str = "mahina",
         chosen = [e for e in expenses if str(e.get("created", ""))[:7] == now.strftime("%Y-%m")]
         title = f"Is mahine ({now.strftime('%B %Y')}) ka kharcha"
     if not chosen:
-        return f"{title}: abhi ₹0. /kharcha 200 chai se pehla kharcha likho."
+        out = f"{title}: abhi ₹0. /kharcha 200 chai se pehla kharcha likho."
+        line = budget_line(_load(workspace), now)
+        return out + (f"\n{line}" if line else "")
     total = sum(e["amount"] for e in chosen)
     by_category: dict[str, float] = defaultdict(float)
     for e in chosen:
@@ -124,6 +172,9 @@ def expense_report(workspace: Path, scope: str = "mahina",
         lines.append(f"   {category}: ₹{amount:g} ({share:.0f}%)")
     biggest = max(chosen, key=lambda e: e["amount"])
     lines.append(f"Sabse bada kharcha: ₹{biggest['amount']:g} — {biggest['text']}")
+    if scope not in ("aaj", "today", "din"):
+        line = budget_line(_load(workspace), now)
+        lines.append(line or "🎯 Budget lagana ho to: /kharcha budget 5000")
     return "\n".join(lines)
 
 
@@ -133,4 +184,6 @@ def kharcha_command(workspace: Path, arg: str, now: datetime | None = None) -> s
         return expense_report(workspace, "mahina", now=now)
     if arg.lower() in ("aaj", "today", "list", "sab", "dikhao"):
         return expense_report(workspace, arg.lower(), now=now)
+    if arg.lower() == "budget" or arg.lower().startswith("budget "):
+        return set_budget(workspace, arg[len("budget"):].strip(), now=now)
     return add_expense(workspace, arg, now=now)

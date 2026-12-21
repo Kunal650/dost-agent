@@ -11,7 +11,15 @@ from .backup import export_backup, import_backup
 from .briefing import briefing
 from .calc import calc_command
 from .hindi import proofread, transliterate
-from .history import delete_session, export_chat_markdown, format_history, load_session
+from .dictionary import lookup as shabd_lookup
+from .history import (
+    delete_session,
+    export_chat_markdown,
+    format_history,
+    load_session,
+    pin_session,
+    rename_session,
+)
 from .expenses import kharcha_command
 from .journal import add_journal, format_journal, journal_week
 from .skills import format_feedback
@@ -41,7 +49,10 @@ HELP = """Commands:
   /done <number>     Reminder pura ho gaya mark karo
   /snooze <number> <kab>  Reminder aage dhakelo (30 minute / 2 ghante / kal)
   /briefing          Aaj ka plan: due reminders + notes
-  /history           Purani chats ki list
+  /history           Purani chats ki list (📌 pinned upar)
+  /rename-chat <n> <naam>  Chat ka naam badlo
+  /pin-chat <n>      Chat pin karo (/unpin-chat <n> hatata hai)
+  /shabd <word>      Offline dictionary (dost/friend/दोस्त)
   /resume <number>   Purani chat wapas kholo
   /new               Nayi chat shuru karo
   /summarize <file>  workspace ki txt/md/csv/pdf file ka summary
@@ -56,7 +67,7 @@ HELP = """Commands:
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list (/todos bhi chalega)
-  /kharcha 200 chai  Kharcha likho (/kharcha report = mahina total + category)
+  /kharcha 200 chai  Kharcha likho (/kharcha report · /kharcha budget 5000)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan"
@@ -170,7 +181,7 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             print(agent.why(text[len("/why"):].strip()))
             continue
         if text == "/briefing":
-            print(briefing(cfg.workspace))
+            print(briefing(cfg.workspace, skills_dir=cfg.skills_dir))
             continue
         if text == "/history":
             print(format_history(cfg.workspace))
@@ -192,6 +203,20 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text.lower() in _FEEDBACK_PHRASES:
             print(agent.skill_feedback(_FEEDBACK_PHRASES[text.lower()]))
+            continue
+        if text.startswith("/rename-chat"):
+            parts = text[len("/rename-chat"):].strip().split(None, 1)
+            print(rename_session(cfg.workspace, parts[0] if parts else "",
+                                 parts[1] if len(parts) > 1 else ""))
+            continue
+        if text.startswith("/pin-chat"):
+            print(pin_session(cfg.workspace, text[len("/pin-chat"):].strip(), True))
+            continue
+        if text.startswith("/unpin-chat"):
+            print(pin_session(cfg.workspace, text[len("/unpin-chat"):].strip(), False))
+            continue
+        if text.startswith("/shabd"):
+            print(shabd_lookup(text[len("/shabd"):].strip()))
             continue
         if text.startswith("/export-chat"):
             print(export_chat_markdown(cfg.workspace, text[len("/export-chat"):].strip() or "1"))

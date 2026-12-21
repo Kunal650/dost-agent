@@ -247,7 +247,37 @@ def explain_match(skills_dir: Path, user_text: str, limit: int = 3,
     return "\n".join(lines)
 
 
-def skills_prompt(skills_dir: Path, user_text: str, limit: int = 3) -> str:
+def skill_of_the_day(skills_dir: Path, on_date=None) -> dict | None:
+    """Roz ek skill, date se deterministic — same din hamesha wahi skill.
+
+    Naam ke order mein ghumta hai, isliye 500 din mein saari skills ek
+    baar aayengi. Koi random nahi, koi network nahi.
+    """
+    from datetime import date as _date
+
+    index = sorted(load_index(Path(skills_dir)), key=lambda e: e.get("name", ""))
+    if not index:
+        return None
+    day = on_date or _date.today()
+    return index[day.toordinal() % len(index)]
+
+
+def format_skill_of_the_day(skills_dir: Path, on_date=None) -> str:
+    skill = skill_of_the_day(skills_dir, on_date)
+    if skill is None:
+        return ""
+    desc = str(skill.get("description", "")).strip()
+    # Description "Title: kaam. Jab user ko..." format mein hai — pehla hissa lo.
+    short = desc.split(". Jab user")[0].strip()
+    return (
+        f"🎯 Aaj ki skill: {skill.get('title', skill.get('name', ''))} "
+        f"({skill.get('category', '')}) — {short}\n"
+        f"   Try karo: /skill {skill.get('name', '')}  ·  kal nayi skill milegi"
+    )
+
+
+def skills_prompt(skills_dir: Path, user_text: str, limit: int = 3,
+                  feedback: dict | None = None) -> str:
     matched = match_skills(skills_dir, user_text, limit, feedback=feedback)
     if not matched:
         return ""

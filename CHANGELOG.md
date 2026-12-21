@@ -1,5 +1,30 @@
 # Changelog — Dost Agent
 
+## v0.7.0 — 2026-12-21
+
+- 📌 **Chat rename + pin** — `/rename-chat <number> <naam>` (custom
+  title chat aage badhne par bhi rehta hai), `/pin-chat <number>` /
+  `/unpin-chat <number>` — pinned chats `/history` mein sabse upar.
+  Web UI ki history list mein bhi 📌/✏️ button (`/api/pin-chat`,
+  `/api/rename-chat`).
+- 🎯 **Skill of the day** — `/briefing` mein roz ek skill ka intro,
+  date se deterministic (same din wahi, kal nayi; 500 din ka cycle).
+- 📖 **Offline dictionary** — `/shabd dost` · `/shabd friend` ·
+  `/shabd दोस्त`, built-in chhota Hindi↔English wordlist, bina
+  network. Na mile to saaf mana, matlab invent nahi. Tool: `dictionary`.
+- 🎯 **Kharcha budget** — `/kharcha budget 5000` mahina limit,
+  report mein progress + bacha hua, 80% par ⚠️ chetaavni (kharcha
+  likhte hi), 100% paar 🚨 warning, `/kharcha budget band` hatao.
+  Tool: `set_budget`.
+- ✏️ **Web message edit + chat export button** — apne message par
+  ✏️ Edit (badal kar phir bhejo), 📄 Export chat button Markdown
+  download (`/api/export-chat`).
+- 🐛 Fix: `skills_prompt()` mein undefined `feedback` naam tha —
+  ab sahi parameter hai.
+- Tests: 94/94 (rename/pin survive + order, skill-of-day rotate,
+  dictionary dono direction + no-invention, budget 80%/100% warning,
+  web markers).
+
 ## v0.6.0 — 2026-12-21
 
 - 📄 **PDF padhna + summarize** — `/summarize file.pdf` workspace ki

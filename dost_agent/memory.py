@@ -58,6 +58,8 @@ TOOL: add_journal {"text": "aaj ki journal baat"}
 TOOL: journal_week {}
 TOOL: add_expense {"text": "200 chai"}
 TOOL: expense_report {"scope": "mahina"}
+TOOL: set_budget {"amount": "5000"}
+TOOL: dictionary {"word": "friend"}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
@@ -69,7 +71,8 @@ Rules:
 - Note/reminder maange to add_note/add_reminder use karo (reminder mein time aise:
   "kal 10:00 kaam", "aaj 18:00 kaam", "roz 9:00 gym", "har hafte somvaar report").
 - Kharcha likhne ko kahe to add_expense ("200 chai"), kharcha report maange
-  to expense_report — rakam khud se mat banao.
+  to expense_report, budget lagane ko kahe to set_budget — rakam khud se mat banao.
+- Shabd ka matlab maange to dictionary tool; wahan na mile to saaf bolo.
 - "Aaj ka plan/briefing" maange to briefing tool; file ka summary maange to
   summarize_file (sirf workspace ki .txt/.md/.csv/.pdf); Hindi sudhaar maange to
   proofread; Devanagari<->Roman badalna ho to transliterate.
