@@ -40,6 +40,7 @@ from .notes import (
 )
 from .setup_wizard import setup_report
 from .summarize import summarize_file
+from .voice_help import voice_help_text
 from .weekly import weekly_review
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
@@ -78,10 +79,11 @@ HELP = """Commands:
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list, due date bhi (/todo add kal video)
-  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta · budget 5000 · export/import CSV)
-  /focus 25 <kaam>   Pomodoro timer (/focus break = 5 minute break · done · band · report)
-  /aadat add gym     Aadat tracker (/aadat done gym · /aadat hafta chart; streak briefing mein)
+  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta · budget · export/import CSV, import preview bhi)
+  /focus 25 <kaam>   Pomodoro timer (/focus break · break long = 15 min, 4 session baad · done · band)
+  /aadat add gym     Aadat tracker (/aadat done gym · hafta/mahina chart; streak briefing mein)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
+  /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -136,6 +138,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             return
         if text == "/help":
             print(HELP)
+            continue
+        if text in ("/voice-help", "/voice", "/awaaz", "/आवाज़"):
+            print(voice_help_text())
             continue
         if text == "/memory":
             print(cfg.memory_file.read_text(encoding="utf-8") if cfg.memory_file.exists() else "(memory khaali hai)")

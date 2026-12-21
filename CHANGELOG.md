@@ -1,5 +1,30 @@
 # Changelog — Dost Agent
 
+## v1.4.0 — 2026-12-21
+
+- 🎬 **Demo GIF + screenshot** — `docs/demo.gif` (6 frames) aur
+  `docs/demo-chat.png`: asal agent functions ko demo data par chalakar
+  banaye gaye frames, har frame par "DEMO data" saaf likha.
+  `tools/make_demo_assets.py` se dobara ban sakte hain. README aur
+  landing page par lage hain.
+- 🌴 **Focus long break** — 4 focus session pure hone par agent
+  15 minute ka lamba break sujhata hai (`/focus break long`, `lamba`
+  bhi chalega); lamba break pura = cycle reset. `/focus report` mein
+  cycle hisaab (jaise 2/4). Web UI mein 4th session ke baad auto
+  15-minute break countdown.
+- 📊 **Aadat monthly chart** — `/aadat mahina` pichhle 30 din ka
+  hisaab: kitne din pure, % (aaj baaki ho to 29 din par sach wala %),
+  █ bar, sabse lambi lahar aur 🔥 streak.
+- 👀 **Kharcha import preview (dry-run)** —
+  `/kharcha import <file> preview`: kitne naye kharche judenge, kul
+  rakam, pehle 10 ki list, duplicate/galat rows — **kuch save nahi
+  hota**. Sahi lage to bina `preview` ke asal import karo.
+- 🎙️ **Voice command help card** — web UI mein 🎙️ Voice help button:
+  bolkar dene wale saare commands card mein, click karte hi command
+  bhej diya jata hai. CLI mein `/voice-help` wahi list deta hai
+  (Devanagari + Roman examples, ek hi source `voice_help.py`).
+- Tests: 183/183 (176 purane + 7 naye v1.4 tests), verify_skills PASS.
+
 ## v1.3.0 — 2026-12-21
 
 - ☕ **Focus break timer** — `/focus break` (default 5 minute, `/focus

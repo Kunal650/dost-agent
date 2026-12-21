@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.4.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-176%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-183%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -40,6 +40,14 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 
    Browser chat chahiye to: `python -m dost_agent --web`
    Bina model ke sirf check karna ho to: `python -m dost_agent --demo`
+
+## 🎬 Demo GIF (demo data)
+
+![Dost Agent demo — reminder, kharcha, aadat, focus, voice help](docs/demo.gif)
+
+Ye frames **asli agent ke jawab** hain jo demo data par chalakar banaye
+gaye hain (`tools/make_demo_assets.py`) — har frame par "DEMO data"
+likha hai. Asli chat mein jawab tumhare model par depend karega.
 
 ## 💬 Demo (example transcript)
 
@@ -113,18 +121,24 @@ https://github.com/Kunal650/dost-agent
   sujhao, Ollama check, exact commands Hinglish mein
 - ⏱️ **Focus + break timer** — `/focus 25 video banana` pomodoro, web UI
   mein asli countdown, pura hone par journal entry + 5 minute ka
-  `/focus break` countdown apne aap
-- 🌱 **Aadat tracker + hafta chart** — `/aadat add gym`, `/aadat done gym`,
-  `/aadat hafta` 7-din ✅/⬜ chart, 🔥 streak briefing mein
+  `/focus break` countdown apne aap; **4 session ke baad 15 minute ka
+  lamba break** (`/focus break long`) agent khud sujhata hai, web mein
+  auto 15-minute countdown
+- 🌱 **Aadat tracker + hafta/mahina chart** — `/aadat add gym`,
+  `/aadat done gym`, `/aadat hafta` 7-din chart, `/aadat mahina`
+  30-din % + sabse lambi lahar, 🔥 streak briefing mein
 - 📄 **Kharcha CSV export/import** — `/kharcha export` (mahina/aaj/sab) aur
   `/kharcha import exports/kharcha-sab.csv` (duplicate skip, galat rows
-  report ke saath; file sirf workspace ke andar se)
+  report ke saath; file sirf workspace ke andar se); pehle dekhna ho to
+  `/kharcha import <file> preview` — dry-run, kuch save nahi hota
 - ✏️ **Reminder edit** — `/remind-edit 1 kal 11:30` sirf time,
   `/remind-edit 1 naya kaam` sirf kaam, dono ek saath bhi; web
   Notes/Reminders panel mein bhi ✏️ Edit button
-- 🎙️ **Hindi voice commands** — web mic par bolo "याद दिलाओ कल १० बजे
-  वीडियो", "खर्चा २०० चाय", "आदत जोड़ो जिम", "फोकस करो", "ब्रेक लो" —
-  Devanagari + Roman dono seedha command bante hain
+- 🎙️ **Hindi voice commands + help card** — web mic par bolo "याद दिलाओ
+  कल १० बजे वीडियो", "खर्चा २०० चाय", "आदत जोड़ो जिम", "फोकस करो",
+  "ब्रेक लो" — Devanagari + Roman dono seedha command bante hain.
+  Web UI mein 🎙️ Voice help card (click = command bhej do) aur CLI mein
+  `/voice-help` poori list deta hai
 - 📊 **Briefing top skill** — hafta ki sabse zyada chuni skill
   `/briefing` mein (dated use hisaab se)
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
@@ -199,7 +213,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/aadat add/done/list/hafta` (habit streak + chart), `/kharcha export` + `/kharcha import <file>` (CSV), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/aadat add/done/list/hafta/mahina` (habit streak + chart), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi

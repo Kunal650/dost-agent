@@ -174,6 +174,37 @@ def weekly_chart(workspace: Path, now: datetime | None = None) -> str:
     return "\n".join(lines)
 
 
+def monthly_chart(workspace: Path, now: datetime | None = None) -> str:
+    """Pichhle 30 din ka aadat chart — count, % aur █ bar har aadat ke liye.
+
+    Aadat hi na ho to khaali string. Aaj baaki hai to use chhoota hua
+    din nahi maana jata — % pure hue dinon par banta hai, aaj alag dikhta hai.
+    """
+    now = now or datetime.now()
+    habits = _load(workspace)["habits"]
+    if not habits:
+        return ""
+    days = [(now - timedelta(days=i)).date() for i in range(29, -1, -1)]
+    lines = ["📊 Aadat mahina chart (pichhle 30 din):"]
+    for habit in habits:
+        done = {str(d) for d in habit.get("done_dates", [])}
+        count = sum(1 for day in days if day.isoformat() in done)
+        # Aaj baaki ho to % 29 din par, warna 30 par — sach wala hisaab.
+        base = 30 if now.date().isoformat() in done else 29
+        pct = round(count * 100 / base) if base else 0
+        bar = "█" * round(count * 20 / 30) if count else "·"
+        # Sabse lambi lagatar lahar in 30 dinon mein.
+        best = run = 0
+        for day in days:
+            run = run + 1 if day.isoformat() in done else 0
+            best = max(best, run)
+        lines.append(
+            f"   {habit['name']}: {count}/30 din · {pct}% {bar}"
+            f" · sabse lambi lahar {best} din"
+            f" · 🔥 streak {streak_of(habit, now)} din")
+    return "\n".join(lines)
+
+
 def habit_report(workspace: Path, now: datetime | None = None) -> str:
     """Aadat list + hafta chart ek saath (/aadat report)."""
     chart = weekly_chart(workspace, now)
@@ -205,6 +236,9 @@ def aadat_command(workspace: Path, arg: str,
     low = arg.lower()
     if not arg or low in ("list", "dikhao", "batao", "sab"):
         return list_habits(workspace, now)
+    if low in ("mahina", "month", "monthly", "30 din", "mahina chart"):
+        chart = monthly_chart(workspace, now)
+        return chart or list_habits(workspace, now)
     if low in ("hafta", "week", "weekly", "chart", "graph", "report",
                "hisaab", "hisab"):
         return habit_report(workspace, now)

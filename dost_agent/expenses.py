@@ -283,7 +283,7 @@ def _import_key(expense: dict) -> tuple[str, float, str, str]:
 
 
 def import_csv(workspace: Path, raw_path: str,
-               now: datetime | None = None) -> str:
+               now: datetime | None = None, preview: bool = False) -> str:
     """Workspace ke andar ki CSV se kharcha import karo, surakshit tareeke se.
 
     Format wahi jo /kharcha export banata hai:
@@ -373,6 +373,24 @@ def import_csv(workspace: Path, raw_path: str,
         seen.add(key)
         imported.append(expense)
 
+    if preview:
+        lines = [f"👀 Kharcha CSV preview (dry-run — kuch save nahi hua): "
+                 f"{len(imported)} naye kharche judenge "
+                 f"(kul ₹{sum(e['amount'] for e in imported):g}) {raw} se."]
+        lines += [f"   {str(e['created'])[:10]} · ₹{e['amount']:g} · "
+                  f"{e['text']} ({e['category']})" for e in imported[:10]]
+        if len(imported) > 10:
+            lines.append(f"   …aur {len(imported) - 10} kharche.")
+        if duplicates:
+            lines.append(f"♻️ {duplicates} duplicate skip honge.")
+        if invalid:
+            shown = ", ".join(str(n) for n in invalid[:8])
+            more = "…" if len(invalid) > 8 else ""
+            lines.append(f"⚠️ {len(invalid)} galat rows skip hongi (row {shown}{more}).")
+        if not imported and not duplicates and not invalid:
+            lines.append("File mein koi kharcha row nahi mili.")
+        lines.append(f"Sahi lage to asal import karo: /kharcha import {raw}")
+        return "\n".join(lines)
     if imported:
         data["expenses"].extend(imported)
         data["expenses"].sort(key=lambda e: str(e.get("created", "")))
@@ -408,7 +426,13 @@ def kharcha_command(workspace: Path, arg: str, now: datetime | None = None) -> s
     if arg.lower() == "import" or arg.lower().startswith(("import ", "csv import")):
         parts = arg.split(None, 2 if arg.lower().startswith("csv import") else 1)
         path = parts[-1] if len(parts) > (2 if arg.lower().startswith("csv import") else 1) else ""
-        return import_csv(workspace, path, now=now)
+        # "/kharcha import file.csv preview" = dry-run, kuch save nahi.
+        words = path.split()
+        preview = bool(words) and words[-1].lower() in (
+            "preview", "dry-run", "dryrun", "check", "dekho")
+        if preview:
+            path = " ".join(words[:-1])
+        return import_csv(workspace, path, now=now, preview=preview)
     if arg.lower() in ("aaj", "today", "list", "sab", "dikhao",
                        "hafta", "week", "chart", "graph"):
         return expense_report(workspace, arg.lower(), now=now)

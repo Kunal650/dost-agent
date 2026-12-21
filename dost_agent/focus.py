@@ -16,6 +16,8 @@ DEFAULT_MINUTES = 25
 MAX_MINUTES = 180
 DEFAULT_BREAK_MINUTES = 5
 MAX_BREAK_MINUTES = 30
+LONG_BREAK_MINUTES = 15
+LONG_BREAK_EVERY = 4  # itne focus session ke baad lamba break
 
 
 def _store_path(workspace: Path) -> Path:
@@ -28,10 +30,11 @@ def _load(workspace: Path) -> dict:
         if isinstance(data, dict):
             data.setdefault("sessions", [])
             data.setdefault("breaks", [])
+            data.setdefault("cycle_sessions", 0)
             return data
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         pass
-    return {"sessions": [], "breaks": []}
+    return {"sessions": [], "breaks": [], "cycle_sessions": 0}
 
 
 def _save(workspace: Path, data: dict) -> None:
@@ -110,13 +113,19 @@ def start_break(workspace: Path, arg: str = "",
                     f"/focus band karo, phir /focus break.")
         return complete_focus(workspace, now) + "\n" + start_break(workspace, arg, now)
     # "5" / "5 chai" / "chai 5 minute"; bina number ke default 5.
-    minutes, task = _parse_minutes(arg)
-    if not re.search(r"\d", str(arg or "")):
-        minutes = DEFAULT_BREAK_MINUTES
+    # "long" / "lamba" / "bada break" = 15 minute ka lamba break.
+    long_break = bool(re.search(r"\b(long|lamba|lambi|bada|badi)\b",
+                                str(arg or "").lower()))
+    clean = re.sub(r"\b(long|lamba|lambi|bada|badi)\b", " ",
+                   str(arg or ""), flags=re.I)
+    minutes, task = _parse_minutes(clean)
+    if not re.search(r"\d", clean):
+        minutes = LONG_BREAK_MINUTES if long_break else DEFAULT_BREAK_MINUTES
     minutes = max(1, min(MAX_BREAK_MINUTES, minutes))
     ends = now + timedelta(minutes=minutes)
     data["active"] = {
         "kind": "break",
+        "long": long_break,
         "minutes": minutes,
         "task": task,
         "started": now.isoformat(timespec="seconds"),
@@ -124,7 +133,8 @@ def start_break(workspace: Path, arg: str = "",
     }
     _save(workspace, data)
     what = f" — {task}" if task else ""
-    return (f"☕ Break shuru: {minutes} minute{what}. "
+    label = "🌴 Long break" if long_break else "☕ Break"
+    return (f"{label} shuru: {minutes} minute{what}. "
             f"{ends.strftime('%I:%M %p')} par pura hoga. "
             f"Paani piyo, aankhein aaram do dost. "
             f"(haalat: /focus · pura: /focus done · rokna: /focus band)")
@@ -157,9 +167,12 @@ def complete_focus(workspace: Path, now: datetime | None = None,
             "completed": now.isoformat(timespec="seconds"),
         })
         data["breaks"] = data["breaks"][-500:]
+        was_long = bool(active.get("long")) or minutes >= LONG_BREAK_MINUTES
+        if was_long:
+            data["cycle_sessions"] = 0  # lamba break = naya cycle
         data.pop("active", None)
         _save(workspace, data)
-        return (f"☕ Break pura dost: {minutes} minute"
+        return (f"{'🌴 Long break' if was_long else '☕ Break'} pura dost: {minutes} minute"
                 + (f" — {task}" if task else "")
                 + ". Ab taaza man se agla focus: /focus 25 <kaam>")
     data["sessions"].append({
@@ -168,6 +181,7 @@ def complete_focus(workspace: Path, now: datetime | None = None,
         "completed": now.isoformat(timespec="seconds"),
     })
     data["sessions"] = data["sessions"][-500:]
+    data["cycle_sessions"] = int(data.get("cycle_sessions", 0)) + 1
     data.pop("active", None)
     _save(workspace, data)
     try:
@@ -184,7 +198,12 @@ def complete_focus(workspace: Path, now: datetime | None = None,
     return (f"🎉 Focus pura dost: {minutes} minute"
             + (f" — {task}" if task else "")
             + f". Aaj kul {len(today)} session, {total} minute focus. "
-              f"Journal mein likh diya 📔 Ab /focus break se 5 minute break lo.")
+              f"Journal mein likh diya 📔 "
+              + (f"{LONG_BREAK_EVERY} session pure dost — ab "
+                 f"{LONG_BREAK_MINUTES} minute ka lamba break lo: "
+                 f"/focus break long 🌴"
+                 if int(data.get("cycle_sessions", 0)) >= LONG_BREAK_EVERY
+                 else "Ab /focus break se 5 minute break lo."))
 
 
 def cancel_focus(workspace: Path) -> str:
@@ -244,6 +263,12 @@ def focus_report(workspace: Path, now: datetime | None = None) -> str:
     lines += [f"   {str(s.get('completed', ''))[:10]} · {s.get('minutes')} minute"
               + (f" — {s['task']}" if s.get("task") else "")
               for s in sessions[-7:]]
+    cycle = int(data.get("cycle_sessions", 0))
+    lines.append(f"🔁 Cycle: {cycle}/{LONG_BREAK_EVERY} session — "
+                 + ("lamba break banta hai: /focus break long 🌴"
+                    if cycle >= LONG_BREAK_EVERY
+                    else f"{LONG_BREAK_EVERY - cycle} aur session ke baad "
+                         f"{LONG_BREAK_MINUTES} minute ka lamba break."))
     if breaks:
         lines.append(f"☕ Break hisaab: kul {len(breaks)} break, "
                      f"{sum(int(b.get('minutes', 0)) for b in breaks)} minute.")

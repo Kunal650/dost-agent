@@ -37,7 +37,7 @@ class V130Base(unittest.TestCase):
 
 class TestVersion(V130Base):
     def test_version(self):
-        self.assertEqual(__version__, "1.3.0")
+        self.assertEqual(__version__, "1.4.0")
 
 
 class TestFocusBreak(V130Base):
@@ -222,7 +222,7 @@ class TestHindiVoiceIntents(V130Base):
         self.assertIn("normalizeVoice", PAGE)
         self.assertIn("interimResults=true", PAGE)
         self.assertIn("Sun raha hoon", PAGE)
-        self.assertIn("startCountdown('break',5)", PAGE)
+        self.assertIn("startCountdown('break',longBreak?15:5)", PAGE)
         self.assertIn("☕ Break", PAGE)
 
 

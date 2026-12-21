@@ -26,6 +26,7 @@ from .notes import (
 from .focus import focus_command
 from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
+from .voice_help import VOICE_EXAMPLES
 from .providers import DemoProvider
 
 PAGE = """<!doctype html>
@@ -66,6 +67,8 @@ display:flex;gap:8px;max-width:760px;margin:0 auto}
 padding:8px 12px;font-size:14px;border-radius:12px;cursor:pointer}
 #bar button.on{background:var(--accent);color:var(--accent-fg)}
 #hist,#panel{padding:8px 16px;display:none;flex-direction:column;gap:6px}
+#voicecard .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+#voicecard button{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--border);padding:8px 4px;cursor:pointer;font-size:15px}
 #hist button{background:var(--card);color:var(--fg);border:1px solid var(--border);
 text-align:left;font-weight:400;padding:10px 12px;border-radius:12px;cursor:pointer}
 #panel .card{background:var(--card);border:1px solid var(--border);border-radius:12px;
@@ -114,6 +117,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <button type="button" id="searchbtn">🔍 Chat search</button>
 <button type="button" id="exportbtn" title="Current chat Markdown file mein download karo">📄 Export chat</button>
 <button type="button" id="palettebtn" title="Quick commands (Ctrl+K)">⌨️ Commands</button>
+<button type="button" id="voicebtn" title="Bolkar dene wale commands dekho">🎙️ Voice help</button>
 <button type="button" id="speak" title="Jawab awaaz mein suno (browser ki free voice)">🔊 Sunao: band</button>
 <button type="button" id="notifybtn" title="Due reminder par browser notification">🔔 Reminder alert: band</button>
 <button type="button" id="theme" title="Dark/light mode">🌙 Dark</button>
@@ -121,6 +125,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 </div>
 <div id="searchbar"><input id="search" placeholder="Chat mein dhoondho…" autocomplete="off"><button type="button" id="allsearch">🔎 Saari chats</button></div>
 <div id="palette"><div class="box"><input id="palinput" placeholder="Command dhoondho… (Esc band)" autocomplete="off"><div id="pallist"></div></div></div>
+<div id="voicecard" style="display:none;padding:8px 16px"></div>
 <div id="hist"></div>
 <div id="panel"></div>
 <div id="chat"><div class="msg dost">Namaste dost! Main tumhara free personal agent hoon. Kuch bhi poochho.</div></div>
@@ -167,6 +172,17 @@ const data=await r.json();wait.textContent=data.reply||data.error||'Kuch gadbad 
 catch(err){wait.textContent='Server se jawab nahi aaya: '+err;}
 wait.classList.remove('typing');window.scrollTo(0,document.body.scrollHeight);
 if(speakOn&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(wait.textContent);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u);}};
+// Voice help card: bolkar dene wale commands, click = box mein bhar jayega.
+const VOICE_EXAMPLES=__VOICE_EXAMPLES__;
+const voicecard=document.getElementById('voicecard');
+document.getElementById('voicebtn').onclick=()=>{
+if(voicecard.style.display==='block'){voicecard.style.display='none';return;}
+voicecard.innerHTML='<div class="card"><h3 style="margin:4px 0">🎙️ Bolkar bolo — ya click karke bhej do</h3>'
++'<p style="margin:4px 0">Mic dabakar ye bolo (Devanagari/Roman dono), ya kisi par click karo:</p>'
++VOICE_EXAMPLES.map(e=>'<button type="button" data-say="'+e[0].replace(/"/g,'&quot;')+'">🎙️ “'+e[0]+'” — '+e[1]+'</button>').join('')
++'<p style="margin:8px 0 2px">💡 Ek baar mein ek command, saaf bolo. Jawab sunna ho to 🔊 Sunao on karo.</p></div>';
+voicecard.style.display='block';
+voicecard.querySelectorAll('button[data-say]').forEach(b=>b.onclick=()=>{box.value=b.dataset.say;voicecard.style.display='none';form.requestSubmit();});};
 // Voice: browser ka free Web Speech API — koi server/paid API nahi.
 let speakOn=false;
 const speakBtn=document.getElementById('speak');
@@ -378,8 +394,9 @@ if(done)add(done,'dost');
 if('Notification' in window&&Notification.permission==='granted'){
 new Notification(wasBreak?'☕ Break pura dost!':'🎉 Focus pura dost!',
 {body:wasBreak?'Ab agla focus shuru karo.':mins+' minute ho gaye. Break shuru.'});}
-if(!wasBreak){const br=await focusApi('break','5');
-if(br)add(br,'dost');startCountdown('break',5);}}},1000);}
+if(!wasBreak){const longBreak=done&&done.includes('lamba break');
+const br=await focusApi('break',longBreak?'long':'5');
+if(br)add(br,'dost');startCountdown('break',longBreak?15:5);}}},1000);}
 focusBtn.onclick=async()=>{
 if(focusTimer){clearInterval(focusTimer);focusTimer=null;
 focusBtn.textContent='⏱️ Focus';focusBtn.classList.remove('on');
@@ -418,6 +435,7 @@ document.addEventListener('keydown',e=>{
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
 if(e.key==='Escape')closePalette();});
 </script></body></html>"""
+PAGE = PAGE.replace("__VOICE_EXAMPLES__", json.dumps(VOICE_EXAMPLES, ensure_ascii=False))
 
 
 def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool = False) -> None:
