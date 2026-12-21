@@ -212,8 +212,10 @@ _MAHINA_NAAM = ("", "January", "February", "March", "April", "May", "June",
 
 
 def calendar_view(workspace: Path, now: datetime | None = None,
-                  name: str = "") -> str:
-    """Is mahine ka calendar — har aadat ke din ✅/⬜/⏳ ke saath.
+                  name: str = "", month_offset: int = 0) -> str:
+    """Mahine ka calendar — har aadat ke din ✅/⬜/⏳ ke saath.
+
+    month_offset=-1 = pichhla mahina.
 
     Somvaar se hafta shuru. Aane wale din aur aadat shuru hone se pehle
     ke din '·' dikhte hain — unhe chhoota hua nahi maana jata.
@@ -228,6 +230,9 @@ def calendar_view(workspace: Path, now: datetime | None = None,
     if not habits:
         return ""
     year, month = now.year, now.month
+    if month_offset:
+        total = year * 12 + (month - 1) + month_offset
+        year, month = total // 12, total % 12 + 1
     weeks = _calendar.monthcalendar(year, month)  # Somvaar = pehla column
     lines = [f"🗓️ Aadat calendar — {_MAHINA_NAAM[month]} {year} "
              f"(✅ pura · ⏳ aaj baaki · ⬜ chhoota · · aane wala/shuru se pehle)"]
@@ -239,7 +244,9 @@ def calendar_view(workspace: Path, now: datetime | None = None,
             created = date(year, month, 1)
         count = sum(1 for d in done
                     if d.startswith(f"{year:04d}-{month:02d}-"))
-        lines.append(f"\n🌱 {habit['name']} — is mahine {count} din pure"
+        lines.append(f"\n🌱 {habit['name']} — "
+                     f"{'is mahine' if not month_offset else 'us mahine'} "
+                     f"{count} din pure"
                      f" · 🔥 streak {streak_of(habit, now)} din")
         lines.append("   Som   Mangal Budh  Guru  Shukra Shani Ravi")
         for week in weeks:
@@ -304,11 +311,24 @@ def aadat_command(workspace: Path, arg: str,
         chart = monthly_chart(workspace, now)
         return chart or list_habits(workspace, now)
     if low == "calendar" or low.startswith(("calendar ", "calender ",
-                                             "mahina calendar ")):
-        rest = arg.split(None, 1)[1] if " " in arg else ""
-        if low.startswith("mahina calendar"):
-            rest = arg.split(None, 2)[2] if len(arg.split()) > 2 else ""
-        cal = calendar_view(workspace, now, rest)
+                                             "mahina calendar ",
+                                             "pichhla mahina",
+                                             "pichhla calendar",
+                                             "last month")):
+        offset = -1 if low.startswith(("pichhla", "last month")) or \
+            " pichhla" in low or low.endswith(" pichhla") else 0
+        rest = arg
+        for word in ("mahina calendar", "pichhla mahina calendar",
+                     "pichhla calendar", "pichhla mahina", "last month",
+                     "calendar", "calender", "pichhla"):
+            if rest.lower().startswith(word):
+                rest = rest[len(word):].strip()
+                break
+        if rest.lower().endswith(" pichhla"):
+            rest = rest[: -len(" pichhla")].strip()
+        if rest.lower() == "pichhla":
+            rest = ""
+        cal = calendar_view(workspace, now, rest, month_offset=offset)
         if cal:
             return cal
         if rest:

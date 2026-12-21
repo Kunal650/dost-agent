@@ -32,6 +32,10 @@ _PATTERNS = [
     (r"^(?:aadat|आदत)\s+(?:done|ho\s+gaya|pura|हो\s+गया|पूरा)\s+(.+)$", "aadat_done"),
     (r"^(?:focus\s+break|break\s+(?:lo|karo|shuru\s+karo)|aaram\s+(?:karo|lo)|ब्रेक\s+(?:लो|करो)|आराम\s+(?:करो|लो))\s*[:\-]?\s*(.*)$", "focus_break"),
     (r"^(?:focus|pomodoro|फोकस|पोमोडोरो)\s+(?:karo|shuru\s+karo|lagao|करो|शुरू\s+करो|लगाओ)\s*[:\-]?\s*(.*)$", "focus"),
+    (r"^(?:mausam|weather|मौसम)\s+(?:batao|bata\s+do|dikhao|बताओ|दिखाओ)\s+(?:of\s+|ka\s+|का\s+)?(.+)$", "mausam"),
+    (r"^(.+?)\s+(?:ka|का)\s+(?:mausam|मौसम)\s+(?:batao|bata\s+do|kaisa\s+hai|बताओ|कैसा\s+है)\s*$", "mausam"),
+    (r"^(?:mood|मूड)\s+(?:likho|batao|लिखो|बताओ)?\s*([1-5](?:\s+.+)?)$", "mood"),
+    (r"^(?:aaj\s+ka\s+)?(?:suvichar|सुविचार)\s+(?:batao|sunao|dikhao|बताओ|सुनाओ)?\s*$", "suvichar"),
 ]
 
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -142,4 +146,16 @@ def route_intent(workspace: Path, text: str) -> str | None:
             from .focus import focus_command
 
             return focus_command(workspace, arg)
+        if name == "mausam":
+            from .mausam import mausam
+
+            return mausam(arg)
+        if name == "mood":
+            from .mood import mood_command
+
+            return mood_command(workspace, arg)
+        if name == "suvichar":
+            from .extras import daily_suvichar
+
+            return daily_suvichar()
     return None

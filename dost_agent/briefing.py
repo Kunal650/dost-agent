@@ -148,4 +148,19 @@ def briefing(workspace: Path, now: datetime | None = None,
             lines.append("\n" + line)
     except Exception:
         pass  # skill na mile to briefing phir bhi chale
+    # Mood line (sirf jab mood likha ho) + roz ka suvichar (offline).
+    try:
+        from .mood import mood_briefing_line
+
+        mood_line = mood_briefing_line(workspace, now)
+        if mood_line:
+            lines.append("\n" + mood_line)
+    except Exception:
+        pass
+    try:
+        from .extras import daily_suvichar
+
+        lines.append("\n" + daily_suvichar(now.date()))
+    except Exception:
+        pass
     return "\n".join(lines)

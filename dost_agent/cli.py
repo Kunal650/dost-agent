@@ -41,6 +41,9 @@ from .notes import (
 from .setup_wizard import setup_report
 from .summarize import summarize_file
 from .voice_help import voice_help_text
+from .mausam import mausam
+from .mood import mood_command
+from .extras import daily_suvichar, generate_password
 from .weekly import weekly_review
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
@@ -83,6 +86,10 @@ HELP = """Commands:
   /focus 25 <kaam>   Pomodoro timer (/focus break · break long = 15 min, 4 session baad · goal 4 = roz ka target · done · band)
   /aadat add gym     Aadat tracker (/aadat done gym · hafta/mahina chart · calendar; streak briefing mein)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
+  /mausam <sheher>   Mausam batao (free, bina API key; /mausam Delhi)
+  /mood 4 accha din  Mood likho 1-5 (/mood report = hafta chart)
+  /password [16]     Mazboot password banao (save nahi hota, manager mein rakho)
+  /suvichar          Aaj ka suvichar (offline kahawat/dost ki baat)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
@@ -308,6 +315,18 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
         if text.startswith(("/aadat", "/habit")):
             arg = text.split(None, 1)[1] if " " in text else ""
             print(aadat_command(cfg.workspace, arg.strip()))
+            continue
+        if text.startswith(("/mausam", "/weather")):
+            print(mausam(text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith("/mood"):
+            print(mood_command(cfg.workspace, text[len("/mood"):].strip()))
+            continue
+        if text.startswith("/password"):
+            print(generate_password(text[len("/password"):].strip() or 16))
+            continue
+        if text in ("/suvichar", "/quote", "/aaj-ka-suvichar"):
+            print(daily_suvichar())
             continue
         if text.startswith("/skill-feedback"):
             arg = text[len("/skill-feedback"):].strip()

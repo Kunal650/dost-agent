@@ -288,6 +288,14 @@ snz.title='Kal tak snooze karo';
 snz.onclick=()=>reminderAction(r.number,'snooze','kal');row.appendChild(snz);
 const snz2=document.createElement('button');snz2.textContent='😴 1 ghanta';
 snz2.onclick=()=>reminderAction(r.number,'snooze','1 ghanta');row.appendChild(snz2);
+const snzpick=document.createElement('input');snzpick.type='datetime-local';
+snzpick.value=r.when_iso||'';
+snzpick.setAttribute('aria-label','Snooze ki date aur time chuno');
+const snzbtn=document.createElement('button');snzbtn.textContent='😴 Snooze chuno';
+snzbtn.title='Picker wali date/time tak snooze karo';
+snzbtn.onclick=()=>{if(!snzpick.value)return;
+reminderAction(r.number,'snooze',snzpick.value.replace('T',' '));};
+row.appendChild(snzpick);row.appendChild(snzbtn);
 const edt=document.createElement('button');edt.textContent='✏️ Edit';
 edt.title='Time ya kaam badlo — form khulega';
 row.appendChild(edt);
@@ -414,7 +422,25 @@ const cap=document.createElement('div');
 cap.textContent='🔁 Cycle '+(data.focus.cycle||0)+'/'+every
 +(data.focus.goal?' · 🎯 Goal '+(data.focus.goal_done||0)+'/'+data.focus.goal+' session'
 :' · Goal lagao: /focus goal 4');
-fcard.appendChild(cap);panel.appendChild(fcard);}
+fcard.appendChild(cap);
+const grow=document.createElement('div');grow.className='remrow';
+const gin=document.createElement('input');gin.type='number';gin.min='1';gin.max='16';
+gin.value=data.focus.goal||4;gin.style.width='70px';
+gin.setAttribute('aria-label','Roz ka focus goal session');
+const gbtn=document.createElement('button');gbtn.textContent='🎯 Goal lagao';
+gbtn.onclick=async()=>{const r=await (await fetch('/api/focus',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:'goal',arg:String(gin.value||'4')})})).json();
+if(r.reply)add(r.reply,'dost');
+panel.style.display='none';document.getElementById('todobtn').click();};
+const goff=document.createElement('button');goff.textContent='Goal band';
+goff.onclick=async()=>{const r=await (await fetch('/api/focus',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:'goal',arg:'band'})})).json();
+if(r.reply)add(r.reply,'dost');
+panel.style.display='none';document.getElementById('todobtn').click();};
+grow.appendChild(gin);grow.appendChild(gbtn);grow.appendChild(goff);
+fcard.appendChild(grow);panel.appendChild(fcard);}
 [['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina + calendar)',data.habits]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
@@ -529,7 +555,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -639,6 +665,10 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                             reply = focus_command(
                                 cfg.workspace,
                                 "break " + str(payload.get("arg", "5"))[:100])
+                        elif action == "goal":
+                            reply = focus_command(
+                                cfg.workspace,
+                                "goal " + str(payload.get("arg", ""))[:20])
                         elif action in ("done", "band", "report"):
                             reply = focus_command(cfg.workspace, action)
                         else:

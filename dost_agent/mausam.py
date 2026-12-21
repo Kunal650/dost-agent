@@ -1,0 +1,110 @@
+"""Mausam (weather) — Open-Meteo free API, bina API key.
+
+/mausam Delhi · /mausam Noida — geocoding + forecast dono free aur
+bina key ke. Internet na ho ya sheher na mile to saaf Hinglish
+message, kabhi banaya hua mausam nahi. Source: open-meteo.com.
+"""
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+from typing import Callable
+
+GEO_URL = "https://geocoding-api.open-meteo.com/v1/search"
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+USER_AGENT = "DostAgent/1.7 (+https://github.com/Kunal650/dost-agent)"
+TIMEOUT = 8
+
+# WMO weather code -> Hinglish haal.
+_CODE_TEXT = {
+    0: "☀️ saaf aasmaan", 1: "🌤️ zyada tar saaf", 2: "⛅ kuch baadal",
+    3: "☁️ ghane baadal", 45: "🌫️ kohra", 48: "🌫️ kohra (jamne wala)",
+    51: "🌦️ halki boonda-baandi", 53: "🌦️ boonda-baandi",
+    55: "🌧️ tez boonda-baandi", 56: "🌧️ thandi boonda-baandi",
+    57: "🌧️ thandi boonda-baandi", 61: "🌧️ halki baarish",
+    63: "🌧️ baarish", 65: "🌧️ tez baarish", 66: "🌧️ thandi baarish",
+    67: "🌧️ thandi baarish", 71: "❄️ halki barf", 73: "❄️ barf",
+    75: "❄️ tez barf", 77: "❄️ barf ke daane", 80: "🌦️ halki bauchaar",
+    81: "🌧️ bauchaar", 82: "⛈️ tez bauchaar", 85: "❄️ barf ki bauchaar",
+    86: "❄️ tez barf bauchaar", 95: "⛈️ garaj ke saath baarish",
+    96: "⛈️ ole ke saath garaj", 99: "⛈️ tez ole ke saath garaj",
+}
+
+
+def _fetch_json(url: str) -> dict:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _code_text(code) -> str:
+    try:
+        return _CODE_TEXT.get(int(code), "mausam ka haal saaf nahi")
+    except (TypeError, ValueError):
+        return "mausam ka haal saaf nahi"
+
+
+def _num(value, unit: str = "") -> str:
+    try:
+        return f"{float(value):.0f}{unit}"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def mausam(city: str, fetch: Callable[[str], dict] | None = None) -> str:
+    """Sheher ka abhi ka mausam + 3 din ka andaza, Hinglish mein."""
+    city = " ".join(str(city or "").split()).strip(" ?।.")
+    if not city:
+        return ("🌦️ Kaun se sheher ka mausam dost? Aise likho: "
+                "/mausam Delhi · /mausam Noida · /mausam Lucknow")
+    fetch = fetch or _fetch_json
+    try:
+        geo = fetch(GEO_URL + "?" + urllib.parse.urlencode(
+            {"name": city, "count": 1, "language": "en", "format": "json"}))
+        results = geo.get("results") or []
+        if not results:
+            return (f"🌦️ \"{city}\" naam ka sheher nahi mila dost. "
+                    "Spelling check karke phir likho, jaise: /mausam Delhi")
+        place = results[0]
+        lat, lon = place.get("latitude"), place.get("longitude")
+        name = place.get("name") or city
+        area = ", ".join(str(p) for p in
+                         (place.get("admin1"), place.get("country")) if p)
+        data = fetch(FORECAST_URL + "?" + urllib.parse.urlencode({
+            "latitude": lat, "longitude": lon,
+            "current": ("temperature_2m,relative_humidity_2m,"
+                        "apparent_temperature,weather_code,wind_speed_10m"),
+            "daily": ("temperature_2m_max,temperature_2m_min,"
+                      "precipitation_probability_max,weather_code"),
+            "timezone": "auto", "forecast_days": 3,
+        }))
+    except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
+        return ("🌦️ Mausam la nahi paya dost — internet band lagta hai ya "
+                "service jawab nahi de rahi. Banaya hua mausam nahi dunga; "
+                f"net chale to phir likho: /mausam {city} ({type(exc).__name__})")
+    current = data.get("current") or {}
+    daily = data.get("daily") or {}
+    lines = [f"🌦️ {name}" + (f" ({area})" if area else "") + " ka mausam:"]
+    lines.append(
+        f"   Abhi: {_code_text(current.get('weather_code'))} · "
+        f"{_num(current.get('temperature_2m'), '°C')} "
+        f"(mehsoos {_num(current.get('apparent_temperature'), '°C')}) · "
+        f"nami {_num(current.get('relative_humidity_2m'), '%')} · "
+        f"hawa {_num(current.get('wind_speed_10m'), ' km/h')}")
+    days = daily.get("time") or []
+    labels = ("Aaj", "Kal", "Parso")
+    for i, day in enumerate(days[:3]):
+        label = labels[i] if i < len(labels) else str(day)
+        rain = (daily.get("precipitation_probability_max") or [None] * 3)[i]
+        rain_text = (f" · baarish ka chance {_num(rain, '%')}"
+                     if rain is not None else "")
+        lines.append(
+            f"   {label} ({day}): "
+            f"{_code_text((daily.get('weather_code') or [None] * 3)[i])} · "
+            f"{_num((daily.get('temperature_2m_min') or [None] * 3)[i], '°C')}"
+            f"–{_num((daily.get('temperature_2m_max') or [None] * 3)[i], '°C')}"
+            f"{rain_text}")
+    lines.append("   (Source: Open-Meteo, free — andaza hai, pakka vaada nahi.)")
+    return "\n".join(lines)

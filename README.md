@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.6.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.7.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-201%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-213%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -146,6 +146,18 @@ https://github.com/Kunal650/dost-agent
   "ब्रेक लो" — Devanagari + Roman dono seedha command bante hain.
   Web UI mein 🎙️ Voice help card (click = command bhej do) aur CLI mein
   `/voice-help` poori list deta hai
+- 🌦️ **Mausam** — `/mausam Delhi` free Open-Meteo se (bina API key):
+  abhi ka haal + 3 din ka andaza Hinglish mein; net band ho to saaf
+  message, banaya hua mausam kabhi nahi. "Delhi ka mausam batao" bhi chalega
+- 🌈 **Mood tracker** — `/mood 4 accha din` (1-5), `/mood report` hafta
+  chart + average, briefing mein aaj ka mood, backup mein bhi jata hai
+- 🔐 **Password generator** — `/password 16` mazboot random password
+  (`secrets` module), kahin save nahi hota — password manager mein rakho
+- 🌸 **Roz ka suvichar** — `/suvichar` + briefing mein roz ek kahawat/
+  dost ki baat (offline list, jhootha attribution nahi)
+- 🎯 **Web polish** — focus goal ab web Focus card se bhi lagao/band
+  karo, reminder snooze ke liye **date/time picker**, `/aadat calendar
+  pichhla` pichhle mahine ka calendar
 - 📊 **Briefing top skill + focus cycle** — hafta ki sabse zyada chuni
   skill aur aaj ke focus session + cycle haalat (jaise Cycle 2/4, lamba
   break kitna door) `/briefing` mein; aadat **hafta + mahina chart**

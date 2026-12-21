@@ -67,6 +67,9 @@ TOOL: done_habit {"name": "gym"}
 TOOL: habit_chart {}
 TOOL: edit_reminder {"number": 1, "change": "kal 11:30"}
 TOOL: dictionary {"word": "friend"}
+TOOL: mausam {"city": "Delhi"}
+TOOL: add_mood {"score": 4, "note": "accha din"}
+TOOL: mood_report {}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.

@@ -1,5 +1,31 @@
 # Changelog — Dost Agent
 
+## v1.7.0 — 2026-12-21
+
+- 🌦️ **Mausam (weather)** — `/mausam Delhi` Open-Meteo free API se
+  (bina API key): sheher dhoondho, abhi ka temperature/mehsoos/nami/
+  hawa + aaj-kal-parso ka andaza Hinglish mein, baarish chance ke
+  saath. Agent tool `mausam` + "Delhi ka mausam batao" natural
+  command bhi. Internet band/sheher na mile to saaf message —
+  banaya hua mausam kabhi nahi.
+- 🌈 **Mood tracker** — `/mood 4 accha din` (1 = bahut kharab,
+  5 = bahut accha), `/mood report` pichhle 7 din ka chart + hafta
+  average, briefing mein aaj ka mood line, backup zip mein
+  `mood.json` shamil. Agent tools `add_mood`/`mood_report`.
+- 🔐 **Password generator** — `/password [lambai]` (8-64, default 16)
+  `secrets` module se mazboot random password (chhote/bade akshar,
+  ank, nishaan pakke). Kahin save/log nahi hota — sirf screen par,
+  password manager mein rakhne ki chetaavni ke saath.
+- 🌸 **Roz ka suvichar** — `/suvichar` aur briefing ke ant mein roz
+  ek kahawat/dost ki baat, offline 30-line list se date-fixed
+  rotation; kisi mashhoor naam ka jhootha quote nahi.
+- 🎯 **Roadmap polish** — focus goal web Focus cycle card se lagao/
+  band karo (`/api/focus` goal action); `/aadat calendar pichhla`
+  pichhle mahine ka calendar (saal badalna bhi sahi); reminder
+  snooze ke liye web panel mein date/time picker + "😴 Snooze chuno".
+- Tests: 213/213 (201 purane + 12 naye v1.7 tests; mausam mock
+  network se, live API tests mein nahi), verify_skills PASS.
+
 ## v1.6.0 — 2026-12-21
 
 - 📥 **Kharcha upload drag-drop (web)** — Todo/Journal panel ke Kharcha

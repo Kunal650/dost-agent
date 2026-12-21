@@ -187,6 +187,19 @@ class ToolBox:
                 from .habits import habit_report
 
                 return habit_report(self.workspace)
+            if name == "mausam":
+                from .mausam import mausam
+
+                return mausam(str(args.get("city", "")))
+            if name == "add_mood":
+                from .mood import add_mood
+
+                return add_mood(self.workspace, args.get("score", ""),
+                                str(args.get("note", "")))
+            if name == "mood_report":
+                from .mood import mood_report
+
+                return mood_report(self.workspace)
             if name == "transliterate":
                 from .hindi import transliterate
 
