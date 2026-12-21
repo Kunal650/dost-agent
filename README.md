@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.7.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.8.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-213%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-229%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -153,11 +153,25 @@ https://github.com/Kunal650/dost-agent
   chart + average, briefing mein aaj ka mood, backup mein bhi jata hai
 - 🔐 **Password generator** — `/password 16` mazboot random password
   (`secrets` module), kahin save nahi hota — password manager mein rakho
+- 💧 **Paani tracker** — `/paani` (1 glass) · `/paani 2` · `/paani goal 8`
+  roz ka goal · `/paani report` hafta chart; briefing mein aaj ka hisaab,
+  web panel se +1 glass, backup mein bhi
+- 😴 **Neend tracker** — `/neend 7.5` ya `/neend 23:00 6:30` (soye/uthe),
+  `/neend report` hafta average chart, briefing line (hisaab hai,
+  doctor ki salah nahi)
+- 💱 **Currency converter (live rate)** — `/currency 100 usd inr`
+  open.er-api.com free API se rate + date ke saath; net band ho to saaf
+  mana, banaya hua rate kabhi nahi
+- 🏦 **EMI calculator** — `/emi 500000 9 5` mahina EMI + kul byaaj +
+  formula (sirf hisaab, financial salah nahi)
 - 🌸 **Roz ka suvichar** — `/suvichar` + briefing mein roz ek kahawat/
   dost ki baat (offline list, jhootha attribution nahi)
 - 🎯 **Web polish** — focus goal ab web Focus card se bhi lagao/band
   karo, reminder snooze ke liye **date/time picker**, `/aadat calendar
-  pichhla` pichhle mahine ka calendar
+  pichhla` pichhle mahine ka calendar, web panel mein **🌈 Mood card**
+  (1-5 button + paani/neend hisaab), `/mausam set Delhi` se briefing
+  mein roz mausam line, `/password-check` se password taakat jaanch
+  (kahin save nahi hota)
 - 📊 **Briefing top skill + focus cycle** — hafta ki sabse zyada chuni
   skill aur aaj ke focus session + cycle haalat (jaise Cycle 2/4, lamba
   break kitna door) `/briefing` mein; aadat **hafta + mahina chart**

@@ -1,5 +1,33 @@
 # Changelog — Dost Agent
 
+## v1.8.0 — 2026-12-21
+
+- 💧 **Paani tracker** — `/paani [glass]` roz ka hisaab, `/paani goal 8`
+  roz ka goal (default 8), `/paani report` hafta chart + goal pure din,
+  briefing line, web panel se +1 glass, backup zip mein `paani.json`.
+  Hindi command: "2 glass paani piya" / "पानी पिया".
+- 😴 **Neend tracker** — `/neend 7.5` (ghante) ya `/neend 23:00 6:30`
+  (soye kab, uthe kab — aadhi raat paar bhi sahi), `/neend report`
+  hafta average chart, briefing line, backup mein `neend.json`.
+  Sirf hisaab hai, doctor ki salah nahi.
+- 💱 **Currency converter (live rate)** — `/currency 100 usd inr`
+  open.er-api.com free API se (bina key): badli rakam + rate + rate ki
+  date. Dollar/rupaye/euro jaise naam bhi chalte hain. Internet band
+  ho to saaf mana — banaya hua rate kabhi nahi. Agent tool
+  `currency_convert`.
+- 🏦 **EMI calculator** — `/emi 500000 9 5` (rakam, saal ka byaaj %,
+  saal): mahina EMI, kul dena, kul byaaj, formula ke saath. Sirf
+  hisaab hai, financial salah nahi. Agent tool `emi_calc`.
+- 🎯 **Roadmap polish** — web panel mein 🌈 Mood card (1-5 button se
+  mood likho, paani/neend hisaab bhi wahi); `/mausam set Delhi` sheher
+  yaad rakhta hai aur `/briefing` mein roz mausam line aati hai
+  (internet fail = line nahi, briefing atkti nahi; `/mausam set band`
+  hatao); `/password-check <pw>` password taakat jaanch (lambai +
+  variety + aam password, 0-7 score, kahin save nahi, password jawab
+  mein dobara nahi likha jata).
+- Tests: 229/229 (213 purane + 16 naye v1.8 tests; currency/mausam
+  mock network se), verify_skills PASS.
+
 ## v1.7.0 — 2026-12-21
 
 - 🌦️ **Mausam (weather)** — `/mausam Delhi` Open-Meteo free API se

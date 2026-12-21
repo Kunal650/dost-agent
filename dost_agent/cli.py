@@ -41,9 +41,11 @@ from .notes import (
 from .setup_wizard import setup_report
 from .summarize import summarize_file
 from .voice_help import voice_help_text
-from .mausam import mausam
+from .mausam import mausam_command
 from .mood import mood_command
-from .extras import daily_suvichar, generate_password
+from .health import neend_command, paani_command
+from .money import currency_command, emi_command
+from .extras import daily_suvichar, generate_password, password_strength
 from .weekly import weekly_review
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
@@ -86,9 +88,14 @@ HELP = """Commands:
   /focus 25 <kaam>   Pomodoro timer (/focus break · break long = 15 min, 4 session baad · goal 4 = roz ka target · done · band)
   /aadat add gym     Aadat tracker (/aadat done gym · hafta/mahina chart · calendar; streak briefing mein)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
-  /mausam <sheher>   Mausam batao (free, bina API key; /mausam Delhi)
+  /mausam <sheher>   Mausam batao (free, bina API key; /mausam set Delhi = briefing mein bhi)
   /mood 4 accha din  Mood likho 1-5 (/mood report = hafta chart)
+  /paani [2]         Paani glass likho (/paani goal 8 · /paani report = hafta)
+  /neend 7.5         Neend likho (/neend 23:00 6:30 · /neend report = hafta average)
+  /currency 100 usd inr  Live rate se badlo (rate+date dikhega, offline mana)
+  /emi 500000 9 5    EMI hisaab (rakam, % byaaj, saal; salah nahi, sirf hisaab)
   /password [16]     Mazboot password banao (save nahi hota, manager mein rakho)
+  /password-check <pw>  Password taakat jaancho (save nahi hota)
   /suvichar          Aaj ka suvichar (offline kahawat/dost ki baat)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
@@ -317,7 +324,25 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             print(aadat_command(cfg.workspace, arg.strip()))
             continue
         if text.startswith(("/mausam", "/weather")):
-            print(mausam(text.split(None, 1)[1] if " " in text else ""))
+            print(mausam_command(cfg.workspace,
+                                 text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith(("/paani", "/water")):
+            print(paani_command(cfg.workspace,
+                                text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith(("/neend", "/sleep")):
+            print(neend_command(cfg.workspace,
+                                text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith(("/currency", "/rate")):
+            print(currency_command(text.split(None, 1)[1] if " " in text else ""))
+            continue
+        if text.startswith("/emi"):
+            print(emi_command(text[len("/emi"):].strip()))
+            continue
+        if text.startswith("/password-check"):
+            print(password_strength(text[len("/password-check"):].strip()))
             continue
         if text.startswith("/mood"):
             print(mood_command(cfg.workspace, text[len("/mood"):].strip()))

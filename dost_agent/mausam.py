@@ -108,3 +108,104 @@ def mausam(city: str, fetch: Callable[[str], dict] | None = None) -> str:
             f"{rain_text}")
     lines.append("   (Source: Open-Meteo, free — andaza hai, pakka vaada nahi.)")
     return "\n".join(lines)
+
+
+# --- Sheher yaad rakho: /mausam set Delhi -> briefing mein mausam line.
+import json as _json
+from pathlib import Path as _Path
+
+
+def _settings_path(workspace) -> _Path:
+    return _Path(workspace) / "settings.json"
+
+
+def saved_city(workspace) -> str:
+    try:
+        data = _json.loads(_settings_path(workspace).read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return str(data.get("mausam_city", "")).strip()
+    except (FileNotFoundError, ValueError, OSError):
+        pass
+    return ""
+
+
+def set_city(workspace, city: str) -> str:
+    city = " ".join(str(city or "").split()).strip(" ?।.")
+    path = _settings_path(workspace)
+    data = {}
+    try:
+        loaded = _json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            data = loaded
+    except (FileNotFoundError, ValueError, OSError):
+        pass
+    if city.lower() in ("band", "hatao", "off", "none", ""):
+        data.pop("mausam_city", None)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_json.dumps(data, ensure_ascii=False, indent=2),
+                        encoding="utf-8")
+        return ("🌦️ Mausam sheher hata diya dost — briefing mein mausam "
+                "nahi aayega. Phir lagana ho: /mausam set Delhi")
+    data["mausam_city"] = city[:60]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_json.dumps(data, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+    return (f"🌦️ Sheher yaad kar liya dost: {city}. Ab /briefing mein "
+            f"{city} ka mausam bhi aayega. Hatana ho: /mausam set band")
+
+
+def mausam_briefing_line(workspace, fetch=None) -> str:
+    """Briefing ke liye ek-line mausam; sheher set na ho to khaali.
+
+    Internet fail ho to bhi khaali (briefing atke nahi, banaya mausam
+    kabhi nahi).
+    """
+    city = saved_city(workspace)
+    if not city:
+        return ""
+    fetch = fetch or _fetch_json
+    try:
+        geo = fetch(GEO_URL + "?" + urllib.parse.urlencode(
+            {"name": city, "count": 1, "language": "en", "format": "json"}))
+        results = geo.get("results") or []
+        if not results:
+            return ""
+        place = results[0]
+        data = fetch(FORECAST_URL + "?" + urllib.parse.urlencode({
+            "latitude": place.get("latitude"),
+            "longitude": place.get("longitude"),
+            "current": "temperature_2m,weather_code",
+            "daily": "temperature_2m_max,temperature_2m_min,"
+                     "precipitation_probability_max",
+            "timezone": "auto", "forecast_days": 1,
+        }))
+    except (urllib.error.URLError, OSError, ValueError, KeyError):
+        return ""
+    current = data.get("current") or {}
+    daily = data.get("daily") or {}
+    rain = (daily.get("precipitation_probability_max") or [None])[0]
+    rain_text = f" · baarish chance {_num(rain, '%')}" if rain is not None else ""
+    return (f"🌦️ {place.get('name') or city} mausam: "
+            f"{_code_text(current.get('weather_code'))} · abhi "
+            f"{_num(current.get('temperature_2m'), '°C')} · aaj "
+            f"{_num((daily.get('temperature_2m_min') or [None])[0], '°C')}"
+            f"–{_num((daily.get('temperature_2m_max') or [None])[0], '°C')}"
+            f"{rain_text} (Open-Meteo)")
+
+
+def mausam_command(workspace, arg: str, fetch=None) -> str:
+    """/mausam Delhi · /mausam set Delhi · /mausam (yaad wala sheher)."""
+    arg = " ".join(str(arg or "").split())
+    low = arg.lower()
+    if low.startswith(("set ", "lagao ", "yaad karo ")):
+        return set_city(workspace, arg.split(None, 1)[1])
+    if low in ("set", "lagao"):
+        city = saved_city(workspace)
+        return (f"🌦️ Yaad wala sheher: {city or 'koi nahi'} — badlo: "
+                "/mausam set Noida · hatao: /mausam set band")
+    if not arg:
+        city = saved_city(workspace)
+        if city:
+            return mausam(city, fetch=fetch)
+        return mausam("", fetch=fetch)
+    return mausam(arg, fetch=fetch)

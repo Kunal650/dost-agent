@@ -14,7 +14,7 @@ from .todos import due_label, open_todos, todo_due
 
 
 def briefing(workspace: Path, now: datetime | None = None,
-             skills_dir: Path | None = None) -> str:
+             skills_dir: Path | None = None, mausam_fetch=None) -> str:
     now = now or datetime.now()
     data = _load(workspace)
     reminders = [r for r in data["reminders"] if not r.get("done")]
@@ -148,6 +148,25 @@ def briefing(workspace: Path, now: datetime | None = None,
             lines.append("\n" + line)
     except Exception:
         pass  # skill na mile to briefing phir bhi chale
+    # Paani + neend (sirf jab track ho raha ho) + yaad wale sheher ka
+    # mausam (sirf /mausam set ho tab; internet fail = line nahi).
+    try:
+        from .health import neend_briefing_line, paani_briefing_line
+
+        for line in (paani_briefing_line(workspace, now),
+                     neend_briefing_line(workspace, now)):
+            if line:
+                lines.append("\n" + line)
+    except Exception:
+        pass
+    try:
+        from .mausam import mausam_briefing_line
+
+        mausam_line = mausam_briefing_line(workspace, fetch=mausam_fetch)
+        if mausam_line:
+            lines.append("\n" + mausam_line)
+    except Exception:
+        pass
     # Mood line (sirf jab mood likha ho) + roz ka suvichar (offline).
     try:
         from .mood import mood_briefing_line

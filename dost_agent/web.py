@@ -27,6 +27,8 @@ from .focus import focus_command, focus_panel
 from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .voice_help import VOICE_EXAMPLES
+from .health import add_paani, neend_report, paani_report
+from .mood import add_mood, mood_report
 from .providers import DemoProvider
 
 PAGE = """<!doctype html>
@@ -441,6 +443,25 @@ if(r.reply)add(r.reply,'dost');
 panel.style.display='none';document.getElementById('todobtn').click();};
 grow.appendChild(gin);grow.appendChild(gbtn);grow.appendChild(goff);
 fcard.appendChild(grow);panel.appendChild(fcard);}
+// Mood + Paani/Neend card: mood button 1-5, paani +1 glass yahin se.
+async function healthAction(action,value){
+const r=await (await fetch('/api/health',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:action,value:value||''})})).json();
+if(r.reply)add(r.reply,'dost');
+panel.style.display='none';document.getElementById('todobtn').click();}
+const mcard=document.createElement('div');mcard.className='card';
+const mh=document.createElement('h3');mh.textContent='🌈 Mood · 💧 Paani · 😴 Neend';mcard.appendChild(mh);
+mcard.appendChild(document.createTextNode((data.mood||'')+'\n\n'+(data.paani||'')+'\n\n'+(data.neend||'')));
+const mrow=document.createElement('div');mrow.className='remrow';
+const mlabel=document.createElement('span');mlabel.className='what';
+mlabel.textContent='Aaj ka mood:';mrow.appendChild(mlabel);
+[['😞 1',1],['😐 2',2],['🙂 3',3],['😊 4',4],['🤩 5',5]].forEach(([label,score])=>{
+const b=document.createElement('button');b.textContent=label;
+b.onclick=()=>healthAction('mood',String(score));mrow.appendChild(b);});
+const pbtn=document.createElement('button');pbtn.textContent='💧 +1 glass paani';
+pbtn.onclick=()=>healthAction('paani','1');mrow.appendChild(pbtn);
+mcard.appendChild(mrow);panel.appendChild(mcard);
 [['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina + calendar)',data.habits]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
@@ -555,7 +576,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -613,6 +634,9 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "kharcha": expense_report(cfg.workspace, "mahina"),
                     "habits": habit_report(cfg.workspace),
                     "focus": focus_panel(cfg.workspace),
+                    "mood": mood_report(cfg.workspace),
+                    "paani": paani_report(cfg.workspace),
+                    "neend": neend_report(cfg.workspace),
                 })
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})
@@ -635,7 +659,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                                  "/api/rename-chat", "/api/export-chat",
                                  "/api/reminder-action", "/api/tag-chat",
                                  "/api/todo-action", "/api/focus",
-                                 "/api/kharcha-import"):
+                                 "/api/kharcha-import", "/api/health"):
                 self.send_response(404)
                 self.end_headers()
                 return
@@ -645,10 +669,20 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
                              "/api/reminder-action", "/api/tag-chat",
                              "/api/todo-action", "/api/focus",
-                             "/api/kharcha-import"):
+                             "/api/kharcha-import", "/api/health"):
                 try:
                     payload = json.loads(self.rfile.read(length) or b"{}")
-                    if self.path == "/api/kharcha-import":
+                    if self.path == "/api/health":
+                        action = str(payload.get("action", ""))
+                        value = str(payload.get("value", ""))[:50]
+                        if action == "mood":
+                            reply = add_mood(cfg.workspace, value)
+                        elif action == "paani":
+                            reply = add_paani(cfg.workspace, value or 1)
+                        else:
+                            reply = "Ye health action nahi hai dost."
+                        self._json({"reply": reply})
+                    elif self.path == "/api/kharcha-import":
                         reply = import_csv_text(
                             cfg.workspace,
                             str(payload.get("csv", "")),

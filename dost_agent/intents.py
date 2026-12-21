@@ -36,6 +36,13 @@ _PATTERNS = [
     (r"^(.+?)\s+(?:ka|का)\s+(?:mausam|मौसम)\s+(?:batao|bata\s+do|kaisa\s+hai|बताओ|कैसा\s+है)\s*$", "mausam"),
     (r"^(?:mood|मूड)\s+(?:likho|batao|लिखो|बताओ)?\s*([1-5](?:\s+.+)?)$", "mood"),
     (r"^(?:aaj\s+ka\s+)?(?:suvichar|सुविचार)\s+(?:batao|sunao|dikhao|बताओ|सुनाओ)?\s*$", "suvichar"),
+    (r"^(?:paani|पानी)\s+(?:report|hafta|रिपोर्ट|हफ्ता)\s*(?:dikhao|batao|दिखाओ|बताओ)?\s*$", "paani_report"),
+    (r"^(?:paani|पानी)\s+(?:piya|piyo|likho|पिया|पियो|लिखो)\s*(\d{1,2})?\s*(?:glass|गिलास)?\s*$", "paani"),
+    (r"^(\d{1,2})\s*(?:glass|गिलास)\s+(?:paani|पानी)\s+(?:piya|पिया)\s*$", "paani"),
+    (r"^(?:neend|नींद)\s+(?:report|hafta|रिपोर्ट|हफ्ता)\s*(?:dikhao|batao|दिखाओ|बताओ)?\s*$", "neend_report"),
+    (r"^(?:neend|नींद)\s+(?:likho|लिखो)?\s*(\d+(?:\.\d+)?(?:\s+\d{1,2}:\d{2})?|\d{1,2}:\d{2}\s+\d{1,2}:\d{2})\s*(?:ghante|घंटे)?\s*$", "neend"),
+    (r"^(?:currency|rate|रेट)\s+(\d+(?:\.\d+)?\s+\S+\s+(?:to\s+|mein\s+|में\s+)?\S+)$", "currency"),
+    (r"^(?:emi|ईएमआई)\s+(?:hisaab|hisab|calculate|हिसाब)?\s*(\d[\d,]*\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?)$", "emi"),
 ]
 
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -54,6 +61,9 @@ def route_intent(workspace: Path, text: str) -> str | None:
         if not match:
             continue
         arg = cleaned[match.start(1):].strip() if match.groups() else ""
+        if name in ("paani", "neend", "currency", "emi"):
+            # Number wale command: sirf pakda hua hissa, poori line nahi.
+            arg = (match.group(1) or "").strip()
         if name == "calc":
             from .calc import calc_command
 
@@ -154,6 +164,30 @@ def route_intent(workspace: Path, text: str) -> str | None:
             from .mood import mood_command
 
             return mood_command(workspace, arg)
+        if name == "paani":
+            from .health import add_paani
+
+            return add_paani(workspace, arg or 1)
+        if name == "paani_report":
+            from .health import paani_report
+
+            return paani_report(workspace)
+        if name == "neend":
+            from .health import add_neend
+
+            return add_neend(workspace, arg)
+        if name == "neend_report":
+            from .health import neend_report
+
+            return neend_report(workspace)
+        if name == "currency":
+            from .money import currency_command
+
+            return currency_command(arg)
+        if name == "emi":
+            from .money import emi_command
+
+            return emi_command(arg)
         if name == "suvichar":
             from .extras import daily_suvichar
 

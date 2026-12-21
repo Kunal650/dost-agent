@@ -200,6 +200,33 @@ class ToolBox:
                 from .mood import mood_report
 
                 return mood_report(self.workspace)
+            if name == "add_paani":
+                from .health import add_paani
+
+                return add_paani(self.workspace, args.get("glass", 1))
+            if name == "paani_report":
+                from .health import paani_report
+
+                return paani_report(self.workspace)
+            if name == "add_neend":
+                from .health import add_neend
+
+                return add_neend(self.workspace, str(args.get("text", "")))
+            if name == "neend_report":
+                from .health import neend_report
+
+                return neend_report(self.workspace)
+            if name == "currency_convert":
+                from .money import currency
+
+                return currency(args.get("amount", ""),
+                                str(args.get("from", "")),
+                                str(args.get("to", "")))
+            if name == "emi_calc":
+                from .money import emi
+
+                return emi(args.get("principal", ""), args.get("rate", ""),
+                           args.get("years", ""))
             if name == "transliterate":
                 from .hindi import transliterate
 

@@ -70,6 +70,12 @@ TOOL: dictionary {"word": "friend"}
 TOOL: mausam {"city": "Delhi"}
 TOOL: add_mood {"score": 4, "note": "accha din"}
 TOOL: mood_report {}
+TOOL: add_paani {"glass": 1}
+TOOL: paani_report {}
+TOOL: add_neend {"text": "7.5"}
+TOOL: neend_report {}
+TOOL: currency_convert {"amount": 100, "from": "usd", "to": "inr"}
+TOOL: emi_calc {"principal": 500000, "rate": 9, "years": 5}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
@@ -87,7 +93,8 @@ Rules:
   summarize_file (sirf workspace ki .txt/.md/.csv/.pdf); Hindi sudhaar maange to
   proofread; Devanagari<->Roman badalna ho to transliterate.
 - Hisaab ho to calculator, unit badalna ho to unit_convert — khud mann se
-  hisaab mat karo. Currency ka live rate kabhi mat banao; rate user se maango.
+  hisaab mat karo. Currency badalna ho to currency_convert tool (live rate
+  wahi layega); rate khud kabhi mat banao. EMI ho to emi_calc tool.
 - Reminder ho gaya/aage dhakelna ho to done_reminder/snooze_reminder
   (number /reminders wali list ka hota hai).
 - Kaam-list (todo) maange to add_todo/list_todos/done_todo; din ki baat
