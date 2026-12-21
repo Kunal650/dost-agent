@@ -53,6 +53,11 @@ _PATTERNS = [
     (r"^(?:wazan|वज़न|वजन)\s+(?:report|रिपोर्ट)\s*(?:dikhao|batao|दिखाओ|बताओ)?\s*$", "wazan_report"),
     (r"^(?:wazan|वज़न|वजन)\s+(?:likho|लिखो)?\s*(\d+(?:\.\d+)?)\s*(?:kg|kilo|किलो)?\s*$", "wazan"),
     (r"^(?:bmi|बीएमआई)\s+(\d+(?:\.\d+)?\s+\d+(?:\.\d+)?)$", "bmi"),
+    (r"^(?:internet|web|online|इंटरनेट|वेब)\s+(?:par|पर)\s+(?:dhoondho|dhundho|search\s+karo|khojo|ढूंढो|खोजो|सर्च\s+करो)\s*[:\-]?\s*(.+)$", "web_search"),
+    (r"^(?:search\s+karo|dhoondho|dhundho|khojo|सर्च\s+करो|ढूंढो|खोजो)\s*[:\-]?\s*(.+)$", "web_search"),
+    (r"^(?:taaza|taza|latest|ताज़ा|ताजा)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|sunao|बताओ|दिखाओ))?\s*[:\-]?\s*(.*)$", "web_news"),
+    (r"^(.+?)\s+(?:ki|की)\s+(?:taaza|taza|latest|ताज़ा|ताजा)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|बताओ|दिखाओ))?\s*$", "web_news"),
+    (r"^(?:aaj\s+ki|आज\s+की)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|बताओ|दिखाओ))?\s*[:\-]?\s*(.*)$", "web_news"),
 ]
 
 _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -72,7 +77,8 @@ def route_intent(workspace: Path, text: str) -> str | None:
             continue
         arg = cleaned[match.start(1):].strip() if match.groups() else ""
         if name in ("paani", "neend", "currency", "emi", "convert",
-                    "umar", "budget", "wazan", "bmi"):
+                    "umar", "budget", "wazan", "bmi",
+                    "web_search", "web_news"):
             # Number wale command: sirf pakda hua hissa, poori line nahi.
             arg = (match.group(1) or "").strip()
         if name == "calc":
@@ -239,6 +245,14 @@ def route_intent(workspace: Path, text: str) -> str | None:
             from .health import bmi_command
 
             return bmi_command(workspace, arg)
+        if name == "web_search":
+            from .websearch import web_search
+
+            return web_search(arg)
+        if name == "web_news":
+            from .websearch import web_search
+
+            return web_search(arg or "aaj ki khabar", news=True)
         if name == "suvichar":
             from .extras import daily_suvichar
 

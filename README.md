@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.5.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-2.6.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-353%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-368%20passing-brightgreen)](#tests)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -79,12 +79,21 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   `SOUL.md` badlo to agent ka andaaz badal jayega; sab plain files
 - **Chat history** — har chat auto-save; `/history`, `/resume`, rename, pin,
   tags, Markdown export, confirm ke saath delete
-- **Free web search** — bina API key (DuckDuckGo); taaza jaankari par agent
-  khud search karke source link deta hai, offline ho to saaf bolta hai
+- **Internet search** — free, bina API key (DuckDuckGo lite/html);
+  `/search <query>`, `/news cricket`, ya bas bolo "internet par dhoondho …"
+  / "cricket ki taaza khabar batao". Har result ke saath source domain +
+  date (date na mile to saaf likha aata hai, purani khabar taaza nahi
+  banti), Hindi/Devanagari query chalti hai. Result wala page
+  `/page <url>` ya `web_page` tool se kholkar padh sakte ho (private/
+  localhost address suraksha se band). Chaaho to apni free key env mein
+  lagao — `TAVILY_API_KEY` (free 1,000 credits/mahina, card nahi;
+  2026-12-21 check) ya `BRAVE_API_KEY` ($5/mahina credit, card chahiye) —
+  key kabhi chat mein mat bhejo. Offline ho to agent saaf bolta hai,
+  khabar invent nahi karta
 - **Voice** — web chat mein mic se Hindi mein bolo, jawab suno (browser ki
   free Web Speech API); Hindi voice commands Devanagari/Roman dono chalte
   hain, `/voice-help` poori list deta hai
-- **66 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
+- **67 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
   sahi tool khud chalata hai; ek request mein 5 tool steps tak chain
   (jaise mausam dekho → reminder lagao → note likho). Bada kaam ho to
   `/plan <kaam>` ya "plan bana kar karo" bolo — pehle chhota plan
@@ -335,7 +344,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-353 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+368 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -350,7 +359,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        353 tests
+tests/        368 tests
 ```
 
 ## License

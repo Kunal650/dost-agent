@@ -42,8 +42,8 @@ def make_agent(tmp, replies):
 
 class TestPlanning(unittest.TestCase):
     def test_version_and_registry(self):
-        self.assertEqual(__version__, "2.5.0")
-        self.assertEqual(len(TOOL_SPECS), 66)
+        self.assertEqual(__version__, "2.6.0")
+        self.assertEqual(len(TOOL_SPECS), 67)
         for name in ("image_info", "zip_list", "zip_extract",
                      "markdown_table", "json_format", "regex_test",
                      "clean_text", "tool_history"):

@@ -1,5 +1,39 @@
 # Changelog — Dost Agent
 
+## v2.6.0 — 2026-12-21
+
+- 🌐 **Internet search upgrade** (Kunal: "mujhe Next update me mera Dost
+  agent internet search bhi use kar skta hai"). Basic search v0.2.0 se
+  tha, ab proper:
+  - **Behtar search tool** — DuckDuckGo lite + html dono format parsing,
+    top 8 results, har result mein title + snippet + **source domain +
+    date** (date na mile to saaf "date nahi mili" — purani khabar taaza
+    nahi banti), duplicate results hat-te hain, Hindi/Devanagari query
+    aur query saaf karna (filler shabd hat-te hain).
+  - **Sources ke saath jawab** — output mein "Internet search se mila"
+    + Sources list; model ko hidayat: source link/domain do, date
+    dikhao, result se bahar ki baat mat banao.
+  - **Commands + natural intent** — `/search <query>`, `/news [topic]`,
+    `/page <url>`; chat mein "internet par dhoondho …", "search karo …",
+    "cricket ki taaza khabar batao", "ताज़ा खबर बताओ" seedha search
+    chalata hai. Khabar ke liye query mein latest/taaza apne aap judta hai.
+  - **Page kholkar padhna** — naya `web_page` tool (kul 67 tools):
+    search result/page ka main text summary, title + source + date ke
+    saath. SSRF guard (private/localhost band, redirect private par
+    gaya to rok), size/timeout limit, script kabhi nahi chalta.
+  - **Optional free search API** — env mein `TAVILY_API_KEY` (Tavily
+    free: 1,000 credits/mahina, card nahi; 2026-12-21 check) ya
+    `BRAVE_API_KEY` (Brave: alag free plan nahi, $5/mahina credit
+    ~1,000 search, card chahiye; 2026-12-21 check) ho to woh provider
+    pehle, fail ho to DuckDuckGo. Bina key ke sab chalta hai. Key sirf
+    env se, kabhi chat/code mein nahi.
+  - **Offline sach** — search fail ho to friendly Hinglish message,
+    banaya jawab/khabar kabhi nahi. Web UI mein search status
+    (🌐 internet search) + quick commands + Tools card note.
+- Tests 368/368 (353 + 15 naye test_v260: lite/html parsing, Hindi
+  query, sources/date, Tavily/Brave mock, page read + SSRF, intents,
+  web markers — live internet tests mein nahi), verify_skills PASS 800.
+
 ## v2.5.0 — 2026-12-21
 
 - 🗺️ **Tool-use round 2 — plan karke kaam, tool memory, reliability**

@@ -54,8 +54,12 @@ _spec("csv_summary", "📁 File", "CSV ka saar: rows, columns, number total/aver
       {"path": _S + ("CSV file ka path",)}, {"path": "exports/kharcha.csv"})
 _spec("remember", "🧠 Memory", "Baat MEMORY.md mein hamesha ke liye yaad karo",
       {"text": _S + ("yaad rakhne wali baat",)}, {"text": "jo baat yaad rakhni hai"})
-_spec("web_search", "🌐 Internet", "Free web search, bina API key",
-      {"query": _S + ("search query",)}, {"query": "jo dhoondhna hai"})
+_spec("web_search", "🌐 Internet", "Internet search sources+date ke saath, free bina API key (taaza khabar ke liye news=true)",
+      {"query": _S + ("search query, Hindi/Devanagari bhi",),
+       "news": _O + ("true = taaza khabar wala search",)},
+      {"query": "aaj ka cricket score", "news": ""})
+_spec("web_page", "🌐 Internet", "Search result/page kholkar padho, main text summary (private address band)",
+      {"url": _S + ("https:// wala URL",)}, {"url": "https://example.com/news"})
 _spec("url_title", "🌐 Internet", "Public web page ka title/description (private address band)",
       {"url": _S + ("https:// wala URL",)}, {"url": "https://example.com"})
 _spec("mausam", "🌐 Internet", "Sheher ka mausam, free bina key",
@@ -190,7 +194,7 @@ _spec("tool_history", "🛠️ Tools", "Is session mein chale tools aur unke res
 # Kuch save/badlav karne wale tools kabhi auto-retry nahi hote.
 _READ_ONLY_TOOLS = {
     "read_file", "list_files", "file_search", "summarize_file", "csv_summary",
-    "web_search", "url_title", "mausam", "currency_convert", "list_notes",
+    "web_search", "web_page", "url_title", "mausam", "currency_convert", "list_notes",
     "list_reminders", "briefing", "list_todos", "journal_week",
     "countdown_list", "list_habits", "habit_chart", "expense_report",
     "mood_report", "paani_report", "neend_report", "wazan_report",
@@ -202,7 +206,7 @@ _READ_ONLY_TOOLS = {
 }
 # Network/model wale tools ko zyada samay; baaki sab par default timeout.
 _LONG_TIMEOUTS = {
-    "web_search": 20.0, "url_title": 12.0, "mausam": 20.0,
+    "web_search": 25.0, "web_page": 20.0, "url_title": 12.0, "mausam": 20.0,
     "currency_convert": 20.0, "summarize_file": 60.0, "journal_week": 60.0,
     "briefing": 30.0, "regex_test": 3.0, "zip_extract": 30.0,
 }
@@ -275,7 +279,10 @@ Rules:
 - Jab tool ki zaroorat na ho, seedha normal jawab do — TOOL line mat likho.
 - User kuch yaad rakhne ko kahe to remember tool use karo.
 - Taaza jaankari (news, price, date, "aaj kya hua") chahiye ho to web_search
-  use karo, jawab mein source link do. Search fail ho to saaf bolo.
+  use karo (khabar ho to news=true), jawab mein source link/domain do aur
+  saaf bolo ye search se mila. Result ki date dikhao; date na mili ho to
+  use taaza mat bolo. Search fail ho to saaf bolo, khabar invent mat karo.
+  Kisi result ko gehraai se padhna ho to web_page se woh URL kholo.
 - Note/reminder maange to add_note/add_reminder (reminder time aise:
   "kal 10:00 kaam", "roz 9:00 gym", "har hafte somvaar report").
 - Kharcha likhne ko kahe to add_expense ("200 chai"), report maange to
@@ -541,8 +548,16 @@ class ToolBox:
             if name == "web_search":
                 from .websearch import web_search
 
-                fn = self.search_fn or web_search
-                return fn(str(args.get("query", "")))
+                if self.search_fn is not None:
+                    return self.search_fn(str(args.get("query", "")))
+                news = str(args.get("news", "")).strip().lower() in (
+                    "true", "1", "yes", "haan", "khabar", "news")
+                return web_search(str(args.get("query", "")), news=news)
+            if name == "web_page":
+                from .websearch import page_read
+
+                return page_read(str(args.get("url", "")),
+                                 fetch_fn=getattr(self, "url_fetch_fn", None))
             if name == "add_note":
                 from .notes import add_note
 

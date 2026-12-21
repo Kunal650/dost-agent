@@ -52,12 +52,14 @@ from .extras import daily_suvichar, generate_password, password_strength
 from .weekly import weekly_review
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
-from .websearch import web_search
+from .websearch import page_read, search_command, web_search
 
 HELP = """Commands:
   /remember <baat>   MEMORY.md mein hamesha ke liye yaad karo
   /memory            Memory file dikhao
-  /search <query>    Internet par free search (bina API key)
+  /search <query>    Internet search sources+date ke saath, free bina key
+  /news [topic]      Taaza khabar search (jaise /news cricket)
+  /page <url>        Web page kholkar padho (summary + source)
   /note <baat>       Note save karo
   /notes             Saare notes dekho
   /remind <kab> <kaam>  Reminder (kal 10:00 video · roz 9:00 gym · har hafte somvaar report)
@@ -215,8 +217,15 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             if text.startswith("/remember "):
                 print(remember(cfg.memory_file, text[len("/remember "):]))
                 continue
-            if text.startswith("/search "):
-                print(web_search(text[len("/search "):]))
+            if text == "/search" or text.startswith("/search "):
+                print(search_command(text[len("/search"):].strip()))
+                continue
+            if text == "/news" or text.startswith("/news "):
+                print(web_search(text[len("/news"):].strip() or "aaj ki khabar",
+                                 news=True))
+                continue
+            if text == "/page" or text.startswith("/page "):
+                print(page_read(text[len("/page"):].strip()))
                 continue
             if text.startswith("/note "):
                 print(add_note(cfg.workspace, text[len("/note "):]))
