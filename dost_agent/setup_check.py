@@ -18,6 +18,7 @@ import argparse
 import os
 import sys
 
+from .console import ensure_utf8_console
 from .providers import ProviderError, list_ollama_models
 
 MIN_PYTHON = (3, 10)
@@ -114,10 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     model = args.model or os.environ.get("DOST_MODEL") or DEFAULT_MODEL
     host = (args.host or os.environ.get("OLLAMA_HOST") or DEFAULT_HOST).rstrip("/")
     code, lines = check_setup(model=model, host=host, timeout=args.timeout)
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    ensure_utf8_console()
     print("\n".join(lines))
     return code
 

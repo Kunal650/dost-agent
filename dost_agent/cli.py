@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 from .agent import Agent
+from .console import ensure_utf8_console
 from .config import Config
 from .memory import remember
 from .backup import export_backup, import_backup
@@ -520,6 +521,7 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    ensure_utf8_console()
     parser = argparse.ArgumentParser(prog="dost-agent", description="Free Hinglish personal AI agent")
     parser.add_argument("--demo", action="store_true", help="Bina model ke demo mode")
     parser.add_argument("--setup", action="store_true",

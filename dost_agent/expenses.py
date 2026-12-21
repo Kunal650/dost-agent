@@ -294,7 +294,9 @@ def export_csv(workspace: Path, scope: str = "mahina",
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / filename
     # utf-8-sig: Excel mein ₹/Hindi text sahi khulta hai.
-    target.write_text(buffer.getvalue(), encoding="utf-8-sig")
+    # write_bytes: Windows par write_text \n ko \r\n bana deta tha aur
+    # csv ke \r\n ke saath khaali rows ban jati thi.
+    target.write_bytes(buffer.getvalue().encode("utf-8-sig"))
     total = sum(e["amount"] for e in chosen)
     return (f"📄 Kharcha CSV ban gaya: exports/{filename} "
             f"({len(chosen)} kharche, kul ₹{total:g}). "

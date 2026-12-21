@@ -169,7 +169,7 @@ class WebReminderActionTests(unittest.TestCase):
             self.assertIn(marker, PAGE)
 
     def test_version(self):
-        self.assertEqual(__version__, "3.1.0")
+        self.assertEqual(__version__, "3.1.1")
 
 
 if __name__ == "__main__":

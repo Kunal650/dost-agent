@@ -1,5 +1,16 @@
 # Changelog — Dost Agent
 
+## v3.1.1 — 2026-12-22
+
+- 🪟 **Windows CI fixes** — pehli CI run ne Windows par 4 asli bugs
+  pakde, teeno fix: (1) purane Windows console (cp1252) par emoji/→
+  print karte hi crash ho jata tha, web server bhi band ho sakta tha —
+  ab CLI/web/setup-check/ternary tool shuru mein stdout/stderr ko
+  UTF-8 (errors=replace) kar dete hain, print kabhi crash nahi karega;
+  (2) kharcha CSV export mein Windows par khaali rows ban jati thi
+  (newline double ho jata tha) — ab file bytes mein likhti hai.
+- Tests 476/476 (472 + 4 naye test_v311).
+
 ## v3.1.0 — 2026-12-22
 
 - 🚀 **Launch-ready pack** — Product Hunt launch wale din ke liye:

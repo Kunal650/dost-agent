@@ -24,7 +24,7 @@ def _models(*names):
 
 class VersionTests(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "3.1.0")
+        self.assertEqual(__version__, "3.1.1")
 
 
 class ModelPresentTests(unittest.TestCase):

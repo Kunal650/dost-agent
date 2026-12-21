@@ -153,7 +153,17 @@ def demo_weights(count: int = 1000, seed: int = 42) -> list[float]:
     return [rng.gauss(0, 0.05) for _ in range(count)]
 
 
+def _utf8_console() -> None:
+    # Windows cp1252 console par →/— print crash na kare.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_console()
     parser = argparse.ArgumentParser(
         description="Ternary quantization demo toolkit (Loyal 6GB technique, chhota scale)")
     sub = parser.add_subparsers(dest="cmd", required=True)

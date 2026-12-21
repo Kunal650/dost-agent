@@ -10,6 +10,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .agent import Agent
+from .console import ensure_utf8_console
 from .config import Config
 from .history import chat_markdown, list_sessions, pin_session, rename_session, search_chats, tag_session
 from .expenses import expense_report, import_csv_text
@@ -927,6 +928,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 out = {"error": "Kuch gadbad ho gayi dost, phir try karo."}
             self._json(out)
 
+    ensure_utf8_console()
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"🤝 Dost Agent web chat: http://{host}:{port}")
     if host == "0.0.0.0":
