@@ -198,9 +198,13 @@ def expense_report(workspace: Path, scope: str = "mahina",
     for e in chosen:
         by_category[e.get("category", "anya")] += e["amount"]
     lines = [f"💸 {title}: kul ₹{total:g} ({len(chosen)} kharche)"]
+    biggest_category = max(by_category.values()) if by_category else 0
     for category, amount in sorted(by_category.items(), key=lambda kv: -kv[1]):
         share = amount / total * 100 if total else 0
-        lines.append(f"   {category}: ₹{amount:g} ({share:.0f}%)")
+        # Category chart: sabse badi category = poora bar (16 block).
+        bar = "█" * max(1, round(amount / biggest_category * 16)) \
+            if biggest_category else "·"
+        lines.append(f"   {category}: {bar} ₹{amount:g} ({share:.0f}%)")
     biggest = max(chosen, key=lambda e: e["amount"])
     lines.append(f"Sabse bada kharcha: ₹{biggest['amount']:g} — {biggest['text']}")
     if scope not in ("aaj", "today", "din"):

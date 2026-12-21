@@ -23,7 +23,7 @@ from .history import (
 )
 from .expenses import kharcha_command
 from .journal import add_journal, format_journal, journal_week
-from .skills import format_feedback
+from .skills import format_feedback, format_skill_stats
 from .todos import done_todo, list_todos, todo_command
 from .notes import (
     add_note,
@@ -68,13 +68,13 @@ HELP = """Commands:
   /model [naam]      Ollama models list / bina restart model badlo
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
-  /todo add/list/done <n>  Kaam-list (/todos bhi chalega)
+  /todo add/list/done <n>  Kaam-list, due date bhi (/todo add kal video)
   /kharcha 200 chai  Kharcha likho (/kharcha report · hafta chart · budget 5000)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan"
   /why [baat]        Kaunsi skill kyun chuni — score aur wajah
-  /skills            500 skills ki categories aur count
+  /skills            500 skills ki categories aur count (/skills stats = use hisaab)
   /skill <name>      Ek skill ki poori detail
   /help              Ye help
   /quit              Band karo
@@ -130,6 +130,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text == "/skills":
             print(list_categories(cfg.skills_dir))
+            continue
+        if text in ("/skills stats", "/skills-stats"):
+            print(format_skill_stats(cfg.workspace, cfg.skills_dir))
             continue
         if text.startswith("/skill "):
             print(show_skill(cfg.skills_dir, text[len("/skill "):]))

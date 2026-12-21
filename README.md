@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.8.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.8.0)
+[![Version](https://img.shields.io/badge/version-0.9.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.9.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-105%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-114%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -94,6 +94,11 @@ https://github.com/Kunal650/dost-agent
 - 🎯 **Kharcha budget** — `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, 80% par ⚠️ chetaavni
 - ✏️ **Web message edit + export** — bheja message badal kar phir bhejo, chat Markdown download
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
+- ✅ **Todo due date** — `/todo add kal video`, overdue 🔴 briefing mein pehle
+- 🎨 **Theme rang** — web UI mein Narangi/Hara/Neela/Baingani, yaad rehta hai
+- 📊 **Skill stats** — `/skills stats` kaunsi skill kitni baar chuni
+- 📊 **Kharcha category chart** — mahina report mein category █ bar
+- ⏰ **Reminder web panel** — Notes/Reminders panel se ✅ Done / 😴 Snooze
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
 ## Sach wali limit / Honest limits
@@ -140,7 +145,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add/list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -326,6 +331,31 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
 - **Web message edit + export:** apne bheje message par ✏️ Edit —
   badal kar phir bhejo. Upar **📄 Export chat** button current chat
   ko Markdown file mein download karta hai.
+
+## ✅🎨📊 v0.9 — todo due date, theme rang, skill stats, category chart
+
+- **Todo due date:** `/todo add kal video banana` · `/todo add somvaar
+  report` · `/todo add video kal tak` · `/todo add 2026-12-25 gift` —
+  date samajh kar kaam alag save hota hai. `/todo list` mein due wale
+  pehle, **🔴 OVERDUE** sabse upar, 🟡 aaj due, 📅 kal. `/briefing`
+  mein bhi overdue pehle dikhta hai. Bina date wala todo pehle jaisa hi.
+  > Todos understand Hinglish due dates (kal/parso/weekday/date);
+  > overdue ones surface first in list and briefing.
+- **Theme rang (web):** upar **🎨 Rang** button — Narangi (default),
+  Hara, Neela, Baingani. Choice browser mein yaad rehti hai, dark
+  mode ke saath bhi chalta hai.
+- **Skill stats:** `/skills stats` — kaunsi skill kitni baar chuni
+  gayi, kul kitni baar, category hisaab, aakhri kab use hui. Sirf
+  naam + count local `workspace/skill-stats.json` mein rehta hai,
+  chat ka text kabhi save nahi hota. Backup zip mein bhi jata hai.
+  > See which of the 500 skills you actually use — counts only,
+  > stored locally.
+- **Kharcha category chart:** `/kharcha report` mein ab har category
+  ke saath █ bar bhi hai — sabse badi category poora bar, baaki
+  usi hisaab se. Ek nazar mein pata chalega paisa kahan gaya.
+- **Reminder done/snooze web panel se:** 📝 Notes/Reminders panel
+  mein har reminder ke saath **✅ Done**, **😴 Kal** aur
+  **😴 1 ghanta** button — bina command likhe niptao ya aage dhakelo.
 
 ## 🎯 500 Skills / The skill catalog
 

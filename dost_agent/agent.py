@@ -14,6 +14,7 @@ from .skills import (
     load_index,
     match_skills,
     record_feedback,
+    record_skill_use,
 )
 from .tools import ToolBox, parse_tool_call
 
@@ -54,7 +55,7 @@ class Agent:
         self.session_id = data["id"]
         return f"Purani chat khul gayi: {data.get('title', '')} ({len(self.history)} messages). Aage bolo!"
 
-    def system_prompt(self, user_text: str = "") -> str:
+    def system_prompt(self, user_text: str = "", record: bool = False) -> str:
         # Reloaded every turn so /remember takes effect immediately.
         prompt = load_system_prompt(self.cfg.soul_file, self.cfg.memory_file)
         if not user_text:
@@ -62,6 +63,11 @@ class Agent:
         feedback = load_feedback(self.cfg.workspace)
         matched = match_skills(self.cfg.skills_dir, user_text, feedback=feedback)
         self.last_skill_names = [s["name"] for s in matched]
+        if record and matched:  # /skills stats — ek turn mein ek hi baar
+            try:
+                record_skill_use(self.cfg.workspace, self.last_skill_names)
+            except OSError:
+                pass  # stats na likhe to chat phir bhi chale
         if not matched:
             return prompt
         parts = ["## Is kaam ke liye skills (in steps aur safety limits ko follow karo)"]
@@ -180,8 +186,9 @@ class Agent:
             return intent_reply
         self.history.append({"role": "user", "content": user_text})
         reply = ""
-        for _ in range(self.cfg.max_tool_steps + 1):
-            messages = [{"role": "system", "content": self.system_prompt(user_text)}] + self.history
+        for step in range(self.cfg.max_tool_steps + 1):
+            messages = [{"role": "system",
+                         "content": self.system_prompt(user_text, record=step == 0)}] + self.history
             try:
                 reply = self.provider.chat(messages)
             except ProviderError as exc:

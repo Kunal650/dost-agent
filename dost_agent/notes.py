@@ -204,6 +204,28 @@ def due_reminder_items(workspace: Path, now: datetime | None = None) -> list[dic
     return out
 
 
+def pending_reminder_items(workspace: Path,
+                           now: datetime | None = None) -> list[dict]:
+    """Pending reminders number ke saath (web panel ke done/snooze button).
+
+    Number wahi hai jo /reminders aur /done <number> use karte hain.
+    """
+    now = now or datetime.now()
+    out = []
+    for i, r in enumerate(_pending_sorted(data_reminders(workspace)), 1):
+        try:
+            when = datetime.fromisoformat(r["when"])
+        except (ValueError, KeyError):
+            continue
+        out.append({
+            "number": i, "text": r["text"], "when": r["when"],
+            "when_label": when.strftime("%d %b, %I:%M %p"),
+            "due": when <= now, "repeat": r.get("repeat", ""),
+            "streak": int(r.get("streak", 0)),
+        })
+    return out
+
+
 def due_reminders(workspace: Path, now: datetime | None = None) -> list[str]:
     return [item["text"] for item in due_reminder_items(workspace, now)]
 

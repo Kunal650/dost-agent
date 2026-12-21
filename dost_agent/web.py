@@ -14,7 +14,14 @@ from .config import Config
 from .history import chat_markdown, list_sessions, pin_session, rename_session, search_chats
 from .expenses import expense_report
 from .journal import format_journal
-from .notes import due_reminder_items, list_notes, list_reminders
+from .notes import (
+    done_reminder,
+    due_reminder_items,
+    list_notes,
+    list_reminders,
+    pending_reminder_items,
+    snooze_reminder,
+)
 from .todos import list_todos
 from .providers import DemoProvider
 
@@ -27,6 +34,16 @@ PAGE = """<!doctype html>
 --accent-fg:#fff;--me:#ffedd5;--bar-btn:#fff;--bar-fg:#9a3412;--bar-border:#fdba74}
 html[data-theme="dark"]{--bg:#1c1917;--fg:#fafaf9;--card:#292524;--border:#44403c;
 --accent:#f97316;--accent-fg:#1c1917;--me:#7c2d12;--bar-btn:#292524;--bar-fg:#fdba74;--bar-border:#9a3412}
+html[data-color="green"]{--bg:#f0fdf4;--border:#bbf7d0;--accent:#16a34a;--me:#dcfce7;--bar-fg:#166534;--bar-border:#86efac}
+html[data-theme="dark"][data-color="green"]{--accent:#22c55e;--accent-fg:#052e16;--me:#14532d;--bar-fg:#86efac;--bar-border:#166534}
+html[data-color="blue"]{--bg:#eff6ff;--border:#bfdbfe;--accent:#2563eb;--me:#dbeafe;--bar-fg:#1e40af;--bar-border:#93c5fd}
+html[data-theme="dark"][data-color="blue"]{--accent:#3b82f6;--accent-fg:#eff6ff;--me:#1e3a8a;--bar-fg:#93c5fd;--bar-border:#1e40af}
+html[data-color="purple"]{--bg:#faf5ff;--border:#e9d5ff;--accent:#9333ea;--me:#f3e8ff;--bar-fg:#6b21a8;--bar-border:#d8b4fe}
+html[data-theme="dark"][data-color="purple"]{--accent:#a855f7;--accent-fg:#faf5ff;--me:#581c87;--bar-fg:#d8b4fe;--bar-border:#6b21a8}
+.remrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--border)}
+.remrow .what{flex:1;min-width:140px}
+.remrow button{background:var(--bar-btn);color:var(--bar-fg);border:1px solid var(--bar-border);
+padding:6px 10px;font-size:13px;border-radius:10px;cursor:pointer}
 *{box-sizing:border-box}
 body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
 header{padding:14px 18px;background:var(--accent);color:var(--accent-fg);font-weight:700}
@@ -94,6 +111,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <button type="button" id="speak" title="Jawab awaaz mein suno (browser ki free voice)">🔊 Sunao: band</button>
 <button type="button" id="notifybtn" title="Due reminder par browser notification">🔔 Reminder alert: band</button>
 <button type="button" id="theme" title="Dark/light mode">🌙 Dark</button>
+<button type="button" id="colorbtn" title="Theme rang badlo">🎨 Rang: Narangi</button>
 </div>
 <div id="searchbar"><input id="search" placeholder="Chat mein dhoondho…" autocomplete="off"><button type="button" id="allsearch">🔎 Saari chats</button></div>
 <div id="palette"><div class="box"><input id="palinput" placeholder="Command dhoondho… (Esc band)" autocomplete="off"><div id="pallist"></div></div></div>
@@ -112,6 +130,17 @@ try{localStorage.setItem('dost-theme',dark?'dark':'light');}catch(e){}}
 let savedTheme=null;try{savedTheme=localStorage.getItem('dost-theme');}catch(e){}
 setTheme(savedTheme?savedTheme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);
 themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
+// Theme rang: Narangi (default) / Hara / Neela / Baingani — yaad rehta hai.
+const COLORS=[['orange','Narangi'],['green','Hara'],['blue','Neela'],['purple','Baingani']];
+const colorBtn=document.getElementById('colorbtn');
+function setColor(name){const found=COLORS.find(([c])=>c===name)||COLORS[0];
+document.documentElement.dataset.color=found[0];
+colorBtn.textContent='🎨 Rang: '+found[1];
+try{localStorage.setItem('dost-color',found[0]);}catch(e){}}
+let savedColor=null;try{savedColor=localStorage.getItem('dost-color');}catch(e){}
+setColor(savedColor||'orange');
+colorBtn.onclick=()=>{const cur=document.documentElement.dataset.color||'orange';
+const next=COLORS[(COLORS.findIndex(([c])=>c===cur)+1)%COLORS.length][0];setColor(next);};
 let lastUser='';
 function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;
 const span=document.createElement('span');span.textContent=text;d.appendChild(span);
@@ -169,14 +198,38 @@ hist.appendChild(row);});
 hist.style.display='flex';};
 // Notes/reminders panel.
 const panel=document.getElementById('panel');
+async function reminderAction(number,action,when){
+const r=await (await fetch('/api/reminder-action',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({number:number,action:action,when:when||''})})).json();
+if(r.reply)add(r.reply,'dost');
+panel.style.display='none';document.getElementById('notesbtn').click();}
 document.getElementById('notesbtn').onclick=async()=>{
-if(panel.style.display==='flex'){panel.style.display='none';return;}
+if(panel.style.display==='flex'&&panel.dataset.kind==='notes'){panel.style.display='none';return;}
 const data=await (await fetch('/api/notes')).json();
-panel.innerHTML='';
-[['📝 Notes',data.notes],['⏰ Reminders',data.reminders]].forEach(([title,body])=>{
-const card=document.createElement('div');card.className='card';
-const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
-card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
+panel.innerHTML='';panel.dataset.kind='notes';
+const ncard=document.createElement('div');ncard.className='card';
+const nh=document.createElement('h3');nh.textContent='📝 Notes';ncard.appendChild(nh);
+ncard.appendChild(document.createTextNode(data.notes||''));panel.appendChild(ncard);
+const rcard=document.createElement('div');rcard.className='card';
+const rh=document.createElement('h3');rh.textContent='⏰ Reminders';rcard.appendChild(rh);
+if(!(data.reminder_items||[]).length){
+rcard.appendChild(document.createTextNode(data.reminders||'Koi reminder nahi hai.'));}
+(data.reminder_items||[]).forEach(r=>{
+const row=document.createElement('div');row.className='remrow';
+const what=document.createElement('span');what.className='what';
+what.textContent=(r.due?'⏰ DUE ':'🗓️ ')+r.when_label+' — '+r.text
++(r.repeat?' 🔁':'')+(r.streak?' 🔥'+r.streak:'');
+row.appendChild(what);
+const done=document.createElement('button');done.textContent='✅ Done';
+done.onclick=()=>reminderAction(r.number,'done');row.appendChild(done);
+const snz=document.createElement('button');snz.textContent='😴 Kal';
+snz.title='Kal tak snooze karo';
+snz.onclick=()=>reminderAction(r.number,'snooze','kal');row.appendChild(snz);
+const snz2=document.createElement('button');snz2.textContent='😴 1 ghanta';
+snz2.onclick=()=>reminderAction(r.number,'snooze','1 ghanta');row.appendChild(snz2);
+rcard.appendChild(row);});
+panel.appendChild(rcard);
 panel.style.display='flex';};
 
 // Chat search: current chat ke messages filter karo.
@@ -246,7 +299,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
-['/skills','🎯 500 skills'],['/shabd dost','📖 Shabd ka matlab'],
+['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
 ['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
@@ -295,6 +348,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 self._json({
                     "notes": list_notes(cfg.workspace),
                     "reminders": list_reminders(cfg.workspace),
+                    "reminder_items": pending_reminder_items(cfg.workspace),
                 })
             elif self.path == "/api/panel":
                 self._json({
@@ -320,15 +374,27 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 self._json({"reply": agent.new_chat()})
                 return
             if self.path not in ("/api/chat", "/api/resume", "/api/pin-chat",
-                                 "/api/rename-chat", "/api/export-chat"):
+                                 "/api/rename-chat", "/api/export-chat",
+                                 "/api/reminder-action"):
                 self.send_response(404)
                 self.end_headers()
                 return
             length = min(int(self.headers.get("Content-Length", 0)), 100_000)
-            if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat"):
+            if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
+                             "/api/reminder-action"):
                 try:
                     payload = json.loads(self.rfile.read(length) or b"{}")
-                    if self.path == "/api/pin-chat":
+                    if self.path == "/api/reminder-action":
+                        number = str(payload.get("number", ""))
+                        if payload.get("action") == "snooze":
+                            reply = snooze_reminder(
+                                cfg.workspace, number,
+                                str(payload.get("when", "kal") or "kal"))
+                        else:
+                            reply = done_reminder(cfg.workspace, number)
+                        self._json({"reply": reply, "reminder_items":
+                                    pending_reminder_items(cfg.workspace)})
+                    elif self.path == "/api/pin-chat":
                         self._json({"reply": pin_session(
                             cfg.workspace, str(payload.get("id", "")),
                             bool(payload.get("pinned", True)))})

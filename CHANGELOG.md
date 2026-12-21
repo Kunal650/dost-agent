@@ -1,5 +1,27 @@
 # Changelog — Dost Agent
 
+## v0.9.0 — 2026-12-21
+
+- ✅ **Todo due date** — `/todo add kal video` · `/todo add somvaar
+  report` · `/todo add video kal tak` · `/todo add 2026-12-25 gift`.
+  `/todo list` due wale pehle dikhata hai, 🔴 OVERDUE sabse upar,
+  🟡 aaj due, 📅 kal; `/briefing` mein overdue highlight. Number
+  list wale hi rehte hain, `/todo done <n>` sahi wala pura karega.
+- 🎨 **Web theme rang** — 🎨 Rang button: Narangi/Hara/Neela/
+  Baingani, browser mein yaad rehta hai, dark mode ke saath bhi.
+- 📊 **Skill stats** — `/skills stats`: kaunsi skill kitni baar
+  chuni, kul count, category hisaab, aakhri use. Sirf naam+count
+  local `workspace/skill-stats.json` mein (chat text kabhi nahi),
+  backup zip mein shamil. Ek turn mein ek hi baar count hota hai.
+- 📊 **Kharcha category chart** — `/kharcha report` mein category
+  ke saath █ bar (sabse badi category = poora bar).
+- ⏰ **Reminder done/snooze web panel se** — 📝 Notes/Reminders
+  panel mein har reminder par ✅ Done / 😴 Kal / 😴 1 ghanta button
+  (`/api/reminder-action`, `/api/notes` mein `reminder_items`).
+- Tests: 114/114 (todo due parse/order/overdue/briefing, skill
+  stats record/format/agent-count-once/backup, category chart,
+  web reminder items/actions + theme markers).
+
 ## v0.8.0 — 2026-12-21
 
 - 🔔 **Reminder alert (web)** — 🔔 button se browser notification

@@ -164,6 +164,83 @@ def format_feedback(workspace: Path) -> str:
     return "\n".join(lines)
 
 
+# --- skill try history / stats (v0.9) -------------------------------------
+# Kaunsi skill kitni baar chuni gayi — local workspace/skill-stats.json.
+# Sirf naam + count + aakhri tareekh, chat ka text kabhi save nahi hota.
+
+def _stats_path(workspace: Path) -> Path:
+    return Path(workspace) / "skill-stats.json"
+
+
+def load_skill_stats(workspace: Path) -> dict:
+    """{skill_name: {"count": n, "last_used": "2026-12-21"}} — kharab file = {}."""
+    try:
+        data = json.loads(_stats_path(workspace).read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return {
+                str(k): {"count": int(v.get("count", 0)),
+                         "last_used": str(v.get("last_used", ""))}
+                for k, v in data.items() if isinstance(v, dict)
+            }
+    except (FileNotFoundError, json.JSONDecodeError, OSError, ValueError):
+        pass
+    return {}
+
+
+def record_skill_use(workspace: Path, names, now=None) -> dict:
+    """Chuni gayi skills ka count badhao (ek turn = ek baar har skill)."""
+    from datetime import datetime as _dt
+
+    names = [str(n) for n in (names or []) if str(n).strip()]
+    if not names:
+        return load_skill_stats(workspace)
+    today = (now or _dt.now()).strftime("%Y-%m-%d")
+    data = load_skill_stats(workspace)
+    for name in dict.fromkeys(names):  # ek turn mein dohra count nahi
+        entry = data.setdefault(name, {"count": 0, "last_used": ""})
+        entry["count"] += 1
+        entry["last_used"] = today
+    path = _stats_path(workspace)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+    return data
+
+
+def format_skill_stats(workspace: Path, skills_dir: Path | None = None,
+                       limit: int = 10) -> str:
+    """/skills stats: sabse zyada chuni skills, category hisaab ke saath."""
+    data = load_skill_stats(workspace)
+    if not data:
+        return ("Abhi koi skill use nahi hui dost. Kuch poochho — jo skill "
+                "chunegi, uska hisaab yahan dikhega (/skills stats).")
+    total = sum(e["count"] for e in data.values())
+    ranked = sorted(data.items(),
+                    key=lambda kv: (-kv[1]["count"], kv[0]))
+    title_of, category_of = {}, {}
+    if skills_dir is not None:
+        for entry in load_index(Path(skills_dir)):
+            title_of[entry.get("name", "")] = entry.get("title", "")
+            category_of[entry.get("name", "")] = entry.get("category", "")
+    lines = [f"📊 Skill stats: kul {total} baar skill chuni, "
+             f"{len(data)} alag skills try hui:"]
+    for i, (name, e) in enumerate(ranked[:limit], 1):
+        title = title_of.get(name) or name
+        cat = f" ({category_of[name]})" if category_of.get(name) else ""
+        last = f" · aakhri {e['last_used']}" if e["last_used"] else ""
+        lines.append(f"  {i}. {title}{cat} — {e['count']} baar{last}")
+    if category_of:
+        by_cat: dict[str, int] = {}
+        for name, e in data.items():
+            cat = category_of.get(name) or "anya"
+            by_cat[cat] = by_cat.get(cat, 0) + e["count"]
+        top_cats = sorted(by_cat.items(), key=lambda kv: -kv[1])[:5]
+        lines.append("🏷️ Category hisaab: " + " · ".join(
+            f"{cat} {n}" for cat, n in top_cats))
+    lines.append("Pasand sikhao: 'ye skill galat thi' · wajah dekho: /why")
+    return "\n".join(lines)
+
+
 def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
                  feedback: dict | None = None) -> list[dict]:
     """Return best-matching skill entries (with 'content' body + 'why' reasons).

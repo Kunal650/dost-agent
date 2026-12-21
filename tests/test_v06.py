@@ -85,7 +85,7 @@ class ExpenseTests(unittest.TestCase):
             add_expense(ws, "petrol 500", now=now)
             report = expense_report(ws, "mahina", now=now)
             self.assertIn("₹700", report)
-            self.assertIn("safar: ₹500", report)
+            self.assertIn("safar: ████████████████ ₹500", report)  # v0.9 category chart
             self.assertIn("Sabse bada kharcha: ₹500", report)
 
     def test_kharcha_command_forms(self):

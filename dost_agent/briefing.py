@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .journal import yesterday_journal
 from .notes import REPEAT_LABELS, _load, done_count, repeat_streaks
-from .todos import open_todos
+from .todos import due_label, open_todos, todo_due
 
 
 def briefing(workspace: Path, now: datetime | None = None,
@@ -61,8 +61,13 @@ def briefing(workspace: Path, now: datetime | None = None,
         lines += [f"   - {n['text']}" for n in notes]
     todos = open_todos(workspace, limit=3)
     if todos:
+        overdue = [t for t in open_todos(workspace)
+                   if todo_due(t) is not None and todo_due(t) < now.date()]
         lines.append("\n✅ Top todo (pehle ye):")
-        lines += [f"   {i}. {t['text']}" for i, t in enumerate(todos, 1)]
+        if overdue:
+            lines.append(f"   🔴 {len(overdue)} todo overdue hai — sabse pehle wahi!")
+        lines += [f"   {i}. {t['text']}{due_label(t, now)}"
+                  for i, t in enumerate(todos, 1)]
     journal = yesterday_journal(workspace, now)
     if journal:
         lines.append("\n📔 Kal ka journal:")
