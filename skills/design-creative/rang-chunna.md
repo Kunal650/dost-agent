@@ -4,7 +4,7 @@ title: Rang Chunna
 description: Rang Chunna: rang jodi. Jab user ko rang jodi ho, ye skill use karo.
 category: design-creative
 triggers: [rang chunna, rang jodi, rang, chunna, chunnaa, jodi, design creative, design, creative, रंग, डिज़ाइन, पोस्टर, लोगो]
-next_skills: [font-chunna, poster-banana, reel-hook-frame]
+next_skills: [rangoli-design-plan, font-chunna, bina-chehra-reel]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **color palette**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `rangoli-design-plan` (Rangoli Design Plan, design-creative) — iske baad tyohar rangoli ke aakaar, rang kram aur jagah ke hisaab se naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `font-chunna` (Font Chunna, design-creative) — iske baad akshar chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bina-chehra-reel` (Bina Chehra Reel, instagram-social) — iske baad bina chehra dikhaye reel ke format chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

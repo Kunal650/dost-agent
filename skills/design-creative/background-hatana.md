@@ -4,7 +4,7 @@ title: Background Hatana
 description: Background Hatana: photo background. Jab user ko photo background ho, ye skill use karo.
 category: design-creative
 triggers: [background hatana, photo background, background, hatana, hatanaa, photo, design creative, design, creative, फोटो, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [photo-sudhar, poster-banana, ugc-request]
+next_skills: [photo-sudhar, shaadi-album-layout, ugc-request]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `photo-sudhar` (Photo Sudhar, design-creative) — iske baad photo behtar karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-album-layout` (Shaadi Album Layout, design-creative) — iske baad shaadi album mein photo chunav, kram aur prishth sajawat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

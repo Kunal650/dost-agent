@@ -4,7 +4,7 @@ title: Daant Saaf
 description: Daant Saaf: munh ki safai. Jab user ko munh ki safai ho, ye skill use karo.
 category: health-habits
 triggers: [daant saaf, munh ki safai, daant, dant, saaf, saf, munh, safai, health habits, health, habits, सफ़ाई, सेहत, नींद, दवा, व्यायाम]
-next_skills: [khana-plan-saaf, neend-sudhar, safai-aadat]
+next_skills: [pairon-ki-dekhbhaal, baal-twacha-routine, safai-aadat]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **dental routine**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `khana-plan-saaf` (Khana Plan Saaf, health-habits) — iske baad saaf khana plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `pairon-ki-dekhbhaal` (Pairon Ki Dekhbhaal, health-habits) — iske baad pair dhona, nakhun kaatna aur sahi joote chunne ki roz ki safai aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `baal-twacha-routine` (Baal Twacha Routine, health-habits) — iske baad baal aur twacha ki saral safai aadat aur tez utpaadon se savdhani ki jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `safai-aadat` (Safai Aadat, personal-growth) — iske baad aaspas saaf par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

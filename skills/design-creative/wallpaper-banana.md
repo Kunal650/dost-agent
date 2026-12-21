@@ -4,7 +4,7 @@ title: Wallpaper Banana
 description: Wallpaper Banana: phone wallpaper. Jab user ko phone wallpaper ho, ye skill use karo.
 category: design-creative
 triggers: [wallpaper banana, phone wallpaper, wallpaper, banana, make, bananaa, phone, design creative, design, creative, बनाना, फ़ोन, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [poster-banana, collage-banana, reel-hook-frame]
+next_skills: [poster-banana, collage-banana, save-wala-reel]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `collage-banana` (Collage Banana, design-creative) — iske baad tasveeron ka sangrah par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `save-wala-reel` (Save Wala Reel, instagram-social) — iske baad log save karein aisi checklist wali reel banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

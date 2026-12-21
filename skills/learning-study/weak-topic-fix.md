@@ -4,7 +4,7 @@ title: Weak Topic Fix
 description: Weak Topic Fix: kamzor vishay sudharna. Jab user ko kamzor vishay sudharna ho, ye skill use karo.
 category: learning-study
 triggers: [weak topic fix, kamzor vishay sudharna, weak, topic, fix, kamzor, vishay, sudharna, sudharnaa, learning study, learning, study, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, aadat-banana]
+next_skills: [formula-chart-banana, school-project-file, aadat-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **fix plan**. Jawab Hinglish mein, saaf headings ke saath, pehle as
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `formula-chart-banana` (Formula Chart Banana, learning-study) — iske baad ganit aur vigyaan ke formula ko vishay-vaar deewar chart mein sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `school-project-file` (School Project File, learning-study) — iske baad school project file ke liye vishay, samagri, chart aur prastuti ka kram banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

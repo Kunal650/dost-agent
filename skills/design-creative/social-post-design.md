@@ -4,7 +4,7 @@ title: Social Post Design
 description: Social Post Design: post ki sajawat. Jab user ko post ki sajawat ho, ye skill use karo.
 category: design-creative
 triggers: [social post design, post ki sajawat, social, post, design, sajawat, design creative, creative, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [presentation-design, thumbnail-design, festival-post]
+next_skills: [presentation-design, shaadi-album-layout, festival-post]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `presentation-design` (Presentation Design, design-creative) — iske baad slide sajawat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `thumbnail-design` (Thumbnail Design, design-creative) — iske baad video thumbnail par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-album-layout` (Shaadi Album Layout, design-creative) — iske baad shaadi album mein photo chunav, kram aur prishth sajawat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `festival-post` (Festival Post, instagram-social) — iske baad tyohar par post par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

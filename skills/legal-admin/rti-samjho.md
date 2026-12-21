@@ -4,7 +4,7 @@ title: RTI Samjho
 description: RTI Samjho: jaankari ka adhikar. Jab user ko jaankari ka adhikar ho, ye skill use karo.
 category: legal-admin
 triggers: [rti samjho, jaankari ka adhikar, rti, samjho, understand, jaankari, jankari, adhikar, legal admin, legal, admin, समझो, कागज़, आधार, फॉर्म, प्रमाण]
-next_skills: [ration-card, rent-agreement-samjho, udhaar-samjho]
+next_skills: [traffic-challan-samjho, ration-card, udhaar-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **rti guide**. Jawab Hinglish mein, saaf headings ke saath, pehle a
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `traffic-challan-samjho` (Traffic Challan Samjho, legal-admin) — iske baad challan status bhugtan jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ration-card` (Ration Card, legal-admin) — iske baad rashan card jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `rent-agreement-samjho` (Rent Agreement Samjho, legal-admin) — iske baad kiraya samjhota par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

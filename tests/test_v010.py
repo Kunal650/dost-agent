@@ -23,21 +23,21 @@ SECTIONS = [
 
 class TestSkillsUpgrade(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "1.9.0")
+        self.assertEqual(__version__, "2.0.0")
 
-    def test_still_exactly_500_25x20(self):
+    def test_still_exactly_800_25x32(self):
         index = load_index(SKILLS)
-        self.assertEqual(len(index), 500)
-        self.assertEqual(len({e["name"] for e in index}), 500)
+        self.assertEqual(len(index), 800)
+        self.assertEqual(len({e["name"] for e in index}), 800)
         counts = {}
         for e in index:
             counts[e["category"]] = counts.get(e["category"], 0) + 1
         self.assertEqual(len(counts), 25)
-        self.assertTrue(all(n == 20 for n in counts.values()))
+        self.assertTrue(all(n == 32 for n in counts.values()))
 
     def test_every_skill_has_rich_sections(self):
         files = sorted(f for f in SKILLS.rglob("*.md") if f.parent != SKILLS)
-        self.assertEqual(len(files), 500)
+        self.assertEqual(len(files), 800)
         for f in files:
             text = f.read_text(encoding="utf-8")
             for section in SECTIONS:

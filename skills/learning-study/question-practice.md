@@ -4,7 +4,7 @@ title: Question Practice
 description: Question Practice: sawaal abhyaas. Jab user ko sawaal abhyaas ho, ye skill use karo.
 category: learning-study
 triggers: [question practice, sawaal abhyaas, question, practice, sawaal, sawal, abhyaas, abhyas, learning study, learning, study, सवाल, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [maths-practice, language-practice, aadat-banana]
+next_skills: [maths-practice, language-practice, meditation-shuruaat-roz]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `maths-practice` (Maths Practice, learning-study) — iske baad ganit abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `language-practice` (Language Practice, learning-study) — iske baad bhasha abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `meditation-shuruaat-roz` (Meditation Shuruaat Roz, personal-growth) — iske baad paanch minute dhyaan abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

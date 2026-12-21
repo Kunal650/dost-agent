@@ -4,7 +4,7 @@ title: Self Test
 description: Self Test: khud ki jaanch. Jab user ko khud ki jaanch ho, ye skill use karo.
 category: learning-study
 triggers: [self test, khud ki jaanch, self, test, khud, jaanch, check, janch, learning study, learning, study, जाँच, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, aadat-banana]
+next_skills: [study-plan, notes-short, khud-se-baat]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `khud-se-baat` (Khud Se Baat, personal-growth) — iske baad nakaratmak self talk badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

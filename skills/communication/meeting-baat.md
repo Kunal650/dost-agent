@@ -4,7 +4,7 @@ title: Meeting Baat
 description: Meeting Baat: baithak mein bolna. Jab user ko baithak mein bolna ho, ye skill use karo.
 category: communication
 triggers: [meeting baat, baithak mein bolna, meeting, miting, baat, bat, baithak, bolna, bolnaa, communication, मीटिंग, संदेश, पत्र, भाषण, बात]
-next_skills: [public-speaking, interview-baat, salary-baat]
+next_skills: [public-speaking, sawaal-poochhna-seekho, salary-baat]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `public-speaking` (Public Speaking, communication) — iske baad logo ke saamne bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `interview-baat` (Interview Baat, communication) — iske baad saakshatkaar jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sawaal-poochhna-seekho` (Sawaal Poochhna Seekho, communication) — iske baad class ya baithak mein spasht aur kaam ka sawaal banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `salary-baat` (Salary Baat, career-jobs) — iske baad vetan par baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Subah Jaldi Uthna
 description: Subah Jaldi Uthna: jaldi uthna. Jab user ko jaldi uthna ho, ye skill use karo.
 category: personal-growth
 triggers: [subah jaldi uthna, jaldi uthna, subah, jaldi, uthna, uthnaa, personal growth, personal, growth, सुबह, आदत, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [aadat-banana, buri-aadat-chhodna, subah-routine]
+next_skills: [asafalta-sambhalna-seekho, aadat-banana, subah-routine]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **wake-up plan**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `asafalta-sambhalna-seekho` (Asafalta Sambhalna Seekho, personal-growth) — iske baad fail hone par phir uthna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `buri-aadat-chhodna` (Buri Aadat Chhodna, personal-growth) — iske baad aadat todna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `subah-routine` (Subah Routine, productivity) — iske baad subah ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

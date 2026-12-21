@@ -4,7 +4,7 @@ title: Doctor Visit Taiyaari
 description: Doctor Visit Taiyaari: doctor ko kya batana. Jab user ko doctor ko kya batana ho, ye skill use karo.
 category: health-habits
 triggers: [doctor visit taiyaari, doctor ko kya batana, doctor, visit, taiyaari, taiyari, batana, batanaa, health habits, health, habits, डॉक्टर, सेहत, नींद, दवा, व्यायाम]
-next_skills: [neend-sudhar, paani-peena, aadat-banana]
+next_skills: [period-aaram-plan, neend-sudhar, aadat-banana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **visit notes**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `period-aaram-plan` (Period Aaram Plan, health-habits) — iske baad period ke dinon mein safai, aaram aur zaroori saaman ki taiyaari ki samanya jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

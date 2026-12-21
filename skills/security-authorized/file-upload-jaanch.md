@@ -4,7 +4,7 @@ title: File Upload Jaanch
 description: File Upload Jaanch: apni site par upload. Jab user ko apni site par upload ho, ye skill use karo.
 category: security-authorized
 triggers: [file upload jaanch, apni site par upload, file, upload, jaanch, check, janch, site, security authorized, security, authorized, जाँच, सुरक्षा, पासवर्ड, बग, खाता]
-next_skills: [recon-apni-site, apna-account-test, web-scraping-saaf]
+next_skills: [apni-website-headers, apni-site-certificate, web-scraping-saaf]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **upload checklist**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `recon-apni-site` (Recon Apni Site, security-authorized) — iske baad apni site ki jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `apna-account-test` (Apna Account Test, security-authorized) — iske baad apne account ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `apni-website-headers` (Apni Website Headers, security-authorized) — iske baad apni site security headers jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `apni-site-certificate` (Apni Site Certificate, security-authorized) — iske baad apne domain ssl expiry jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `web-scraping-saaf` (Web Scraping Saaf, coding) — iske baad ijazat wali site se data par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

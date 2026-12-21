@@ -4,7 +4,7 @@ title: Review Maangna
 description: Review Maangna: imaandari se review. Jab user ko imaandari se review ho, ye skill use karo.
 category: freelance-business
 triggers: [review maangna, imaandari se review, review, maangna, maangnaa, mangna, imaandari, imandari, freelance business, freelance, business, रिव्यू, फ्रीलांस, क्लाइंट, गिग, कमाई]
-next_skills: [gig-title-seo, gig-description, budget-banana]
+next_skills: [buyer-requirement-form, kharab-review-jawab, budget-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **review request**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-description` (Gig Description, freelance-business) — iske baad gig ki saaf description par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `buyer-requirement-form` (Buyer Requirement Form, freelance-business) — iske baad order shuru hone se pehle sahi jaankari maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kharab-review-jawab` (Kharab Review Jawab, freelance-business) — iske baad buri rating par vinamr aur peshevar jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

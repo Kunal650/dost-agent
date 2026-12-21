@@ -4,7 +4,7 @@ title: Mithai Shop Angle
 description: Mithai Shop Angle: mithai dukaan ke liye reel. Jab user ko mithai dukaan ke liye reel ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [mithai shop angle, mithai dukaan ke liye reel, mithai, shop, angle, dukaan, dukan, reel, ril, bolosite shop marketing, bolosite, marketing, मिठाई, दुकान, रील, व्हाट्सएप, किराना]
-next_skills: [shop-followup, kirana-angle, reel-caption-hinglish]
+next_skills: [shop-followup, medical-store-angle, reel-caption-hinglish]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `shop-followup` (Shop Followup, bolosite-shop-marketing) — iske baad visit ke baad follow-up par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `kirana-angle` (Kirana Angle, bolosite-shop-marketing) — iske baad kirana rate list angle par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `medical-store-angle` (Medical Store Angle, bolosite-shop-marketing) — iske baad dawai dukaan ke liye bharosa aur samay angle par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

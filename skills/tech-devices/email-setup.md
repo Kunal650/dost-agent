@@ -4,7 +4,7 @@ title: Email Setup
 description: Email Setup: email banana. Jab user ko email banana ho, ye skill use karo.
 category: tech-devices
 triggers: [email setup, email banana, email, setup, banana, make, bananaa, tech devices, tech, devices, ईमेल, बनाना, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [printer-setup, storage-khali, bug-bounty-shuruaat]
+next_skills: [printer-setup, storage-khali, data-leak-jaanch]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `printer-setup` (Printer Setup, tech-devices) — iske baad printer jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `storage-khali` (Storage Khali, tech-devices) — iske baad jagah banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `data-leak-jaanch` (Data Leak Jaanch, security-authorized) — iske baad apna email data leak jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

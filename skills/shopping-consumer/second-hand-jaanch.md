@@ -4,7 +4,7 @@ title: Second Hand Jaanch
 description: Second Hand Jaanch: purani cheez jaanchna. Jab user ko purani cheez jaanchna ho, ye skill use karo.
 category: shopping-consumer
 triggers: [second hand jaanch, purani cheez jaanchna, second, hand, jaanch, check, janch, purani, cheez, chiz, jaanchna, jaanchnaa, janchna, shopping consumer, जाँच, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [sale-jaanch, phone-chunna, price-decide]
+next_skills: [sale-jaanch, gold-kharid-jaanch, price-decide]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `sale-jaanch` (Sale Jaanch, shopping-consumer) — iske baad chhoot asli hai par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gold-kharid-jaanch` (Gold Kharid Jaanch, shopping-consumer) — iske baad sona hallmark making charge par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

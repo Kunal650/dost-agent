@@ -4,7 +4,7 @@ title: Audio File Chhota
 description: Audio File Chhota: file size ghataana. Jab user ko file size ghataana ho, ye skill use karo.
 category: audio-music
 triggers: [audio file chhota, file size ghataana, audio, file, chhota, chhotaa, size, ghataana, ghataanaa, ghatana, audio music, music, ऑडियो, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [background-shor-kam, audio-edit-basics, video-hook-2-second]
+next_skills: [background-shor-kam, audio-edit-basics, sponsor-pitch-chhota]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `background-shor-kam` (Background Shor Kam, audio-music) — iske baad shor ghataana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `audio-edit-basics` (Audio Edit Basics, audio-music) — iske baad awaaz kaatna jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sponsor-pitch-chhota` (Sponsor Pitch Chhota, youtube-video) — iske baad chhote channel ke liye brand ko pitch bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

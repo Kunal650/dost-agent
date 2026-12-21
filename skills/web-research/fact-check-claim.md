@@ -4,7 +4,7 @@ title: Fact Check Claim
 description: Fact Check Claim: daave ki jaanch. Jab user ko daave ki jaanch ho, ye skill use karo.
 category: web-research
 triggers: [fact check claim, daave ki jaanch, fact, check, claim, daave, dave, jaanch, janch, web research, web, research, जाँच, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [product-review-check, topic-research, din-ki-planning]
+next_skills: [franchise-jaankari-check, product-review-check, din-ki-planning]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **fact-check verdict**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `franchise-jaankari-check` (Franchise Jaankari Check, web-research) — iske baad franchise prastaav ke daave aur kharch jaanchna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `product-review-check` (Product Review Check, web-research) — iske baad review asli hai ya fake par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

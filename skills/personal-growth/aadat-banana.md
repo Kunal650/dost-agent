@@ -4,7 +4,7 @@ title: Aadat Banana
 description: Aadat Banana: nayi aadat. Jab user ko nayi aadat ho, ye skill use karo.
 category: personal-growth
 triggers: [aadat banana, nayi aadat, aadat, adat, banana, make, bananaa, nayi, personal growth, personal, growth, आदत, बनाना, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [buri-aadat-chhodna, padhne-ki-aadat, subah-routine]
+next_skills: [buri-aadat-chhodna, padhne-ki-aadat, aadat-jodna-trick]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 ## Agla kadam (related skills)
 - `buri-aadat-chhodna` (Buri Aadat Chhodna, personal-growth) — iske baad aadat todna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `padhne-ki-aadat` (Padhne Ki Aadat, personal-growth) — iske baad roz padhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `subah-routine` (Subah Routine, productivity) — iske baad subah ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-jodna-trick` (Aadat Jodna Trick, productivity) — iske baad nayi aadat purani aadat ke saath jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

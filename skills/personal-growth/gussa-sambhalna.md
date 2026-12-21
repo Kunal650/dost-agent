@@ -4,7 +4,7 @@ title: Gussa Sambhalna
 description: Gussa Sambhalna: gussa kam karna. Jab user ko gussa kam karna ho, ye skill use karo.
 category: personal-growth
 triggers: [gussa sambhalna, gussa kam karna, gussa, gussaa, sambhalna, sambhalnaa, kam, personal growth, personal, growth, आदत, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [dar-se-ladna, mobile-se-doori, distraction-kam]
+next_skills: [asafalta-sambhalna-seekho, dar-se-ladna, distraction-kam]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **calm plan**. Jawab Hinglish mein, saaf headings ke saath, pehle a
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `asafalta-sambhalna-seekho` (Asafalta Sambhalna Seekho, personal-growth) — iske baad fail hone par phir uthna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dar-se-ladna` (Dar Se Ladna, personal-growth) — iske baad darr kam karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `mobile-se-doori` (Mobile Se Doori, personal-growth) — iske baad phone kam karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `distraction-kam` (Distraction Kam, productivity) — iske baad dhyaan bhatakna rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

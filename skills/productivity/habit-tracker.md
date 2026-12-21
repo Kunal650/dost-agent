@@ -4,7 +4,7 @@ title: Habit Tracker
 description: Habit Tracker: aadat ginna. Jab user ko aadat ginna ho, ye skill use karo.
 category: productivity
 triggers: [habit tracker, aadat ginna, habit, tracker, aadat, adat, ginna, ginnaa, productivity, आदत, योजना, समय, काम, ध्यान]
-next_skills: [subah-routine, din-ki-planning, aadat-banana]
+next_skills: [subah-routine, aadat-jodna-trick, chhoti-jeet-ginna]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `subah-routine` (Subah Routine, productivity) — iske baad subah ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-jodna-trick` (Aadat Jodna Trick, productivity) — iske baad nayi aadat purani aadat ke saath jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chhoti-jeet-ginna` (Chhoti Jeet Ginna, personal-growth) — iske baad roz chhoti safalta likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Parivaar Calendar
 description: Parivaar Calendar: ghar ke din yaad. Jab user ko ghar ke din yaad ho, ye skill use karo.
 category: home-family
 triggers: [parivaar calendar, ghar ke din yaad, parivaar, family, parivar, calendar, ghar, home, din, yaad, yad, home family, परिवार, कैलेंडर, घर, दिन, याद, राशन, सफ़ाई]
-next_skills: [ghar-safai-plan, bachche-padhai-ghar, budget-banana]
+next_skills: [ghar-safai-plan, shaadi-ghar-taiyaari, term-insurance-chuno]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bachche-padhai-ghar` (Bachche Padhai Ghar, home-family) — iske baad ghar par padhai mahaul par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-ghar-taiyaari` (Shaadi Ghar Taiyaari, home-family) — iske baad ghar mein shaadi ke kaam parivaar mein baantna aur mehmaan vyavastha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `term-insurance-chuno` (Term Insurance Chuno, money-finance) — iske baad parivaar ke liye sahi beema raashi chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

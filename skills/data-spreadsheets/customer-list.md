@@ -4,7 +4,7 @@ title: Customer List
 description: Customer List: graahak suchi. Jab user ko graahak suchi ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [customer list, graahak suchi, customer, list, graahak, grahak, suchi, data spreadsheets, data, spreadsheets, ग्राहक, सूची, डेटा, शीट, हिसाब, रिपोर्ट]
-next_skills: [price-list-sheet, marks-sheet, budget-banana]
+next_skills: [price-list-sheet, dropdown-list-banana, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `price-list-sheet` (Price List Sheet, data-spreadsheets) — iske baad daam suchi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `marks-sheet` (Marks Sheet, data-spreadsheets) — iske baad ank suchi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dropdown-list-banana` (Dropdown List Banana, data-spreadsheets) — iske baad sheet mein chunav suchi banakar galat entry rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

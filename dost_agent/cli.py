@@ -43,9 +43,10 @@ from .summarize import summarize_file
 from .voice_help import voice_help_text
 from .mausam import mausam_command
 from .mood import mood_command
-from .health import bmi_command, neend_command, paani_command, wazan_command
+from .health import (bmi_command, health_report, neend_command,
+                     paani_command, wazan_command)
 from .countdown import countdown_command, din_command, umar_command
-from .money import currency_command, emi_command
+from .money import currency_command, emi_command, set_currency_pair
 from .extras import daily_suvichar, generate_password, password_strength
 from .weekly import weekly_review
 from .providers import DemoProvider
@@ -92,9 +93,10 @@ HELP = """Commands:
   /mausam <sheher>   Mausam batao (free, bina API key; /mausam set Delhi = briefing mein bhi)
   /mood 4 accha din  Mood likho 1-5 (/mood report = hafta chart)
   /paani [2]         Paani glass likho (/paani goal 8 · /paani report = hafta)
-  /neend 7.5         Neend likho (/neend 23:00 6:30 · /neend report = hafta average)
-  /currency 100 usd inr  Live rate se badlo (rate+date dikhega, offline mana)
-  /emi 500000 9 5    EMI hisaab (rakam, % byaaj, saal; salah nahi, sirf hisaab)
+  /neend 7.5         Neend likho (/neend goal 7.5 · /neend report = hafta + 🔥 streak)
+  /health-report     Hafta health saar (paani + neend + mood + aadat)
+  /currency 100 usd inr  Live rate se badlo (/currency set usd inr = briefing mein rate)
+  /emi 500000 9 5    EMI hisaab (/emi compare 500000 9 5 | 500000 10 7 = do loan tulna)
   /password [16]     Mazboot password banao (save nahi hota, manager mein rakho)
   /password-check <pw>  Password taakat jaancho (save nahi hota)
   /suvichar          Aaj ka suvichar (offline kahawat/dost ki baat)
@@ -342,7 +344,15 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                                 text.split(None, 1)[1] if " " in text else ""))
             continue
         if text.startswith(("/currency", "/rate")):
-            print(currency_command(text.split(None, 1)[1] if " " in text else ""))
+            arg = text.split(None, 1)[1] if " " in text else ""
+            if arg.strip().lower().startswith(("set ", "lagao ", "yaad karo ")):
+                print(set_currency_pair(cfg.workspace,
+                                        arg.strip().split(None, 1)[1]))
+            else:
+                print(currency_command(arg))
+            continue
+        if text.startswith(("/health-report", "/health", "/sehat-report")):
+            print(health_report(cfg.workspace))
             continue
         if text.startswith("/emi"):
             print(emi_command(text[len("/emi"):].strip()))

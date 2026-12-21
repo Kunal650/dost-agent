@@ -4,7 +4,7 @@ title: Paani Connection
 description: Paani Connection: paani ke kaam. Jab user ko paani ke kaam ho, ye skill use karo.
 category: legal-admin
 triggers: [paani connection, paani ke kaam, paani, pani, connection, kaam, work, kam, legal admin, legal, admin, पानी, काम, कागज़, आधार, फॉर्म, प्रमाण]
-next_skills: [bijli-connection, pan-card-kaam, pan-aadhaar-kaam]
+next_skills: [bijli-connection, gas-connection-transfer, pan-aadhaar-kaam]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `bijli-connection` (Bijli Connection, legal-admin) — iske baad bijli ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `pan-card-kaam` (PAN Card Kaam, legal-admin) — iske baad pan banana/sudhar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gas-connection-transfer` (Gas Connection Transfer, legal-admin) — iske baad lpg gas transfer kagaz jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `pan-aadhaar-kaam` (PAN Aadhaar Kaam, money-finance) — iske baad dastavej ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

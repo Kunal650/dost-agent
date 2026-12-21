@@ -4,7 +4,7 @@ title: Feedback Lena
 description: Feedback Lena: aalochan sunna. Jab user ko aalochan sunna ho, ye skill use karo.
 category: communication
 triggers: [feedback lena, aalochan sunna, feedback, fidback, lena, lenaa, aalochan, alochan, sunna, sunnaa, communication, संदेश, पत्र, भाषण, बात]
-next_skills: [feedback-dena, whatsapp-message-saaf, resume-banana]
+next_skills: [feedback-dena, customer-gussa-sambhalna, resume-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `feedback-dena` (Feedback Dena, communication) — iske baad sudhar ki baat kehna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `customer-gussa-sambhalna` (Customer Gussa Sambhalna, communication) — iske baad gusse graahak ki shikayat sunna, maafi aur hal prastaav shant lehje mein par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Maafi Aur Bhoolna
 description: Maafi Aur Bhoolna: man halka karna. Jab user ko man halka karna ho, ye skill use karo.
 category: personal-growth
 triggers: [maafi aur bhoolna, man halka karna, maafi, mafi, bhoolna, bhoolnaa, bhulna, man, halka, halkaa, personal growth, personal, growth, आदत, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [aadat-banana, buri-aadat-chhodna, din-ki-planning]
+next_skills: [aadat-banana, buri-aadat-chhodna, kaam-baantna-seekho]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `buri-aadat-chhodna` (Buri Aadat Chhodna, personal-growth) — iske baad aadat todna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kaam-baantna-seekho` (Kaam Baantna Seekho, productivity) — iske baad kaam dusron ko saunpkar bojh halka karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

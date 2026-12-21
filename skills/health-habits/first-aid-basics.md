@@ -4,7 +4,7 @@ title: First Aid Basics
 description: First Aid Basics: chhoti chot ka ilaaj. Jab user ko chhoti chot ka ilaaj ho, ye skill use karo.
 category: health-habits
 triggers: [first aid basics, chhoti chot ka ilaaj, first, aid, basics, chhoti, chot, ilaaj, ilaj, health habits, health, habits, सेहत, नींद, दवा, व्यायाम]
-next_skills: [neend-sudhar, paani-peena, aadat-banana]
+next_skills: [subah-dhoop-aadat, neend-sudhar, chhoti-jeet-ginna]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **first-aid guide**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `subah-dhoop-aadat` (Subah Dhoop Aadat, health-habits) — iske baad subah ki halki dhoop mein sair aur dincharya ki samanya jaankari, ilaaj ka daava nahi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chhoti-jeet-ginna` (Chhoti Jeet Ginna, personal-growth) — iske baad roz chhoti safalta likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

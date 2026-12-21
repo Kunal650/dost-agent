@@ -4,7 +4,7 @@ title: WiFi Suraksha
 description: WiFi Suraksha: ghar wifi. Jab user ko ghar wifi ho, ye skill use karo.
 category: security-authorized
 triggers: [wifi suraksha, ghar wifi, wifi, suraksha, security, surakshaa, ghar, home, security authorized, authorized, वाईफ़ाई, सुरक्षा, घर, पासवर्ड, बग, खाता]
-next_skills: [password-suraksha, 2fa-lagana, security-code-check]
+next_skills: [public-wifi-savdhaani, password-suraksha, security-code-check]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **wifi checklist**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `public-wifi-savdhaani` (Public WiFi Savdhaani, security-authorized) — iske baad cafe hotel wifi apna phone suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `password-suraksha` (Password Suraksha, security-authorized) — iske baad majboot password par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `2fa-lagana` (2FA Lagana, security-authorized) — iske baad do kadam suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `security-code-check` (Security Code Check, coding) — iske baad code mein suraksha chhed par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

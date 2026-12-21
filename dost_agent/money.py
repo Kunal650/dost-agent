@@ -17,7 +17,7 @@ import urllib.request
 from typing import Callable
 
 RATE_URL = "https://open.er-api.com/v6/latest/{base}"
-USER_AGENT = "DostAgent/1.9 (+https://github.com/Kunal650/dost-agent)"
+USER_AGENT = "DostAgent/2.0 (+https://github.com/Kunal650/dost-agent)"
 TIMEOUT = 8
 
 # Aam currency ke naam -> code (Hinglish/English dono).
@@ -156,8 +156,140 @@ def emi(principal, annual_rate, years) -> str:
     return "\n".join(lines)
 
 
+def _emi_numbers(principal, annual_rate, years):
+    """(mahina EMI, kul, byaaj, mahine) ya None agar hisaab na bane."""
+    try:
+        principal = float(str(principal).replace(",", "").strip())
+        annual_rate = float(str(annual_rate).replace("%", "").strip())
+        years = float(str(years).strip())
+    except (TypeError, ValueError):
+        return None
+    if principal <= 0 or annual_rate < 0 or years <= 0 or years > 50:
+        return None
+    months = int(round(years * 12))
+    monthly_rate = annual_rate / 12 / 100
+    if monthly_rate == 0:
+        monthly = principal / months
+    else:
+        factor = (1 + monthly_rate) ** months
+        monthly = principal * monthly_rate * factor / (factor - 1)
+    total = monthly * months
+    return monthly, total, total - principal, months
+
+
+def emi_compare(loan_a, loan_b) -> str:
+    """Do loan ki tulna: /emi compare 500000 9 5 | 500000 10 7.
+
+    Sirf hisaab hai, financial salah nahi — fees/shartein alag hoti
+    hain, isliye 'sasta' sirf kul rakam ke hisaab se bola jata hai.
+    """
+    a = _emi_numbers(*loan_a)
+    b = _emi_numbers(*loan_b)
+    if not a or not b:
+        return ("🏦 Tulna aise likho dost: "
+                "/emi compare 500000 9 5 | 500000 10 7 "
+                "(har loan: rakam, % byaaj, saal)")
+    lines = ["🏦 Do loan ki tulna (sirf hisaab, salah nahi):"]
+    for label, loan, nums in (("Loan A", loan_a, a), ("Loan B", loan_b, b)):
+        monthly, total, interest, months = nums
+        lines.append(
+            f"   {label}: ₹{_fmt(float(loan[0]))} · {float(loan[1]):g}% · "
+            f"{float(loan[2]):g} saal → EMI ₹{_fmt(monthly)}/mahina · "
+            f"kul ₹{_fmt(total)} (byaaj ₹{_fmt(interest)})")
+    farak_kul = abs(a[1] - b[1])
+    farak_emi = abs(a[0] - b[0])
+    if farak_kul < 0.5:
+        lines.append("   Kul rakam dono ki lagbhag barabar hai dost.")
+    else:
+        sasta = "Loan A" if a[1] < b[1] else "Loan B"
+        lines.append(f"   Kul rakam mein {sasta} ₹{_fmt(farak_kul)} kam "
+                     f"padega; mahina EMI ka farak ₹{_fmt(farak_emi)} hai.")
+    lines.append("   ⚠️ Bank ki fees, processing charge aur shartein "
+                 "alag hoti hain — faisle se pehle dono ki shartein padho.")
+    return "\n".join(lines)
+
+
 def emi_command(arg: str) -> str:
-    parts = str(arg or "").replace(",", "").split()
+    text = str(arg or "").strip()
+    low = text.lower()
+    if low.startswith(("compare", "tulna")):
+        rest = text.split(None, 1)[1] if " " in text else ""
+        sides = [side.replace(",", "").split()
+                 for side in re.split(r"\||\bvs\b|\bversus\b", rest,
+                                      flags=re.IGNORECASE)]
+        sides = [side for side in sides if side]
+        if len(sides) == 2 and all(len(side) == 3 for side in sides):
+            return emi_compare(sides[0], sides[1])
+        return emi_compare(("", "", ""), ("", "", ""))
+    parts = text.replace(",", "").split()
     if len(parts) != 3:
         return emi("", "", "")
     return emi(parts[0], parts[1], parts[2])
+
+
+# --- Currency pasandeeda jodi: /currency set usd inr -> briefing line.
+import json as _json
+from pathlib import Path as _Path
+
+
+def _settings(workspace) -> dict:
+    try:
+        data = _json.loads(
+            (_Path(workspace) / "settings.json").read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return data
+    except (FileNotFoundError, ValueError, OSError):
+        pass
+    return {}
+
+
+def _save_settings(workspace, data: dict) -> None:
+    path = _Path(workspace) / "settings.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_json.dumps(data, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+
+
+def set_currency_pair(workspace, arg: str) -> str:
+    """/currency set usd inr · /currency set band."""
+    parts = [p for p in re.split(r"\s+", str(arg or "").strip().lower())
+             if p and p not in ("to", "mein", "me", "->", "→")]
+    data = _settings(workspace)
+    if parts and parts[0] in ("band", "hatao", "off", "none"):
+        data.pop("currency_pair", None)
+        _save_settings(workspace, data)
+        return ("💱 Currency jodi hata di dost — briefing mein rate "
+                "nahi aayega. Phir lagana ho: /currency set usd inr")
+    if len(parts) != 2 or not _code(parts[0]) or not _code(parts[1]) \
+            or _code(parts[0]) == _code(parts[1]):
+        return ("💱 Pasandeeda jodi aise lagao dost: /currency set usd inr "
+                "(briefing mein roz live rate aayega) · hatao: "
+                "/currency set band")
+    pair = [_code(parts[0]), _code(parts[1])]
+    data["currency_pair"] = pair
+    _save_settings(workspace, data)
+    return (f"💱 Jodi yaad kar li dost: {pair[0]} → {pair[1]}. "
+            "Ab /briefing mein live rate bhi aayega "
+            "(internet na ho to line nahi aayegi).")
+
+
+def currency_briefing_line(workspace, fetch=None) -> str:
+    """Briefing ke liye ek-line live rate; jodi set na ho ya internet
+    fail ho to khaali (banaya rate kabhi nahi)."""
+    pair = _settings(workspace).get("currency_pair")
+    if not (isinstance(pair, list) and len(pair) == 2):
+        return ""
+    src, dst = _code(str(pair[0])), _code(str(pair[1]))
+    if not src or not dst or src == dst:
+        return ""
+    fetch = fetch or _fetch_json
+    try:
+        data = fetch(RATE_URL.format(base=src))
+        rate = float((data.get("rates") or {})[dst])
+        if data.get("result") != "success":
+            return ""
+    except (urllib.error.URLError, OSError, ValueError, KeyError,
+            TypeError):
+        return ""
+    sym_dst = _SYMBOLS.get(dst, dst + " ")
+    return f"💱 Aaj ka rate: 1 {src} = {sym_dst}{_fmt(rate)} {dst} (live)"

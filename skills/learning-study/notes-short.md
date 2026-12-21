@@ -4,7 +4,7 @@ title: Notes Short
 description: Notes Short: lambe chapter ke notes. Jab user ko lambe chapter ke notes ho, ye skill use karo.
 category: learning-study
 triggers: [notes short, lambe chapter ke notes, notes, short, lambe, chapter, learning study, learning, study, नोट्स, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, yaad-karna, aadat-banana]
+next_skills: [ncert-chapter-samjho, board-answer-lekhan, aadat-banana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **short notes**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `yaad-karna` (Yaad Karna, learning-study) — iske baad yaad rakhne ki trick par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ncert-chapter-samjho` (NCERT Chapter Samjho, learning-study) — iske baad NCERT kitab ke chapter ko line-dar-line saral Hinglish mein todna, mushkil shabd aur udaharan ke saath par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `board-answer-lekhan` (Board Answer Lekhan, learning-study) — iske baad board pariksha mein lambe jawab ki bhoomika, bindu aur nishkarsh wali rachna se number badhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

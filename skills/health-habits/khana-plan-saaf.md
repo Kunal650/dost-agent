@@ -4,7 +4,7 @@ title: Khana Plan Saaf
 description: Khana Plan Saaf: saaf khana plan. Jab user ko saaf khana plan ho, ye skill use karo.
 category: health-habits
 triggers: [khana plan saaf, saaf khana plan, khana, food, khanaa, plan, saaf, saf, health habits, health, habits, खाना, योजना, सेहत, नींद, दवा, व्यायाम]
-next_skills: [daant-saaf, neend-sudhar, bolna-seekho]
+next_skills: [period-aaram-plan, daant-saaf, bolna-seekho]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **meal plan**. Jawab Hinglish mein, saaf headings ke saath, pehle a
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `period-aaram-plan` (Period Aaram Plan, health-habits) — iske baad period ke dinon mein safai, aaram aur zaroori saaman ki taiyaari ki samanya jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `daant-saaf` (Daant Saaf, health-habits) — iske baad munh ki safai par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bolna-seekho` (Bolna Seekho, personal-growth) — iske baad saaf bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Google Profile Tip
 description: Google Profile Tip: Google par dukaan + link. Jab user ko Google par dukaan + link ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [google profile tip, google par dukaan + link, google, gugle, profile, tip, dukaan, shop, dukan, link, bolosite shop marketing, bolosite, marketing, गूगल, दुकान, व्हाट्सएप, किराना, मिठाई]
-next_skills: [dukaan-pitch-30s, market-visit-plan, profile-link-page]
+next_skills: [google-review-maangna, purana-customer-jagana, profile-link-page]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **setup steps**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `market-visit-plan` (Market Visit Plan, bolosite-shop-marketing) — iske baad bazaar mein dukaan visit par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `google-review-maangna` (Google Review Maangna, bolosite-shop-marketing) — iske baad khush grahak se Google review vinamrata se maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `purana-customer-jagana` (Purana Customer Jagana, bolosite-shop-marketing) — iske baad purane grahak ko website link ke saath bulana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `profile-link-page` (Profile Link Page, instagram-social) — iske baad bio link ka sahi use par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

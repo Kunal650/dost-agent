@@ -4,7 +4,7 @@ title: Dawa Yaad
 description: Dawa Yaad: dawa ka samay. Jab user ko dawa ka samay ho, ye skill use karo.
 category: health-habits
 triggers: [dawa yaad, dawa ka samay, dawa, dawaa, yaad, yad, samay, time, health habits, health, habits, दवा, याद, समय, सेहत, नींद, व्यायाम]
-next_skills: [neend-sudhar, paani-peena, samay-ki-kadar]
+next_skills: [chai-coffee-santulan, neend-sudhar, samay-ki-kadar]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **medicine reminder plan**. Jawab Hinglish mein, saaf headings ke s
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `chai-coffee-santulan` (Chai Coffee Santulan, health-habits) — iske baad din bhar chai coffee ki matra aur samay ki aadat par nazar rakhna, jaankari ke liye par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `samay-ki-kadar` (Samay Ki Kadar, personal-growth) — iske baad samay bachaana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

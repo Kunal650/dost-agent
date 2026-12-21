@@ -4,7 +4,7 @@ title: Bio Optimizer
 description: Bio Optimizer: bio mein saaf vaada. Jab user ko bio mein saaf vaada ho, ye skill use karo.
 category: instagram-social
 triggers: [bio optimizer, bio mein saaf vaada, bio, optimizer, saaf, saf, vaada, vaadaa, vada, instagram social, instagram, social, बायो, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [profile-link-page, giveaway-rules-saaf, dukaan-pitch-30s]
+next_skills: [profile-link-page, giveaway-rules-saaf, rate-list-sajana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `profile-link-page` (Profile Link Page, instagram-social) — iske baad bio link ka sahi use par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `giveaway-rules-saaf` (Giveaway Rules Saaf, instagram-social) — iske baad bina jhooth ke giveaway par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rate-list-sajana` (Rate List Sajana, bolosite-shop-marketing) — iske baad rate list ko shreni ke hisaab se saaf sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: App Permission
 description: App Permission: ijazat jaanchna. Jab user ko ijazat jaanchna ho, ye skill use karo.
 category: tech-devices
 triggers: [app permission, ijazat jaanchna, app, permission, ijazat, jaanchna, jaanchnaa, janchna, tech devices, tech, devices, ऐप, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [phone-slow-fix, storage-khali, bug-bounty-shuruaat]
+next_skills: [play-store-error, phone-slow-fix, bug-bounty-shuruaat]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **permission checklist**. Jawab Hinglish mein, saaf headings ke saa
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `play-store-error` (Play Store Error, tech-devices) — iske baad app download pending error par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `storage-khali` (Storage Khali, tech-devices) — iske baad jagah banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

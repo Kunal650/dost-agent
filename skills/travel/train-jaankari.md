@@ -4,7 +4,7 @@ title: Train Jaankari
 description: Train Jaankari: rail yatra ki taiyaari. Jab user ko rail yatra ki taiyaari ho, ye skill use karo.
 category: travel
 triggers: [train jaankari, rail yatra ki taiyaari, train, jaankari, jankari, rail, yatra, travel, yatraa, taiyaari, taiyari, ट्रेन, यात्रा, होटल, टिकट]
-next_skills: [dharmik-yatra, trip-plan, budget-banana]
+next_skills: [tatkal-ticket-taiyaari, bachche-saath-safar, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **train checklist**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `dharmik-yatra` (Dharmik Yatra, travel) — iske baad teerth yatra taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `tatkal-ticket-taiyaari` (Tatkal Ticket Taiyaari, travel) — iske baad tatkal booking ke samay, pehchan kagaz aur vikalp train ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bachche-saath-safar` (Bachche Saath Safar, travel) — iske baad chhote bachchon ke saath train ya bus mein khana, khilone aur neend ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Logo Vichaar
 description: Logo Vichaar: logo ke vichaar. Jab user ko logo ke vichaar ho, ye skill use karo.
 category: design-creative
 triggers: [logo vichaar, logo ke vichaar, logo, vichaar, vichar, design creative, design, creative, लोगो, डिज़ाइन, पोस्टर, रंग]
-next_skills: [poster-banana, rang-chunna, reel-hook-frame]
+next_skills: [mehndi-design-vichaar, poster-banana, reel-hook-frame]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **logo concepts**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `mehndi-design-vichaar` (Mehndi Design Vichaar, design-creative) — iske baad haath ke liye saral bel, jaali aur dulhan mehndi pattern vichaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `rang-chunna` (Rang Chunna, design-creative) — iske baad rang jodi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

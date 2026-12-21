@@ -4,7 +4,7 @@ title: Rent Agreement Samjho
 description: Rent Agreement Samjho: kiraya samjhota. Jab user ko kiraya samjhota ho, ye skill use karo.
 category: legal-admin
 triggers: [rent agreement samjho, kiraya samjhota, rent, agreement, agriment, samjho, understand, kiraya, kirayaa, samjhota, samjhotaa, legal admin, legal, admin, समझो, कागज़, आधार, फॉर्म, प्रमाण]
-next_skills: [rti-samjho, aadhaar-sudhar, udhaar-samjho]
+next_skills: [rti-samjho, traffic-challan-samjho, udhaar-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `rti-samjho` (RTI Samjho, legal-admin) — iske baad jaankari ka adhikar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadhaar-sudhar` (Aadhaar Sudhar, legal-admin) — iske baad aadhaar mein badlav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `traffic-challan-samjho` (Traffic Challan Samjho, legal-admin) — iske baad challan status bhugtan jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

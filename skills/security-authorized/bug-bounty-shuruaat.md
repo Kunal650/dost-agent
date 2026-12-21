@@ -4,7 +4,7 @@ title: Bug Bounty Shuruaat
 description: Bug Bounty Shuruaat: program chunna. Jab user ko program chunna ho, ye skill use karo.
 category: security-authorized
 triggers: [bug bounty shuruaat, program chunna, bug, bounty, shuruaat, beginner, shuruat, program, chunna, chunnaa, security authorized, security, authorized, बग, शुरुआत, सुरक्षा, पासवर्ड, खाता]
-next_skills: [report-likhna-bug, scope-padhna, bug-dhoondhna]
+next_skills: [report-likhna-bug, duplicate-bug-jaanch, bug-dhoondhna]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `report-likhna-bug` (Report Likhna Bug, security-authorized) — iske baad bug report par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `scope-padhna` (Scope Padhna, security-authorized) — iske baad niyam samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `duplicate-bug-jaanch` (Duplicate Bug Jaanch, security-authorized) — iske baad report se pehle duplicate khojna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bug-dhoondhna` (Bug Dhoondhna, coding) — iske baad error ki jad pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

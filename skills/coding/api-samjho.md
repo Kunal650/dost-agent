@@ -4,7 +4,7 @@ title: API Samjho
 description: API Samjho: API call karna seekho. Jab user ko API call karna seekho ho, ye skill use karo.
 category: coding
 triggers: [api samjho, api call karna seekho, api, samjho, understand, call, seekho, learn, sikho, coding, समझो, सीखो, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [json-samjho, python-script-banana, prompt-likhna]
+next_skills: [json-samjho, error-message-samjho, prompt-likhna]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `json-samjho` (JSON Samjho, coding) — iske baad json padhna/likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `error-message-samjho` (Error Message Samjho, coding) — iske baad traceback padhkar galti ki line pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

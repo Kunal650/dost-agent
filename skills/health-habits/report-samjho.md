@@ -4,7 +4,7 @@ title: Report Samjho
 description: Report Samjho: test report ki bhasha. Jab user ko test report ki bhasha ho, ye skill use karo.
 category: health-habits
 triggers: [report samjho, test report ki bhasha, report, samjho, understand, test, bhasha, language, bhashaa, health habits, health, habits, रिपोर्ट, समझो, भाषा, सेहत, नींद, दवा, व्यायाम]
-next_skills: [neend-sudhar, paani-peena, aadat-banana]
+next_skills: [neend-sudhar, paani-peena, sharirik-bhasha-sudhar]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 ## Agla kadam (related skills)
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sharirik-bhasha-sudhar` (Sharirik Bhasha Sudhar, personal-growth) — iske baad body language aatmavishwas abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

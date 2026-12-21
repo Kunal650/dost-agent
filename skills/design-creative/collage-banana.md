@@ -4,7 +4,7 @@ title: Collage Banana
 description: Collage Banana: tasveeron ka sangrah. Jab user ko tasveeron ka sangrah ho, ye skill use karo.
 category: design-creative
 triggers: [collage banana, tasveeron ka sangrah, collage, banana, make, bananaa, tasveeron, tasviron, sangrah, design creative, design, creative, बनाना, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [poster-banana, sticker-design, reel-hook-frame]
+next_skills: [poster-banana, sticker-design, save-wala-reel]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 ## Agla kadam (related skills)
 - `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `sticker-design` (Sticker Design, design-creative) — iske baad sticker banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `save-wala-reel` (Save Wala Reel, instagram-social) — iske baad log save karein aisi checklist wali reel banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

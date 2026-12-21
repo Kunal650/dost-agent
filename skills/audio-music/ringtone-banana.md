@@ -4,7 +4,7 @@ title: Ringtone Banana
 description: Ringtone Banana: apni ringtone. Jab user ko apni ringtone ho, ye skill use karo.
 category: audio-music
 triggers: [ringtone banana, apni ringtone, ringtone, banana, make, bananaa, audio music, audio, music, बनाना, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [voice-recording, podcast-plan, video-hook-2-second]
+next_skills: [workout-playlist-banana, voice-recording, chapter-timestamp-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **ringtone steps**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `workout-playlist-banana` (Workout Playlist Banana, audio-music) — iske baad kasrat ke tez aur dheeme hisse ke hisaab se gaano ka kram par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `podcast-plan` (Podcast Plan, audio-music) — iske baad podcast shuru karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chapter-timestamp-banana` (Chapter Timestamp Banana, youtube-video) — iske baad lambe video ke hisse aur samay chinh banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Distraction Kam
 description: Distraction Kam: dhyaan bhatakna rokna. Jab user ko dhyaan bhatakna rokna ho, ye skill use karo.
 category: productivity
 triggers: [distraction kam, dhyaan bhatakna rokna, distraction, kam, dhyaan, dhyan, bhatakna, bhataknaa, rokna, roknaa, productivity, ध्यान, योजना, समय, काम]
-next_skills: [din-ki-planning, todo-list-saaf, gussa-sambhalna]
+next_skills: [ghar-se-kaam, din-ki-planning, tulna-band-karo]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **distraction plan**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `ghar-se-kaam` (Ghar Se Kaam, productivity) — iske baad ghar se kaam mein seema aur dhyaan banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `todo-list-saaf` (Todo List Saaf, productivity) — iske baad bikhri list saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gussa-sambhalna` (Gussa Sambhalna, personal-growth) — iske baad gussa kam karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `tulna-band-karo` (Tulna Band Karo, personal-growth) — iske baad dusron se tulna rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

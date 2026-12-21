@@ -4,7 +4,7 @@ title: Invitation Design
 description: Invitation Design: nimantran card. Jab user ko nimantran card ho, ye skill use karo.
 category: design-creative
 triggers: [invitation design, nimantran card, invitation, design, nimantran, card, design creative, creative, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [visiting-card, thumbnail-design, reel-hook-frame]
+next_skills: [visiting-card, id-card-design, reel-cover-design]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `visiting-card` (Visiting Card, design-creative) — iske baad card ka design par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `thumbnail-design` (Thumbnail Design, design-creative) — iske baad video thumbnail par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `id-card-design` (ID Card Design, design-creative) — iske baad school ya dukaan ke pehchan card par photo, naam aur number sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-cover-design` (Reel Cover Design, instagram-social) — iske baad profile grid mein saaf dikhne wala reel cover par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

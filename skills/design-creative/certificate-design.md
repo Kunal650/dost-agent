@@ -4,7 +4,7 @@ title: Certificate Design
 description: Certificate Design: praman patra. Jab user ko praman patra ho, ye skill use karo.
 category: design-creative
 triggers: [certificate design, praman patra, certificate, design, praman, patra, patraa, design creative, creative, डिज़ाइन, प्रमाण, पत्र, पोस्टर, लोगो, रंग]
-next_skills: [thumbnail-design, banner-design, reel-hook-frame]
+next_skills: [thumbnail-design, banner-design, reel-cover-design]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `thumbnail-design` (Thumbnail Design, design-creative) — iske baad video thumbnail par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `banner-design` (Banner Design, design-creative) — iske baad dukaan banner par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-cover-design` (Reel Cover Design, instagram-social) — iske baad profile grid mein saaf dikhne wala reel cover par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

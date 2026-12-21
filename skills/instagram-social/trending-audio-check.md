@@ -4,7 +4,7 @@ title: Trending Audio Check
 description: Trending Audio Check: audio use karna safe hai ya nahi. Jab user ko audio use karna safe hai ya nahi ho, ye skill use karo.
 category: instagram-social
 triggers: [trending audio check, trending, audio, check, use, safe, nahi, instagram social, instagram, social, ऑडियो, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [profile-link-page, reel-hook-frame, objection-jawab-time]
+next_skills: [profile-link-page, account-suraksha-check, objection-jawab-time]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `profile-link-page` (Profile Link Page, instagram-social) — iske baad bio link ka sahi use par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `account-suraksha-check` (Account Suraksha Check, instagram-social) — iske baad instagram khata hack se bachane ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `objection-jawab-time` (Objection Jawab Time, bolosite-shop-marketing) — iske baad time nahi hai ka jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

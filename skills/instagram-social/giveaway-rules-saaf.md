@@ -4,7 +4,7 @@ title: Giveaway Rules Saaf
 description: Giveaway Rules Saaf: bina jhooth ke giveaway. Jab user ko bina jhooth ke giveaway ho, ye skill use karo.
 category: instagram-social
 triggers: [giveaway rules saaf, bina jhooth ke giveaway, giveaway, rules, saaf, saf, jhooth, jhuth, instagram social, instagram, social, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [bio-optimizer, reel-hook-frame, dukaan-pitch-30s]
+next_skills: [bio-optimizer, reel-cover-design, rate-list-sajana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `bio-optimizer` (Bio Optimizer, instagram-social) — iske baad bio mein saaf vaada par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-cover-design` (Reel Cover Design, instagram-social) — iske baad profile grid mein saaf dikhne wala reel cover par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rate-list-sajana` (Rate List Sajana, bolosite-shop-marketing) — iske baad rate list ko shreni ke hisaab se saaf sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

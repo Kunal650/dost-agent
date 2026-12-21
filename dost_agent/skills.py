@@ -1,4 +1,4 @@
-"""500 skills: match user message -> load best 1-3 skill files into the prompt.
+"""800 skills: match user message -> load best 1-3 skill files into the prompt.
 
 Stdlib only. Index (skills/index.json) is read once and cached; skill bodies
 are loaded only for matched skills, so a turn stays cheap.
@@ -153,7 +153,7 @@ def load_index(skills_dir: Path) -> list[dict]:
 
 # --- plugin skills (v1.0): user ki apni .md skills -----------------------
 # workspace/my-skills/ mein .md file daalo, bina code chhuye agent use
-# 500 built-in skills ke saath match karega. Frontmatter:
+# 800 built-in skills ke saath match karega. Frontmatter:
 #   ---
 #   name: meri-skill
 #   title: Meri Skill
@@ -445,6 +445,11 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
         if bonus:
             score += bonus
             why["feedback"] = [f"{bonus:+d}"]
+        if entry.get("custom") and score > 0:
+            # User ki apni skill ko prathmikta — usne khaas apne kaam
+            # ke liye banayi hai, built-in se pehle wahi chune.
+            score += 6
+            why["feedback"] = why.get("feedback", []) + ["apni skill +6"]
         if score >= 3:
             why["synonyms"] = sorted(set(why["synonyms"]))
             scored.append((score, entry, why))
@@ -501,7 +506,7 @@ def explain_match(skills_dir: Path, user_text: str, limit: int = 3,
 def skill_of_the_day(skills_dir: Path, on_date=None) -> dict | None:
     """Roz ek skill, date se deterministic — same din hamesha wahi skill.
 
-    Naam ke order mein ghumta hai, isliye 500 din mein saari skills ek
+    Naam ke order mein ghumta hai, isliye 800 din mein saari skills ek
     baar aayengi. Koi random nahi, koi network nahi.
     """
     from datetime import date as _date

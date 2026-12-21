@@ -4,7 +4,7 @@ title: Suspense Kahani Hook
 description: Suspense Kahani Hook: pehli 3 line mein raaz wala hook. Jab user ko pehli 3 line mein raaz wala hook ho, ye skill use karo.
 category: hindi-writing
 triggers: [suspense kahani hook, suspense, kahani, story, hook, huk, pehli, line, raaz, raz, hindi writing, hindi, writing, सस्पेंस, कहानी, हुक, किरदार, संवाद, रहस्य]
-next_skills: [blurb-lekhan, subplot-planner, video-hook-2-second]
+next_skills: [phone-call-scene, blurb-lekhan, video-hook-2-second]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **5 hook options**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `phone-call-scene` (Phone Call Scene, hindi-writing) — iske baad phone par baatcheet se raaz aur tanav banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `blurb-lekhan` (Blurb Lekhan, hindi-writing) — iske baad kahani ka 4-line parichay par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `subplot-planner` (Subplot Planner, hindi-writing) — iske baad side kahani main se jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Kharch Track
 description: Kharch Track: kharch likhna. Jab user ko kharch likhna ho, ye skill use karo.
 category: money-finance
 triggers: [kharch track, kharch likhna, kharch, expense, track, likhna, writing, likhnaa, money finance, money, finance, खर्च, लिखना, पैसा, बजट, बचत]
-next_skills: [budget-banana, bachat-plan, gig-title-seo]
+next_skills: [health-insurance-claim, budget-banana, gig-title-seo]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **expense tracker**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `health-insurance-claim` (Health Insurance Claim, money-finance) — iske baad aspataal kharch ka claim sahi tareeke se par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bachat-plan` (Bachat Plan, money-finance) — iske baad bachat ka lakshya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Phone Call Taiyaari
 description: Phone Call Taiyaari: call se pehle sochna. Jab user ko call se pehle sochna ho, ye skill use karo.
 category: communication
 triggers: [phone call taiyaari, call se pehle sochna, phone, call, taiyaari, taiyari, sochna, sochnaa, communication, फ़ोन, संदेश, पत्र, भाषण, बात]
-next_skills: [whatsapp-message-saaf, email-lekhan, interview-taiyaari]
+next_skills: [video-call-shishtachar, whatsapp-message-saaf, hr-call-taiyaari]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **call script**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `video-call-shishtachar` (Video Call Shishtachar, communication) — iske baad video call mein camera, mute, prishthbhoomi aur baari ka shishtachar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `interview-taiyaari` (Interview Taiyaari, career-jobs) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `hr-call-taiyaari` (HR Call Taiyaari, career-jobs) — iske baad pehli hr screening call jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Formula Samjho
 description: Formula Samjho: sum/average seekho. Jab user ko sum/average seekho ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [formula samjho, sum/average seekho, formula, formulaa, samjho, understand, sum, average, seekho, learn, sikho, data spreadsheets, data, spreadsheets, समझो, सीखो, डेटा, शीट, हिसाब, रिपोर्ट]
-next_skills: [pivot-samjho, csv-samjho, udhaar-samjho]
+next_skills: [vlookup-xlookup-samjho, if-condition-formula, udhaar-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **formula examples**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `pivot-samjho` (Pivot Samjho, data-spreadsheets) — iske baad saar nikaalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `csv-samjho` (CSV Samjho, data-spreadsheets) — iske baad csv file padhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `vlookup-xlookup-samjho` (VLOOKUP XLOOKUP Samjho, data-spreadsheets) — iske baad dusri suchi se naam ke aadhaar par daam ya number khojne wala formula par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `if-condition-formula` (IF Condition Formula, data-spreadsheets) — iske baad shart ke hisaab se pass fail ya baki jaisa parinaam nikaalne wala formula par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

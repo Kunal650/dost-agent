@@ -4,7 +4,7 @@ title: Bachche Padhai Ghar
 description: Bachche Padhai Ghar: ghar par padhai mahaul. Jab user ko ghar par padhai mahaul ho, ye skill use karo.
 category: home-family
 triggers: [bachche padhai ghar, ghar par padhai mahaul, bachche, padhai, study, ghar, home, mahaul, home family, family, बच्चे, पढ़ाई, घर, परिवार, राशन, सफ़ाई]
-next_skills: [ghar-safai-plan, ghar-budget, budget-banana]
+next_skills: [janmdin-ghar-party, ghar-safai-plan, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **study corner plan**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `janmdin-ghar-party` (Janmdin Ghar Party, home-family) — iske baad bachche ki janmdin party ghar par sajawat, khana aur khel ke saath par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `ghar-budget` (Ghar Budget, home-family) — iske baad ghar kharch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

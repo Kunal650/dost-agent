@@ -4,7 +4,7 @@ title: Rate Badhana
 description: Rate Badhana: daam badhane ki baat. Jab user ko daam badhane ki baat ho, ye skill use karo.
 category: freelance-business
 triggers: [rate badhana, daam badhane ki baat, rate, badhana, badhanaa, daam, dam, badhane, baat, bat, freelance business, freelance, business, रेट, दाम, फ्रीलांस, क्लाइंट, गिग, कमाई]
-next_skills: [package-pricing, gig-title-seo, price-decide]
+next_skills: [extra-gig-addon, package-pricing, price-decide]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **rate-increase message**. Jawab Hinglish mein, saaf headings ke sa
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `extra-gig-addon` (Extra Gig Addon, freelance-business) — iske baad gig ke saath extra seva jodkar kamai badhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `package-pricing` (Package Pricing, freelance-business) — iske baad 3 package ke daam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

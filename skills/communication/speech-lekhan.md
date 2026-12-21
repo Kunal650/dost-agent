@@ -4,7 +4,7 @@ title: Speech Lekhan
 description: Speech Lekhan: bhashan likhna. Jab user ko bhashan likhna ho, ye skill use karo.
 category: communication
 triggers: [speech lekhan, bhashan likhna, speech, spich, lekhan, bhashan, likhna, writing, likhnaa, communication, भाषण, लिखना, संदेश, पत्र, बात]
-next_skills: [email-lekhan, whatsapp-message-saaf, resume-banana]
+next_skills: [email-lekhan, whatsapp-message-saaf, resignation-letter-likhna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `resignation-letter-likhna` (Resignation Letter Likhna, career-jobs) — iske baad notice dekar naukri chhodna patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

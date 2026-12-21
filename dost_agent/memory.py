@@ -76,6 +76,8 @@ TOOL: add_neend {"text": "7.5"}
 TOOL: neend_report {}
 TOOL: currency_convert {"amount": 100, "from": "usd", "to": "inr"}
 TOOL: emi_calc {"principal": 500000, "rate": 9, "years": 5}
+TOOL: emi_compare {"principal_a": 500000, "rate_a": 9, "years_a": 5, "principal_b": 500000, "rate_b": 10, "years_b": 7}
+TOOL: health_report {}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.

@@ -4,7 +4,7 @@ title: Monthly Income Report
 description: Monthly Income Report: mahine ki kamai ka hisaab. Jab user ko mahine ki kamai ka hisaab ho, ye skill use karo.
 category: freelance-business
 triggers: [monthly income report, mahine ki kamai ka hisaab, monthly, income, report, mahine, kamai, hisaab, hisab, freelance business, freelance, business, मासिक, कमाई, रिपोर्ट, हिसाब, फ्रीलांस, क्लाइंट, गिग]
-next_skills: [gig-title-seo, gig-description, monthly-money-report]
+next_skills: [extra-gig-addon, gig-title-seo, monthly-money-report]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **income report**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `extra-gig-addon` (Extra Gig Addon, freelance-business) — iske baad gig ke saath extra seva jodkar kamai badhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-description` (Gig Description, freelance-business) — iske baad gig ki saaf description par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `monthly-money-report` (Monthly Money Report, money-finance) — iske baad mahine ka paisa report par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Data Transfer
 description: Data Transfer: naye phone mein data. Jab user ko naye phone mein data ho, ye skill use karo.
 category: tech-devices
 triggers: [data transfer, naye phone mein data, data, dataa, transfer, naye, phone, tech devices, tech, devices, डेटा, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [phone-slow-fix, phone-chori-taiyaari, idor-samjho]
+next_skills: [mobile-data-khatm, phone-slow-fix, idor-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **transfer steps**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `mobile-data-khatm` (Mobile Data Khatm, tech-devices) — iske baad data jaldi khatm hona par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-chori-taiyaari` (Phone Chori Taiyaari, tech-devices) — iske baad phone kho jaye to par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `idor-samjho` (IDOR Samjho, security-authorized) — iske baad adhikar jaanch apne data par par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Mistri Bulana
 description: Mistri Bulana: kaam karwana. Jab user ko kaam karwana ho, ye skill use karo.
 category: home-family
 triggers: [mistri bulana, kaam karwana, mistri, bulana, bulanaa, kaam, work, kam, karwana, karwanaa, home family, home, family, काम, घर, परिवार, राशन, सफ़ाई]
-next_skills: [ghar-safai-plan, rashan-list, pan-aadhaar-kaam]
+next_skills: [rang-rogan-plan, shaadi-ghar-taiyaari, pan-aadhaar-kaam]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **mistri checklist**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `rashan-list` (Rashan List, home-family) — iske baad mahine ka rashan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rang-rogan-plan` (Rang Rogan Plan, home-family) — iske baad ghar rang karane ke rang, samagri aur mistri kharch ka anumaan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-ghar-taiyaari` (Shaadi Ghar Taiyaari, home-family) — iske baad ghar mein shaadi ke kaam parivaar mein baantna aur mehmaan vyavastha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `pan-aadhaar-kaam` (PAN Aadhaar Kaam, money-finance) — iske baad dastavej ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

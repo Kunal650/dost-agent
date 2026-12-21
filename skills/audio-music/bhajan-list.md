@@ -4,7 +4,7 @@ title: Bhajan List
 description: Bhajan List: bhajan sangrah. Jab user ko bhajan sangrah ho, ye skill use karo.
 category: audio-music
 triggers: [bhajan list, bhajan sangrah, bhajan, list, sangrah, audio music, audio, music, सूची, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [voice-recording, podcast-plan, b-roll-list]
+next_skills: [lok-geet-sangrah, shaadi-sangeet-list, b-roll-list]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **bhajan playlist**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `podcast-plan` (Podcast Plan, audio-music) — iske baad podcast shuru karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `lok-geet-sangrah` (Lok Geet Sangrah, audio-music) — iske baad alag kshetra ke lok geet, avsar aur boli ke hisaab se sangrah par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-sangeet-list` (Shaadi Sangeet List, audio-music) — iske baad sangeet karyakram ke liye parivaar nritya gaano ka kram par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `b-roll-list` (B-Roll List, youtube-video) — iske baad scene ke hisaab se visuals par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

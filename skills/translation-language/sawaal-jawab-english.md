@@ -4,7 +4,7 @@ title: Sawaal Jawab English
 description: Sawaal Jawab English: angrezi mein jawab. Jab user ko angrezi mein jawab ho, ye skill use karo.
 category: translation-language
 triggers: [sawaal jawab english, angrezi mein jawab, sawaal, sawal, jawab, english, angrezi, translation language, translation, language, सवाल, अंग्रेज़ी, अनुवाद, भाषा, शब्द, हिंदी]
-next_skills: [form-bharna-english, hindi-english-anuvaad, english-seekho]
+next_skills: [form-bharna-english, hindi-english-anuvaad, question-practice]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `form-bharna-english` (Form Bharna English, translation-language) — iske baad angrezi form samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `english-seekho` (English Seekho, learning-study) — iske baad roz ki English par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `question-practice` (Question Practice, learning-study) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

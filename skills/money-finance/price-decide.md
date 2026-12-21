@@ -4,7 +4,7 @@ title: Price Decide
 description: Price Decide: cheez ka daam rakhna. Jab user ko cheez ka daam rakhna ho, ye skill use karo.
 category: money-finance
 triggers: [price decide, cheez ka daam rakhna, price, decide, cheez, chiz, daam, dam, rakhna, rakhnaa, money finance, money, finance, कीमत, दाम, पैसा, बजट, बचत, खर्च]
-next_skills: [budget-banana, kharch-track, package-pricing]
+next_skills: [nominee-update-karo, budget-banana, package-pricing]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **pricing worksheet**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `nominee-update-karo` (Nominee Update Karo, money-finance) — iske baad bank aur beema mein nominee sahi rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `kharch-track` (Kharch Track, money-finance) — iske baad kharch likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `package-pricing` (Package Pricing, freelance-business) — iske baad 3 package ke daam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

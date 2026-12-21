@@ -4,7 +4,7 @@ title: Upload Checklist
 description: Upload Checklist: publish se pehle jaanch. Jab user ko publish se pehle jaanch ho, ye skill use karo.
 category: youtube-video
 triggers: [upload checklist, publish se pehle jaanch, upload, checklist, publish, jaanch, check, janch, youtube video, youtube, video, जाँच, वीडियो, थंबनेल, शीर्षक, चैनल]
-next_skills: [video-hook-2-second, long-video-script, reel-hook-frame]
+next_skills: [video-hook-2-second, long-video-script, save-wala-reel]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `long-video-script` (Long Video Script, youtube-video) — iske baad 8-10 minute ki script structure par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `save-wala-reel` (Save Wala Reel, instagram-social) — iske baad log save karein aisi checklist wali reel banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

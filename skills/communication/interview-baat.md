@@ -4,7 +4,7 @@ title: Interview Baat
 description: Interview Baat: saakshatkaar jawab. Jab user ko saakshatkaar jawab ho, ye skill use karo.
 category: communication
 triggers: [interview baat, saakshatkaar jawab, interview, baat, bat, saakshatkaar, sakshatkar, jawab, communication, इंटरव्यू, संदेश, पत्र, भाषण, बात]
-next_skills: [meeting-baat, negotiation-baat, interview-taiyaari]
+next_skills: [meeting-baat, negotiation-baat, gap-samjhana-interview]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `meeting-baat` (Meeting Baat, communication) — iske baad baithak mein bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `negotiation-baat` (Negotiation Baat, communication) — iske baad mol-bhaav baatcheet par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `interview-taiyaari` (Interview Taiyaari, career-jobs) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gap-samjhana-interview` (Gap Samjhana Interview, career-jobs) — iske baad padhai naukri gap jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Festival Post
 description: Festival Post: tyohar par post. Jab user ko tyohar par post ho, ye skill use karo.
 category: instagram-social
 triggers: [festival post, tyohar par post, festival, post, tyohar, instagram social, instagram, social, त्योहार, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [reel-hook-frame, reel-caption-hinglish, festival-offer-page]
+next_skills: [broadcast-channel-post, customer-review-post, festival-offer-page]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **festival post draft**. Jawab Hinglish mein, saaf headings ke saat
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `broadcast-channel-post` (Broadcast Channel Post, instagram-social) — iske baad broadcast channel ke liye khaas sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `customer-review-post` (Customer Review Post, instagram-social) — iske baad grahak ki raay ko bharose wale post mein badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `festival-offer-page` (Festival Offer Page, bolosite-shop-marketing) — iske baad tyohar offer page copy par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

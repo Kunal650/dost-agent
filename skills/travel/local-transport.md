@@ -4,7 +4,7 @@ title: Local Transport
 description: Local Transport: sthaniya sawari. Jab user ko sthaniya sawari ho, ye skill use karo.
 category: travel
 triggers: [local transport, sthaniya sawari, local, transport, sthaniya, sthaniyaa, sawari, travel, यात्रा, ट्रेन, होटल, टिकट]
-next_skills: [trip-plan, train-jaankari, budget-banana]
+next_skills: [mela-utsav-yatra, trip-plan, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **transport guide**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `mela-utsav-yatra` (Mela Utsav Yatra, travel) — iske baad mela aur sthaniya utsav mein bheed, samay aur suraksha ke saath ghumna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `train-jaankari` (Train Jaankari, travel) — iske baad rail yatra ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

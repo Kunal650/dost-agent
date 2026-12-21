@@ -4,7 +4,7 @@ title: Natija Jaanch
 description: Natija Jaanch: jawab jaanchna. Jab user ko jawab jaanchna ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [natija jaanch, jawab jaanchna, natija, natijaa, jaanch, check, janch, jawab, jaanchna, jaanchnaa, janchna, ai agent ops, ai, agent, जाँच, एजेंट, प्रॉम्प्ट, स्किल, याद]
-next_skills: [prompt-likhna, agent-memory, test-likhna]
+next_skills: [sawaal-pehle-agent, source-maangna-agent, test-likhna]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **verification checklist**. Jawab Hinglish mein, saaf headings ke s
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `agent-memory` (Agent Memory, ai-agent-ops) — iske baad yaad rakhwana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sawaal-pehle-agent` (Sawaal Pehle Agent, ai-agent-ops) — iske baad jawab se pehle spasht sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `source-maangna-agent` (Source Maangna Agent, ai-agent-ops) — iske baad agent daave saboot jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: UGC Request
 description: UGC Request: customer se photo/video maangna. Jab user ko customer se photo/video maangna ho, ye skill use karo.
 category: instagram-social
 triggers: [ugc request, customer se photo/video maangna, ugc, request, customer, photo, video, maangna, maangnaa, mangna, instagram social, instagram, social, ग्राहक, फोटो, वीडियो, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [collab-pitch, reel-hook-frame, referral-maangna]
+next_skills: [customer-review-post, collab-pitch, purana-customer-jagana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **request message**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `customer-review-post` (Customer Review Post, instagram-social) — iske baad grahak ki raay ko bharose wale post mein badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `collab-pitch` (Collab Pitch, instagram-social) — iske baad dusre creator se collab maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `referral-maangna` (Referral Maangna, bolosite-shop-marketing) — iske baad dukaandaar se referral par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `purana-customer-jagana` (Purana Customer Jagana, bolosite-shop-marketing) — iske baad purane grahak ko website link ke saath bulana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

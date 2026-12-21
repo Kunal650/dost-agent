@@ -4,7 +4,7 @@ title: Poster Banana
 description: Poster Banana: poster ka naksha. Jab user ko poster ka naksha ho, ye skill use karo.
 category: design-creative
 triggers: [poster banana, poster ka naksha, poster, banana, make, bananaa, naksha, nakshaa, design creative, design, creative, पोस्टर, बनाना, डिज़ाइन, लोगो, रंग]
-next_skills: [collage-banana, sticker-design, reel-hook-frame]
+next_skills: [rangoli-design-plan, collage-banana, save-wala-reel]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **poster layout**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `rangoli-design-plan` (Rangoli Design Plan, design-creative) — iske baad tyohar rangoli ke aakaar, rang kram aur jagah ke hisaab se naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `collage-banana` (Collage Banana, design-creative) — iske baad tasveeron ka sangrah par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `sticker-design` (Sticker Design, design-creative) — iske baad sticker banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `save-wala-reel` (Save Wala Reel, instagram-social) — iske baad log save karein aisi checklist wali reel banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

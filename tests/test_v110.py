@@ -25,11 +25,11 @@ def skill_files():
 
 class TestSkillsRound3(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "1.9.0")
+        self.assertEqual(__version__, "2.0.0")
 
     def test_every_skill_has_round3_sections(self):
         files = skill_files()
-        self.assertEqual(len(files), 500)
+        self.assertEqual(len(files), 800)
         for f in files:
             text = f.read_text(encoding="utf-8")
             for section in NEW_SECTIONS:

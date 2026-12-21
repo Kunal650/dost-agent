@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate exactly 500 agent skills (25 categories x 20) for Kunal's free open-source agent.
+"""Generate exactly 800 agent skills (25 categories x 32) for Kunal's free open-source agent.
 Each entry: "Title|specific focus|deliverable". v0.10: har skill mein input sawaal,
 kadam-dar-kadam workflow, ready template/example, quality checklist, aam galtiyan
 aur Hinglish+English+spelling-variant triggers. v0.11 (round 2): har skill mein
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # repo root (script lives in tools/)
 
-# category -> (workflow steps, safety note, [20 skills])
+# category -> (workflow steps, safety note, [20 purani + 12 nayi v2.0 skills])
 DATA = {
 "hindi-writing": (["Samjho kahani ka mood, audience aur lambai","Ek majboot hook se shuru karo, pehle 3 line mein sawaal khada karo","Har scene mein ek naya mod ya jaankari do","Dialogue chhota aur natural rakho, Hinglish jahan suit kare","Ant mein cliffhanger ya emotional payoff do, phir proofread karo"],
  "Original kaam likho; kisi aur ki kahani copy mat karo. Bachchon se juda koi galat content kabhi nahi.",
@@ -604,6 +604,367 @@ DATA.update({
 })
 
 
+
+# --- v2.0: 300 nayi best skills (har category mein 12 aur; 25x32=800).
+# Purani 500 ke slug bilkul wahi hain — chaining/feedback/stats nahi
+# toot-te. Nayi skills ko bhi poori round 1-3 gehrai milti hai kyunki
+# body generator ke per-category data se banti hai.
+NEW_SKILLS = {
+"hindi-writing": [
+  "Gaon Setting Detail|gaon gali chaupal khet ki asli jeevant detail|10 setting details aur 1 namuna paragraph",
+  "Lok Katha Twist|purani lok katha ko naye mod ke saath sunana|3 twist version aur chuna hua outline",
+  "Phone Call Scene|phone par baatcheet se raaz aur tanav banana|poora call scene samvaad ke saath",
+  "Flashback Jodna|beete kal ka scene bina pathak ko uljhaye jodna|flashback entry exit aur scene draft",
+  "Rahasya Sanket Bichhana|clue pehle bichhana taaki ant vishwas yogya lage|5 sanket aur unka khulasa naksha",
+  "Samvaad Takraar Scene|jhagde wale samvaad mein dono paksh mazboot rakhna|takraar scene aur har kirdaar ka tark",
+  "Chuppi Wala Pal|bina bole bhaav dikhane wala khamosh pal likhna|3 chuppi wale pal aur unka asar",
+  "Mausam Mood Setting|baarish garmi kohra se scene ka mood banana|mausam varnan ke 5 namune",
+  "Kirdaar Naamkaran|kirdaar ke swabhaav aur kshetra se milta naam chunna|15 naam arth ke saath",
+  "Devanagari Shuddhi Check|matra anusvaar aur vartani ki galtiyan pakadna|sudhaara hua paath aur galti soochi",
+  "Dohrate Shabd Badlo|baar baar aane wale shabdon ke behtar vikalp dena|shabd vikalp talika aur sudhaara paragraph",
+  "Bachcha Kirdaar Awaz|bachche ki masoom boli bina nakal ke likhna|bachcha samvaad ke 8 namune",
+ ],
+"youtube-video": [
+  "Thumbnail Chehra Expression|thumbnail par chehre ka bhaav aur rang virodh|3 expression vikalp aur rang salah",
+  "End Screen Plan|video ke ant se agle video par darshak bhejna|end screen naksha aur bolne wali line",
+  "Chapter Timestamp Banana|lambe video ke hisse aur samay chinh banana|timestamp soochi description ke liye taiyaar",
+  "Playlist Sajana Order|playlist ka kram taaki darshak ruk kar dekhe|playlist kram aur har video ki wajah",
+  "Premiere Launch Plan|premiere se pehle aur dauraan ki taiyaari|premiere checklist aur chat sandesh",
+  "Shorts Loop Ending|shorts ka ant shuruaat se jodkar dobara chalana|3 loop ending line",
+  "Video Idea Parkho|idea par search maang aur pratiyogita jaanchna|idea score card aur faisla",
+  "Script Samay Ginti|shabdon se video ki lambai ka sahi andaaz|shabd ginti aur minute ka hisaab",
+  "Background Music Level|sangeet ko awaz ke neeche sahi star par rakhna|volume star aur ducking setting",
+  "Mobile Shoot Setup|phone se saaf video ke liye roshni aur kona|shoot setup soochi aur frame namuna",
+  "Monetisation Shartein Samjho|YouTube partner program ki shartein aasan bhasha mein|shartein soochi aur apni pragati jaanch",
+  "Sponsor Pitch Chhota|chhote channel ke liye brand ko pitch bhejna|pitch sandesh aur rate prastaav",
+ ],
+"instagram-social": [
+  "Reel Cover Design|profile grid mein saaf dikhne wala reel cover|cover text aur design brief",
+  "Story Sequence Kahani|paanch story mein chhoti kahani ya prastaav|5 story ka kram aur shabd",
+  "Broadcast Channel Post|broadcast channel ke liye khaas sandesh likhna|7 din ke broadcast sandesh",
+  "Save Wala Reel|log save karein aisi checklist wali reel banana|save yogya reel script aur cover line",
+  "Share Wala Reel|dost ko bhejne layak relatable reel banana|5 share trigger vichaar aur script",
+  "Bina Chehra Reel|bina chehra dikhaye reel ke format chunna|7 faceless format aur pehli reel script",
+  "Customer Review Post|grahak ki raay ko bharose wale post mein badalna|review post shabd aur design brief",
+  "Before After Reel|pehle aur baad ka badlav asardar dikhana|before after script aur shot soochi",
+  "Question Sticker Jawab|story sawal sticker ke jawab dilchasp banana|10 sawal jawab ke namune",
+  "Account Suraksha Check|instagram khata hack se bachane ki jaanch|suraksha checklist aur setting steps",
+  "Reach Girna Kaaran|reach achanak girne ki wajah dhoondhna|kaaran jaanch soochi aur sudhaar plan",
+  "Naya Account Shuruaat|shunya follower se pehle nau post ki yojana|9 post ka naksha aur bio salah",
+ ],
+"freelance-business": [
+  "Fiverr Gig Tasveer|gig tasveer par bade akshar aur saaf vaada|tasveer shabd aur design brief",
+  "Gig FAQ Likho|khariddaar ke aam sawalon ke pehle se jawab|6 FAQ sawal jawab",
+  "Buyer Requirement Form|order shuru hone se pehle sahi jaankari maangna|requirement sawalon ki soochi",
+  "Extra Gig Addon|gig ke saath extra seva jodkar kamai badhana|3 addon vichaar aur daam",
+  "Custom Offer Banana|khaas grahak ke liye alag prastaav bhejna|custom offer sandesh taiyaar",
+  "Order Late Sambhalo|der hone par grahak ko shaant rakhna|maafi sandesh aur nayi samay seema prastaav",
+  "Mushkil Client Sambhalo|gusse ya zid wale grahak se shaant baatcheet|3 jawab ke namune har sthiti ke liye",
+  "Advance Payment Baat|seedhe grahak se peshgi maangne ki baat|peshgi prastaav sandesh aur shartein",
+  "Cold DM Client|naye grahak ko pehla sandesh bina spam lage|3 cold DM namune alag grahak ke liye",
+  "Test Kaam Shartein|muft namuna aur paid trial ki seema tay karna|trial shartein aur mana karne ka sandesh",
+  "Kharab Review Jawab|buri rating par vinamr aur peshevar jawab|review jawab ke 3 namune",
+  "Gig Rank Girna|gig impression girne ki wajah aur ilaaj|jaanch soochi aur 7 din sudhaar plan",
+ ],
+"bolosite-shop-marketing": [
+  "Bolke Site Banana|dukaandaar ko bolkar website banana sikhana|bolne ke 5 namuna vaakya",
+  "Pehle 12 Product|muft yojana ke liye sabse bikne wale product chunna|12 product soochi aur photo salah",
+  "Dukaan Naam Tagline|dukaan ke naam ke saath yaadgaar tagline|10 tagline vikalp",
+  "WhatsApp Order Sandesh|website se aane wale order sandesh ko samjhana|order sandesh namuna aur jawab",
+  "UPI QR Lagana|dukaan par UPI QR sahi jagah aur sahi tareeke se|QR lagane ke steps aur jaanch",
+  "Rate List Sajana|rate list ko shreni ke hisaab se saaf sajana|saji hui rate list ka dhaancha",
+  "Purana Customer Jagana|purane grahak ko website link ke saath bulana|3 jagane wale WhatsApp sandesh",
+  "Naya Stock Ghoshna|naya maal aane ki ghoshna website aur status par|ghoshna copy ke 3 namune",
+  "Medical Store Angle|dawai dukaan ke liye bharosa aur samay angle|medical reel script aur page copy",
+  "Coaching Class Angle|coaching ke liye batch aur fees jaankari angle|coaching reel script aur page copy",
+  "Gym Fitness Angle|gym ke liye trial aur mahina fees angle|gym reel script aur page copy",
+  "Google Review Maangna|khush grahak se Google review vinamrata se maangna|review maangne ke 3 sandesh",
+ ],
+"coding": [
+  "Terminal Command Basics|terminal mein file folder ke buniyadi command|command soochi aur abhyaas kaam",
+  "Error Message Samjho|traceback padhkar galti ki line pakadna|error ka arth aur sudhaar steps",
+  "List Dictionary Samjho|python list aur dictionary ka sahi istemal|namuna code aur abhyaas sawal",
+  "CSV Data Saaf|csv file ke khaali aur dohre record saaf karna|saaf data aur python script",
+  "PDF Se Text|pdf se paath nikaalkar file mein rakhna|text file aur nikaalne ki script",
+  "Image Resize Script|tasveeron ka aakaar ek saath badalna|resize script aur setting vikalp",
+  "Password Env Rakho|rahasya kunji code se bahar env file mein rakhna|env setup steps aur suraksha jaanch",
+  "Mobile Friendly Page|web page ko phone par sahi dikhana|responsive css aur jaanch soochi",
+  "Dark Mode Toggle|website mein andhera ujala mode badalna|toggle code aur rang setting",
+  "QR Code Banana|link ya UPI ke liye QR tasveer banana|QR banane ki script aur namuna",
+  "Hindi Text Unicode|code mein Devanagari paath sahi sambhalna|unicode salah aur namuna code",
+  "Ollama Local Chalana|apne computer par muft sthaniya AI model chalana|install steps aur pehla parikshan",
+ ],
+"web-research": [
+  "Search Operator Trick|search operator se sahi parinaam jaldi paana|operator soochi aur namuna khoj",
+  "Photo Asliyat Check|viral tasveer purani ya badli hui hai jaanchna|tasveer jaanch steps aur nishkarsh",
+  "Nakli Website Pehchan|dhokha dene wali website ke sanket pakadna|jaanch soochi aur jokhim report",
+  "Sarkari Website Pehchan|asli sarkari website aur nakli mein antar|pehchan ke sanket aur sahi link jaanch",
+  "Mandi Bhav Dekho|fasal ka mandi bhaav sahi srot se jaanna|bhaav talika aur srot link",
+  "Scholarship Khoj India|chhatra ke liye upyukt chhatravritti dhoondhna|chhatravritti soochi aur antim tithi",
+  "College Admission Khoj|college course fees aur pravesh shartein khojna|college tulna talika",
+  "Mobile Phone Chuno|budget mein sahi phone visheshataon se chunna|phone tulna aur sifarish",
+  "Tender Jaankari Khoj|sarkari tender ki shartein aur tithi khojna|tender saar aur aavedan steps",
+  "Franchise Jaankari Check|franchise prastaav ke daave aur kharch jaanchna|jaanch report aur sawal soochi",
+  "Interview Sawal Research|mehmaan ya vyakti par pehle khoj karke sawal banana|10 sawal aur prishthbhoomi note",
+  "Purani Khabar Tarikh|viral khabar ki asal tarikh aur sandarbh jaanchna|tarikh jaanch steps aur nishkarsh",
+ ],
+"productivity": [
+  "Seema Tay Karo|kaam aur niji samay ki seema saaf rakhna|seema niyam aur batane ke 5 vaakya",
+  "Kaam Baantna Seekho|kaam dusron ko saunpkar bojh halka karna|baantne yogya kaam soochi aur sandesh",
+  "Do Minute Niyam|chhote kaam turant niptaakar soochi saaf rakhna|do minute kaam soochi aur aaj ka plan",
+  "Dimag Khali Karo|sare uljhe vichaar kagaz par utaarkar saaf karna|brain dump aur shreni bandh soochi",
+  "Bijli Net Band Plan|bijli ya internet jaane par kaam jaari rakhna|offline backup plan aur kaam soochi",
+  "Ghar Se Kaam|ghar se kaam mein seema aur dhyaan banana|ghar kaam dincharya aur niyam",
+  "Ek Kaam Ek Samay|ek samay par ek kaam karke galti ghataana|single task plan aur phone niyam",
+  "Mahina Lakshya Review|mahine ke lakshya ki pragati imaandari se jaanchna|mahina review report aur agla kadam",
+  "Rukawat Pehle Socho|kaam shuru se pehle sambhav rukawat sochna|rukawat soochi aur bachav upaay",
+  "Aadat Jodna Trick|nayi aadat purani aadat ke saath jodna|aadat jodi aur 7 din parikshan",
+  "Kaam Shuru Mushkil|talne wale kaam ko paanch minute se shuru karna|shuruaat ke 3 chhote kadam",
+  "Safar Mein Kaam|yatra ke samay halka kaam niptaane ki yojana|safar kaam soochi aur offline taiyaari",
+ ],
+"money-finance": [
+  "Credit Card Samjho|credit card ke fayde jokhim aur bill chakr|card istemal niyam aur jaanch soochi",
+  "CIBIL Score Sudharo|credit score girne ke kaaran aur sudhaar|score sudhaar ke kadam aur samay rekha",
+  "FD RD Samjho|fixed deposit aur recurring deposit mein antar|tulna talika aur byaaj hisaab",
+  "PPF Khata Samjho|PPF khaate ke niyam aur lambi bachat|PPF saar aur jama yojana",
+  "Sona Kharid Samajh|sone ke zevar mein making charge aur shuddhta|kharid jaanch soochi aur hisaab",
+  "Subscription Band Karo|bhoole hue subscription dhoondhkar band karna|subscription soochi aur bachat hisaab",
+  "Loan App Khatra|turant loan app ke jaal aur byaaj jokhim|khatra sanket soochi aur surakshit vikalp",
+  "Committee Paisa Samjho|mohalle ki committee ke fayde aur jokhim|committee hisaab aur savdhani soochi",
+  "Salary Slip Samjho|vetan parchi ke katauti aur bhatte samajhna|slip ka hisaab saral bhasha mein",
+  "Term Insurance Chuno|parivaar ke liye sahi beema raashi chunna|raashi hisaab aur chunav jaanch",
+  "Health Insurance Claim|aspataal kharch ka claim sahi tareeke se|claim dastavej soochi aur steps",
+  "Nominee Update Karo|bank aur beema mein nominee sahi rakhna|nominee jaanch soochi aur steps",
+ ],
+"learning-study": [
+  "NCERT Chapter Samjho|NCERT kitab ke chapter ko line-dar-line saral Hinglish mein todna, mushkil shabd aur udaharan ke saath|chapter ka saral saar + 10 mahatvapurna bindu",
+  "Board Answer Lekhan|board pariksha mein lambe jawab ki bhoomika, bindu aur nishkarsh wali rachna se number badhana|ek model jawab ka dhaancha + samay vibhajan",
+  "Diagram Label Practice|jeev-vigyaan aur bhautik ke diagram ki saaf drawing aur sahi label yaad karna|5 diagram ki label suchi + abhyaas kram",
+  "Formula Chart Banana|ganit aur vigyaan ke formula ko vishay-vaar deewar chart mein sajana|formula chart ka khaaka + roz dohrane ka kram",
+  "Current Affairs Roz|roz ke samachar ko pariksha ke liye chhote binduon mein chhantna aur sangrah karna|7 din ki current affairs diary ka format",
+  "English Bolchaal Roleplay|dukaan, station aur office jaise mahaul mein English bolne ka roleplay abhyaas|3 roleplay sanvaad + sudhaar bindu",
+  "Reasoning Puzzle Practice|SSC aur bank pariksha ke baithak-kram aur disha wale tark puzzle suljhana|10 puzzle abhyaas + hal ki vidhi",
+  "Coding Logic Seekho|bina computer ke kram, shart aur dohraav samajhkar program ki soch banana|5 tark abhyaas + flowchart khaaka",
+  "Spelling Sudhar Drill|English shabdon ki aam vartani galtiyon ko samooh banakar yaad karna|50 shabd ki drill suchi + khud jaanch",
+  "School Project File|school project file ke liye vishay, samagri, chart aur prastuti ka kram banana|project file ki suchi + prishth kram",
+  "Olympiad Taiyaari|olympiad ke tark aur ganit prashnon ke pattern par abhyaas yojana|4 hafte ka abhyaas calendar + vishay suchi",
+  "Viva Jawab Taiyaari|practical viva mein prayog, upkaran aur parinaam par sawaalon ke chhote jawab|20 sambhaavit viva sawaal-jawab",
+ ],
+"health-habits": [
+  "Chai Coffee Santulan|din bhar chai coffee ki matra aur samay ki aadat par nazar rakhna, jaankari ke liye|chai coffee dincharya suchi + kam karne ke kadam",
+  "Sugar Kam Aadat|mithaas, cold drink aur packet khane mein chhupi cheeni pehchanna aur aadat ghatana|7 din sugar kam karne ki suchi",
+  "Sasta Protein Thali|dal, chana, soya aur doodh se kam kharch protein wali thali ki jaankari|sasta protein thali vikalp suchi",
+  "Desk Stretch Break|lambi baithak ke beech gardan, kandhe aur kalaai ke halke stretch ka viram|5 minute desk stretch kram",
+  "Subah Dhoop Aadat|subah ki halki dhoop mein sair aur dincharya ki samanya jaankari, ilaaj ka daava nahi|subah dhoop sair ki aadat suchi",
+  "Pairon Ki Dekhbhaal|pair dhona, nakhun kaatna aur sahi joote chunne ki roz ki safai aadat|pair dekhbhaal ki saptahik suchi",
+  "Baal Twacha Routine|baal aur twacha ki saral safai aadat aur tez utpaadon se savdhani ki jaankari|saral baal twacha dincharya suchi",
+  "Vaccine Record Sambhal|parivaar ke teekakaran kagaz aur tareekh ko surakshit record mein rakhna|vaccine record ka khaaka + yaad suchi",
+  "Period Aaram Plan|period ke dinon mein safai, aaram aur zaroori saaman ki taiyaari ki samanya jaankari|period aaram kit suchi + aaram dincharya",
+  "Saans Dhyaan Abhyaas|dhire saans aur dhyaan kendrit karne ka saral abhyaas, man shant rakhne ki aadat|10 minute saans dhyaan kram",
+  "Chashma Jaankari Record|chashme ke number, jaanch tareekh aur frame ki jaankari sambhal kar rakhna|chashma record card ka khaaka",
+  "Kaan Earbuds Savdhani|earbuds ki awaaz, safai aur kaan mein kuch na daalne ki samanya savdhani|earbuds surakshit upyog suchi",
+ ],
+"travel": [
+  "Pehli Flight Taiyaari|pehli hawai yatra mein airport pahunchna, check-in, suraksha jaanch aur boarding ka kram|airport kadam-dar-kadam suchi",
+  "Samundar Kinara Trip|Goa, Puri ya Gokarna jaise tat par mausam, suraksha aur kinare ki gatividhi yojana|2 din ka tat yatra karyakram",
+  "Weekend Paas Trip|sheher ke paas 2 din ki chhoti yatra ka raasta, rukna aur kharch chunna|weekend yatra karyakram + kharch anumaan",
+  "Shaadi Yatra Plan|dusre sheher shaadi mein jaane ke kapde, uphaar, samay aur rukne ki taiyaari|shaadi yatra suchi + karyakram",
+  "Tatkal Ticket Taiyaari|tatkal booking ke samay, pehchan kagaz aur vikalp train ki taiyaari|tatkal booking taiyaari suchi",
+  "Hotel Checkin Savdhani|hotel pahunchkar kamra, saaf-safai, chhupa kharch aur pehchan kagaz jaanchna|check-in jaanch suchi + sawaal suchi",
+  "Road Trip Gaadi|car road trip mein petrol, toll, vishraam aur gaadi jaanch ki yojana|road trip raasta + vishraam suchi",
+  "Camping Raat Taiyaari|tent, roshni, khana aur raat ki suraksha ke saath camping taiyaari|camping saaman suchi + raat niyam",
+  "Yatra Diary Banana|safar ke sthan, kharch, photo aur yaadon ko diary mein sajana|yatra diary ke 7 din ka khaaka",
+  "Bachche Saath Safar|chhote bachchon ke saath train ya bus mein khana, khilone aur neend ki taiyaari|bachche safar kit suchi + samay kram",
+  "Mela Utsav Yatra|mela aur sthaniya utsav mein bheed, samay aur suraksha ke saath ghumna|mela din karyakram + bheed savdhani suchi",
+  "Hostel Dorm Chunna|yatra mein hostel dorm ki safai, locker, niyam aur sahyatri mahaul jaanchna|hostel chunav jaanch suchi",
+ ],
+"home-family": [
+  "Fridge Khana Sambhal|fridge mein khana rakhne ka kram, bacha khana aur kharab hone ki tareekh par nazar|fridge sajawat + bacha khana suchi",
+  "Almari Sajana|almari mein kapde mausam aur upyog ke hisaab se teh karke sajana|almari sajane ka kram + chhantni suchi",
+  "Ghar Kagaz File|bijli bill, kiraya raseed aur pehchan kagaz ki nakal ko file mein sajana|ghar kagaz file ki suchi + khaaka",
+  "Shaadi Ghar Taiyaari|ghar mein shaadi ke kaam parivaar mein baantna aur mehmaan vyavastha|shaadi kaam baant suchi + samay kram",
+  "Janmdin Ghar Party|bachche ki janmdin party ghar par sajawat, khana aur khel ke saath|janmdin party karyakram + kharch suchi",
+  "Gas Cylinder Savdhani|LPG cylinder booking, regulator jaanch aur gas leak par turant kadam|gas suraksha suchi + aapaat kadam",
+  "Kachra Alag Karna|geela aur sookha kachra alag karna aur rasoi kachre se khaad banana|kachra alag karne ki ghar suchi",
+  "Rang Rogan Plan|ghar rang karane ke rang, samagri aur mistri kharch ka anumaan|kamra-vaar rang yojana + kharch anumaan",
+  "Chhota Kamra Sajawat|chhote kamre mein furniture, roshni aur jagah bachaane wali sajawat|kamra sajawat naksha + saaman suchi",
+  "Padosi Sambandh Sudhar|padosi se shor, parking aur saajha jagah par shant samjhauta baat|padosi baatcheet ke bindu + samjhauta suchi",
+  "Ghar Kaam Baantna|ghar ke roz ke kaam parivaar ke sadasyon mein baari-baari baantna|hafta bhar kaam baant chart",
+  "Society Meeting Taiyaari|RWA baithak mein rakh-rakhaav, paani aur parking ke mudde uthana|baithak mudda suchi + bolne ke bindu",
+ ],
+"communication": [
+  "Udhaar Wapas Maangna|dost ya rishtedaar se udhaar ki rakam bina sambandh bigaade wapas maangna|3 vinamr sandesh + baatcheet bindu",
+  "Boss Se Chhutti|boss se chhutti maangne se pehle kaam saunpna aur tareekh spasht batana|chhutti aavedan sandesh + kaam saunp suchi",
+  "Teacher Se Baat|mata-pita ka teacher se bachche ki pragati par shant baatcheet karna|teacher baithak sawaal suchi",
+  "Customer Gussa Sambhalna|gusse graahak ki shikayat sunna, maafi aur hal prastaav shant lehje mein|customer shant karne ke 5 jawab",
+  "Dost Jhagda Suljhana|dost se narazgi aur galatfehmi ko bina ilzaam baatcheet se suljhana|sulah baatcheet ka kram + sandesh",
+  "Sawaal Poochhna Seekho|class ya baithak mein spasht aur kaam ka sawaal banana|10 achhe sawaal ke namune",
+  "Apna Introduction Dena|30 second mein naam, kaam aur lakshya ke saath apna parichay dena|3 parichay namune alag mahaul ke liye",
+  "WhatsApp Voice Note|chhota, saaf aur bindu-vaar voice note bhejna bina lambi bakbak|voice note ka khaaka + 3 namune",
+  "Video Call Shishtachar|video call mein camera, mute, prishthbhoomi aur baari ka shishtachar|video call shishtachar suchi",
+  "Tyohar Shubhkamna Sandesh|Diwali, Holi aur Eid par vyaktigat tyohar shubhkamna sandesh likhna|9 tyohar sandesh namune",
+  "Kaam Update Dena|boss ya graahak ko kaam ki pragati, rukawat aur agla kadam batana|kaam update sandesh ka khaaka",
+  "Galti Kabul Kaam|kaam par galti chhupaye bina batana aur sudhaar yojana prastaav karna|galti batane ka sandesh + sudhaar suchi",
+ ],
+"data-spreadsheets": [
+  "VLOOKUP XLOOKUP Samjho|dusri suchi se naam ke aadhaar par daam ya number khojne wala formula|lookup formula namuna + galti sudhaar",
+  "IF Condition Formula|shart ke hisaab se pass fail ya baki jaisa parinaam nikaalne wala formula|IF formula ke 5 namune",
+  "Date Hisab Formula|do tareekhon ke beech din, umar aur due date nikaalne ka hisaab|tareekh formula namune + suchi",
+  "Conditional Rang Format|baki rakam laal aur poora bhugtan hara dikhane wala swachalit rang niyam|conditional format niyam suchi",
+  "Dropdown List Banana|sheet mein chunav suchi banakar galat entry rokna|dropdown banane ke kadam + namuna suchi",
+  "Print Sheet Taiyaari|sheet ko kagaz par saaf chhaapne ke liye page, kinara aur shirshak set karna|print setting suchi + namuna kram",
+  "Do Sheet Milana|do suchiyon ke naam aur rakam milakar antar dhoondhna|sheet milan report ka khaaka",
+  "Kirana Udhaar Khata|kirana dukaan ke graahak udhaar, jama aur baki ka roz khata|udhaar khata sheet ka khaaka",
+  "Coaching Fees Register|coaching ke chhatra fees, kist aur baki rakam ka register|fees register sheet ka khaaka",
+  "Bijli Meter Hisab|meter reading se unit aur bijli bill ka anumaan nikaalna|bijli meter hisaab sheet ka khaaka",
+  "Petrol Mileage Hisab|gaadi ke petrol, kilometer aur prati kilometer kharch ka hisaab|mileage hisaab sheet ka khaaka",
+  "Doodh Hisab Khata|roz doodh ki matra, daam aur mahine ke bhugtan ka khata|doodh khata sheet ka khaaka",
+ ],
+"design-creative": [
+  "Book Cover Design|kahani kitab ke cover par shirshak, tasveer aur lekhak naam ka santulan|book cover ke 3 khaake + rang sujhaav",
+  "Shaadi Album Layout|shaadi album mein photo chunav, kram aur prishth sajawat|album prishth kram + photo chunav suchi",
+  "Mehndi Design Vichaar|haath ke liye saral bel, jaali aur dulhan mehndi pattern vichaar|mehndi pattern suchi + abhyaas kram",
+  "Rangoli Design Plan|tyohar rangoli ke aakaar, rang kram aur jagah ke hisaab se naksha|rangoli naksha + rang suchi",
+  "Gift Packing Sajawat|uphaar ko kagaz, ribbon aur card se sundar bandhna|3 gift packing shaili + samagri suchi",
+  "School Chart Design|school chart par bade akshar, tasveer aur bindu sajana|chart khaaka + akshar aakaar sujhaav",
+  "Pamphlet Fold Design|teen hisse mein mudne wale pamphlet par jaankari ka kram sajana|pamphlet prishth kram + mukhya sandesh",
+  "ID Card Design|school ya dukaan ke pehchan card par photo, naam aur number sajana|ID card khaaka + jaankari suchi",
+  "Photo Calendar Design|parivaar photo wala saal calendar uphaar ke liye sajana|12 mahine photo chunav + khaaka",
+  "Pencil Sketch Shuruaat|pencil se aakaar, chhaaya aur chehre ka saral sketch abhyaas|7 din sketch abhyaas kram",
+  "Calligraphy Naam Lekhan|naam ko sajawati aksharon mein likhne ki shaili aur abhyaas|naam calligraphy ke 5 namune khaake",
+  "Infographic Design Banana|ankdon aur jaankari ko tasveer aur binduon mein samjhane wala design|infographic khaaka + bindu kram",
+ ],
+"audio-music": [
+  "Guitar Chords Shuruaat|guitar ke buniyadi chord aur ungli badalne ka abhyaas kram|5 chord abhyaas chart + gaana sujhaav",
+  "Bansuri Abhyaas Shuruaat|bansuri pakadna, saans aur sargam ke sur nikaalne ka abhyaas|bansuri sargam abhyaas kram",
+  "Raag Parichay Saral|raag ke sur, mood aur samay ko saral bhasha mein pehchanna|5 raag parichay suchi + sunne ka kram",
+  "Lok Geet Sangrah|alag kshetra ke lok geet, avsar aur boli ke hisaab se sangrah|lok geet suchi + avsar vibhajan",
+  "Bachche Geet Playlist|bachchon ke Hindi geet umar aur gatividhi ke hisaab se chunna|bachche geet playlist + samay kram",
+  "Workout Playlist Banana|kasrat ke tez aur dheeme hisse ke hisaab se gaano ka kram|workout playlist kram + samay suchi",
+  "Padhai Focus Dhun|bina shabd wali halki dhun padhai ke mahaul ke liye chunna|focus dhun suchi + awaaz star sujhaav",
+  "Shaadi Sangeet List|sangeet karyakram ke liye parivaar nritya gaano ka kram|shaadi sangeet karyakram suchi",
+  "Karaoke Gaana Taiyaari|karaoke track par sur, taal aur shabd samay ka abhyaas|karaoke abhyaas kram + gaana chunav",
+  "Audiobook Sunna Aadat|audiobook sunte samay gati, viram aur bindu note karne ki aadat|audiobook sunne ka saptahik kram",
+  "Sound Effect Chunna|kahani video ke liye darwaza, baarish aur kadam jaisi dhvani chunna|sound effect suchi + upyog sthan",
+  "Dhun Par Lyrics|taiyaar dhun ki lay par Hindi shabd baithakar geet likhna|dhun par geet ka khaaka + tukbandi suchi",
+ ],
+"translation-language": [
+  "Dawa Label Samjho|dawa packet english nirdesh matlab|label ka saral matlab aur doctor se poochhne wale sawaal",
+  "Bank SMS Samjho|bank debit credit message matlab|har bank SMS ka saral arth suchi",
+  "Photo Text Anuvaad|board poster photo text padhna|photo text ka hindi arth",
+  "Address English Likhna|ghar pata english format mein|saaf english address block",
+  "Naam Spelling Jaanch|documents mein naam spelling milan|spelling antar report aur sudhar suchi",
+  "Tarih Rakam Shabdon|cheque rakam shabdon mein likhna|rakam aur tariq english shabdon mein",
+  "Doctor English Baat|doctor ko lakshan english batana|lakshan bolne ke english vakya",
+  "Hotel English Baat|hotel reception english bolchaal|checkin checkout english vakya suchi",
+  "Punjabi Bolchaal Basics|punjabi roz bolchaal shabd|punjabi vakya hindi arth saath",
+  "Marathi Bolchaal Basics|marathi roz bolchaal shabd|marathi vakya hindi arth saath",
+  "Shayari Bhaav Anuvaad|shayari bhaav rakhe anuvaad|bhaav sahit anuvaad aur note",
+  "Gaana Lyrics Matlab|english gaane bolon ka matlab|line dar line hindi arth",
+ ],
+"security-authorized": [
+  "OTP Thagi Roko|otp maangne wale fraud pehchan|otp suraksha niyam aur jawab script",
+  "UPI Fraud Jaanch|upi payment request thagi jaanch|payment se pehle jaanch suchi",
+  "SIM Swap Suraksha|apna mobile number sim suraksha|sim lock aur operator jaanch suchi",
+  "Login History Dekho|apne account active session jaanch|ajnabi login band karne ke kadam",
+  "QR Code Jaanch|qr scan se pehle link jaanch|qr suraksha jaanch suchi",
+  "Public WiFi Savdhaani|cafe hotel wifi apna phone suraksha|public wifi surakshit istemal suchi",
+  "Data Leak Jaanch|apna email data leak jaanch|leak mile to badlav kadam suchi",
+  "Apni Website Headers|apni site security headers jaanch|headers report aur sudhar suchi",
+  "Apni Site Certificate|apne domain ssl expiry jaanch|certificate sthiti aur renewal yaad suchi",
+  "Duplicate Bug Jaanch|report se pehle duplicate khojna|authorized report ke liye duplicate jaanch note",
+  "Lab Abhyaas Plan|authorized lab mein suraksha abhyaas|hafta bhar lab practice plan",
+  "Recovery Email Jaanch|account recovery email number audit|recovery setting sudhar suchi",
+ ],
+"legal-admin": [
+  "Vivah Praman Patra|shaadi certificate kagaz prakriya jaankari|kagaz suchi aur aavedan kadam",
+  "Mrityu Praman Patra|mrityu certificate kagaz prakriya jaankari|kagaz suchi aur aavedan kadam",
+  "Niwas Praman Patra|domicile niwas kagaz jaankari|niwas praman kagaz suchi",
+  "E Shram Card|e shram registration kagaz jaankari|registration kagaz aur kadam suchi",
+  "Ayushman Card Kagaz|ayushman yojana card jaankari|patrata jaanch aur kagaz suchi",
+  "Gas Connection Transfer|lpg gas transfer kagaz jaankari|transfer kagaz aur kadam suchi",
+  "Vehicle RC Transfer|gaadi naam transfer kagaz jaankari|rc transfer kagaz suchi",
+  "Traffic Challan Samjho|challan status bhugtan jaankari|challan jaanch kadam suchi",
+  "Udyam Registration Kagaz|msme udyam registration jaankari|udyam registration kagaz suchi",
+  "FSSAI License Kagaz|khana dukaan fssai kagaz jaankari|license prakar aur kagaz suchi",
+  "PF UAN Kaam|epf uan activation jaankari|uan sakriya karne ke kadam",
+  "Marksheet Naam Sudhar|board marksheet sudhar kagaz jaankari|sudhar aavedan kagaz suchi",
+ ],
+"career-jobs": [
+  "Naukri Scam Pehchan|naukri ke naam fees thagi|scam sanket jaanch suchi",
+  "Referral Maangna Message|employee referral vinamr message|referral maangne ka taiyaar message",
+  "HR Call Taiyaari|pehli hr screening call jawab|hr sawaal jawab abhyaas suchi",
+  "Group Discussion Abhyaas|group discussion vishay tark|bolne ke mudde aur abhyaas plan",
+  "Aptitude Test Taiyaari|aptitude ganit tark abhyaas|roz abhyaas vishay suchi",
+  "CTC Breakup Samjho|ctc inhand katauti breakup naukri offer|ctc hisaab saral samjhai",
+  "Offer Letter Samjho|offer letter shartein padhna|sharton ki jaanch suchi",
+  "Joining Kagaz Checklist|naukri pehle din kagaz|joining documents taiyaar suchi",
+  "Resignation Letter Likhna|notice dekar naukri chhodna patra|vinamr resignation patra draft",
+  "Notice Period Baat|notice period kam karwana baat|manager se baat mudde suchi",
+  "Background Verification Kagaz|bgv jaanch kagaz taiyaari|verification kagaz suchi",
+  "Gap Samjhana Interview|padhai naukri gap jawab|gap samjhane ka saaf jawab",
+ ],
+"shopping-consumer": [
+  "AC Chunna Sahi|kamra size ton star rating|budget anusar ac chunav suchi",
+  "Inverter Battery Chunna|ghar load inverter hisaab|va aur battery size sifarish suchi",
+  "RO Purifier Chunna|paani tds ro chunav|tds anusar purifier suchi",
+  "Earbuds Chunna Sahi|earbuds battery call quality|budget earbuds tulna suchi",
+  "Smartwatch Chunna Sahi|smartwatch display battery feature|feature anusar chunav suchi",
+  "Creator Mic Chunna|video recording mic budget|mic prakar aur chunav suchi",
+  "Mattress Chunna Sahi|gadda size sakhti neend|size aur firmness sifarish",
+  "Gold Kharid Jaanch|sona hallmark making charge|gold bill jaanch suchi",
+  "Purana Phone Bechna|purane phone resale daam taiyaari|data saaf aur bechne suchi",
+  "Exchange Offer Jaanch|purana saaman exchange shartein|exchange mulya jaanch suchi",
+  "COD Parcel Savdhaani|cash delivery parcel jaanch|parcel lete samay jaanch suchi",
+  "Shaadi Kharid List|shaadi shopping budget suchi|prathmikta sahit kharid suchi",
+ ],
+"personal-growth": [
+  "Mana Karna Seekho|bina jhagda inkaar karna seema|mana karne ke vinamr vakya",
+  "Sunna Seekho Dhyaan|dusre ki baat poori sunna|sunne ka roz abhyaas plan",
+  "Tulna Band Karo|dusron se tulna rokna|tulna rokne ke roz kadam",
+  "Asafalta Sambhalna Seekho|fail hone par phir uthna|asafalta ke baad uthne plan",
+  "Faisla Lena Seekho|mushkil faisla soch samajh|fayda nuksan tulna patra",
+  "Meditation Shuruaat Roz|paanch minute dhyaan abhyaas|saat din dhyaan abhyaas plan",
+  "Chhoti Jeet Ginna|roz chhoti safalta likhna|jeet suchi banane ka tareeka",
+  "Khud Se Baat|nakaratmak self talk badalna|sahaj sakaratmak vakya suchi",
+  "Sharirik Bhasha Sudhar|body language aatmavishwas abhyaas|roz posture abhyaas suchi",
+  "Dhairya Abhyaas Roz|queue traffic mein dhairya|dhairya badhane ke chhote abhyaas",
+  "Madad Maangna Seekho|bina jhijhak madad maangna|madad maangne ke saaf vakya",
+  "Dosti Nibhana Routine|doston ka haal poochna|hafta dosti sampark plan",
+ ],
+"tech-devices": [
+  "OTP SMS Gayab|otp message nahi aana|otp na aane ke jaanch kadam",
+  "SIM Network Problem|mobile signal network gayab|network sudhar jaanch suchi",
+  "Mobile Data Khatm|data jaldi khatm hona|data khapat jaanch report",
+  "Hotspot Chalana Seekho|phone hotspot laptop jodna|hotspot setting kadam suchi",
+  "Charging Problem Fix|phone charge nahi hona|cable port charger jaanch suchi",
+  "Phone Garam Hona|phone heating karan upay|garam hone ke karan jaanch suchi",
+  "Play Store Error|app download pending error|download error sudhar kadam",
+  "WhatsApp Backup Restore|whatsapp chat backup wapas|restore kadam aur savdhaani suchi",
+  "Voice Typing Hindi|bolkar hindi likhna setting|hindi voice typing setup kadam",
+  "Lamba Screenshot Lena|scrolling screenshot lena tareeka|lamba screenshot kadam suchi",
+  "File Zip Banana|phone par zip banana kholna|zip banane kholne ke kadam",
+  "Esim Lagana Samjho|esim activation qr setting|esim lagane ke kadam suchi",
+ ],
+"ai-agent-ops": [
+  "Kaam Saunpna Agent|agent ko saaf task brief|taiyaar task brief format",
+  "Source Maangna Agent|agent daave saboot jaanch|srot jaanch sawaal suchi",
+  "Token Kharcha Bachat|agent token kharcha kam|kharcha bachat upay suchi",
+  "Model Chunna Kaam|kaam anusar ai model chunav|model chunav nirnay suchi",
+  "Permission Seema Agent|agent ijazat seema tay|permission seema suchi draft",
+  "Agent Log Padhna|agent kaam record jaanch|log se galti khojne suchi",
+  "Subagent Kaam Baantna|parallel subagent kaam vibhajan|subagent kaam baant suchi",
+  "Agent Test Banana|agent skill test case|test case aur pass suchi",
+  "Prompt Library Banana|roz prompt save reuse|prompt sangrah vyavastha suchi",
+  "Sawaal Pehle Agent|jawab se pehle spasht sawaal|clarification sawaal format",
+  "Rukna Kab Agent|agent ruk kar poochhne shartein|stop condition suchi draft",
+  "Lamba Kaam Checkpoint|lambe agent kaam status checkpoint|checkpoint report format",
+ ],
+}
+for _cat, _new in NEW_SKILLS.items():
+    _steps, _safety, _items = DATA[_cat]
+    DATA[_cat] = (_steps, _safety, _items + _new)
+
 # --- v0.10 skills upgrade -------------------------------------------------
 # Har category ke liye: (input sawaal, template lines, quality checklist,
 # aam galtiyan). Generator inhe har skill ke apne focus/deliverable se
@@ -1156,7 +1517,7 @@ def main():
     catalog = []
     seen = set()
     for category, (steps, safety, items) in DATA.items():
-        assert len(items) == 20, (category, len(items))
+        assert len(items) == 32, (category, len(items))
         for entry in items:
             title, focus, deliverable = [p.strip() for p in entry.split("|")]
             slug = slugify(title)
@@ -1164,7 +1525,7 @@ def main():
             seen.add(slug)
             catalog.append({"slug": slug, "title": title, "focus": focus,
                             "deliverable": deliverable, "category": category})
-    assert len(catalog) == 500, len(catalog)
+    assert len(catalog) == 800, len(catalog)
     for old in skills_dir.iterdir():  # clear category dirs, keep README.md
         if old.is_dir():
             shutil.rmtree(old)
@@ -1302,13 +1663,13 @@ Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho �
                       "output_length": output_length,
                       "time_estimate": time_estimate,
                       "path": f"skills/{category}/{slug}.md"})
-    assert len(index) == 500, len(index)
+    assert len(index) == 800, len(index)
     (skills_dir / "index.json").write_text(json.dumps(
-        {"total": len(index), "categories": {c: 20 for c in DATA}, "skills": index},
+        {"total": len(index), "categories": {c: 32 for c in DATA}, "skills": index},
         ensure_ascii=False, indent=1), encoding="utf-8")
-    lines = ["# Skills Index — 500 skills", ""]
+    lines = ["# Skills Index — 800 skills", ""]
     for category in DATA:
-        lines.append(f"## {category} (20)")
+        lines.append(f"## {category} (32)")
         lines += [f"- [{s['title']}]({s['path'].removeprefix('skills/')}) — `{s['name']}`" for s in index if s["category"] == category]
         lines.append("")
     (skills_dir / "index.md").write_text("\n".join(lines), encoding="utf-8")

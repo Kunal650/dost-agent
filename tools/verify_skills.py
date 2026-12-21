@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the skills catalog: exactly 500 files, unique slugs, frontmatter,
+"""Verify the skills catalog: exactly 800 files (25 categories x 32), unique slugs, frontmatter,
 index match, v0.11+v1.1 sections (namuna/level/agla kadam, Do/Don't,
 follow-up, voice, expert tip), Devanagari triggers, chaining slugs asli."""
 import re
@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent  # repo root (script lives in tools/)
 files = sorted(f for f in (ROOT / "skills").rglob("*.md") if f.parent != ROOT / "skills")
 errors = []
-if len(files) != 500:
-    errors.append(f"expected 500 skill files, found {len(files)}")
+if len(files) != 800:
+    errors.append(f"expected 800 skill files, found {len(files)}")
 slugs = [f.stem for f in files]
 dupes = [s for s, n in Counter(slugs).items() if n > 1]
 if dupes:
@@ -51,13 +51,18 @@ for f in files:
         if s not in slug_set:
             errors.append(f"{f}: next_skills slug nahi mila: {s}")
 index = json.loads((ROOT / "skills" / "index.json").read_text(encoding="utf-8"))
-if index["total"] != 500 or len(index["skills"]) != 500:
-    errors.append("index.json total is not 500")
+if index["total"] != 800 or len(index["skills"]) != 800:
+    errors.append("index.json total is not 800")
 indexed = {s["path"] for s in index["skills"]}
 ondisk = {str(f.relative_to(ROOT)) for f in files}
 if indexed != ondisk:
     errors.append(f"index/files mismatch: only-index={sorted(indexed-ondisk)[:3]} only-disk={sorted(ondisk-indexed)[:3]}")
 counts = Counter(f.parent.name for f in files)
+if len(counts) != 25 or any(n != 32 for n in counts.values()):
+    errors.append(f"category counts 25x32 nahi hain: {dict(counts)}")
+if index.get("categories") and any(
+        v != 32 for v in index["categories"].values()):
+    errors.append("index.json categories 32 each nahi hain")
 print(f"skill files: {len(files)}")
 print(f"unique slugs: {len(set(slugs))}")
 print(f"categories: {len(counts)}")
@@ -65,4 +70,4 @@ for cat in sorted(counts):
     print(f"  {cat}: {counts[cat]}")
 if errors:
     print("FAIL:"); [print(" -", e) for e in errors]; sys.exit(1)
-print("PASS: 500 skills, unique slugs, frontmatter + v0.11/v1.1 sections present, Devanagari triggers, chaining slugs valid, index matches files")
+print("PASS: 800 skills (25x32), unique slugs, frontmatter + v0.11/v1.1 sections present, Devanagari triggers, chaining slugs valid, index matches files")

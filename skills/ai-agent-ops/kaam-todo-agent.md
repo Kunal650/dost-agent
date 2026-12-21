@@ -4,7 +4,7 @@ title: Kaam Todo Agent
 description: Kaam Todo Agent: bada kaam baantna. Jab user ko bada kaam baantna ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [kaam todo agent, bada kaam baantna, kaam, work, kam, todo, agent, bada, badaa, baantna, baantnaa, bantna, ai agent ops, ai, काम, एजेंट, प्रॉम्प्ट, स्किल, याद]
-next_skills: [roz-ka-agent-kaam, voice-agent, python-script-banana]
+next_skills: [subagent-kaam-baantna, roz-ka-agent-kaam, python-script-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **task breakdown**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `subagent-kaam-baantna` (Subagent Kaam Baantna, ai-agent-ops) — iske baad parallel subagent kaam vibhajan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `roz-ka-agent-kaam` (Roz Ka Agent Kaam, ai-agent-ops) — iske baad roz ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `voice-agent` (Voice Agent, ai-agent-ops) — iske baad bolkar kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Negotiation Baat
 description: Negotiation Baat: mol-bhaav baatcheet. Jab user ko mol-bhaav baatcheet ho, ye skill use karo.
 category: communication
 triggers: [negotiation baat, mol-bhaav baatcheet, negotiation, baat, bat, mol, bhaav, bhav, baatcheet, batchit, communication, संदेश, पत्र, भाषण, बात]
-next_skills: [meeting-baat, interview-baat, salary-baat]
+next_skills: [teacher-se-baat, dost-jhagda-suljhana, salary-baat]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **negotiation script**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `meeting-baat` (Meeting Baat, communication) — iske baad baithak mein bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `interview-baat` (Interview Baat, communication) — iske baad saakshatkaar jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `teacher-se-baat` (Teacher Se Baat, communication) — iske baad mata-pita ka teacher se bachche ki pragati par shant baatcheet karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dost-jhagda-suljhana` (Dost Jhagda Suljhana, communication) — iske baad dost se narazgi aur galatfehmi ko bina ilzaam baatcheet se suljhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `salary-baat` (Salary Baat, career-jobs) — iske baad vetan par baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

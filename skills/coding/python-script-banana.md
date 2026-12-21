@@ -4,7 +4,7 @@ title: Python Script Banana
 description: Python Script Banana: roz ke kaam ki script. Jab user ko roz ke kaam ki script ho, ye skill use karo.
 category: coding
 triggers: [python script banana, roz ke kaam ki script, python, script, banana, make, bananaa, kaam, work, kam, coding, पाइथन, स्क्रिप्ट, बनाना, काम, कोड, बग, वेबसाइट]
-next_skills: [javascript-basics, html-page-banana, kaam-todo-agent]
+next_skills: [list-dictionary-samjho, image-resize-script, kaam-todo-agent]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **working script**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `javascript-basics` (JavaScript Basics, coding) — iske baad button/click wala kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `html-page-banana` (HTML Page Banana, coding) — iske baad simple web page par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `list-dictionary-samjho` (List Dictionary Samjho, coding) — iske baad python list aur dictionary ka sahi istemal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `image-resize-script` (Image Resize Script, coding) — iske baad tasveeron ka aakaar ek saath badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `kaam-todo-agent` (Kaam Todo Agent, ai-agent-ops) — iske baad bada kaam baantna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

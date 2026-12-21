@@ -4,7 +4,7 @@ title: Report Likhna Bug
 description: Report Likhna Bug: bug report. Jab user ko bug report ho, ye skill use karo.
 category: security-authorized
 triggers: [report likhna bug, bug report, report, likhna, writing, likhnaa, bug, security authorized, security, authorized, रिपोर्ट, लिखना, बग, सुरक्षा, पासवर्ड, खाता]
-next_skills: [bug-bounty-shuruaat, scope-padhna, bug-dhoondhna]
+next_skills: [duplicate-bug-jaanch, bug-bounty-shuruaat, bug-dhoondhna]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **report draft**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `duplicate-bug-jaanch` (Duplicate Bug Jaanch, security-authorized) — iske baad report se pehle duplicate khojna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `scope-padhna` (Scope Padhna, security-authorized) — iske baad niyam samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bug-dhoondhna` (Bug Dhoondhna, coding) — iske baad error ki jad pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

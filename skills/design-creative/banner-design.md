@@ -4,7 +4,7 @@ title: Banner Design
 description: Banner Design: dukaan banner. Jab user ko dukaan banner ho, ye skill use karo.
 category: design-creative
 triggers: [banner design, dukaan banner, banner, design, dukaan, shop, dukan, design creative, creative, डिज़ाइन, दुकान, पोस्टर, लोगो, रंग]
-next_skills: [brand-kit, thumbnail-design, reel-caption-hinglish]
+next_skills: [id-card-design, brand-kit, reel-caption-hinglish]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **banner layout**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `id-card-design` (ID Card Design, design-creative) — iske baad school ya dukaan ke pehchan card par photo, naam aur number sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `brand-kit` (Brand Kit, design-creative) — iske baad dukaan ki pehchan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `thumbnail-design` (Thumbnail Design, design-creative) — iske baad video thumbnail par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

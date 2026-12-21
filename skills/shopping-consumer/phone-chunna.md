@@ -4,7 +4,7 @@ title: Phone Chunna
 description: Phone Chunna: mobile chunna. Jab user ko mobile chunna ho, ye skill use karo.
 category: shopping-consumer
 triggers: [phone chunna, mobile chunna, phone, chunna, chunnaa, mobile, shopping consumer, shopping, consumer, फ़ोन, मोबाइल, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [laptop-chunna, tv-chunna, budget-banana]
+next_skills: [purana-phone-bechna, laptop-chunna, term-insurance-chuno]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **phone shortlist**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `purana-phone-bechna` (Purana Phone Bechna, shopping-consumer) — iske baad purane phone resale daam taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `laptop-chunna` (Laptop Chunna, shopping-consumer) — iske baad laptop chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `tv-chunna` (TV Chunna, shopping-consumer) — iske baad tv chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `term-insurance-chuno` (Term Insurance Chuno, money-finance) — iske baad parivaar ke liye sahi beema raashi chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

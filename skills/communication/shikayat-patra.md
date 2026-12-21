@@ -4,7 +4,7 @@ title: Shikayat Patra
 description: Shikayat Patra: shikayat likhna. Jab user ko shikayat likhna ho, ye skill use karo.
 category: communication
 triggers: [shikayat patra, shikayat likhna, shikayat, patra, patraa, likhna, writing, likhnaa, communication, पत्र, लिखना, संदेश, भाषण, बात]
-next_skills: [formal-patra, whatsapp-message-saaf, cover-letter]
+next_skills: [customer-gussa-sambhalna, formal-patra, resignation-letter-likhna]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **complaint letter**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `customer-gussa-sambhalna` (Customer Gussa Sambhalna, communication) — iske baad gusse graahak ki shikayat sunna, maafi aur hal prastaav shant lehje mein par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `formal-patra` (Formal Patra, communication) — iske baad aupcharik patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `cover-letter` (Cover Letter, career-jobs) — iske baad saath patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `resignation-letter-likhna` (Resignation Letter Likhna, career-jobs) — iske baad notice dekar naukri chhodna patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

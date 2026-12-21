@@ -4,7 +4,7 @@ title: Promotion Taiyaari
 description: Promotion Taiyaari: tarraki ki baat. Jab user ko tarraki ki baat ho, ye skill use karo.
 category: career-jobs
 triggers: [promotion taiyaari, tarraki ki baat, promotion, taiyaari, taiyari, tarraki, baat, bat, career jobs, career, jobs, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [salary-baat, interview-taiyaari, meeting-baat]
+next_skills: [salary-baat, notice-period-baat, meeting-baat]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `salary-baat` (Salary Baat, career-jobs) — iske baad vetan par baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `interview-taiyaari` (Interview Taiyaari, career-jobs) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `notice-period-baat` (Notice Period Baat, career-jobs) — iske baad notice period kam karwana baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `meeting-baat` (Meeting Baat, communication) — iske baad baithak mein bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

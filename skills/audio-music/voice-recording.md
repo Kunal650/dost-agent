@@ -4,7 +4,7 @@ title: Voice Recording
 description: Voice Recording: saaf awaaz record. Jab user ko saaf awaaz record ho, ye skill use karo.
 category: audio-music
 triggers: [voice recording, saaf awaaz record, voice, recording, saaf, saf, awaaz, awaz, record, audio music, audio, music, आवाज़, रिकॉर्डिंग, गाना, संगीत]
-next_skills: [interview-record, audio-edit-basics, video-hook-2-second]
+next_skills: [audio-edit-basics, volume-barabar, mobile-shoot-setup]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **recording checklist**. Jawab Hinglish mein, saaf headings ke saat
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `interview-record` (Interview Record, audio-music) — iske baad baatcheet record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `audio-edit-basics` (Audio Edit Basics, audio-music) — iske baad awaaz kaatna jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `volume-barabar` (Volume Barabar, audio-music) — iske baad awaaz ka star par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mobile-shoot-setup` (Mobile Shoot Setup, youtube-video) — iske baad phone se saaf video ke liye roshni aur kona par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

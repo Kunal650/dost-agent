@@ -4,7 +4,7 @@ title: Listener Message
 description: Listener Message: episode ke saath chhota sandesh. Jab user ko episode ke saath chhota sandesh ho, ye skill use karo.
 category: hindi-writing
 triggers: [listener message, episode ke saath chhota sandesh, listener, message, episode, chhota, chhotaa, sandesh, hindi writing, hindi, writing, संदेश, एपिसोड, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [cliffhanger-ending, serial-episode-outline, video-hook-2-second]
+next_skills: [cliffhanger-ending, serial-episode-outline, sponsor-pitch-chhota]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `serial-episode-outline` (Serial Episode Outline, hindi-writing) — iske baad roz ke episode ki chain outline par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sponsor-pitch-chhota` (Sponsor Pitch Chhota, youtube-video) — iske baad chhote channel ke liye brand ko pitch bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

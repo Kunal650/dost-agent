@@ -4,7 +4,7 @@ title: Mehmaan Taiyaari
 description: Mehmaan Taiyaari: mehmaan nawazi. Jab user ko mehmaan nawazi ho, ye skill use karo.
 category: home-family
 triggers: [mehmaan taiyaari, mehmaan nawazi, mehmaan, mehman, taiyaari, taiyari, nawazi, home family, home, family, मेहमान, घर, परिवार, राशन, सफ़ाई]
-next_skills: [tyohar-taiyaari, chhat-barsaat, budget-banana]
+next_skills: [shaadi-ghar-taiyaari, tyohar-taiyaari, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **guest plan**. Jawab Hinglish mein, saaf headings ke saath, pehle 
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `shaadi-ghar-taiyaari` (Shaadi Ghar Taiyaari, home-family) — iske baad ghar mein shaadi ke kaam parivaar mein baantna aur mehmaan vyavastha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `tyohar-taiyaari` (Tyohar Taiyaari, home-family) — iske baad tyohar ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `chhat-barsaat` (Chhat Barsaat, home-family) — iske baad barsaat taiyaari ghar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

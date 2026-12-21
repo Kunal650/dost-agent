@@ -30,7 +30,7 @@ class V100Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "1.9.0")
+        self.assertEqual(__version__, "2.0.0")
 
     # --- setup wizard ---
     def test_recommend_model_by_ram(self):
@@ -81,7 +81,7 @@ class V100Tests(unittest.TestCase):
     def test_skills_count_includes_custom(self):
         self._write_skill()
         text = list_categories(SKILLS, self.my)
-        self.assertIn("Total 501 skills (500 built-in + 1 tumhari apni)", text)
+        self.assertIn("Total 801 skills (800 built-in + 1 tumhari apni)", text)
         self.assertIn("meri-kahani", text)
         self.assertIn("tumhari apni skill", show_skill(SKILLS, "meri-kahani", self.my))
 

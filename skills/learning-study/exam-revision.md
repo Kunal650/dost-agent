@@ -4,7 +4,7 @@ title: Exam Revision
 description: Exam Revision: pariksha se pehle dohrana. Jab user ko pariksha se pehle dohrana ho, ye skill use karo.
 category: learning-study
 triggers: [exam revision, pariksha se pehle dohrana, exam, revision, pariksha, parikshaa, dohrana, dohranaa, learning study, learning, study, परीक्षा, पढ़ाई, सीखो, किताब]
-next_skills: [study-plan, notes-short, aadat-banana]
+next_skills: [board-answer-lekhan, current-affairs-roz, aadat-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **revision plan**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `board-answer-lekhan` (Board Answer Lekhan, learning-study) — iske baad board pariksha mein lambe jawab ki bhoomika, bindu aur nishkarsh wali rachna se number badhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `current-affairs-roz` (Current Affairs Roz, learning-study) — iske baad roz ke samachar ko pariksha ke liye chhote binduon mein chhantna aur sangrah karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

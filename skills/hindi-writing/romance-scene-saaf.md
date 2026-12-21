@@ -4,7 +4,7 @@ title: Romance Scene Saaf
 description: Romance Scene Saaf: saaf-suthra pyaar wala pal. Jab user ko saaf-suthra pyaar wala pal ho, ye skill use karo.
 category: hindi-writing
 triggers: [romance scene saaf, saaf-suthra pyaar wala pal, romance, scene, saaf, saf, suthra, suthraa, pyaar, pyar, pal, hindi writing, hindi, writing, सीन, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [emotional-scene, comedy-scene-hindi, b-roll-list]
+next_skills: [chuppi-wala-pal, emotional-scene, b-roll-list]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **scene draft**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `chuppi-wala-pal` (Chuppi Wala Pal, hindi-writing) — iske baad bina bole bhaav dikhane wala khamosh pal likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `emotional-scene` (Emotional Scene, hindi-writing) — iske baad rona/maafi wala scene bina over-drama par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `comedy-scene-hindi` (Comedy Scene Hindi, hindi-writing) — iske baad desi humour timing par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `b-roll-list` (B-Roll List, youtube-video) — iske baad scene ke hisaab se visuals par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

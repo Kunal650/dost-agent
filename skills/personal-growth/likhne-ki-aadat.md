@@ -4,7 +4,7 @@ title: Likhne Ki Aadat
 description: Likhne Ki Aadat: roz likhna. Jab user ko roz likhna ho, ye skill use karo.
 category: personal-growth
 triggers: [likhne ki aadat, roz likhna, likhne, aadat, adat, likhna, writing, likhnaa, personal growth, personal, growth, आदत, लिखना, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [diary-likhna, aadat-banana, subah-routine]
+next_skills: [aadat-banana, buri-aadat-chhodna, subah-routine]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **writing habit**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `diary-likhna` (Diary Likhna, personal-growth) — iske baad roz ka lekha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `buri-aadat-chhodna` (Buri Aadat Chhodna, personal-growth) — iske baad aadat todna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `subah-routine` (Subah Routine, productivity) — iske baad subah ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

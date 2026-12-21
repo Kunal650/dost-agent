@@ -4,7 +4,7 @@ title: Weight Track
 description: Weight Track: wazan ginna. Jab user ko wazan ginna ho, ye skill use karo.
 category: health-habits
 triggers: [weight track, wazan ginna, weight, track, wazan, ginna, ginnaa, health habits, health, habits, सेहत, नींद, दवा, व्यायाम]
-next_skills: [neend-sudhar, paani-peena, aadat-banana]
+next_skills: [neend-sudhar, paani-peena, chhoti-jeet-ginna]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chhoti-jeet-ginna` (Chhoti Jeet Ginna, personal-growth) — iske baad roz chhoti safalta likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

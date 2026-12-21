@@ -4,7 +4,7 @@ title: Hinglish Saaf
 description: Hinglish Saaf: hinglish ko saaf karna. Jab user ko hinglish ko saaf karna ho, ye skill use karo.
 category: translation-language
 triggers: [hinglish saaf, hinglish ko saaf karna, hinglish, saaf, saf, translation language, translation, language, अनुवाद, भाषा, शब्द, हिंदी]
-next_skills: [uchchaaran-sudhar, hindi-english-anuvaad, handwriting-sudhar]
+next_skills: [uchchaaran-sudhar, hindi-english-anuvaad, ncert-chapter-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `uchchaaran-sudhar` (Uchchaaran Sudhar, translation-language) — iske baad bolna saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `handwriting-sudhar` (Handwriting Sudhar, learning-study) — iske baad likhai saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ncert-chapter-samjho` (NCERT Chapter Samjho, learning-study) — iske baad NCERT kitab ke chapter ko line-dar-line saral Hinglish mein todna, mushkil shabd aur udaharan ke saath par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

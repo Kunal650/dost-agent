@@ -4,7 +4,7 @@ title: English Seekho
 description: English Seekho: roz ki English. Jab user ko roz ki English ho, ye skill use karo.
 category: learning-study
 triggers: [english seekho, roz ki english, english, seekho, learn, sikho, learning study, learning, study, अंग्रेज़ी, सीखो, पढ़ाई, परीक्षा, किताब]
-next_skills: [youtube-se-seekho, study-plan, bolna-seekho]
+next_skills: [english-bolchaal-roleplay, spelling-sudhar-drill, bolna-seekho]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **daily english plan**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `youtube-se-seekho` (YouTube Se Seekho, learning-study) — iske baad video se seekhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `english-bolchaal-roleplay` (English Bolchaal Roleplay, learning-study) — iske baad dukaan, station aur office jaise mahaul mein English bolne ka roleplay abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `spelling-sudhar-drill` (Spelling Sudhar Drill, learning-study) — iske baad English shabdon ki aam vartani galtiyon ko samooh banakar yaad karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bolna-seekho` (Bolna Seekho, personal-growth) — iske baad saaf bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

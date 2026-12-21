@@ -4,7 +4,7 @@ title: Paani Bachat
 description: Paani Bachat: paani ki bachat. Jab user ko paani ki bachat ho, ye skill use karo.
 category: home-family
 triggers: [paani bachat, paani ki bachat, paani, pani, bachat, saving, home family, home, family, पानी, बचत, घर, परिवार, राशन, सफ़ाई]
-next_skills: [bijli-bill-kam, ghar-safai-plan, bachat-plan]
+next_skills: [society-meeting-taiyaari, bijli-bill-kam, bachat-plan]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **water-saving plan**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `society-meeting-taiyaari` (Society Meeting Taiyaari, home-family) — iske baad RWA baithak mein rakh-rakhaav, paani aur parking ke mudde uthana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bijli-bill-kam` (Bijli Bill Kam, home-family) — iske baad bijli bachat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bachat-plan` (Bachat Plan, money-finance) — iske baad bachat ka lakshya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

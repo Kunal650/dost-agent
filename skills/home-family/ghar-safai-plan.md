@@ -4,7 +4,7 @@ title: Ghar Safai Plan
 description: Ghar Safai Plan: safai ka calendar. Jab user ko safai ka calendar ho, ye skill use karo.
 category: home-family
 triggers: [ghar safai plan, safai ka calendar, ghar, home, safai, plan, calendar, home family, family, घर, सफ़ाई, योजना, कैलेंडर, परिवार, राशन]
-next_skills: [parivaar-calendar, bachche-padhai-ghar, bachat-plan]
+next_skills: [parivaar-calendar, rang-rogan-plan, bachat-plan]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `parivaar-calendar` (Parivaar Calendar, home-family) — iske baad ghar ke din yaad par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bachche-padhai-ghar` (Bachche Padhai Ghar, home-family) — iske baad ghar par padhai mahaul par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rang-rogan-plan` (Rang Rogan Plan, home-family) — iske baad ghar rang karane ke rang, samagri aur mistri kharch ka anumaan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bachat-plan` (Bachat Plan, money-finance) — iske baad bachat ka lakshya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

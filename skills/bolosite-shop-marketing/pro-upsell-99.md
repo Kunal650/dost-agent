@@ -4,7 +4,7 @@ title: Pro Upsell 99
 description: Pro Upsell 99: ₹99 Pro samjhana. Jab user ko ₹99 Pro samjhana ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [pro upsell 99, ₹99 pro samjhana, pro, upsell, samjhana, samjhanaa, bolosite shop marketing, bolosite, shop, marketing, प्रो, दुकान, व्हाट्सएप, किराना, मिठाई]
-next_skills: [partner-pitch, dukaan-pitch-30s, reel-hook-frame]
+next_skills: [partner-pitch, whatsapp-order-sandesh, reel-hook-frame]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `partner-pitch` (Partner Pitch, bolosite-shop-marketing) — iske baad partner kamai samjhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-order-sandesh` (WhatsApp Order Sandesh, bolosite-shop-marketing) — iske baad website se aane wale order sandesh ko samjhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

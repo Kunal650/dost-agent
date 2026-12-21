@@ -4,7 +4,7 @@ title: Client Sawal Jawab
 description: Client Sawal Jawab: buyer ke sawaal. Jab user ko buyer ke sawaal ho, ye skill use karo.
 category: freelance-business
 triggers: [client sawal jawab, buyer ke sawaal, client, sawal, jawab, buyer, sawaal, freelance business, freelance, business, क्लाइंट, सवाल, फ्रीलांस, गिग, कमाई]
-next_skills: [truelancer-proposal, client-followup, budget-banana]
+next_skills: [buyer-requirement-form, truelancer-proposal, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **reply templates**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `buyer-requirement-form` (Buyer Requirement Form, freelance-business) — iske baad order shuru hone se pehle sahi jaankari maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `truelancer-proposal` (Truelancer Proposal, freelance-business) — iske baad Indian client ke liye par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `client-followup` (Client Followup, freelance-business) — iske baad purane client ko yaad dilana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Scheme Jaankari
 description: Scheme Jaankari: sarkari yojana ki jaankari. Jab user ko sarkari yojana ki jaankari ho, ye skill use karo.
 category: web-research
 triggers: [scheme jaankari, sarkari yojana ki jaankari, scheme, jaankari, jankari, sarkari, yojana, yojanaa, web research, web, research, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [history-research, topic-research, din-ki-planning]
+next_skills: [tender-jaankari-khoj, sarkari-website-pehchan, safar-mein-kaam]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **scheme summary**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `history-research` (History Research, web-research) — iske baad itihaas ki jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `tender-jaankari-khoj` (Tender Jaankari Khoj, web-research) — iske baad sarkari tender ki shartein aur tithi khojna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sarkari-website-pehchan` (Sarkari Website Pehchan, web-research) — iske baad asli sarkari website aur nakli mein antar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `safar-mein-kaam` (Safar Mein Kaam, productivity) — iske baad yatra ke samay halka kaam niptaane ki yojana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

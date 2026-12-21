@@ -4,7 +4,7 @@ title: Invoice Hisab
 description: Invoice Hisab: bill ka hisaab. Jab user ko bill ka hisaab ho, ye skill use karo.
 category: money-finance
 triggers: [invoice hisab, bill ka hisaab, invoice, hisab, bill, hisaab, money finance, money, finance, बिल, हिसाब, पैसा, बजट, बचत, खर्च]
-next_skills: [emi-samjho, budget-banana, invoice-banana]
+next_skills: [credit-card-samjho, emi-samjho, invoice-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **invoice summary**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `credit-card-samjho` (Credit Card Samjho, money-finance) — iske baad credit card ke fayde jokhim aur bill chakr par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `emi-samjho` (EMI Samjho, money-finance) — iske baad kist ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `invoice-banana` (Invoice Banana, freelance-business) — iske baad saaf invoice par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

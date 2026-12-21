@@ -4,7 +4,7 @@ title: Bus Yatra
 description: Bus Yatra: bus safar plan. Jab user ko bus safar plan ho, ye skill use karo.
 category: travel
 triggers: [bus yatra, bus safar plan, bus, yatra, travel, yatraa, safar, plan, यात्रा, सफ़र, योजना, ट्रेन, होटल, टिकट]
-next_skills: [khana-khoj-yatra, solo-travel-safety, bachat-plan]
+next_skills: [bachche-saath-safar, khana-khoj-yatra, bachat-plan]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **bus plan**. Jawab Hinglish mein, saaf headings ke saath, pehle as
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `bachche-saath-safar` (Bachche Saath Safar, travel) — iske baad chhote bachchon ke saath train ya bus mein khana, khilone aur neend ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `khana-khoj-yatra` (Khana Khoj Yatra, travel) — iske baad safar mein khana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `solo-travel-safety` (Solo Travel Safety, travel) — iske baad akele safar suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bachat-plan` (Bachat Plan, money-finance) — iske baad bachat ka lakshya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

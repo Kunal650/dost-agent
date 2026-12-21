@@ -4,7 +4,7 @@ title: Khana Khoj Yatra
 description: Khana Khoj Yatra: safar mein khana. Jab user ko safar mein khana ho, ye skill use karo.
 category: travel
 triggers: [khana khoj yatra, safar mein khana, khana, food, khanaa, khoj, yatra, travel, yatraa, safar, खाना, यात्रा, सफ़र, ट्रेन, होटल, टिकट]
-next_skills: [bus-yatra, solo-travel-safety, budget-banana]
+next_skills: [bachche-saath-safar, bus-yatra, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **food stops plan**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `bachche-saath-safar` (Bachche Saath Safar, travel) — iske baad chhote bachchon ke saath train ya bus mein khana, khilone aur neend ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bus-yatra` (Bus Yatra, travel) — iske baad bus safar plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `solo-travel-safety` (Solo Travel Safety, travel) — iske baad akele safar suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Decision Matrix
 description: Decision Matrix: faisla lene ka tareeka. Jab user ko faisla lene ka tareeka ho, ye skill use karo.
 category: productivity
 triggers: [decision matrix, faisla lene ka tareeka, decision, matrix, faisla, faislaa, lene, tareeka, tareekaa, tarika, productivity, योजना, समय, काम, ध्यान]
-next_skills: [reminder-system, din-ki-planning, aadat-banana]
+next_skills: [reminder-system, din-ki-planning, faisla-lena-seekho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `reminder-system` (Reminder System, productivity) — iske baad yaad dilane ka tareeka par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `faisla-lena-seekho` (Faisla Lena Seekho, personal-growth) — iske baad mushkil faisla soch samajh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

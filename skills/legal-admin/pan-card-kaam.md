@@ -4,7 +4,7 @@ title: PAN Card Kaam
 description: PAN Card Kaam: pan banana/sudhar. Jab user ko pan banana/sudhar ho, ye skill use karo.
 category: legal-admin
 triggers: [pan card kaam, pan banana/sudhar, pan, card, kaam, work, kam, banana, make, bananaa, sudhar, improve, legal admin, legal, काम, बनाना, सुधार, कागज़, आधार, फॉर्म, प्रमाण]
-next_skills: [ration-card, aadhaar-sudhar, pan-aadhaar-kaam]
+next_skills: [ration-card, e-shram-card, pan-aadhaar-kaam]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `ration-card` (Ration Card, legal-admin) — iske baad rashan card jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadhaar-sudhar` (Aadhaar Sudhar, legal-admin) — iske baad aadhaar mein badlav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `e-shram-card` (E Shram Card, legal-admin) — iske baad e shram registration kagaz jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `pan-aadhaar-kaam` (PAN Aadhaar Kaam, money-finance) — iske baad dastavej ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

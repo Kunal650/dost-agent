@@ -4,7 +4,7 @@ title: Apna Account Test
 description: Apna Account Test: apne account ki jaanch. Jab user ko apne account ki jaanch ho, ye skill use karo.
 category: security-authorized
 triggers: [apna account test, apne account ki jaanch, account, test, apne, jaanch, check, janch, security authorized, security, authorized, खाता, जाँच, सुरक्षा, पासवर्ड, बग]
-next_skills: [idor-samjho, account-recovery, test-likhna]
+next_skills: [login-history-dekho, idor-samjho, ollama-local-chalana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **test checklist**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `login-history-dekho` (Login History Dekho, security-authorized) — iske baad apne account active session jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `idor-samjho` (IDOR Samjho, security-authorized) — iske baad adhikar jaanch apne data par par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `account-recovery` (Account Recovery, security-authorized) — iske baad khata wapas paana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ollama-local-chalana` (Ollama Local Chalana, coding) — iske baad apne computer par muft sthaniya AI model chalana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

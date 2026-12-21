@@ -4,7 +4,7 @@ title: Duplicate Dhoondhna
 description: Duplicate Dhoondhna: dohri entry. Jab user ko dohri entry ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [duplicate dhoondhna, dohri entry, duplicate, dhoondhna, dhoondhnaa, dhundhna, dohri, entry, data spreadsheets, data, spreadsheets, डेटा, शीट, हिसाब, रिपोर्ट]
-next_skills: [data-saaf-karna, excel-sheet-banana, budget-banana]
+next_skills: [data-saaf-karna, dropdown-list-banana, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `data-saaf-karna` (Data Saaf Karna, data-spreadsheets) — iske baad galat entry sudharna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `excel-sheet-banana` (Excel Sheet Banana, data-spreadsheets) — iske baad hisaab ki sheet par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dropdown-list-banana` (Dropdown List Banana, data-spreadsheets) — iske baad sheet mein chunav suchi banakar galat entry rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

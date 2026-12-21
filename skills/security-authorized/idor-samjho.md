@@ -4,7 +4,7 @@ title: IDOR Samjho
 description: IDOR Samjho: adhikar jaanch apne data par. Jab user ko adhikar jaanch apne data par ho, ye skill use karo.
 category: security-authorized
 triggers: [idor samjho, adhikar jaanch apne data par, idor, samjho, understand, adhikar, jaanch, check, janch, apne, data, dataa, security authorized, security, समझो, जाँच, डेटा, सुरक्षा, पासवर्ड, बग, खाता]
-next_skills: [apna-account-test, file-upload-jaanch, web-scraping-saaf]
+next_skills: [apna-account-test, login-history-dekho, ollama-local-chalana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `apna-account-test` (Apna Account Test, security-authorized) — iske baad apne account ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `file-upload-jaanch` (File Upload Jaanch, security-authorized) — iske baad apni site par upload par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `web-scraping-saaf` (Web Scraping Saaf, coding) — iske baad ijazat wali site se data par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `login-history-dekho` (Login History Dekho, security-authorized) — iske baad apne account active session jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ollama-local-chalana` (Ollama Local Chalana, coding) — iske baad apne computer par muft sthaniya AI model chalana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

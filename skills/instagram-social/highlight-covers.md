@@ -4,7 +4,7 @@ title: Highlight Covers
 description: Highlight Covers: highlight ke naam aur cover. Jab user ko highlight ke naam aur cover ho, ye skill use karo.
 category: instagram-social
 triggers: [highlight covers, highlight ke naam aur cover, highlight, covers, naam, nam, cover, instagram social, instagram, social, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [reel-hook-frame, reel-caption-hinglish, dukaan-pitch-30s]
+next_skills: [reel-cover-design, reel-hook-frame, dukaan-naam-tagline]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **highlight plan**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `reel-cover-design` (Reel Cover Design, instagram-social) — iske baad profile grid mein saaf dikhne wala reel cover par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dukaan-naam-tagline` (Dukaan Naam Tagline, bolosite-shop-marketing) — iske baad dukaan ke naam ke saath yaadgaar tagline par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

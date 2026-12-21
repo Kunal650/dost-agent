@@ -62,6 +62,10 @@ background:var(--card);color:var(--fg);font-size:15px}
 .dropzone{margin-top:10px;padding:18px;border:2px dashed var(--bar-border);
 border-radius:12px;text-align:center;color:var(--bar-fg);font-size:14px;cursor:pointer}
 .dropzone.dragover{border-color:var(--accent);background:var(--me);color:var(--fg)}
+#drop-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;
+justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:22px;
+font-weight:700;text-align:center;padding:24px;pointer-events:none}
+#drop-overlay.show{display:flex}
 .focusbar{height:12px;border-radius:8px;background:var(--me);overflow:hidden;margin:8px 0 4px}
 .focusbar>div{height:100%;background:var(--accent);border-radius:8px;transition:width .3s}
 .uploadrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:8px}
@@ -497,16 +501,17 @@ add('📄 '+f.name+' mil gaya. Pehle 👀 Preview dekho — kuch save nahi hoga.
 reader.onerror=()=>add('🚫 File padh nahi paya dost. UTF-8 CSV chuno.','dost');
 reader.readAsText(f);}
 fileIn.onchange=()=>handleCsvFile(fileIn.files[0]);
+window.__dostHandleCsv=handleCsvFile;  // poori page drop ke liye
 // Drag-drop: CSV file yahan girao, wahi preview->confirm flow chalega.
 const drop=document.createElement('div');drop.className='dropzone';
-drop.textContent='📥 Kharcha CSV yahan drag karke girao — ya click karke chuno';
+drop.textContent='📥 Kharcha CSV yahan ya page par kahin bhi drag karke girao — ya click karke chuno';
 drop.onclick=()=>fileIn.click();
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{
 e.preventDefault();drop.classList.add('dragover');
 drop.textContent='📥 Chhodo dost — CSV mil jayega!';}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{
 e.preventDefault();drop.classList.remove('dragover');
-drop.textContent='📥 Kharcha CSV yahan drag karke girao — ya click karke chuno';}));
+drop.textContent='📥 Kharcha CSV yahan ya page par kahin bhi drag karke girao — ya click karke chuno';}));
 drop.addEventListener('drop',e=>{
 const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
 handleCsvFile(f);});
@@ -526,6 +531,27 @@ urow.appendChild(fileIn);urow.appendChild(pick);urow.appendChild(prev);
 urow.appendChild(confirm);urow.appendChild(fname);
 kcard.appendChild(urow);kcard.appendChild(drop);panel.appendChild(kcard);
 panel.style.display='flex';};
+// Poori page drag-drop: Kharcha CSV kahin bhi girao. Panel band ho to
+// pehle kholo (taaki preview/confirm button dikhe), phir wahi flow.
+const dropOverlay=document.createElement('div');dropOverlay.id='drop-overlay';
+dropOverlay.textContent='📥 Kharcha CSV chhodo dost — preview dikhaunga, kuch save nahi hoga';
+document.body.appendChild(dropOverlay);
+let dragDepth=0;
+window.addEventListener('dragenter',e=>{e.preventDefault();dragDepth++;
+dropOverlay.classList.add('show');});
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('dragleave',e=>{dragDepth=Math.max(0,dragDepth-1);
+if(!dragDepth)dropOverlay.classList.remove('show');});
+window.addEventListener('drop',async e=>{e.preventDefault();dragDepth=0;
+dropOverlay.classList.remove('show');
+const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+if(!f)return;
+if(!window.__dostHandleCsv||panel.style.display!=='flex'){
+document.getElementById('todobtn').click();
+await new Promise(r=>setTimeout(r,600));}
+if(window.__dostHandleCsv)window.__dostHandleCsv(f);
+else add('🚫 CSV le nahi paya dost — panel kholkar phir girao.','dost');});
+
 // Export current chat as Markdown download.
 document.getElementById('exportbtn').onclick=async()=>{
 const data=await (await fetch('/api/export-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json();
@@ -579,9 +605,9 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
-['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
+['/skills','🎯 800 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/countdown','⏳ Countdown list'],['/convert 5 km mile','🔁 Unit badlo'],['/budget','🎯 Mahina budget'],['/wazan report','⚖️ Wazan report'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/emi compare 500000 9 5 | 500000 10 7','🏦 Do loan tulna'],['/health-report','🩺 Hafta health report'],['/neend goal 7.5','😴 Neend goal + streak'],['/currency set usd inr','💱 Briefing mein live rate'],['/countdown','⏳ Countdown list'],['/convert 5 km mile','🔁 Unit badlo'],['/budget','🎯 Mahina budget'],['/wazan report','⚖️ Wazan report'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}

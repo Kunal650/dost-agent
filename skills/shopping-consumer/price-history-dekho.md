@@ -4,7 +4,7 @@ title: Price History Dekho
 description: Price History Dekho: daam ka itihaas. Jab user ko daam ka itihaas ho, ye skill use karo.
 category: shopping-consumer
 triggers: [price history dekho, daam ka itihaas, price, history, dekho, daam, dam, itihaas, itihas, shopping consumer, shopping, consumer, कीमत, दाम, खरीदारी, बाज़ार, तोहफ़ा]
-next_skills: [phone-chunna, laptop-chunna, price-decide]
+next_skills: [purana-phone-bechna, phone-chunna, price-decide]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **price note**. Jawab Hinglish mein, saaf headings ke saath, pehle 
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `purana-phone-bechna` (Purana Phone Bechna, shopping-consumer) — iske baad purane phone resale daam taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `laptop-chunna` (Laptop Chunna, shopping-consumer) — iske baad laptop chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

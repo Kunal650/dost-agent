@@ -98,12 +98,12 @@ class SkillsTest(unittest.TestCase):
 
     ROOT = Path(__file__).resolve().parent.parent
 
-    def test_exactly_500_skills_indexed(self):
+    def test_exactly_800_skills_indexed(self):
         from dost_agent.skills import load_index
 
         index = load_index(self.ROOT / "skills")
-        self.assertEqual(len(index), 500)
-        self.assertEqual(len({e["name"] for e in index}), 500)
+        self.assertEqual(len(index), 800)
+        self.assertEqual(len({e["name"] for e in index}), 800)
         self.assertEqual(len({e["category"] for e in index}), 25)
         for e in index:
             self.assertTrue((self.ROOT / e["path"]).exists(), e["path"])

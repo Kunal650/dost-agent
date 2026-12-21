@@ -4,7 +4,7 @@ title: Gig Description
 description: Gig Description: gig ki saaf description. Jab user ko gig ki saaf description ho, ye skill use karo.
 category: freelance-business
 triggers: [gig description, gig ki saaf description, gig, description, saaf, saf, freelance business, freelance, business, गिग, फ्रीलांस, क्लाइंट, कमाई]
-next_skills: [gig-title-seo, invoice-banana, budget-banana]
+next_skills: [fiverr-gig-tasveer, gig-title-seo, budget-banana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **ready gig copy**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `fiverr-gig-tasveer` (Fiverr Gig Tasveer, freelance-business) — iske baad gig tasveer par bade akshar aur saaf vaada par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `invoice-banana` (Invoice Banana, freelance-business) — iske baad saaf invoice par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

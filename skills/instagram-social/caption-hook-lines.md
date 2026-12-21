@@ -4,7 +4,7 @@ title: Caption Hook Lines
 description: Caption Hook Lines: caption ki pehli line. Jab user ko caption ki pehli line ho, ye skill use karo.
 category: instagram-social
 triggers: [caption hook lines, caption ki pehli line, caption, hook, huk, lines, pehli, line, instagram social, instagram, social, कैप्शन, हुक, रील, फॉलोअर, दुकान]
-next_skills: [profile-audit, reel-hook-frame, dukaan-pitch-30s]
+next_skills: [reel-hook-frame, reel-caption-hinglish, dukaan-pitch-30s]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **20 hook lines**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `profile-audit` (Profile Audit, instagram-social) — iske baad profile ki pehli jhalak par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Jute Chunna
 description: Jute Chunna: joote chunna. Jab user ko joote chunna ho, ye skill use karo.
 category: shopping-consumer
 triggers: [jute chunna, joote chunna, jute, chunna, chunnaa, joote, shopping consumer, shopping, consumer, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [phone-chunna, laptop-chunna, budget-banana]
+next_skills: [phone-chunna, laptop-chunna, term-insurance-chuno]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `laptop-chunna` (Laptop Chunna, shopping-consumer) — iske baad laptop chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `term-insurance-chuno` (Term Insurance Chuno, money-finance) — iske baad parivaar ke liye sahi beema raashi chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

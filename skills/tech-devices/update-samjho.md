@@ -4,7 +4,7 @@ title: Update Samjho
 description: Update Samjho: update kyun. Jab user ko update kyun ho, ye skill use karo.
 category: tech-devices
 triggers: [update samjho, update kyun, update, samjho, understand, kyun, tech devices, tech, devices, समझो, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [phone-slow-fix, storage-khali, idor-samjho]
+next_skills: [esim-lagana-samjho, phone-slow-fix, idor-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **update guide**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `esim-lagana-samjho` (Esim Lagana Samjho, tech-devices) — iske baad esim activation qr setting par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `storage-khali` (Storage Khali, tech-devices) — iske baad jagah banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `idor-samjho` (IDOR Samjho, security-authorized) — iske baad adhikar jaanch apne data par par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

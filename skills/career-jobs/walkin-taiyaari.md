@@ -4,7 +4,7 @@ title: Walkin Taiyaari
 description: Walkin Taiyaari: seedha interview. Jab user ko seedha interview ho, ye skill use karo.
 category: career-jobs
 triggers: [walkin taiyaari, seedha interview, walkin, taiyaari, taiyari, seedha, seedhaa, sidha, interview, career jobs, career, jobs, इंटरव्यू, नौकरी, रिज़्यूमे, करियर]
-next_skills: [interview-taiyaari, govt-job-taiyaari, interview-baat]
+next_skills: [interview-taiyaari, gap-samjhana-interview, interview-baat]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `interview-taiyaari` (Interview Taiyaari, career-jobs) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `govt-job-taiyaari` (Govt Job Taiyaari, career-jobs) — iske baad sarkari naukri par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gap-samjhana-interview` (Gap Samjhana Interview, career-jobs) — iske baad padhai naukri gap jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `interview-baat` (Interview Baat, communication) — iske baad saakshatkaar jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Ghar Exercise
 description: Ghar Exercise: bina saaman kasrat. Jab user ko bina saaman kasrat ho, ye skill use karo.
 category: health-habits
 triggers: [ghar exercise, bina saaman kasrat, ghar, home, exercise, saaman, saman, kasrat, health habits, health, habits, घर, व्यायाम, सेहत, नींद, दवा]
-next_skills: [neend-sudhar, paani-peena, parivaar-samay]
+next_skills: [period-aaram-plan, neend-sudhar, parivaar-samay]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **home workout**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `period-aaram-plan` (Period Aaram Plan, health-habits) — iske baad period ke dinon mein safai, aaram aur zaroori saaman ki taiyaari ki samanya jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `parivaar-samay` (Parivaar Samay, personal-growth) — iske baad ghar walo ko samay par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

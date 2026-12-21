@@ -4,7 +4,7 @@ title: Sticker Design
 description: Sticker Design: sticker banana. Jab user ko sticker banana ho, ye skill use karo.
 category: design-creative
 triggers: [sticker design, sticker banana, sticker, design, banana, make, bananaa, design creative, creative, डिज़ाइन, बनाना, पोस्टर, लोगो, रंग]
-next_skills: [thumbnail-design, banner-design, reel-hook-frame]
+next_skills: [infographic-design-banana, thumbnail-design, question-sticker-jawab]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **sticker concepts**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `infographic-design-banana` (Infographic Design Banana, design-creative) — iske baad ankdon aur jaankari ko tasveer aur binduon mein samjhane wala design par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `thumbnail-design` (Thumbnail Design, design-creative) — iske baad video thumbnail par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `banner-design` (Banner Design, design-creative) — iske baad dukaan banner par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `question-sticker-jawab` (Question Sticker Jawab, instagram-social) — iske baad story sawal sticker ke jawab dilchasp banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

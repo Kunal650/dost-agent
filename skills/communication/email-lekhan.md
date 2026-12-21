@@ -4,7 +4,7 @@ title: Email Lekhan
 description: Email Lekhan: kaam ka email. Jab user ko kaam ka email ho, ye skill use karo.
 category: communication
 triggers: [email lekhan, kaam ka email, email, lekhan, kaam, work, kam, communication, ईमेल, काम, संदेश, पत्र, भाषण, बात]
-next_skills: [speech-lekhan, whatsapp-message-saaf, email-job-apply]
+next_skills: [speech-lekhan, boss-se-chhutti, email-job-apply]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `speech-lekhan` (Speech Lekhan, communication) — iske baad bhashan likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `boss-se-chhutti` (Boss Se Chhutti, communication) — iske baad boss se chhutti maangne se pehle kaam saunpna aur tareekh spasht batana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `email-job-apply` (Email Job Apply, career-jobs) — iske baad email se aavedan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

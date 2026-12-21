@@ -227,6 +227,18 @@ class ToolBox:
 
                 return emi(args.get("principal", ""), args.get("rate", ""),
                            args.get("years", ""))
+            if name == "emi_compare":
+                from .money import emi_compare
+
+                return emi_compare(
+                    (args.get("principal_a", ""), args.get("rate_a", ""),
+                     args.get("years_a", "")),
+                    (args.get("principal_b", ""), args.get("rate_b", ""),
+                     args.get("years_b", "")))
+            if name == "health_report":
+                from .health import health_report
+
+                return health_report(self.workspace)
             if name == "countdown_add":
                 from .countdown import add_countdown
 

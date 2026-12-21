@@ -4,7 +4,7 @@ title: Music Chunna Video
 description: Music Chunna Video: video ke liye dhun. Jab user ko video ke liye dhun ho, ye skill use karo.
 category: audio-music
 triggers: [music chunna video, video ke liye dhun, music, chunna, chunnaa, video, dhun, audio music, audio, संगीत, वीडियो, आवाज़, गाना, रिकॉर्डिंग]
-next_skills: [jingle-vichaar, voice-recording, copyright-safety]
+next_skills: [padhai-focus-dhun, jingle-vichaar, copyright-safety]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **music shortlist criteria**. Jawab Hinglish mein, saaf headings ke
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `padhai-focus-dhun` (Padhai Focus Dhun, audio-music) — iske baad bina shabd wali halki dhun padhai ke mahaul ke liye chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `jingle-vichaar` (Jingle Vichaar, audio-music) — iske baad chhoti dhun par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `copyright-safety` (Copyright Safety, youtube-video) — iske baad music/footage ke niyam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

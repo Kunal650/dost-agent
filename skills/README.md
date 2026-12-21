@@ -1,13 +1,13 @@
-# Free Agent Skills — 500 skills
+# Free Agent Skills — 800 skills
 
-Open-source skill catalog for Kunal's free personal agent. **500 skills, 25 categories × 20** — Hindi writing, YouTube, Instagram, freelance, BoloSite shop marketing, coding, research, productivity, money basics, learning, health habits, travel, home, communication, spreadsheets, design, audio, translation, authorized-only security, legal/admin paperwork, career, shopping, personal growth, tech devices, and agent operations.
+Open-source skill catalog for Kunal's free personal agent. **800 skills, 25 categories × 32** — Hindi writing, YouTube, Instagram, freelance, BoloSite shop marketing, coding, research, productivity, money basics, learning, health habits, travel, home, communication, spreadsheets, design, audio, translation, authorized-only security, legal/admin paperwork, career, shopping, personal growth, tech devices, and agent operations.
 
 ## Layout
 - `<category>/<slug>.md` (inside this `skills/` folder) — one markdown file per skill, with frontmatter (`name`, `title`, `description`, `category`, `triggers`, `next_skills`, `output_length`, `time_estimate`) and a rich body: when to use, input questions, workflow, ready template, worked example ("Namuna jawab"), beginner/advanced level guidance, quality checklist, common mistakes, output format, next-step related skills (chaining), safety limits.
 - `index.json` — machine-readable master index (name, title, category, description, triggers, next_skills, output_length, time_estimate, path).
-- `index.md` — human-readable list of all 500.
+- `index.md` — human-readable list of all 800.
 - `../tools/generate_skills.py` — regenerates everything from category templates (`python3 tools/generate_skills.py` from repo root).
-- `../tools/verify_skills.py` — checks (`python3 tools/verify_skills.py`) exactly 500 files, unique slugs, frontmatter + v0.11 sections present, chaining slugs valid, index matches files.
+- `../tools/verify_skills.py` — checks (`python3 tools/verify_skills.py`) exactly 800 files (25×32), unique slugs, frontmatter + v0.11 sections present, chaining slugs valid, index matches files.
 
 ## How the agent loads a skill
 1. At startup the agent reads `index.json` (names + descriptions only — cheap).

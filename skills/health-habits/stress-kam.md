@@ -4,7 +4,7 @@ title: Stress Kam
 description: Stress Kam: tanaav ghataana. Jab user ko tanaav ghataana ho, ye skill use karo.
 category: health-habits
 triggers: [stress kam, tanaav ghataana, stress, kam, tanaav, tanav, ghataana, ghataanaa, ghatana, health habits, health, habits, सेहत, नींद, दवा, व्यायाम]
-next_skills: [mobile-kam, neend-sudhar, gussa-sambhalna]
+next_skills: [mobile-kam, sugar-kam-aadat, gussa-sambhalna]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `mobile-kam` (Mobile Kam, health-habits) — iske baad screen time ghataana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sugar-kam-aadat` (Sugar Kam Aadat, health-habits) — iske baad mithaas, cold drink aur packet khane mein chhupi cheeni pehchanna aur aadat ghatana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `gussa-sambhalna` (Gussa Sambhalna, personal-growth) — iske baad gussa kam karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

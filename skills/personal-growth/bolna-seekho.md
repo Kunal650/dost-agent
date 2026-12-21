@@ -4,7 +4,7 @@ title: Bolna Seekho
 description: Bolna Seekho: saaf bolna. Jab user ko saaf bolna ho, ye skill use karo.
 category: personal-growth
 triggers: [bolna seekho, saaf bolna, bolna, bolnaa, seekho, learn, sikho, saaf, saf, personal growth, personal, growth, सीखो, आदत, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [safai-aadat, aadat-banana, todo-list-saaf]
+next_skills: [mana-karna-seekho, sunna-seekho-dhyaan, kaam-baantna-seekho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **speaking drills**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `safai-aadat` (Safai Aadat, personal-growth) — iske baad aaspas saaf par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `todo-list-saaf` (Todo List Saaf, productivity) — iske baad bikhri list saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mana-karna-seekho` (Mana Karna Seekho, personal-growth) — iske baad bina jhagda inkaar karna seema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sunna-seekho-dhyaan` (Sunna Seekho Dhyaan, personal-growth) — iske baad dusre ki baat poori sunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kaam-baantna-seekho` (Kaam Baantna Seekho, productivity) — iske baad kaam dusron ko saunpkar bojh halka karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

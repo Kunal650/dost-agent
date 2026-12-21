@@ -4,7 +4,7 @@ title: Cover Letter
 description: Cover Letter: saath patra. Jab user ko saath patra ho, ye skill use karo.
 category: career-jobs
 triggers: [cover letter, saath patra, cover, letter, patra, patraa, career jobs, career, jobs, पत्र, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [resume-banana, interview-taiyaari, shikayat-patra]
+next_skills: [resignation-letter-likhna, offer-letter-samjho, shikayat-patra]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **cover letter**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `interview-taiyaari` (Interview Taiyaari, career-jobs) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `resignation-letter-likhna` (Resignation Letter Likhna, career-jobs) — iske baad notice dekar naukri chhodna patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `offer-letter-samjho` (Offer Letter Samjho, career-jobs) — iske baad offer letter shartein padhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `shikayat-patra` (Shikayat Patra, communication) — iske baad shikayat likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

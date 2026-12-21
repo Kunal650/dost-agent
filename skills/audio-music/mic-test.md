@@ -4,7 +4,7 @@ title: Mic Test
 description: Mic Test: mic jaanchna. Jab user ko mic jaanchna ho, ye skill use karo.
 category: audio-music
 triggers: [mic test, mic jaanchna, mic, test, jaanchna, jaanchnaa, janchna, audio music, audio, music, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [voice-recording, podcast-plan, video-hook-2-second]
+next_skills: [voice-recording, podcast-plan, video-idea-parkho]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `podcast-plan` (Podcast Plan, audio-music) — iske baad podcast shuru karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `video-idea-parkho` (Video Idea Parkho, youtube-video) — iske baad idea par search maang aur pratiyogita jaanchna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Phone Slow Fix
 description: Phone Slow Fix: phone dheema. Jab user ko phone dheema ho, ye skill use karo.
 category: tech-devices
 triggers: [phone slow fix, phone dheema, phone, slow, fix, dheema, dheemaa, dhima, tech devices, tech, devices, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [computer-slow-fix, phone-chori-taiyaari, bug-bounty-shuruaat]
+next_skills: [computer-slow-fix, charging-problem-fix, public-wifi-savdhaani]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `computer-slow-fix` (Computer Slow Fix, tech-devices) — iske baad computer dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-chori-taiyaari` (Phone Chori Taiyaari, tech-devices) — iske baad phone kho jaye to par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `charging-problem-fix` (Charging Problem Fix, tech-devices) — iske baad phone charge nahi hona par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `public-wifi-savdhaani` (Public WiFi Savdhaani, security-authorized) — iske baad cafe hotel wifi apna phone suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

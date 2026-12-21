@@ -4,7 +4,7 @@ title: Handwriting Sudhar
 description: Handwriting Sudhar: likhai saaf karna. Jab user ko likhai saaf karna ho, ye skill use karo.
 category: learning-study
 triggers: [handwriting sudhar, likhai saaf karna, handwriting, sudhar, improve, likhai, saaf, saf, learning study, learning, study, सुधार, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, bolna-seekho]
+next_skills: [spelling-sudhar-drill, diagram-label-practice, sharirik-bhasha-sudhar]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **handwriting drills**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bolna-seekho` (Bolna Seekho, personal-growth) — iske baad saaf bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `spelling-sudhar-drill` (Spelling Sudhar Drill, learning-study) — iske baad English shabdon ki aam vartani galtiyon ko samooh banakar yaad karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `diagram-label-practice` (Diagram Label Practice, learning-study) — iske baad jeev-vigyaan aur bhautik ke diagram ki saaf drawing aur sahi label yaad karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sharirik-bhasha-sudhar` (Sharirik Bhasha Sudhar, personal-growth) — iske baad body language aatmavishwas abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

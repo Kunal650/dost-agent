@@ -4,7 +4,7 @@ title: Kitchen Samaan
 description: Kitchen Samaan: rasoi saaman chunna. Jab user ko rasoi saaman chunna ho, ye skill use karo.
 category: shopping-consumer
 triggers: [kitchen samaan, rasoi saaman chunna, kitchen, samaan, saman, rasoi, saaman, chunna, chunnaa, shopping consumer, shopping, consumer, रसोई, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [bachche-samaan, phone-chunna, budget-banana]
+next_skills: [bachche-samaan, exchange-offer-jaanch, term-insurance-chuno]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `bachche-samaan` (Bachche Samaan, shopping-consumer) — iske baad bachcho ka saaman par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `exchange-offer-jaanch` (Exchange Offer Jaanch, shopping-consumer) — iske baad purana saaman exchange shartein par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `term-insurance-chuno` (Term Insurance Chuno, money-finance) — iske baad parivaar ke liye sahi beema raashi chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

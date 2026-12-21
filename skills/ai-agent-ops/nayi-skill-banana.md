@@ -4,7 +4,7 @@ title: Nayi Skill Banana
 description: Nayi Skill Banana: apni skill likhna. Jab user ko apni skill likhna ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [nayi skill banana, apni skill likhna, nayi, skill, banana, make, bananaa, likhna, writing, likhnaa, ai agent ops, ai, agent, ops, स्किल, बनाना, लिखना, एजेंट, प्रॉम्प्ट, याद]
-next_skills: [skill-chunna, prompt-likhna, test-likhna]
+next_skills: [agent-test-banana, skill-chunna, test-likhna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **skill draft**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `agent-test-banana` (Agent Test Banana, ai-agent-ops) — iske baad agent skill test case par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `skill-chunna` (Skill Chunna, ai-agent-ops) — iske baad sahi skill lagana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

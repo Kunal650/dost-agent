@@ -4,7 +4,7 @@ title: Group Message
 description: Group Message: samuh ko sandesh. Jab user ko samuh ko sandesh ho, ye skill use karo.
 category: communication
 triggers: [group message, samuh ko sandesh, group, message, samuh, sandesh, communication, संदेश, पत्र, भाषण, बात]
-next_skills: [whatsapp-message-saaf, nimantran-sandesh, resume-banana]
+next_skills: [whatsapp-message-saaf, nimantran-sandesh, group-discussion-abhyaas]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `nimantran-sandesh` (Nimantran Sandesh, communication) — iske baad bulawa bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `group-discussion-abhyaas` (Group Discussion Abhyaas, career-jobs) — iske baad group discussion vishay tark par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

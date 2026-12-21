@@ -4,7 +4,7 @@ title: Bug Dhoondhna
 description: Bug Dhoondhna: error ki jad pakadna. Jab user ko error ki jad pakadna ho, ye skill use karo.
 category: coding
 triggers: [bug dhoondhna, error ki jad pakadna, bug, dhoondhna, dhoondhnaa, dhundhna, error, jad, pakadna, pakadnaa, coding, बग, एरर, कोड, पाइथन, वेबसाइट]
-next_skills: [regex-helper, python-script-banana, prompt-likhna]
+next_skills: [error-message-samjho, regex-helper, prompt-likhna]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **bug report + fix**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `error-message-samjho` (Error Message Samjho, coding) — iske baad traceback padhkar galti ki line pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `regex-helper` (Regex Helper, coding) — iske baad pattern se text dhoondhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

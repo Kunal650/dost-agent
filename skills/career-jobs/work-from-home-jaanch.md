@@ -4,7 +4,7 @@ title: Work From Home Jaanch
 description: Work From Home Jaanch: ghar baithe kaam asli. Jab user ko ghar baithe kaam asli ho, ye skill use karo.
 category: career-jobs
 triggers: [work from home jaanch, ghar baithe kaam asli, work, from, home, jaanch, check, janch, ghar, baithe, kaam, kam, asli, career jobs, घर, जाँच, काम, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [skill-seekhna-kaam, portfolio-banana, email-lekhan]
+next_skills: [background-verification-kagaz, skill-seekhna-kaam, email-lekhan]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **scam checklist**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `background-verification-kagaz` (Background Verification Kagaz, career-jobs) — iske baad bgv jaanch kagaz taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `skill-seekhna-kaam` (Skill Seekhna Kaam, career-jobs) — iske baad kaam ki skill par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `portfolio-banana` (Portfolio Banana, career-jobs) — iske baad kaam dikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

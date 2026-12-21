@@ -4,7 +4,7 @@ title: Product Review Check
 description: Product Review Check: review asli hai ya fake. Jab user ko review asli hai ya fake ho, ye skill use karo.
 category: web-research
 triggers: [product review check, review asli hai ya fake, product, review, check, asli, fake, web research, web, research, रिव्यू, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [fact-check-claim, topic-research, raat-review]
+next_skills: [sarkari-website-pehchan, fact-check-claim, raat-review]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **review analysis**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `sarkari-website-pehchan` (Sarkari Website Pehchan, web-research) — iske baad asli sarkari website aur nakli mein antar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `fact-check-claim` (Fact Check Claim, web-research) — iske baad daave ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `raat-review` (Raat Review, productivity) — iske baad din ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Regex Helper
 description: Regex Helper: pattern se text dhoondhna. Jab user ko pattern se text dhoondhna ho, ye skill use karo.
 category: coding
 triggers: [regex helper, pattern se text dhoondhna, regex, helper, pattern, text, dhoondhna, dhoondhnaa, dhundhna, coding, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [bug-dhoondhna, python-script-banana, prompt-likhna]
+next_skills: [pdf-se-text, hindi-text-unicode, prompt-likhna]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **regex + explanation**. Jawab Hinglish mein, saaf headings ke saat
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `bug-dhoondhna` (Bug Dhoondhna, coding) — iske baad error ki jad pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `pdf-se-text` (PDF Se Text, coding) — iske baad pdf se paath nikaalkar file mein rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `hindi-text-unicode` (Hindi Text Unicode, coding) — iske baad code mein Devanagari paath sahi sambhalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

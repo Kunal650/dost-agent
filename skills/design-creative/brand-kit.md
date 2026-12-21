@@ -4,7 +4,7 @@ title: Brand Kit
 description: Brand Kit: dukaan ki pehchan. Jab user ko dukaan ki pehchan ho, ye skill use karo.
 category: design-creative
 triggers: [brand kit, dukaan ki pehchan, brand, kit, dukaan, shop, dukan, pehchan, design creative, design, creative, दुकान, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [banner-design, poster-banana, reel-caption-hinglish]
+next_skills: [id-card-design, banner-design, reel-caption-hinglish]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **brand kit sheet**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `id-card-design` (ID Card Design, design-creative) — iske baad school ya dukaan ke pehchan card par photo, naam aur number sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `banner-design` (Banner Design, design-creative) — iske baad dukaan banner par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

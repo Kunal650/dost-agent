@@ -4,7 +4,7 @@ title: Tool Dhoondhna
 description: Tool Dhoondhna: free tool khojna. Jab user ko free tool khojna ho, ye skill use karo.
 category: web-research
 triggers: [tool dhoondhna, free tool khojna, tool, tul, dhoondhna, dhoondhnaa, dhundhna, free, fri, khojna, khojnaa, web research, web, research, मुफ़्त, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [course-dhoondhna, keyword-research, din-ki-planning]
+next_skills: [course-dhoondhna, college-admission-khoj, din-ki-planning]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `course-dhoondhna` (Course Dhoondhna, web-research) — iske baad free course khojna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `keyword-research` (Keyword Research, web-research) — iske baad search shabd dhoondhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `college-admission-khoj` (College Admission Khoj, web-research) — iske baad college course fees aur pravesh shartein khojna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

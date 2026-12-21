@@ -4,7 +4,7 @@ title: Kapde Size
 description: Kapde Size: size samajhna. Jab user ko size samajhna ho, ye skill use karo.
 category: shopping-consumer
 triggers: [kapde size, size samajhna, kapde, size, samajhna, samajhnaa, shopping consumer, shopping, consumer, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [phone-chunna, laptop-chunna, bank-account-basics]
+next_skills: [ac-chunna-sahi, mattress-chunna-sahi, bank-account-basics]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **size guide**. Jawab Hinglish mein, saaf headings ke saath, pehle 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `laptop-chunna` (Laptop Chunna, shopping-consumer) — iske baad laptop chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ac-chunna-sahi` (AC Chunna Sahi, shopping-consumer) — iske baad kamra size ton star rating par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mattress-chunna-sahi` (Mattress Chunna Sahi, shopping-consumer) — iske baad gadda size sakhti neend par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bank-account-basics` (Bank Account Basics, money-finance) — iske baad khata samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

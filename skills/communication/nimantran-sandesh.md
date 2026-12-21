@@ -4,7 +4,7 @@ title: Nimantran Sandesh
 description: Nimantran Sandesh: bulawa bhejna. Jab user ko bulawa bhejna ho, ye skill use karo.
 category: communication
 triggers: [nimantran sandesh, bulawa bhejna, nimantran, sandesh, bulawa, bulawaa, bhejna, bhejnaa, communication, संदेश, पत्र, भाषण, बात]
-next_skills: [whatsapp-message-saaf, condolence-sandesh, resume-banana]
+next_skills: [whatsapp-voice-note, whatsapp-message-saaf, resume-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **invitation text**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `whatsapp-voice-note` (WhatsApp Voice Note, communication) — iske baad chhota, saaf aur bindu-vaar voice note bhejna bina lambi bakbak par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `condolence-sandesh` (Condolence Sandesh, communication) — iske baad dukh mein saath par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Hotel Chunna
 description: Hotel Chunna: rukne ki jagah. Jab user ko rukne ki jagah ho, ye skill use karo.
 category: travel
 triggers: [hotel chunna, rukne ki jagah, hotel, chunna, chunnaa, rukne, jagah, travel, होटल, यात्रा, ट्रेन, टिकट]
-next_skills: [photo-spots, trip-plan, budget-banana]
+next_skills: [shaadi-yatra-plan, hotel-checkin-savdhani, term-insurance-chuno]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **hotel shortlist criteria**. Jawab Hinglish mein, saaf headings ke
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `photo-spots` (Photo Spots, travel) — iske baad tasveer ki jagah par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-yatra-plan` (Shaadi Yatra Plan, travel) — iske baad dusre sheher shaadi mein jaane ke kapde, uphaar, samay aur rukne ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `hotel-checkin-savdhani` (Hotel Checkin Savdhani, travel) — iske baad hotel pahunchkar kamra, saaf-safai, chhupa kharch aur pehchan kagaz jaanchna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `term-insurance-chuno` (Term Insurance Chuno, money-finance) — iske baad parivaar ke liye sahi beema raashi chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

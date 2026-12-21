@@ -4,7 +4,7 @@ title: Neend Sudhar
 description: Neend Sudhar: neend ki aadat. Jab user ko neend ki aadat ho, ye skill use karo.
 category: health-habits
 triggers: [neend sudhar, neend ki aadat, neend, sleep, nind, sudhar, improve, aadat, adat, health habits, health, habits, नींद, सुधार, आदत, सेहत, दवा, व्यायाम]
-next_skills: [peeth-dard-aadat, paani-peena, aadat-banana]
+next_skills: [peeth-dard-aadat, chai-coffee-santulan, sharirik-bhasha-sudhar]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `peeth-dard-aadat` (Peeth Dard Aadat, health-habits) — iske baad baithne ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chai-coffee-santulan` (Chai Coffee Santulan, health-habits) — iske baad din bhar chai coffee ki matra aur samay ki aadat par nazar rakhna, jaankari ke liye par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sharirik-bhasha-sudhar` (Sharirik Bhasha Sudhar, personal-growth) — iske baad body language aatmavishwas abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

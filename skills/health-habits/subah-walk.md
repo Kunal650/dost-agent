@@ -4,7 +4,7 @@ title: Subah Walk
 description: Subah Walk: roz chalana. Jab user ko roz chalana ho, ye skill use karo.
 category: health-habits
 triggers: [subah walk, roz chalana, subah, walk, chalana, chalanaa, health habits, health, habits, सुबह, सेहत, नींद, दवा, व्यायाम]
-next_skills: [neend-sudhar, paani-peena, subah-jaldi-uthna]
+next_skills: [subah-dhoop-aadat, neend-sudhar, subah-jaldi-uthna]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **walking plan**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `subah-dhoop-aadat` (Subah Dhoop Aadat, health-habits) — iske baad subah ki halki dhoop mein sair aur dincharya ki samanya jaankari, ilaaj ka daava nahi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `subah-jaldi-uthna` (Subah Jaldi Uthna, personal-growth) — iske baad jaldi uthna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

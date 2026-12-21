@@ -4,7 +4,7 @@ title: Monthly Money Report
 description: Monthly Money Report: mahine ka paisa report. Jab user ko mahine ka paisa report ho, ye skill use karo.
 category: money-finance
 triggers: [monthly money report, mahine ka paisa report, monthly, money, report, mahine, paisa, paisaa, money finance, finance, मासिक, पैसा, रिपोर्ट, बजट, बचत, खर्च]
-next_skills: [emergency-fund, budget-banana, monthly-income-report]
+next_skills: [emergency-fund, committee-paisa-samjho, monthly-income-report]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `emergency-fund` (Emergency Fund, money-finance) — iske baad mushkil ke liye paisa par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `committee-paisa-samjho` (Committee Paisa Samjho, money-finance) — iske baad mohalle ki committee ke fayde aur jokhim par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `monthly-income-report` (Monthly Income Report, freelance-business) — iske baad mahine ki kamai ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

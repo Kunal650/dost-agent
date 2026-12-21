@@ -4,7 +4,7 @@ title: Jingle Vichaar
 description: Jingle Vichaar: chhoti dhun. Jab user ko chhoti dhun ho, ye skill use karo.
 category: audio-music
 triggers: [jingle vichaar, chhoti dhun, jingle, vichaar, vichar, chhoti, dhun, audio music, audio, music, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [music-chunna-video, voice-recording, video-hook-2-second]
+next_skills: [music-chunna-video, padhai-focus-dhun, video-hook-2-second]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `music-chunna-video` (Music Chunna Video, audio-music) — iske baad video ke liye dhun par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `padhai-focus-dhun` (Padhai Focus Dhun, audio-music) — iske baad bina shabd wali halki dhun padhai ke mahaul ke liye chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

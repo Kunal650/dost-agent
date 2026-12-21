@@ -4,7 +4,7 @@ title: Phone Chori Taiyaari
 description: Phone Chori Taiyaari: phone kho jaye to. Jab user ko phone kho jaye to ho, ye skill use karo.
 category: tech-devices
 triggers: [phone chori taiyaari, phone kho jaye to, phone, chori, taiyaari, taiyari, kho, jaye, tech devices, tech, devices, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [phone-slow-fix, data-transfer, bug-bounty-shuruaat]
+next_skills: [phone-slow-fix, data-transfer, public-wifi-savdhaani]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 ## Agla kadam (related skills)
 - `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `data-transfer` (Data Transfer, tech-devices) — iske baad naye phone mein data par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `public-wifi-savdhaani` (Public WiFi Savdhaani, security-authorized) — iske baad cafe hotel wifi apna phone suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

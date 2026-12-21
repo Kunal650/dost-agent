@@ -4,7 +4,7 @@ title: Story Poll Ideas
 description: Story Poll Ideas: story se engagement. Jab user ko story se engagement ho, ye skill use karo.
 category: instagram-social
 triggers: [story poll ideas, story se engagement, story, poll, ideas, engagement, instagram social, instagram, social, कहानी, पोल, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [reel-hook-frame, reel-caption-hinglish, dukaan-pitch-30s]
+next_skills: [story-sequence-kahani, question-sticker-jawab, dukaan-pitch-30s]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **10 story ideas**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `story-sequence-kahani` (Story Sequence Kahani, instagram-social) — iske baad paanch story mein chhoti kahani ya prastaav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `question-sticker-jawab` (Question Sticker Jawab, instagram-social) — iske baad story sawal sticker ke jawab dilchasp banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: WhatsApp Storage
 description: WhatsApp Storage: whatsapp bhar gaya. Jab user ko whatsapp bhar gaya ho, ye skill use karo.
 category: tech-devices
 triggers: [whatsapp storage, whatsapp bhar gaya, whatsapp, storage, bhar, gaya, gayaa, tech devices, tech, devices, व्हाट्सएप, स्टोरेज, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [storage-khali, phone-slow-fix, bug-bounty-shuruaat]
+next_skills: [storage-khali, whatsapp-backup-restore, bug-bounty-shuruaat]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `storage-khali` (Storage Khali, tech-devices) — iske baad jagah banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-backup-restore` (WhatsApp Backup Restore, tech-devices) — iske baad whatsapp chat backup wapas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

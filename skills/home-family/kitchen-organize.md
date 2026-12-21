@@ -4,7 +4,7 @@ title: Kitchen Organize
 description: Kitchen Organize: rasoi sajana. Jab user ko rasoi sajana ho, ye skill use karo.
 category: home-family
 triggers: [kitchen organize, rasoi sajana, kitchen, organize, rasoi, sajana, sajanaa, home family, home, family, रसोई, घर, परिवार, राशन, सफ़ाई]
-next_skills: [ghar-safai-plan, rashan-list, budget-banana]
+next_skills: [kachra-alag-karna, almari-sajana, budget-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **kitchen layout**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `rashan-list` (Rashan List, home-family) — iske baad mahine ka rashan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kachra-alag-karna` (Kachra Alag Karna, home-family) — iske baad geela aur sookha kachra alag karna aur rasoi kachre se khaad banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `almari-sajana` (Almari Sajana, home-family) — iske baad almari mein kapde mausam aur upyog ke hisaab se teh karke sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: JSON Samjho
 description: JSON Samjho: json padhna/likhna. Jab user ko json padhna/likhna ho, ye skill use karo.
 category: coding
 triggers: [json samjho, json padhna/likhna, json, samjho, understand, padhna, padhnaa, likhna, writing, likhnaa, coding, समझो, लिखना, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [test-likhna, api-samjho, prompt-likhna]
+next_skills: [test-likhna, api-samjho, agent-log-padhna]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `api-samjho` (API Samjho, coding) — iske baad API call karna seekho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `agent-log-padhna` (Agent Log Padhna, ai-agent-ops) — iske baad agent kaam record jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

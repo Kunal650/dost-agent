@@ -4,7 +4,7 @@ title: Gaana Seekho
 description: Gaana Seekho: gaana abhyaas. Jab user ko gaana abhyaas ho, ye skill use karo.
 category: audio-music
 triggers: [gaana seekho, gaana abhyaas, gaana, song, gaanaa, gana, seekho, learn, sikho, abhyaas, abhyas, audio music, audio, music, गाना, सीखो, आवाज़, संगीत, रिकॉर्डिंग]
-next_skills: [voice-recording, podcast-plan, video-hook-2-second]
+next_skills: [karaoke-gaana-taiyaari, guitar-chords-shuruaat, video-hook-2-second]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **singing practice plan**. Jawab Hinglish mein, saaf headings ke sa
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `podcast-plan` (Podcast Plan, audio-music) — iske baad podcast shuru karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `karaoke-gaana-taiyaari` (Karaoke Gaana Taiyaari, audio-music) — iske baad karaoke track par sur, taal aur shabd samay ka abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `guitar-chords-shuruaat` (Guitar Chords Shuruaat, audio-music) — iske baad guitar ke buniyadi chord aur ungli badalne ka abhyaas kram par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

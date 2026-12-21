@@ -4,7 +4,7 @@ title: English Hindi Anuvaad
 description: English Hindi Anuvaad: english se hindi. Jab user ko english se hindi ho, ye skill use karo.
 category: translation-language
 triggers: [english hindi anuvaad, english se hindi, english, hindi, anuvaad, translation, anuvad, translation language, language, अंग्रेज़ी, हिंदी, अनुवाद, अंग्रेज़ी से हिंदी, भाषा, शब्द]
-next_skills: [hindi-english-anuvaad, form-bharna-english, english-seekho]
+next_skills: [hindi-english-anuvaad, roman-devanagari, english-seekho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `form-bharna-english` (Form Bharna English, translation-language) — iske baad angrezi form samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `roman-devanagari` (Roman Devanagari, translation-language) — iske baad roman se hindi lipi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `english-seekho` (English Seekho, learning-study) — iske baad roz ki English par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

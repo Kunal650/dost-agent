@@ -4,7 +4,7 @@ title: Ration Card
 description: Ration Card: rashan card jaankari. Jab user ko rashan card jaankari ho, ye skill use karo.
 category: legal-admin
 triggers: [ration card, rashan card jaankari, ration, card, rashan, jaankari, jankari, legal admin, legal, admin, राशन, कागज़, आधार, फॉर्म, प्रमाण]
-next_skills: [pan-card-kaam, rti-samjho, budget-banana]
+next_skills: [e-shram-card, ayushman-card-kagaz, credit-card-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **ration guide**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `pan-card-kaam` (PAN Card Kaam, legal-admin) — iske baad pan banana/sudhar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `rti-samjho` (RTI Samjho, legal-admin) — iske baad jaankari ka adhikar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `e-shram-card` (E Shram Card, legal-admin) — iske baad e shram registration kagaz jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ayushman-card-kagaz` (Ayushman Card Kagaz, legal-admin) — iske baad ayushman yojana card jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `credit-card-samjho` (Credit Card Samjho, money-finance) — iske baad credit card ke fayde jokhim aur bill chakr par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

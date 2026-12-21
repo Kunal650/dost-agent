@@ -4,7 +4,7 @@ title: Tyohar Taiyaari
 description: Tyohar Taiyaari: tyohar ka plan. Jab user ko tyohar ka plan ho, ye skill use karo.
 category: home-family
 triggers: [tyohar taiyaari, tyohar ka plan, tyohar, taiyaari, taiyari, plan, home family, home, family, त्योहार, योजना, घर, परिवार, राशन, सफ़ाई]
-next_skills: [mehmaan-taiyaari, chhat-barsaat, bachat-plan]
+next_skills: [ghar-safai-plan, rang-rogan-plan, bachat-plan]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **festival checklist**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `mehmaan-taiyaari` (Mehmaan Taiyaari, home-family) — iske baad mehmaan nawazi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `chhat-barsaat` (Chhat Barsaat, home-family) — iske baad barsaat taiyaari ghar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rang-rogan-plan` (Rang Rogan Plan, home-family) — iske baad ghar rang karane ke rang, samagri aur mistri kharch ka anumaan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bachat-plan` (Bachat Plan, money-finance) — iske baad bachat ka lakshya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Session Samjho
 description: Session Samjho: login session. Jab user ko login session ho, ye skill use karo.
 category: security-authorized
 triggers: [session samjho, login session, session, samjho, understand, login, security authorized, security, authorized, समझो, सुरक्षा, पासवर्ड, बग, खाता]
-next_skills: [idor-samjho, xss-samjho, api-samjho]
+next_skills: [login-history-dekho, idor-samjho, api-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **session explainer**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `login-history-dekho` (Login History Dekho, security-authorized) — iske baad apne account active session jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `idor-samjho` (IDOR Samjho, security-authorized) — iske baad adhikar jaanch apne data par par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `xss-samjho` (XSS Samjho, security-authorized) — iske baad script ghusna samjho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `api-samjho` (API Samjho, coding) — iske baad API call karna seekho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

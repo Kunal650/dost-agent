@@ -1,14 +1,14 @@
 # 🤝 Dost Agent — Free Personal AI Agent (Hinglish)
 
-![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
+![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.9.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
-[![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-249%20passing-brightgreen)](#tests)
+[![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
+[![Tests](https://img.shields.io/badge/tests-259%20passing-brightgreen)](#tests)
 
-**Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
+**Ek line mein:** 800 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
 
 **Bolo, aur tumhara agent kaam kare.** Dost Agent ek open-source personal AI
@@ -103,7 +103,13 @@ https://github.com/Kunal650/dost-agent
 - 📖 **Offline dictionary** — `/shabd dost` · `/shabd friend` · `/shabd दोस्त` (bina internet)
 - 🎯 **Kharcha budget** — `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, 80% par ⚠️ chetaavni
 - ✏️ **Web message edit + export** — bheja message badal kar phir bhejo, chat Markdown download
-- 🎯 **500 Skills (v1.1, round 3)** — 25 categories; har skill mein input sawaal, workflow, ready template, **namuna jawab (worked example)**, beginner/advanced level guidance, **agla kadam related skills** (chaining), **Ye karo / Ye mat karo** jodiyan, **aage ke follow-up sawaal**, **voice-mode hidayat** (2-3 line ka bola jawab), **expert tip**, samay/lambai ka andaza, quality checklist aur aam galtiyan. Hinglish + English + spelling-variant + **Devanagari triggers** ("kahaani", "dukan", "story", "कहानी का हुक" sab chalta hai)
+- 🎯 **800 Skills (v2.0; round 1-3 gehrai)** — 25 categories × 32 (purani 500 + 300 nayi best skills, slug wahi purane); har skill mein input sawaal, workflow, ready template, **namuna jawab (worked example)**, beginner/advanced level guidance, **agla kadam related skills** (chaining), **Ye karo / Ye mat karo** jodiyan, **aage ke follow-up sawaal**, **voice-mode hidayat** (2-3 line ka bola jawab), **expert tip**, samay/lambai ka andaza, quality checklist aur aam galtiyan. Hinglish + English + spelling-variant + **Devanagari triggers** ("kahaani", "dukan", "story", "कहानी का हुक" sab chalta hai)
+- 🆕 **v2.0 naye features** — **800 skills** (300 nayi), **neend goal +
+  🔥 streak** (`/neend goal 7.5`), **EMI compare** do loan ki tulna
+  (`/emi compare 500000 9 5 | 500000 10 7`), **currency pasandeeda
+  jodi** briefing mein live rate (`/currency set usd inr`), **health
+  report** (`/health-report` — paani+neend+mood+aadat hafta saar), aur
+  web mein **kharcha CSV poori page par drag-drop**
 - ✅ **Todo due date** — `/todo add kal video`, overdue 🔴 briefing mein pehle
 - 🎨 **Theme rang** — web UI mein Narangi/Hara/Neela/Baingani, yaad rehta hai
 - 📊 **Skill stats** — `/skills stats` kaunsi skill kitni baar chuni
@@ -111,7 +117,7 @@ https://github.com/Kunal650/dost-agent
 - ⏰ **Reminder web panel** — Notes/Reminders panel se ✅ Done / 😴 Snooze
 - 🧩 **Apni skill jodo (plugin)** — `workspace/my-skills/` mein apni `.md`
   skill daalo (example file wahi hai), bina code/restart ke agent use
-  500 built-in skills ke saath match karega; `/skills` count mein dikhegi
+  800 built-in skills ke saath match karega; `/skills` count mein dikhegi
 - 📅 **Hafta review** — `/week`: journal + pure todo + kharcha + streak +
   hafta ki top skill, ek nazar mein
 - 🏷️ **Chat tags** — `/tag-chat 1 kahani,video`, `/history kahani` filter
@@ -217,7 +223,7 @@ https://github.com/Kunal650/dost-agent
   1. ...
   ```
 
-  Agent use 500 built-in skills ke saath match karega — restart bhi nahi
+  Agent use 800 built-in skills ke saath match karega — restart bhi nahi
   chahiye. Example: `workspace/my-skills/example-dukaan-offer.md`.
   Galat/badi file surakshit roop se skip ho jati hai, code kabhi run nahi hota.
 - **/week hafta review, chat tags, todo web panel** — upar feature list mein.
@@ -266,7 +272,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/focus goal 4` (roz ka target), `/aadat add/done/list/hafta/mahina/calendar` (habit streak + chart + calendar), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/countdown add 2026-12-22 Launch`, `/convert 5 km mile`, `/umar 2005-08-15`, `/din 2026-12-21 2027-03-14`, `/budget 10000`, `/wazan 70`, `/bmi 70 175`, `/help`, `/quit` · Setup: `python -m dost_agent --setup`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/focus break` (5 minute break), `/focus break long` (15 minute, 4 session baad), `/focus goal 4` (roz ka target), `/aadat add/done/list/hafta/mahina/calendar` (habit streak + chart + calendar), `/kharcha export` + `/kharcha import <file> [preview]` (CSV), `/voice-help` (bolkar dene wale commands), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/countdown add 2026-12-22 Launch`, `/convert 5 km mile`, `/umar 2005-08-15`, `/din 2026-12-21 2027-03-14`, `/budget 10000`, `/wazan 70`, `/bmi 70 175`, `/neend goal 7.5` (streak), `/emi compare 500000 9 5 | 500000 10 7`, `/currency set usd inr`, `/health-report`, `/help`, `/quit` · Setup: `python -m dost_agent --setup`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi
@@ -437,7 +443,7 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   > in CLI and web UI.
 - **Skill of the day:** `/briefing` ke ant mein roz ek skill ka chhota
   intro — date se fixed hai, isliye same din wahi skill, kal nayi.
-  500 din mein saari skills ek baar ghum jayengi.
+  800 din mein saari skills ek baar ghum jayengi.
 - **Offline dictionary:** `/shabd dost` · `/shabd friend` ·
   `/shabd दोस्त` — bina internet, built-in chhota Hindi↔English
   wordlist (roz ke aam shabd). **Sach wali limit:** ye poora
@@ -469,7 +475,7 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   gayi, kul kitni baar, category hisaab, aakhri kab use hui. Sirf
   naam + count local `workspace/skill-stats.json` mein rehta hai,
   chat ka text kabhi save nahi hota. Backup zip mein bhi jata hai.
-  > See which of the 500 skills you actually use — counts only,
+  > See which of the 800 skills you actually use — counts only,
   > stored locally.
 - **Kharcha category chart:** `/kharcha report` mein ab har category
   ke saath █ bar bhi hai — sabse badi category poora bar, baaki
@@ -478,9 +484,9 @@ Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note
   mein har reminder ke saath **✅ Done**, **😴 Kal** aur
   **😴 1 ghanta** button — bina command likhe niptao ya aage dhakelo.
 
-## 🎯 500 Skills / The skill catalog
+## 🎯 800 Skills / The skill catalog
 
-`skills/` folder mein **500 skills** hain — 25 categories × 20:
+`skills/` folder mein **800 skills** hain — 25 categories × 32 (v2.0 mein 300 nayi best skills judi, purani 500 ke slug bilkul wahi):
 hindi-writing, youtube-video, instagram-social, freelance-business,
 bolosite-shop-marketing, coding, web-research, productivity, money-finance,
 learning-study, health-habits, travel, home-family, communication,
@@ -510,7 +516,7 @@ unka poora workflow/checklist/safety usi turn ke system prompt mein jod
 deta hai. Kuch match na ho to normal jawab.
 Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
 
-> The agent matches each message against the 500-skill index
+> The agent matches each message against the 800-skill index
 > (`skills/index.json`, triggers in each file's frontmatter) and loads the
 > best 1–3 skill files into that turn's system prompt — steps, output
 > format, and safety limits included. Stdlib only, no extra install.
@@ -522,7 +528,7 @@ Poori list: `skills/index.md` · Chat mein: `/skills`, `/skill <name>`.
   Namuna jawab, Level ke hisaab se, Quality checklist, Aam galtiyan, Ye karo/Ye mat karo, Aage ke sawaal, Voice mode, Expert tip, Output format, Agla kadam, Safety limits) aur `skills/index.json` mein entry jodo.
 - Poora catalog dobara banana ho: `python3 tools/generate_skills.py`
   (generator + verifier `tools/` mein hain), phir check:
-  `python3 tools/verify_skills.py` — exactly 500, unique slugs, index match.
+  `python3 tools/verify_skills.py` — exactly 800 (25×32), unique slugs, chaining valid, index match.
 
 ## Optional: free cloud model (zyada smart, daily limit ke saath)
 
@@ -564,7 +570,7 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ```
 dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, history, briefing, summarize, pdf, hindi, calc, backup, journal, todos, expenses, intents, agent, cli, web
 CHANGELOG.md  har version mein kya naya aaya
-skills/       500 skills (25 categories) + index.json/index.md
+skills/       800 skills (25 categories × 32) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad

@@ -4,7 +4,7 @@ title: Photo Backup
 description: Photo Backup: tasveer surakshit. Jab user ko tasveer surakshit ho, ye skill use karo.
 category: tech-devices
 triggers: [photo backup, tasveer surakshit, photo, backup, tasveer, image, tasvir, surakshit, tech devices, tech, devices, फोटो, बैकअप, तस्वीर, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [photo-scan, phone-slow-fix, backup-suraksha]
+next_skills: [whatsapp-backup-restore, photo-scan, backup-suraksha]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **backup plan**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `whatsapp-backup-restore` (WhatsApp Backup Restore, tech-devices) — iske baad whatsapp chat backup wapas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `photo-scan` (Photo Scan, tech-devices) — iske baad kagaz scan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `backup-suraksha` (Backup Suraksha, security-authorized) — iske baad backup surakshit par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

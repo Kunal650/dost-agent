@@ -4,7 +4,7 @@ title: Copyright Safety
 description: Copyright Safety: music/footage ke niyam. Jab user ko music/footage ke niyam ho, ye skill use karo.
 category: youtube-video
 triggers: [copyright safety, music/footage ke niyam, copyright, safety, music, footage, futage, niyam, youtube video, youtube, video, संगीत, वीडियो, थंबनेल, शीर्षक, चैनल]
-next_skills: [video-hook-2-second, long-video-script, reel-hook-frame]
+next_skills: [background-music-level, video-hook-2-second, reel-hook-frame]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **safety checklist**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `background-music-level` (Background Music Level, youtube-video) — iske baad sangeet ko awaz ke neeche sahi star par rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `long-video-script` (Long Video Script, youtube-video) — iske baad 8-10 minute ki script structure par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

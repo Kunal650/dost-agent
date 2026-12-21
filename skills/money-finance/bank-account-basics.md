@@ -4,7 +4,7 @@ title: Bank Account Basics
 description: Bank Account Basics: khata samajhna. Jab user ko khata samajhna ho, ye skill use karo.
 category: money-finance
 triggers: [bank account basics, khata samajhna, bank, account, basics, khata, khataa, samajhna, samajhnaa, money finance, money, finance, बैंक, खाता, पैसा, बजट, बचत, खर्च]
-next_skills: [tax-basics-india, share-bazaar-basics, gig-title-seo]
+next_skills: [nominee-update-karo, ppf-khata-samjho, gig-title-seo]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **banking guide**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `tax-basics-india` (Tax Basics India, money-finance) — iske baad tax ki buniyadi baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `share-bazaar-basics` (Share Bazaar Basics, money-finance) — iske baad bazaar ki buniyad par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `nominee-update-karo` (Nominee Update Karo, money-finance) — iske baad bank aur beema mein nominee sahi rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ppf-khata-samjho` (PPF Khata Samjho, money-finance) — iske baad PPF khaate ke niyam aur lambi bachat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Price Board Photo
 description: Price Board Photo: rate board se website. Jab user ko rate board se website ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [price board photo, rate board se website, price, board, photo, rate, website, bolosite shop marketing, bolosite, shop, marketing, कीमत, फोटो, रेट, वेबसाइट, दुकान, व्हाट्सएप, किराना, मिठाई]
-next_skills: [kirana-angle, dukaan-pitch-30s, ugc-request]
+next_skills: [kirana-angle, rate-list-sajana, ugc-request]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `kirana-angle` (Kirana Angle, bolosite-shop-marketing) — iske baad kirana rate list angle par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rate-list-sajana` (Rate List Sajana, bolosite-shop-marketing) — iske baad rate list ko shreni ke hisaab se saaf sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

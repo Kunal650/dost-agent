@@ -4,7 +4,7 @@ title: Data Entry Samjho
 description: Data Entry Samjho: data entry kaam. Jab user ko data entry kaam ho, ye skill use karo.
 category: career-jobs
 triggers: [data entry samjho, data entry kaam, data, dataa, entry, samjho, understand, kaam, work, kam, career jobs, career, jobs, डेटा, समझो, काम, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [skill-seekhna-kaam, portfolio-banana, email-lekhan]
+next_skills: [ctc-breakup-samjho, offer-letter-samjho, email-lekhan]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **job explainer**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `skill-seekhna-kaam` (Skill Seekhna Kaam, career-jobs) — iske baad kaam ki skill par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `portfolio-banana` (Portfolio Banana, career-jobs) — iske baad kaam dikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ctc-breakup-samjho` (CTC Breakup Samjho, career-jobs) — iske baad ctc inhand katauti breakup naukri offer par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `offer-letter-samjho` (Offer Letter Samjho, career-jobs) — iske baad offer letter shartein padhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

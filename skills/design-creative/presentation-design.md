@@ -4,7 +4,7 @@ title: Presentation Design
 description: Presentation Design: slide sajawat. Jab user ko slide sajawat ho, ye skill use karo.
 category: design-creative
 triggers: [presentation design, slide sajawat, presentation, design, slide, sajawat, design creative, creative, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [social-post-design, thumbnail-design, reel-hook-frame]
+next_skills: [social-post-design, shaadi-album-layout, reel-cover-design]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `social-post-design` (Social Post Design, design-creative) — iske baad post ki sajawat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `thumbnail-design` (Thumbnail Design, design-creative) — iske baad video thumbnail par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-album-layout` (Shaadi Album Layout, design-creative) — iske baad shaadi album mein photo chunav, kram aur prishth sajawat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-cover-design` (Reel Cover Design, instagram-social) — iske baad profile grid mein saaf dikhne wala reel cover par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Dharmik Yatra
 description: Dharmik Yatra: teerth yatra taiyaari. Jab user ko teerth yatra taiyaari ho, ye skill use karo.
 category: travel
 triggers: [dharmik yatra, teerth yatra taiyaari, dharmik, yatra, travel, yatraa, teerth, tirth, taiyaari, taiyari, यात्रा, ट्रेन, होटल, टिकट]
-next_skills: [train-jaankari, trip-plan, budget-banana]
+next_skills: [train-jaankari, pehli-flight-taiyaari, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `train-jaankari` (Train Jaankari, travel) — iske baad rail yatra ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `pehli-flight-taiyaari` (Pehli Flight Taiyaari, travel) — iske baad pehli hawai yatra mein airport pahunchna, check-in, suraksha jaanch aur boarding ka kram par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Time Audit
 description: Time Audit: samay kahan jata hai. Jab user ko samay kahan jata hai ho, ye skill use karo.
 category: productivity
 triggers: [time audit, samay kahan jata hai, time, audit, samay, kahan, jata, jataa, productivity, समय, योजना, काम, ध्यान]
-next_skills: [deep-work-block, din-ki-planning, samay-ki-kadar]
+next_skills: [deep-work-block, seema-tay-karo, samay-ki-kadar]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `deep-work-block` (Deep Work Block, productivity) — iske baad gehra kaam ka samay par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `seema-tay-karo` (Seema Tay Karo, productivity) — iske baad kaam aur niji samay ki seema saaf rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `samay-ki-kadar` (Samay Ki Kadar, personal-growth) — iske baad samay bachaana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

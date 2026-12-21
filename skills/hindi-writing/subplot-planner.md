@@ -4,7 +4,7 @@ title: Subplot Planner
 description: Subplot Planner: side kahani main se jodna. Jab user ko side kahani main se jodna ho, ye skill use karo.
 category: hindi-writing
 triggers: [subplot planner, side kahani main se jodna, subplot, planner, side, kahani, story, main, jodna, jodnaa, hindi writing, hindi, writing, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [suspense-kahani-hook, blurb-lekhan, video-hook-2-second]
+next_skills: [flashback-jodna, suspense-kahani-hook, video-hook-2-second]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **subplot map**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `flashback-jodna` (Flashback Jodna, hindi-writing) — iske baad beete kal ka scene bina pathak ko uljhaye jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `blurb-lekhan` (Blurb Lekhan, hindi-writing) — iske baad kahani ka 4-line parichay par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

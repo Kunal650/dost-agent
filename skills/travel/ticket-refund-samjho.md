@@ -4,7 +4,7 @@ title: Ticket Refund Samjho
 description: Ticket Refund Samjho: refund ke niyam. Jab user ko refund ke niyam ho, ye skill use karo.
 category: travel
 triggers: [ticket refund samjho, refund ke niyam, ticket, refund, samjho, understand, niyam, travel, टिकट, समझो, यात्रा, ट्रेन, होटल]
-next_skills: [trip-plan, train-jaankari, udhaar-samjho]
+next_skills: [tatkal-ticket-taiyaari, hostel-dorm-chunna, ppf-khata-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **refund guide**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `train-jaankari` (Train Jaankari, travel) — iske baad rail yatra ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `tatkal-ticket-taiyaari` (Tatkal Ticket Taiyaari, travel) — iske baad tatkal booking ke samay, pehchan kagaz aur vikalp train ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `hostel-dorm-chunna` (Hostel Dorm Chunna, travel) — iske baad yatra mein hostel dorm ki safai, locker, niyam aur sahyatri mahaul jaanchna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ppf-khata-samjho` (PPF Khata Samjho, money-finance) — iske baad PPF khaate ke niyam aur lambi bachat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

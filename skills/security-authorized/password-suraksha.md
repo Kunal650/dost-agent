@@ -4,7 +4,7 @@ title: Password Suraksha
 description: Password Suraksha: majboot password. Jab user ko majboot password ho, ye skill use karo.
 category: security-authorized
 triggers: [password suraksha, majboot password, password, suraksha, security, surakshaa, majboot, majbut, security authorized, authorized, पासवर्ड, सुरक्षा, बग, खाता]
-next_skills: [2fa-lagana, api-suraksha-basics, security-code-check]
+next_skills: [2fa-lagana, api-suraksha-basics, password-env-rakho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `2fa-lagana` (2FA Lagana, security-authorized) — iske baad do kadam suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `api-suraksha-basics` (API Suraksha Basics, security-authorized) — iske baad api suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `security-code-check` (Security Code Check, coding) — iske baad code mein suraksha chhed par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `password-env-rakho` (Password Env Rakho, coding) — iske baad rahasya kunji code se bahar env file mein rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

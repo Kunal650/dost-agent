@@ -4,7 +4,7 @@ title: Book Reading Plan
 description: Book Reading Plan: kitab padhne ka plan. Jab user ko kitab padhne ka plan ho, ye skill use karo.
 category: learning-study
 triggers: [book reading plan, kitab padhne ka plan, book, buk, reading, plan, kitab, padhne, learning study, learning, study, योजना, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, padhne-ki-aadat]
+next_skills: [ncert-chapter-samjho, study-plan, padhne-ki-aadat]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **reading schedule**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `ncert-chapter-samjho` (NCERT Chapter Samjho, learning-study) — iske baad NCERT kitab ke chapter ko line-dar-line saral Hinglish mein todna, mushkil shabd aur udaharan ke saath par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `padhne-ki-aadat` (Padhne Ki Aadat, personal-growth) — iske baad roz padhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

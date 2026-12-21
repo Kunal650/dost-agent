@@ -4,7 +4,7 @@ title: Research Report
 description: Research Report: khoj ko report banana. Jab user ko khoj ko report banana ho, ye skill use karo.
 category: web-research
 triggers: [research report, khoj ko report banana, research, report, khoj, banana, make, bananaa, web research, web, रिपोर्ट, बनाना, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [topic-research, book-summary-khoj, note-banana]
+next_skills: [interview-sawal-research, topic-research, note-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **structured report**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `interview-sawal-research` (Interview Sawal Research, web-research) — iske baad mehmaan ya vyakti par pehle khoj karke sawal banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `book-summary-khoj` (Book Summary Khoj, web-research) — iske baad kitab ka saar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `note-banana` (Note Banana, productivity) — iske baad saaf notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

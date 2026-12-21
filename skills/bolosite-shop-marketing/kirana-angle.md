@@ -4,7 +4,7 @@ title: Kirana Angle
 description: Kirana Angle: kirana rate list angle. Jab user ko kirana rate list angle ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [kirana angle, kirana rate list angle, kirana, kiranaa, angle, rate, list, bolosite shop marketing, bolosite, shop, marketing, किराना, रेट, सूची, दुकान, व्हाट्सएप, मिठाई]
-next_skills: [price-board-photo, mithai-shop-angle, reel-hook-frame]
+next_skills: [rate-list-sajana, price-board-photo, reel-hook-frame]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **reel script**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `rate-list-sajana` (Rate List Sajana, bolosite-shop-marketing) — iske baad rate list ko shreni ke hisaab se saaf sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `price-board-photo` (Price Board Photo, bolosite-shop-marketing) — iske baad rate board se website par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `mithai-shop-angle` (Mithai Shop Angle, bolosite-shop-marketing) — iske baad mithai dukaan ke liye reel par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

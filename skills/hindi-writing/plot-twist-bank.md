@@ -4,7 +4,7 @@ title: Plot Twist Bank
 description: Plot Twist Bank: bina dhokha diye twist. Jab user ko bina dhokha diye twist ho, ye skill use karo.
 category: hindi-writing
 triggers: [plot twist bank, bina dhokha diye twist, plot, twist, bank, dhokha, dhokhaa, diye, hindi writing, hindi, writing, ट्विस्ट, बैंक, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [suspense-kahani-hook, cliffhanger-ending, video-hook-2-second]
+next_skills: [lok-katha-twist, suspense-kahani-hook, video-hook-2-second]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **10 twist ideas with setup**. Jawab Hinglish mein, saaf headings k
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `lok-katha-twist` (Lok Katha Twist, hindi-writing) — iske baad purani lok katha ko naye mod ke saath sunana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

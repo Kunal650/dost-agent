@@ -4,7 +4,7 @@ title: Scam Pehchan
 description: Scam Pehchan: fake order pehchanna. Jab user ko fake order pehchanna ho, ye skill use karo.
 category: freelance-business
 triggers: [scam pehchan, fake order pehchanna, scam, pehchan, fake, order, pehchanna, pehchannaa, freelance business, freelance, business, ऑर्डर, फ्रीलांस, क्लाइंट, गिग, कमाई]
-next_skills: [gig-title-seo, gig-description, scam-call-pehchan]
+next_skills: [buyer-requirement-form, order-late-sambhalo, scam-call-pehchan]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **scam checklist**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-description` (Gig Description, freelance-business) — iske baad gig ki saaf description par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `buyer-requirement-form` (Buyer Requirement Form, freelance-business) — iske baad order shuru hone se pehle sahi jaankari maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `order-late-sambhalo` (Order Late Sambhalo, freelance-business) — iske baad der hone par grahak ko shaant rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `scam-call-pehchan` (Scam Call Pehchan, money-finance) — iske baad dhokha call pehchanna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

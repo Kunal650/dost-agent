@@ -4,7 +4,7 @@ title: Reel Hook Frame
 description: Reel Hook Frame: pehla frame rokne wala. Jab user ko pehla frame rokne wala ho, ye skill use karo.
 category: instagram-social
 triggers: [reel hook frame, pehla frame rokne wala, reel, ril, hook, huk, frame, pehla, pehlaa, rokne, instagram social, instagram, social, रील, हुक, कैप्शन, फॉलोअर, दुकान]
-next_skills: [dm-script-shop, reel-caption-hinglish, mithai-shop-angle]
+next_skills: [dm-script-shop, caption-hook-lines, mithai-shop-angle]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `dm-script-shop` (DM Script Shop, instagram-social) — iske baad dukaandaar ko pehla DM par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `caption-hook-lines` (Caption Hook Lines, instagram-social) — iske baad caption ki pehli line par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `mithai-shop-angle` (Mithai Shop Angle, bolosite-shop-marketing) — iske baad mithai dukaan ke liye reel par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

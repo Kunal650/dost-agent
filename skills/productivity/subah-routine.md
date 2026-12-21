@@ -4,7 +4,7 @@ title: Subah Routine
 description: Subah Routine: subah ki aadat. Jab user ko subah ki aadat ho, ye skill use karo.
 category: productivity
 triggers: [subah routine, subah ki aadat, subah, routine, aadat, adat, productivity, सुबह, आदत, योजना, समय, काम, ध्यान]
-next_skills: [habit-tracker, din-ki-planning, subah-jaldi-uthna]
+next_skills: [habit-tracker, aadat-jodna-trick, dosti-nibhana-routine]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `habit-tracker` (Habit Tracker, productivity) — iske baad aadat ginna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `subah-jaldi-uthna` (Subah Jaldi Uthna, personal-growth) — iske baad jaldi uthna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-jodna-trick` (Aadat Jodna Trick, productivity) — iske baad nayi aadat purani aadat ke saath jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dosti-nibhana-routine` (Dosti Nibhana Routine, personal-growth) — iske baad doston ka haal poochna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

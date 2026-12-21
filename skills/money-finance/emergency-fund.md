@@ -4,7 +4,7 @@ title: Emergency Fund
 description: Emergency Fund: mushkil ke liye paisa. Jab user ko mushkil ke liye paisa ho, ye skill use karo.
 category: money-finance
 triggers: [emergency fund, mushkil ke liye paisa, emergency, fund, mushkil, paisa, money, paisaa, money finance, finance, पैसा, बजट, बचत, खर्च]
-next_skills: [monthly-money-report, budget-banana, gig-title-seo]
+next_skills: [monthly-money-report, committee-paisa-samjho, mushkil-client-sambhalo]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `monthly-money-report` (Monthly Money Report, money-finance) — iske baad mahine ka paisa report par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `committee-paisa-samjho` (Committee Paisa Samjho, money-finance) — iske baad mohalle ki committee ke fayde aur jokhim par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mushkil-client-sambhalo` (Mushkil Client Sambhalo, freelance-business) — iske baad gusse ya zid wale grahak se shaant baatcheet par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

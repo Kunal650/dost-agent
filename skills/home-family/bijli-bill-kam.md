@@ -4,7 +4,7 @@ title: Bijli Bill Kam
 description: Bijli Bill Kam: bijli bachat. Jab user ko bijli bachat ho, ye skill use karo.
 category: home-family
 triggers: [bijli bill kam, bijli bachat, bijli, bill, kam, bachat, saving, home family, home, family, बिजली, बिल, बचत, घर, परिवार, राशन, सफ़ाई]
-next_skills: [paani-bachat, ghar-safai-plan, invoice-hisab]
+next_skills: [ghar-kagaz-file, paani-bachat, invoice-hisab]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **power-saving tips**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `ghar-kagaz-file` (Ghar Kagaz File, home-family) — iske baad bijli bill, kiraya raseed aur pehchan kagaz ki nakal ko file mein sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `paani-bachat` (Paani Bachat, home-family) — iske baad paani ki bachat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `invoice-hisab` (Invoice Hisab, money-finance) — iske baad bill ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

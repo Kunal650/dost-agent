@@ -4,7 +4,7 @@ title: Skill Chunna
 description: Skill Chunna: sahi skill lagana. Jab user ko sahi skill lagana ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [skill chunna, sahi skill lagana, skill, chunna, chunnaa, sahi, lagana, laganaa, ai agent ops, ai, agent, ops, स्किल, एजेंट, प्रॉम्प्ट, याद]
-next_skills: [nayi-skill-banana, prompt-likhna, python-script-banana]
+next_skills: [nayi-skill-banana, agent-test-banana, list-dictionary-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `nayi-skill-banana` (Nayi Skill Banana, ai-agent-ops) — iske baad apni skill likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `agent-test-banana` (Agent Test Banana, ai-agent-ops) — iske baad agent skill test case par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `list-dictionary-samjho` (List Dictionary Samjho, coding) — iske baad python list aur dictionary ka sahi istemal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

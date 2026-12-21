@@ -4,7 +4,7 @@ title: Comment Jawab
 description: Comment Jawab: naye comments ke jawab. Jab user ko naye comments ke jawab ho, ye skill use karo.
 category: instagram-social
 triggers: [comment jawab, naye comments ke jawab, comment, jawab, naye, comments, instagram social, instagram, social, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [reel-hook-frame, reel-caption-hinglish, objection-jawab-mehnga]
+next_skills: [question-sticker-jawab, reel-hook-frame, objection-jawab-mehnga]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **reply drafts**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `question-sticker-jawab` (Question Sticker Jawab, instagram-social) — iske baad story sawal sticker ke jawab dilchasp banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `objection-jawab-mehnga` (Objection Jawab Mehnga, bolosite-shop-marketing) — iske baad mehnga hai ka jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

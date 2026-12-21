@@ -4,7 +4,7 @@ title: Shabd Suchi
 description: Shabd Suchi: roz ke shabd. Jab user ko roz ke shabd ho, ye skill use karo.
 category: translation-language
 triggers: [shabd suchi, roz ke shabd, shabd, suchi, translation language, translation, language, शब्द, अनुवाद, भाषा, हिंदी]
-next_skills: [hindi-english-anuvaad, english-hindi-anuvaad, study-plan]
+next_skills: [punjabi-bolchaal-basics, marathi-bolchaal-basics, ncert-chapter-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **vocabulary list**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `english-hindi-anuvaad` (English Hindi Anuvaad, translation-language) — iske baad english se hindi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `punjabi-bolchaal-basics` (Punjabi Bolchaal Basics, translation-language) — iske baad punjabi roz bolchaal shabd par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `marathi-bolchaal-basics` (Marathi Bolchaal Basics, translation-language) — iske baad marathi roz bolchaal shabd par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ncert-chapter-samjho` (NCERT Chapter Samjho, learning-study) — iske baad NCERT kitab ke chapter ko line-dar-line saral Hinglish mein todna, mushkil shabd aur udaharan ke saath par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

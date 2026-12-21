@@ -4,7 +4,7 @@ title: Bluetooth Jodna
 description: Bluetooth Jodna: bluetooth jodna. Jab user ko bluetooth jodna ho, ye skill use karo.
 category: tech-devices
 triggers: [bluetooth jodna, bluetooth, bluetuth, jodna, jodnaa, tech devices, tech, devices, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [printer-setup, phone-slow-fix, bug-bounty-shuruaat]
+next_skills: [printer-setup, hotspot-chalana-seekho, bug-bounty-shuruaat]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `printer-setup` (Printer Setup, tech-devices) — iske baad printer jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `hotspot-chalana-seekho` (Hotspot Chalana Seekho, tech-devices) — iske baad phone hotspot laptop jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

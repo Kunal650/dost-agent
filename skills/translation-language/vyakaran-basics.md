@@ -4,7 +4,7 @@ title: Vyakaran Basics
 description: Vyakaran Basics: vyakaran buniyad. Jab user ko vyakaran buniyad ho, ye skill use karo.
 category: translation-language
 triggers: [vyakaran basics, vyakaran buniyad, vyakaran, basics, buniyad, translation language, translation, language, अनुवाद, भाषा, शब्द, हिंदी]
-next_skills: [hindi-english-anuvaad, english-hindi-anuvaad, computer-basics]
+next_skills: [punjabi-bolchaal-basics, marathi-bolchaal-basics, computer-basics]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **grammar notes**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `english-hindi-anuvaad` (English Hindi Anuvaad, translation-language) — iske baad english se hindi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `punjabi-bolchaal-basics` (Punjabi Bolchaal Basics, translation-language) — iske baad punjabi roz bolchaal shabd par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `marathi-bolchaal-basics` (Marathi Bolchaal Basics, translation-language) — iske baad marathi roz bolchaal shabd par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `computer-basics` (Computer Basics, learning-study) — iske baad computer ki buniyad par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

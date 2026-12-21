@@ -4,7 +4,7 @@ title: Confidence Badhana
 description: Confidence Badhana: aatmavishwas. Jab user ko aatmavishwas ho, ye skill use karo.
 category: personal-growth
 triggers: [confidence badhana, confidence, badhana, badhanaa, aatmavishwas, atmavishwas, personal growth, personal, growth, आदत, लक्ष्य, डायरी, आत्मविश्वास]
-next_skills: [aadat-banana, buri-aadat-chhodna, din-ki-planning]
+next_skills: [sharirik-bhasha-sudhar, aadat-banana, din-ki-planning]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **confidence exercises**. Jawab Hinglish mein, saaf headings ke saa
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `sharirik-bhasha-sudhar` (Sharirik Bhasha Sudhar, personal-growth) — iske baad body language aatmavishwas abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `buri-aadat-chhodna` (Buri Aadat Chhodna, personal-growth) — iske baad aadat todna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

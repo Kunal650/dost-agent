@@ -4,7 +4,7 @@ title: Cliffhanger Ending
 description: Cliffhanger Ending: episode ke ant mein adhoora sawaal. Jab user ko episode ke ant mein adhoora sawaal ho, ye skill use karo.
 category: hindi-writing
 triggers: [cliffhanger ending, cliffhanger, ending, episode, ant, adhoora, adhooraa, adhura, sawaal, sawal, hindi writing, hindi, writing, क्लिफ़हैंगर, एपिसोड, सवाल, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [finale-planning, serial-episode-outline, live-stream-plan]
+next_skills: [serial-episode-outline, listener-message, shorts-loop-ending]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **3 cliffhanger endings**. Jawab Hinglish mein, saaf headings ke sa
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `finale-planning` (Finale Planning, hindi-writing) — iske baad ant ke sawaalon ka jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `serial-episode-outline` (Serial Episode Outline, hindi-writing) — iske baad roz ke episode ki chain outline par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `live-stream-plan` (Live Stream Plan, youtube-video) — iske baad live ka flow aur sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `listener-message` (Listener Message, hindi-writing) — iske baad episode ke saath chhota sandesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shorts-loop-ending` (Shorts Loop Ending, youtube-video) — iske baad shorts ka ant shuruaat se jodkar dobara chalana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

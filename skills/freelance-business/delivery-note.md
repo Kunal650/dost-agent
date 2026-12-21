@@ -4,7 +4,7 @@ title: Delivery Note
 description: Delivery Note: kaam saunpne ka sandesh. Jab user ko kaam saunpne ka sandesh ho, ye skill use karo.
 category: freelance-business
 triggers: [delivery note, kaam saunpne ka sandesh, delivery, note, kaam, work, kam, saunpne, sandesh, freelance business, freelance, business, डिलीवरी, नोट, काम, संदेश, फ्रीलांस, क्लाइंट, गिग, कमाई]
-next_skills: [sample-portfolio, niche-choose, pan-aadhaar-kaam]
+next_skills: [cold-dm-client, sample-portfolio, pan-aadhaar-kaam]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **delivery message**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `cold-dm-client` (Cold DM Client, freelance-business) — iske baad naye grahak ko pehla sandesh bina spam lage par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `sample-portfolio` (Sample Portfolio, freelance-business) — iske baad kaam ke namoone sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `niche-choose` (Niche Choose, freelance-business) — iske baad kis kaam mein mahir banna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `pan-aadhaar-kaam` (PAN Aadhaar Kaam, money-finance) — iske baad dastavej ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

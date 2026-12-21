@@ -4,7 +4,7 @@ title: Maafi Maangna
 description: Maafi Maangna: galti par maafi. Jab user ko galti par maafi ho, ye skill use karo.
 category: communication
 triggers: [maafi maangna, galti par maafi, maafi, mafi, maangna, maangnaa, mangna, galti, mistake, communication, गलती, संदेश, पत्र, भाषण, बात]
-next_skills: [whatsapp-message-saaf, email-lekhan, resume-banana]
+next_skills: [customer-gussa-sambhalna, galti-kabul-kaam, referral-maangna-message]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **apology message**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `customer-gussa-sambhalna` (Customer Gussa Sambhalna, communication) — iske baad gusse graahak ki shikayat sunna, maafi aur hal prastaav shant lehje mein par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `galti-kabul-kaam` (Galti Kabul Kaam, communication) — iske baad kaam par galti chhupaye bina batana aur sudhaar yojana prastaav karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `referral-maangna-message` (Referral Maangna Message, career-jobs) — iske baad employee referral vinamr message par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

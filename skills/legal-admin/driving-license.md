@@ -4,7 +4,7 @@ title: Driving License
 description: Driving License: license banana. Jab user ko license banana ho, ye skill use karo.
 category: legal-admin
 triggers: [driving license, license banana, driving, license, banana, make, bananaa, legal admin, legal, admin, लाइसेंस, बनाना, कागज़, आधार, फॉर्म, प्रमाण]
-next_skills: [pan-card-kaam, aadhaar-sudhar, budget-banana]
+next_skills: [fssai-license-kagaz, pan-card-kaam, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **license steps**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `fssai-license-kagaz` (FSSAI License Kagaz, legal-admin) — iske baad khana dukaan fssai kagaz jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `pan-card-kaam` (PAN Card Kaam, legal-admin) — iske baad pan banana/sudhar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadhaar-sudhar` (Aadhaar Sudhar, legal-admin) — iske baad aadhaar mein badlav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

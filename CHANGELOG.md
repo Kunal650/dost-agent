@@ -1,5 +1,34 @@
 # Changelog — Dost Agent
 
+## v2.0.0 — 2026-12-21
+
+- 🎯 **800 Best Skills** — catalog 500 se badhkar **800 built-in skills**
+  (25 categories × 32). Har category mein 12 nayi, asal kaam ki skills
+  (jaise WhatsApp Order Sandesh, Rate List Sajana, Naukri Scam Pehchan,
+  Doctor English Baat, CTC Breakup Samjho, Gaon Setting Detail).
+  Purani 500 ke slug bilkul wahi hain — chaining, feedback aur stats
+  nahi tootte. Nayi skills ko bhi poori round 1-3 gehrai: input sawaal,
+  workflow, template, namuna jawab, checklist, aam galtiyan,
+  Ye karo/Ye mat karo, follow-up, voice mode, expert tip, Devanagari
+  triggers aur asli-slug chaining. Verifier ab 800 (25×32) jaanchta hai.
+  Apni plugin skill ko matching mein prathmikta bhi mili.
+- 😴 **Neend goal + streak** — `/neend goal 7.5` roz ka lakshya;
+  goal pura wale lagatar dinon ki 🔥 streak report, briefing aur
+  neend likhne par dikhti hai. Aaj abhi likhi na ho to streak zinda.
+- 🏦 **EMI compare** — `/emi compare 500000 9 5 | 500000 10 7`
+  (ya `tulna ... vs ...`): dono loan ki EMI, kul rakam, byaaj aur
+  farak ek nazar mein. Sirf hisaab, financial salah nahi. Agent tool
+  `emi_compare`.
+- 💱 **Currency pasandeeda jodi** — `/currency set usd inr` lagao to
+  `/briefing` mein roz live rate line aayegi (internet fail = line
+  nahi, banaya rate kabhi nahi). `/currency set band` hatao.
+- 🩺 **Health report** — `/health-report`: paani, neend, mood aur
+  aadaton ka hafta saar ek jagah (+ taaza wazan). Jo track nahi ho
+  raha woh saaf "nahi likha" dikhta hai. Agent tool `health_report`.
+- 📥 **Kharcha dropzone poori page par** — web UI mein CSV kahin bhi
+  drag karke girao; overlay dikhega, panel khulkar wahi
+  preview → confirm flow chalega. Kuch apne aap save nahi hota.
+
 ## v1.9.0 — 2026-12-21
 
 - ⏳ **Countdown tracker** — `/countdown add 2026-12-22 Product Hunt

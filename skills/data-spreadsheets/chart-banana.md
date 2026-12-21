@@ -4,7 +4,7 @@ title: Chart Banana
 description: Chart Banana: graph se samjhana. Jab user ko graph se samjhana ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [chart banana, graph se samjhana, chart, banana, make, bananaa, graph, samjhana, samjhanaa, data spreadsheets, data, spreadsheets, चार्ट, बनाना, डेटा, शीट, हिसाब, रिपोर्ट]
-next_skills: [excel-sheet-banana, formula-samjho, budget-banana]
+next_skills: [excel-sheet-banana, dropdown-list-banana, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `excel-sheet-banana` (Excel Sheet Banana, data-spreadsheets) — iske baad hisaab ki sheet par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `formula-samjho` (Formula Samjho, data-spreadsheets) — iske baad sum/average seekho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dropdown-list-banana` (Dropdown List Banana, data-spreadsheets) — iske baad sheet mein chunav suchi banakar galat entry rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

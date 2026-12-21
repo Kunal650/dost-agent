@@ -4,7 +4,7 @@ title: Shorts Script 45s
 description: Shorts Script 45s: 45 second ki tez script. Jab user ko 45 second ki tez script ho, ye skill use karo.
 category: youtube-video
 triggers: [shorts script 45s, 45 second ki tez script, shorts, script, second, tez, youtube video, youtube, video, शॉर्ट्स, स्क्रिप्ट, वीडियो, थंबनेल, शीर्षक, चैनल]
-next_skills: [repurpose-video, video-hook-2-second, dm-script-shop]
+next_skills: [repurpose-video, shorts-loop-ending, dm-script-shop]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `repurpose-video` (Repurpose Video, youtube-video) — iske baad ek video se shorts/reels par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shorts-loop-ending` (Shorts Loop Ending, youtube-video) — iske baad shorts ka ant shuruaat se jodkar dobara chalana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dm-script-shop` (DM Script Shop, instagram-social) — iske baad dukaandaar ko pehla DM par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

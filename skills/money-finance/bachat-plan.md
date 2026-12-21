@@ -4,7 +4,7 @@ title: Bachat Plan
 description: Bachat Plan: bachat ka lakshya. Jab user ko bachat ka lakshya ho, ye skill use karo.
 category: money-finance
 triggers: [bachat plan, bachat ka lakshya, bachat, saving, plan, lakshya, lakshyaa, money finance, money, finance, बचत, योजना, लक्ष्य, पैसा, बजट, खर्च]
-next_skills: [budget-banana, kharch-track, skill-gap-plan]
+next_skills: [ppf-khata-samjho, budget-banana, skill-gap-plan]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **savings plan**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `ppf-khata-samjho` (PPF Khata Samjho, money-finance) — iske baad PPF khaate ke niyam aur lambi bachat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `kharch-track` (Kharch Track, money-finance) — iske baad kharch likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `skill-gap-plan` (Skill Gap Plan, freelance-business) — iske baad nayi skill seekhne ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

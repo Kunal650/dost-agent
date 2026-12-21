@@ -4,7 +4,7 @@ title: Interview Taiyaari
 description: Interview Taiyaari: sawaal abhyaas. Jab user ko sawaal abhyaas ho, ye skill use karo.
 category: career-jobs
 triggers: [interview taiyaari, sawaal abhyaas, interview, taiyaari, taiyari, sawaal, sawal, abhyaas, abhyas, career jobs, career, jobs, इंटरव्यू, सवाल, नौकरी, रिज़्यूमे, करियर]
-next_skills: [walkin-taiyaari, govt-job-taiyaari, interview-baat]
+next_skills: [walkin-taiyaari, gap-samjhana-interview, interview-baat]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `walkin-taiyaari` (Walkin Taiyaari, career-jobs) — iske baad seedha interview par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `govt-job-taiyaari` (Govt Job Taiyaari, career-jobs) — iske baad sarkari naukri par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gap-samjhana-interview` (Gap Samjhana Interview, career-jobs) — iske baad padhai naukri gap jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `interview-baat` (Interview Baat, communication) — iske baad saakshatkaar jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

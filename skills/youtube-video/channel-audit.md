@@ -4,7 +4,7 @@ title: Channel Audit
 description: Channel Audit: channel ki kamzori dhoondhna. Jab user ko channel ki kamzori dhoondhna ho, ye skill use karo.
 category: youtube-video
 triggers: [channel audit, channel ki kamzori dhoondhna, channel, audit, kamzori, dhoondhna, dhoondhnaa, dhundhna, youtube video, youtube, video, चैनल, वीडियो, थंबनेल, शीर्षक]
-next_skills: [video-hook-2-second, long-video-script, profile-audit]
+next_skills: [sponsor-pitch-chhota, video-hook-2-second, broadcast-channel-post]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **audit report**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `sponsor-pitch-chhota` (Sponsor Pitch Chhota, youtube-video) — iske baad chhote channel ke liye brand ko pitch bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `long-video-script` (Long Video Script, youtube-video) — iske baad 8-10 minute ki script structure par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `profile-audit` (Profile Audit, instagram-social) — iske baad profile ki pehli jhalak par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `broadcast-channel-post` (Broadcast Channel Post, instagram-social) — iske baad broadcast channel ke liye khaas sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

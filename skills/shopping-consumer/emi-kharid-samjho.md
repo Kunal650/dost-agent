@@ -4,7 +4,7 @@ title: EMI Kharid Samjho
 description: EMI Kharid Samjho: kist par kharid. Jab user ko kist par kharid ho, ye skill use karo.
 category: shopping-consumer
 triggers: [emi kharid samjho, kist par kharid, emi, kharid, samjho, understand, kist, shopping consumer, shopping, consumer, किस्त, समझो, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [online-order-safety, warranty-samjho, emi-samjho]
+next_skills: [online-order-safety, gold-kharid-jaanch, emi-samjho]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `online-order-safety` (Online Order Safety, shopping-consumer) — iske baad online kharid suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `warranty-samjho` (Warranty Samjho, shopping-consumer) — iske baad guarantee niyam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gold-kharid-jaanch` (Gold Kharid Jaanch, shopping-consumer) — iske baad sona hallmark making charge par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `emi-samjho` (EMI Samjho, money-finance) — iske baad kist ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

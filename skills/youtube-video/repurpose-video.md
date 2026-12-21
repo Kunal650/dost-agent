@@ -4,7 +4,7 @@ title: Repurpose Video
 description: Repurpose Video: ek video se shorts/reels. Jab user ko ek video se shorts/reels ho, ye skill use karo.
 category: youtube-video
 triggers: [repurpose video, ek video se shorts/reels, repurpose, video, shorts, reels, rils, youtube video, youtube, वीडियो, शॉर्ट्स, थंबनेल, शीर्षक, चैनल]
-next_skills: [shorts-script-45s, video-hook-2-second, ugc-request]
+next_skills: [shorts-script-45s, shorts-loop-ending, ugc-request]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `shorts-script-45s` (Shorts Script 45s, youtube-video) — iske baad 45 second ki tez script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shorts-loop-ending` (Shorts Loop Ending, youtube-video) — iske baad shorts ka ant shuruaat se jodkar dobara chalana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

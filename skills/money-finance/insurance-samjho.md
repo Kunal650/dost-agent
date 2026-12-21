@@ -4,7 +4,7 @@ title: Insurance Samjho
 description: Insurance Samjho: beema ki buniyad. Jab user ko beema ki buniyad ho, ye skill use karo.
 category: money-finance
 triggers: [insurance samjho, beema ki buniyad, insurance, samjho, understand, beema, beemaa, bima, buniyad, money finance, money, finance, बीमा, समझो, पैसा, बजट, बचत, खर्च]
-next_skills: [share-bazaar-basics, udhaar-samjho, gig-title-seo]
+next_skills: [term-insurance-chuno, health-insurance-claim, gig-title-seo]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **insurance guide**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `share-bazaar-basics` (Share Bazaar Basics, money-finance) — iske baad bazaar ki buniyad par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `term-insurance-chuno` (Term Insurance Chuno, money-finance) — iske baad parivaar ke liye sahi beema raashi chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `health-insurance-claim` (Health Insurance Claim, money-finance) — iske baad aspataal kharch ka claim sahi tareeke se par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

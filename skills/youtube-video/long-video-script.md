@@ -4,7 +4,7 @@ title: Long Video Script
 description: Long Video Script: 8-10 minute ki script structure. Jab user ko 8-10 minute ki script structure ho, ye skill use karo.
 category: youtube-video
 triggers: [long video script, 8-10 minute ki script structure, long, video, script, minute, structure, youtube video, youtube, वीडियो, स्क्रिप्ट, थंबनेल, शीर्षक, चैनल]
-next_skills: [shorts-script-45s, video-hook-2-second, dm-script-shop]
+next_skills: [script-samay-ginti, shorts-script-45s, dm-script-shop]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **full script outline**. Jawab Hinglish mein, saaf headings ke saat
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `script-samay-ginti` (Script Samay Ginti, youtube-video) — iske baad shabdon se video ki lambai ka sahi andaaz par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `shorts-script-45s` (Shorts Script 45s, youtube-video) — iske baad 45 second ki tez script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dm-script-shop` (DM Script Shop, instagram-social) — iske baad dukaandaar ko pehla DM par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

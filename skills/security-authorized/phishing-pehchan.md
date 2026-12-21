@@ -4,7 +4,7 @@ title: Phishing Pehchan
 description: Phishing Pehchan: nakli link pehchanna. Jab user ko nakli link pehchanna ho, ye skill use karo.
 category: security-authorized
 triggers: [phishing pehchan, nakli link pehchanna, phishing, pehchan, nakli, link, pehchanna, pehchannaa, security authorized, security, authorized, सुरक्षा, पासवर्ड, बग, खाता]
-next_skills: [bug-bounty-shuruaat, scope-padhna, python-script-banana]
+next_skills: [qr-code-jaanch, otp-thagi-roko, qr-code-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **phishing checklist**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `scope-padhna` (Scope Padhna, security-authorized) — iske baad niyam samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `qr-code-jaanch` (QR Code Jaanch, security-authorized) — iske baad qr scan se pehle link jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `otp-thagi-roko` (OTP Thagi Roko, security-authorized) — iske baad otp maangne wale fraud pehchan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `qr-code-banana` (QR Code Banana, coding) — iske baad link ya UPI ke liye QR tasveer banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

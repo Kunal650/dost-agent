@@ -4,7 +4,7 @@ title: UPI Safety
 description: UPI Safety: online payment suraksha. Jab user ko online payment suraksha ho, ye skill use karo.
 category: money-finance
 triggers: [upi safety, online payment suraksha, upi, safety, online, payment, suraksha, security, surakshaa, money finance, money, finance, सुरक्षा, पैसा, बजट, बचत, खर्च]
-next_skills: [budget-banana, kharch-track, gig-title-seo]
+next_skills: [budget-banana, kharch-track, advance-payment-baat]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `kharch-track` (Kharch Track, money-finance) — iske baad kharch likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `advance-payment-baat` (Advance Payment Baat, freelance-business) — iske baad seedhe grahak se peshgi maangne ki baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

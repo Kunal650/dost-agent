@@ -4,7 +4,7 @@ title: Trend Dekho
 description: Trend Dekho: chal raha trend. Jab user ko chal raha trend ho, ye skill use karo.
 category: web-research
 triggers: [trend dekho, chal raha trend, trend, dekho, chal, raha, rahaa, web research, web, research, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [topic-research, price-compare, din-ki-planning]
+next_skills: [mandi-bhav-dekho, topic-research, din-ki-planning]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **trend brief**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `mandi-bhav-dekho` (Mandi Bhav Dekho, web-research) — iske baad fasal ka mandi bhaav sahi srot se jaanna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `price-compare` (Price Compare, web-research) — iske baad daam tulna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

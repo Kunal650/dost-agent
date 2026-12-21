@@ -4,7 +4,7 @@ title: Maths Practice
 description: Maths Practice: ganit abhyaas. Jab user ko ganit abhyaas ho, ye skill use karo.
 category: learning-study
 triggers: [maths practice, ganit abhyaas, maths, practice, ganit, abhyaas, abhyas, learning study, learning, study, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [question-practice, language-practice, aadat-banana]
+next_skills: [olympiad-taiyaari, question-practice, meditation-shuruaat-roz]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **practice set**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `olympiad-taiyaari` (Olympiad Taiyaari, learning-study) — iske baad olympiad ke tark aur ganit prashnon ke pattern par abhyaas yojana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `question-practice` (Question Practice, learning-study) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `language-practice` (Language Practice, learning-study) — iske baad bhasha abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `meditation-shuruaat-roz` (Meditation Shuruaat Roz, personal-growth) — iske baad paanch minute dhyaan abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

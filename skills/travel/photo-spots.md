@@ -4,7 +4,7 @@ title: Photo Spots
 description: Photo Spots: tasveer ki jagah. Jab user ko tasveer ki jagah ho, ye skill use karo.
 category: travel
 triggers: [photo spots, tasveer ki jagah, photo, spots, tasveer, image, tasvir, jagah, travel, फोटो, तस्वीर, यात्रा, ट्रेन, होटल, टिकट]
-next_skills: [hotel-chunna, trip-plan, budget-banana]
+next_skills: [hotel-chunna, yatra-diary-banana, budget-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `hotel-chunna` (Hotel Chunna, travel) — iske baad rukne ki jagah par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `yatra-diary-banana` (Yatra Diary Banana, travel) — iske baad safar ke sthan, kharch, photo aur yaadon ko diary mein sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

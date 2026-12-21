@@ -4,7 +4,7 @@ title: Villain Design
 description: Villain Design: samajh aane wala khalnayak. Jab user ko samajh aane wala khalnayak ho, ye skill use karo.
 category: hindi-writing
 triggers: [villain design, samajh aane wala khalnayak, villain, design, samajh, aane, ane, khalnayak, hindi writing, hindi, writing, खलनायक, डिज़ाइन, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [suspense-kahani-hook, cliffhanger-ending, video-hook-2-second]
+next_skills: [dohrate-shabd-badlo, suspense-kahani-hook, video-hook-2-second]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **villain profile + motive**. Jawab Hinglish mein, saaf headings ke
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `dohrate-shabd-badlo` (Dohrate Shabd Badlo, hindi-writing) — iske baad baar baar aane wale shabdon ke behtar vikalp dena par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Aankh Aaram
 description: Aankh Aaram: screen se aankh bachana. Jab user ko screen se aankh bachana ho, ye skill use karo.
 category: health-habits
 triggers: [aankh aaram, screen se aankh bachana, aankh, ankh, aaram, aram, screen, scrin, bachana, bachanaa, health habits, health, habits, सेहत, नींद, दवा, व्यायाम]
-next_skills: [mobile-kam, neend-sudhar, aadat-banana]
+next_skills: [period-aaram-plan, mobile-kam, aadat-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **eye-care routine**. Jawab Hinglish mein, saaf headings ke saath, 
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `period-aaram-plan` (Period Aaram Plan, health-habits) — iske baad period ke dinon mein safai, aaram aur zaroori saaman ki taiyaari ki samanya jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `mobile-kam` (Mobile Kam, health-habits) — iske baad screen time ghataana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

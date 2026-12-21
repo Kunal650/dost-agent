@@ -4,7 +4,7 @@ title: Salary Baat
 description: Salary Baat: vetan par baat. Jab user ko vetan par baat ho, ye skill use karo.
 category: career-jobs
 triggers: [salary baat, vetan par baat, salary, baat, bat, vetan, career jobs, career, jobs, वेतन, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [promotion-taiyaari, resume-banana, meeting-baat]
+next_skills: [promotion-taiyaari, notice-period-baat, meeting-baat]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `promotion-taiyaari` (Promotion Taiyaari, career-jobs) — iske baad tarraki ki baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `notice-period-baat` (Notice Period Baat, career-jobs) — iske baad notice period kam karwana baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `meeting-baat` (Meeting Baat, communication) — iske baad baithak mein bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

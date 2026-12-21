@@ -4,7 +4,7 @@ title: Computer Basics
 description: Computer Basics: computer ki buniyad. Jab user ko computer ki buniyad ho, ye skill use karo.
 category: learning-study
 triggers: [computer basics, computer ki buniyad, computer, basics, buniyad, learning study, learning, study, कंप्यूटर, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, aadat-banana]
+next_skills: [coding-logic-seekho, study-plan, aadat-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **computer guide**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `coding-logic-seekho` (Coding Logic Seekho, learning-study) — iske baad bina computer ke kram, shart aur dohraav samajhkar program ki soch banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

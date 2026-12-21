@@ -4,7 +4,7 @@ title: Sale Jaanch
 description: Sale Jaanch: chhoot asli hai. Jab user ko chhoot asli hai ho, ye skill use karo.
 category: shopping-consumer
 triggers: [sale jaanch, chhoot asli hai, sale, jaanch, check, janch, chhoot, chhut, asli, shopping consumer, shopping, consumer, जाँच, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [second-hand-jaanch, phone-chunna, budget-banana]
+next_skills: [second-hand-jaanch, gold-kharid-jaanch, budget-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `second-hand-jaanch` (Second Hand Jaanch, shopping-consumer) — iske baad purani cheez jaanchna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gold-kharid-jaanch` (Gold Kharid Jaanch, shopping-consumer) — iske baad sona hallmark making charge par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

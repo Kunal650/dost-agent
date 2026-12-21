@@ -4,7 +4,7 @@ title: Portfolio Banana
 description: Portfolio Banana: kaam dikhana. Jab user ko kaam dikhana ho, ye skill use karo.
 category: career-jobs
 triggers: [portfolio banana, kaam dikhana, portfolio, banana, make, bananaa, kaam, work, kam, dikhana, dikhanaa, career jobs, career, jobs, पोर्टफोलियो, बनाना, काम, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [skill-seekhna-kaam, typing-job, email-lekhan]
+next_skills: [skill-seekhna-kaam, typing-job, sawaal-poochhna-seekho]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 ## Agla kadam (related skills)
 - `skill-seekhna-kaam` (Skill Seekhna Kaam, career-jobs) — iske baad kaam ki skill par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `typing-job` (Typing Job, career-jobs) — iske baad typing ka kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sawaal-poochhna-seekho` (Sawaal Poochhna Seekho, communication) — iske baad class ya baithak mein spasht aur kaam ka sawaal banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

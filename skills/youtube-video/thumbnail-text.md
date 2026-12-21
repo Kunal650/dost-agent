@@ -4,7 +4,7 @@ title: Thumbnail Text
 description: Thumbnail Text: 3-4 shabd ka thumbnail text. Jab user ko 3-4 shabd ka thumbnail text ho, ye skill use karo.
 category: youtube-video
 triggers: [thumbnail text, 3-4 shabd ka thumbnail text, thumbnail, text, shabd, youtube video, youtube, video, थंबनेल, शब्द, वीडियो, शीर्षक, चैनल]
-next_skills: [video-hook-2-second, long-video-script, reel-hook-frame]
+next_skills: [thumbnail-chehra-expression, video-hook-2-second, reel-hook-frame]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **10 thumbnail texts**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `thumbnail-chehra-expression` (Thumbnail Chehra Expression, youtube-video) — iske baad thumbnail par chehre ka bhaav aur rang virodh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `long-video-script` (Long Video Script, youtube-video) — iske baad 8-10 minute ki script structure par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

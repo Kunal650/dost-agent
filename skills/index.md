@@ -1,6 +1,6 @@
-# Skills Index — 500 skills
+# Skills Index — 800 skills
 
-## hindi-writing (20)
+## hindi-writing (32)
 - [Suspense Kahani Hook](hindi-writing/suspense-kahani-hook.md) — `suspense-kahani-hook`
 - [Cliffhanger Ending](hindi-writing/cliffhanger-ending.md) — `cliffhanger-ending`
 - [Character Sheet](hindi-writing/character-sheet.md) — `character-sheet`
@@ -21,8 +21,20 @@
 - [Story Bible](hindi-writing/story-bible.md) — `story-bible`
 - [Subplot Planner](hindi-writing/subplot-planner.md) — `subplot-planner`
 - [Finale Planning](hindi-writing/finale-planning.md) — `finale-planning`
+- [Gaon Setting Detail](hindi-writing/gaon-setting-detail.md) — `gaon-setting-detail`
+- [Lok Katha Twist](hindi-writing/lok-katha-twist.md) — `lok-katha-twist`
+- [Phone Call Scene](hindi-writing/phone-call-scene.md) — `phone-call-scene`
+- [Flashback Jodna](hindi-writing/flashback-jodna.md) — `flashback-jodna`
+- [Rahasya Sanket Bichhana](hindi-writing/rahasya-sanket-bichhana.md) — `rahasya-sanket-bichhana`
+- [Samvaad Takraar Scene](hindi-writing/samvaad-takraar-scene.md) — `samvaad-takraar-scene`
+- [Chuppi Wala Pal](hindi-writing/chuppi-wala-pal.md) — `chuppi-wala-pal`
+- [Mausam Mood Setting](hindi-writing/mausam-mood-setting.md) — `mausam-mood-setting`
+- [Kirdaar Naamkaran](hindi-writing/kirdaar-naamkaran.md) — `kirdaar-naamkaran`
+- [Devanagari Shuddhi Check](hindi-writing/devanagari-shuddhi-check.md) — `devanagari-shuddhi-check`
+- [Dohrate Shabd Badlo](hindi-writing/dohrate-shabd-badlo.md) — `dohrate-shabd-badlo`
+- [Bachcha Kirdaar Awaz](hindi-writing/bachcha-kirdaar-awaz.md) — `bachcha-kirdaar-awaz`
 
-## youtube-video (20)
+## youtube-video (32)
 - [Video Hook 2 Second](youtube-video/video-hook-2-second.md) — `video-hook-2-second`
 - [Long Video Script](youtube-video/long-video-script.md) — `long-video-script`
 - [Shorts Script 45s](youtube-video/shorts-script-45s.md) — `shorts-script-45s`
@@ -43,8 +55,20 @@
 - [Copyright Safety](youtube-video/copyright-safety.md) — `copyright-safety`
 - [Upload Checklist](youtube-video/upload-checklist.md) — `upload-checklist`
 - [Channel Audit](youtube-video/channel-audit.md) — `channel-audit`
+- [Thumbnail Chehra Expression](youtube-video/thumbnail-chehra-expression.md) — `thumbnail-chehra-expression`
+- [End Screen Plan](youtube-video/end-screen-plan.md) — `end-screen-plan`
+- [Chapter Timestamp Banana](youtube-video/chapter-timestamp-banana.md) — `chapter-timestamp-banana`
+- [Playlist Sajana Order](youtube-video/playlist-sajana-order.md) — `playlist-sajana-order`
+- [Premiere Launch Plan](youtube-video/premiere-launch-plan.md) — `premiere-launch-plan`
+- [Shorts Loop Ending](youtube-video/shorts-loop-ending.md) — `shorts-loop-ending`
+- [Video Idea Parkho](youtube-video/video-idea-parkho.md) — `video-idea-parkho`
+- [Script Samay Ginti](youtube-video/script-samay-ginti.md) — `script-samay-ginti`
+- [Background Music Level](youtube-video/background-music-level.md) — `background-music-level`
+- [Mobile Shoot Setup](youtube-video/mobile-shoot-setup.md) — `mobile-shoot-setup`
+- [Monetisation Shartein Samjho](youtube-video/monetisation-shartein-samjho.md) — `monetisation-shartein-samjho`
+- [Sponsor Pitch Chhota](youtube-video/sponsor-pitch-chhota.md) — `sponsor-pitch-chhota`
 
-## instagram-social (20)
+## instagram-social (32)
 - [Reel Hook Frame](instagram-social/reel-hook-frame.md) — `reel-hook-frame`
 - [Reel Caption Hinglish](instagram-social/reel-caption-hinglish.md) — `reel-caption-hinglish`
 - [Bio Optimizer](instagram-social/bio-optimizer.md) — `bio-optimizer`
@@ -65,8 +89,20 @@
 - [Festival Post](instagram-social/festival-post.md) — `festival-post`
 - [Behind Scenes](instagram-social/behind-scenes.md) — `behind-scenes`
 - [Profile Link Page](instagram-social/profile-link-page.md) — `profile-link-page`
+- [Reel Cover Design](instagram-social/reel-cover-design.md) — `reel-cover-design`
+- [Story Sequence Kahani](instagram-social/story-sequence-kahani.md) — `story-sequence-kahani`
+- [Broadcast Channel Post](instagram-social/broadcast-channel-post.md) — `broadcast-channel-post`
+- [Save Wala Reel](instagram-social/save-wala-reel.md) — `save-wala-reel`
+- [Share Wala Reel](instagram-social/share-wala-reel.md) — `share-wala-reel`
+- [Bina Chehra Reel](instagram-social/bina-chehra-reel.md) — `bina-chehra-reel`
+- [Customer Review Post](instagram-social/customer-review-post.md) — `customer-review-post`
+- [Before After Reel](instagram-social/before-after-reel.md) — `before-after-reel`
+- [Question Sticker Jawab](instagram-social/question-sticker-jawab.md) — `question-sticker-jawab`
+- [Account Suraksha Check](instagram-social/account-suraksha-check.md) — `account-suraksha-check`
+- [Reach Girna Kaaran](instagram-social/reach-girna-kaaran.md) — `reach-girna-kaaran`
+- [Naya Account Shuruaat](instagram-social/naya-account-shuruaat.md) — `naya-account-shuruaat`
 
-## freelance-business (20)
+## freelance-business (32)
 - [Gig Title SEO](freelance-business/gig-title-seo.md) — `gig-title-seo`
 - [Gig Description](freelance-business/gig-description.md) — `gig-description`
 - [Package Pricing](freelance-business/package-pricing.md) — `package-pricing`
@@ -87,8 +123,20 @@
 - [Client Followup](freelance-business/client-followup.md) — `client-followup`
 - [Skill Gap Plan](freelance-business/skill-gap-plan.md) — `skill-gap-plan`
 - [Monthly Income Report](freelance-business/monthly-income-report.md) — `monthly-income-report`
+- [Fiverr Gig Tasveer](freelance-business/fiverr-gig-tasveer.md) — `fiverr-gig-tasveer`
+- [Gig FAQ Likho](freelance-business/gig-faq-likho.md) — `gig-faq-likho`
+- [Buyer Requirement Form](freelance-business/buyer-requirement-form.md) — `buyer-requirement-form`
+- [Extra Gig Addon](freelance-business/extra-gig-addon.md) — `extra-gig-addon`
+- [Custom Offer Banana](freelance-business/custom-offer-banana.md) — `custom-offer-banana`
+- [Order Late Sambhalo](freelance-business/order-late-sambhalo.md) — `order-late-sambhalo`
+- [Mushkil Client Sambhalo](freelance-business/mushkil-client-sambhalo.md) — `mushkil-client-sambhalo`
+- [Advance Payment Baat](freelance-business/advance-payment-baat.md) — `advance-payment-baat`
+- [Cold DM Client](freelance-business/cold-dm-client.md) — `cold-dm-client`
+- [Test Kaam Shartein](freelance-business/test-kaam-shartein.md) — `test-kaam-shartein`
+- [Kharab Review Jawab](freelance-business/kharab-review-jawab.md) — `kharab-review-jawab`
+- [Gig Rank Girna](freelance-business/gig-rank-girna.md) — `gig-rank-girna`
 
-## bolosite-shop-marketing (20)
+## bolosite-shop-marketing (32)
 - [Dukaan Pitch 30s](bolosite-shop-marketing/dukaan-pitch-30s.md) — `dukaan-pitch-30s`
 - [WhatsApp Status Copy](bolosite-shop-marketing/whatsapp-status-copy.md) — `whatsapp-status-copy`
 - [Market Visit Plan](bolosite-shop-marketing/market-visit-plan.md) — `market-visit-plan`
@@ -109,8 +157,20 @@
 - [Price Board Photo](bolosite-shop-marketing/price-board-photo.md) — `price-board-photo`
 - [Referral Maangna](bolosite-shop-marketing/referral-maangna.md) — `referral-maangna`
 - [Shop Followup](bolosite-shop-marketing/shop-followup.md) — `shop-followup`
+- [Bolke Site Banana](bolosite-shop-marketing/bolke-site-banana.md) — `bolke-site-banana`
+- [Pehle 12 Product](bolosite-shop-marketing/pehle-12-product.md) — `pehle-12-product`
+- [Dukaan Naam Tagline](bolosite-shop-marketing/dukaan-naam-tagline.md) — `dukaan-naam-tagline`
+- [WhatsApp Order Sandesh](bolosite-shop-marketing/whatsapp-order-sandesh.md) — `whatsapp-order-sandesh`
+- [UPI QR Lagana](bolosite-shop-marketing/upi-qr-lagana.md) — `upi-qr-lagana`
+- [Rate List Sajana](bolosite-shop-marketing/rate-list-sajana.md) — `rate-list-sajana`
+- [Purana Customer Jagana](bolosite-shop-marketing/purana-customer-jagana.md) — `purana-customer-jagana`
+- [Naya Stock Ghoshna](bolosite-shop-marketing/naya-stock-ghoshna.md) — `naya-stock-ghoshna`
+- [Medical Store Angle](bolosite-shop-marketing/medical-store-angle.md) — `medical-store-angle`
+- [Coaching Class Angle](bolosite-shop-marketing/coaching-class-angle.md) — `coaching-class-angle`
+- [Gym Fitness Angle](bolosite-shop-marketing/gym-fitness-angle.md) — `gym-fitness-angle`
+- [Google Review Maangna](bolosite-shop-marketing/google-review-maangna.md) — `google-review-maangna`
 
-## coding (20)
+## coding (32)
 - [Python Script Banana](coding/python-script-banana.md) — `python-script-banana`
 - [Bug Dhoondhna](coding/bug-dhoondhna.md) — `bug-dhoondhna`
 - [HTML Page Banana](coding/html-page-banana.md) — `html-page-banana`
@@ -131,8 +191,20 @@
 - [Performance Fix](coding/performance-fix.md) — `performance-fix`
 - [Security Code Check](coding/security-code-check.md) — `security-code-check`
 - [Project Idea Chhota](coding/project-idea-chhota.md) — `project-idea-chhota`
+- [Terminal Command Basics](coding/terminal-command-basics.md) — `terminal-command-basics`
+- [Error Message Samjho](coding/error-message-samjho.md) — `error-message-samjho`
+- [List Dictionary Samjho](coding/list-dictionary-samjho.md) — `list-dictionary-samjho`
+- [CSV Data Saaf](coding/csv-data-saaf.md) — `csv-data-saaf`
+- [PDF Se Text](coding/pdf-se-text.md) — `pdf-se-text`
+- [Image Resize Script](coding/image-resize-script.md) — `image-resize-script`
+- [Password Env Rakho](coding/password-env-rakho.md) — `password-env-rakho`
+- [Mobile Friendly Page](coding/mobile-friendly-page.md) — `mobile-friendly-page`
+- [Dark Mode Toggle](coding/dark-mode-toggle.md) — `dark-mode-toggle`
+- [QR Code Banana](coding/qr-code-banana.md) — `qr-code-banana`
+- [Hindi Text Unicode](coding/hindi-text-unicode.md) — `hindi-text-unicode`
+- [Ollama Local Chalana](coding/ollama-local-chalana.md) — `ollama-local-chalana`
 
-## web-research (20)
+## web-research (32)
 - [Topic Research](web-research/topic-research.md) — `topic-research`
 - [Price Compare](web-research/price-compare.md) — `price-compare`
 - [Product Review Check](web-research/product-review-check.md) — `product-review-check`
@@ -153,8 +225,20 @@
 - [Book Summary Khoj](web-research/book-summary-khoj.md) — `book-summary-khoj`
 - [History Research](web-research/history-research.md) — `history-research`
 - [Research Report](web-research/research-report.md) — `research-report`
+- [Search Operator Trick](web-research/search-operator-trick.md) — `search-operator-trick`
+- [Photo Asliyat Check](web-research/photo-asliyat-check.md) — `photo-asliyat-check`
+- [Nakli Website Pehchan](web-research/nakli-website-pehchan.md) — `nakli-website-pehchan`
+- [Sarkari Website Pehchan](web-research/sarkari-website-pehchan.md) — `sarkari-website-pehchan`
+- [Mandi Bhav Dekho](web-research/mandi-bhav-dekho.md) — `mandi-bhav-dekho`
+- [Scholarship Khoj India](web-research/scholarship-khoj-india.md) — `scholarship-khoj-india`
+- [College Admission Khoj](web-research/college-admission-khoj.md) — `college-admission-khoj`
+- [Mobile Phone Chuno](web-research/mobile-phone-chuno.md) — `mobile-phone-chuno`
+- [Tender Jaankari Khoj](web-research/tender-jaankari-khoj.md) — `tender-jaankari-khoj`
+- [Franchise Jaankari Check](web-research/franchise-jaankari-check.md) — `franchise-jaankari-check`
+- [Interview Sawal Research](web-research/interview-sawal-research.md) — `interview-sawal-research`
+- [Purani Khabar Tarikh](web-research/purani-khabar-tarikh.md) — `purani-khabar-tarikh`
 
-## productivity (20)
+## productivity (32)
 - [Din Ki Planning](productivity/din-ki-planning.md) — `din-ki-planning`
 - [Todo List Saaf](productivity/todo-list-saaf.md) — `todo-list-saaf`
 - [Pomodoro Plan](productivity/pomodoro-plan.md) — `pomodoro-plan`
@@ -175,8 +259,20 @@
 - [Weekly Review](productivity/weekly-review.md) — `weekly-review`
 - [Calendar Plan](productivity/calendar-plan.md) — `calendar-plan`
 - [Energy Management](productivity/energy-management.md) — `energy-management`
+- [Seema Tay Karo](productivity/seema-tay-karo.md) — `seema-tay-karo`
+- [Kaam Baantna Seekho](productivity/kaam-baantna-seekho.md) — `kaam-baantna-seekho`
+- [Do Minute Niyam](productivity/do-minute-niyam.md) — `do-minute-niyam`
+- [Dimag Khali Karo](productivity/dimag-khali-karo.md) — `dimag-khali-karo`
+- [Bijli Net Band Plan](productivity/bijli-net-band-plan.md) — `bijli-net-band-plan`
+- [Ghar Se Kaam](productivity/ghar-se-kaam.md) — `ghar-se-kaam`
+- [Ek Kaam Ek Samay](productivity/ek-kaam-ek-samay.md) — `ek-kaam-ek-samay`
+- [Mahina Lakshya Review](productivity/mahina-lakshya-review.md) — `mahina-lakshya-review`
+- [Rukawat Pehle Socho](productivity/rukawat-pehle-socho.md) — `rukawat-pehle-socho`
+- [Aadat Jodna Trick](productivity/aadat-jodna-trick.md) — `aadat-jodna-trick`
+- [Kaam Shuru Mushkil](productivity/kaam-shuru-mushkil.md) — `kaam-shuru-mushkil`
+- [Safar Mein Kaam](productivity/safar-mein-kaam.md) — `safar-mein-kaam`
 
-## money-finance (20)
+## money-finance (32)
 - [Budget Banana](money-finance/budget-banana.md) — `budget-banana`
 - [Kharch Track](money-finance/kharch-track.md) — `kharch-track`
 - [Bachat Plan](money-finance/bachat-plan.md) — `bachat-plan`
@@ -197,8 +293,20 @@
 - [Share Bazaar Basics](money-finance/share-bazaar-basics.md) — `share-bazaar-basics`
 - [Side Income Ideas](money-finance/side-income-ideas.md) — `side-income-ideas`
 - [Monthly Money Report](money-finance/monthly-money-report.md) — `monthly-money-report`
+- [Credit Card Samjho](money-finance/credit-card-samjho.md) — `credit-card-samjho`
+- [CIBIL Score Sudharo](money-finance/cibil-score-sudharo.md) — `cibil-score-sudharo`
+- [FD RD Samjho](money-finance/fd-rd-samjho.md) — `fd-rd-samjho`
+- [PPF Khata Samjho](money-finance/ppf-khata-samjho.md) — `ppf-khata-samjho`
+- [Sona Kharid Samajh](money-finance/sona-kharid-samajh.md) — `sona-kharid-samajh`
+- [Subscription Band Karo](money-finance/subscription-band-karo.md) — `subscription-band-karo`
+- [Loan App Khatra](money-finance/loan-app-khatra.md) — `loan-app-khatra`
+- [Committee Paisa Samjho](money-finance/committee-paisa-samjho.md) — `committee-paisa-samjho`
+- [Salary Slip Samjho](money-finance/salary-slip-samjho.md) — `salary-slip-samjho`
+- [Term Insurance Chuno](money-finance/term-insurance-chuno.md) — `term-insurance-chuno`
+- [Health Insurance Claim](money-finance/health-insurance-claim.md) — `health-insurance-claim`
+- [Nominee Update Karo](money-finance/nominee-update-karo.md) — `nominee-update-karo`
 
-## learning-study (20)
+## learning-study (32)
 - [Study Plan](learning-study/study-plan.md) — `study-plan`
 - [Notes Short](learning-study/notes-short.md) — `notes-short`
 - [Yaad Karna](learning-study/yaad-karna.md) — `yaad-karna`
@@ -219,8 +327,20 @@
 - [Concentration Badhao](learning-study/concentration-badhao.md) — `concentration-badhao`
 - [Career Course Choose](learning-study/career-course-choose.md) — `career-course-choose`
 - [Self Test](learning-study/self-test.md) — `self-test`
+- [NCERT Chapter Samjho](learning-study/ncert-chapter-samjho.md) — `ncert-chapter-samjho`
+- [Board Answer Lekhan](learning-study/board-answer-lekhan.md) — `board-answer-lekhan`
+- [Diagram Label Practice](learning-study/diagram-label-practice.md) — `diagram-label-practice`
+- [Formula Chart Banana](learning-study/formula-chart-banana.md) — `formula-chart-banana`
+- [Current Affairs Roz](learning-study/current-affairs-roz.md) — `current-affairs-roz`
+- [English Bolchaal Roleplay](learning-study/english-bolchaal-roleplay.md) — `english-bolchaal-roleplay`
+- [Reasoning Puzzle Practice](learning-study/reasoning-puzzle-practice.md) — `reasoning-puzzle-practice`
+- [Coding Logic Seekho](learning-study/coding-logic-seekho.md) — `coding-logic-seekho`
+- [Spelling Sudhar Drill](learning-study/spelling-sudhar-drill.md) — `spelling-sudhar-drill`
+- [School Project File](learning-study/school-project-file.md) — `school-project-file`
+- [Olympiad Taiyaari](learning-study/olympiad-taiyaari.md) — `olympiad-taiyaari`
+- [Viva Jawab Taiyaari](learning-study/viva-jawab-taiyaari.md) — `viva-jawab-taiyaari`
 
-## health-habits (20)
+## health-habits (32)
 - [Neend Sudhar](health-habits/neend-sudhar.md) — `neend-sudhar`
 - [Paani Peena](health-habits/paani-peena.md) — `paani-peena`
 - [Subah Walk](health-habits/subah-walk.md) — `subah-walk`
@@ -241,8 +361,20 @@
 - [Report Samjho](health-habits/report-samjho.md) — `report-samjho`
 - [Nashta Ideas](health-habits/nashta-ideas.md) — `nashta-ideas`
 - [Weekly Health Review](health-habits/weekly-health-review.md) — `weekly-health-review`
+- [Chai Coffee Santulan](health-habits/chai-coffee-santulan.md) — `chai-coffee-santulan`
+- [Sugar Kam Aadat](health-habits/sugar-kam-aadat.md) — `sugar-kam-aadat`
+- [Sasta Protein Thali](health-habits/sasta-protein-thali.md) — `sasta-protein-thali`
+- [Desk Stretch Break](health-habits/desk-stretch-break.md) — `desk-stretch-break`
+- [Subah Dhoop Aadat](health-habits/subah-dhoop-aadat.md) — `subah-dhoop-aadat`
+- [Pairon Ki Dekhbhaal](health-habits/pairon-ki-dekhbhaal.md) — `pairon-ki-dekhbhaal`
+- [Baal Twacha Routine](health-habits/baal-twacha-routine.md) — `baal-twacha-routine`
+- [Vaccine Record Sambhal](health-habits/vaccine-record-sambhal.md) — `vaccine-record-sambhal`
+- [Period Aaram Plan](health-habits/period-aaram-plan.md) — `period-aaram-plan`
+- [Saans Dhyaan Abhyaas](health-habits/saans-dhyaan-abhyaas.md) — `saans-dhyaan-abhyaas`
+- [Chashma Jaankari Record](health-habits/chashma-jaankari-record.md) — `chashma-jaankari-record`
+- [Kaan Earbuds Savdhani](health-habits/kaan-earbuds-savdhani.md) — `kaan-earbuds-savdhani`
 
-## travel (20)
+## travel (32)
 - [Trip Plan](travel/trip-plan.md) — `trip-plan`
 - [Train Jaankari](travel/train-jaankari.md) — `train-jaankari`
 - [Bus Yatra](travel/bus-yatra.md) — `bus-yatra`
@@ -263,8 +395,20 @@
 - [Local Transport](travel/local-transport.md) — `local-transport`
 - [Travel Kharch Hisab](travel/travel-kharch-hisab.md) — `travel-kharch-hisab`
 - [Emergency Yatra](travel/emergency-yatra.md) — `emergency-yatra`
+- [Pehli Flight Taiyaari](travel/pehli-flight-taiyaari.md) — `pehli-flight-taiyaari`
+- [Samundar Kinara Trip](travel/samundar-kinara-trip.md) — `samundar-kinara-trip`
+- [Weekend Paas Trip](travel/weekend-paas-trip.md) — `weekend-paas-trip`
+- [Shaadi Yatra Plan](travel/shaadi-yatra-plan.md) — `shaadi-yatra-plan`
+- [Tatkal Ticket Taiyaari](travel/tatkal-ticket-taiyaari.md) — `tatkal-ticket-taiyaari`
+- [Hotel Checkin Savdhani](travel/hotel-checkin-savdhani.md) — `hotel-checkin-savdhani`
+- [Road Trip Gaadi](travel/road-trip-gaadi.md) — `road-trip-gaadi`
+- [Camping Raat Taiyaari](travel/camping-raat-taiyaari.md) — `camping-raat-taiyaari`
+- [Yatra Diary Banana](travel/yatra-diary-banana.md) — `yatra-diary-banana`
+- [Bachche Saath Safar](travel/bachche-saath-safar.md) — `bachche-saath-safar`
+- [Mela Utsav Yatra](travel/mela-utsav-yatra.md) — `mela-utsav-yatra`
+- [Hostel Dorm Chunna](travel/hostel-dorm-chunna.md) — `hostel-dorm-chunna`
 
-## home-family (20)
+## home-family (32)
 - [Ghar Safai Plan](home-family/ghar-safai-plan.md) — `ghar-safai-plan`
 - [Rashan List](home-family/rashan-list.md) — `rashan-list`
 - [Bijli Bill Kam](home-family/bijli-bill-kam.md) — `bijli-bill-kam`
@@ -285,8 +429,20 @@
 - [Chhat Barsaat](home-family/chhat-barsaat.md) — `chhat-barsaat`
 - [Suraksha Ghar](home-family/suraksha-ghar.md) — `suraksha-ghar`
 - [Parivaar Calendar](home-family/parivaar-calendar.md) — `parivaar-calendar`
+- [Fridge Khana Sambhal](home-family/fridge-khana-sambhal.md) — `fridge-khana-sambhal`
+- [Almari Sajana](home-family/almari-sajana.md) — `almari-sajana`
+- [Ghar Kagaz File](home-family/ghar-kagaz-file.md) — `ghar-kagaz-file`
+- [Shaadi Ghar Taiyaari](home-family/shaadi-ghar-taiyaari.md) — `shaadi-ghar-taiyaari`
+- [Janmdin Ghar Party](home-family/janmdin-ghar-party.md) — `janmdin-ghar-party`
+- [Gas Cylinder Savdhani](home-family/gas-cylinder-savdhani.md) — `gas-cylinder-savdhani`
+- [Kachra Alag Karna](home-family/kachra-alag-karna.md) — `kachra-alag-karna`
+- [Rang Rogan Plan](home-family/rang-rogan-plan.md) — `rang-rogan-plan`
+- [Chhota Kamra Sajawat](home-family/chhota-kamra-sajawat.md) — `chhota-kamra-sajawat`
+- [Padosi Sambandh Sudhar](home-family/padosi-sambandh-sudhar.md) — `padosi-sambandh-sudhar`
+- [Ghar Kaam Baantna](home-family/ghar-kaam-baantna.md) — `ghar-kaam-baantna`
+- [Society Meeting Taiyaari](home-family/society-meeting-taiyaari.md) — `society-meeting-taiyaari`
 
-## communication (20)
+## communication (32)
 - [WhatsApp Message Saaf](communication/whatsapp-message-saaf.md) — `whatsapp-message-saaf`
 - [Email Lekhan](communication/email-lekhan.md) — `email-lekhan`
 - [Maafi Maangna](communication/maafi-maangna.md) — `maafi-maangna`
@@ -307,8 +463,20 @@
 - [Feedback Lena](communication/feedback-lena.md) — `feedback-lena`
 - [Group Message](communication/group-message.md) — `group-message`
 - [Formal Patra](communication/formal-patra.md) — `formal-patra`
+- [Udhaar Wapas Maangna](communication/udhaar-wapas-maangna.md) — `udhaar-wapas-maangna`
+- [Boss Se Chhutti](communication/boss-se-chhutti.md) — `boss-se-chhutti`
+- [Teacher Se Baat](communication/teacher-se-baat.md) — `teacher-se-baat`
+- [Customer Gussa Sambhalna](communication/customer-gussa-sambhalna.md) — `customer-gussa-sambhalna`
+- [Dost Jhagda Suljhana](communication/dost-jhagda-suljhana.md) — `dost-jhagda-suljhana`
+- [Sawaal Poochhna Seekho](communication/sawaal-poochhna-seekho.md) — `sawaal-poochhna-seekho`
+- [Apna Introduction Dena](communication/apna-introduction-dena.md) — `apna-introduction-dena`
+- [WhatsApp Voice Note](communication/whatsapp-voice-note.md) — `whatsapp-voice-note`
+- [Video Call Shishtachar](communication/video-call-shishtachar.md) — `video-call-shishtachar`
+- [Tyohar Shubhkamna Sandesh](communication/tyohar-shubhkamna-sandesh.md) — `tyohar-shubhkamna-sandesh`
+- [Kaam Update Dena](communication/kaam-update-dena.md) — `kaam-update-dena`
+- [Galti Kabul Kaam](communication/galti-kabul-kaam.md) — `galti-kabul-kaam`
 
-## data-spreadsheets (20)
+## data-spreadsheets (32)
 - [Excel Sheet Banana](data-spreadsheets/excel-sheet-banana.md) — `excel-sheet-banana`
 - [Formula Samjho](data-spreadsheets/formula-samjho.md) — `formula-samjho`
 - [Kharch Sheet](data-spreadsheets/kharch-sheet.md) — `kharch-sheet`
@@ -329,8 +497,20 @@
 - [Survey Data](data-spreadsheets/survey-data.md) — `survey-data`
 - [Backup Data](data-spreadsheets/backup-data.md) — `backup-data`
 - [Report Dashboard](data-spreadsheets/report-dashboard.md) — `report-dashboard`
+- [VLOOKUP XLOOKUP Samjho](data-spreadsheets/vlookup-xlookup-samjho.md) — `vlookup-xlookup-samjho`
+- [IF Condition Formula](data-spreadsheets/if-condition-formula.md) — `if-condition-formula`
+- [Date Hisab Formula](data-spreadsheets/date-hisab-formula.md) — `date-hisab-formula`
+- [Conditional Rang Format](data-spreadsheets/conditional-rang-format.md) — `conditional-rang-format`
+- [Dropdown List Banana](data-spreadsheets/dropdown-list-banana.md) — `dropdown-list-banana`
+- [Print Sheet Taiyaari](data-spreadsheets/print-sheet-taiyaari.md) — `print-sheet-taiyaari`
+- [Do Sheet Milana](data-spreadsheets/do-sheet-milana.md) — `do-sheet-milana`
+- [Kirana Udhaar Khata](data-spreadsheets/kirana-udhaar-khata.md) — `kirana-udhaar-khata`
+- [Coaching Fees Register](data-spreadsheets/coaching-fees-register.md) — `coaching-fees-register`
+- [Bijli Meter Hisab](data-spreadsheets/bijli-meter-hisab.md) — `bijli-meter-hisab`
+- [Petrol Mileage Hisab](data-spreadsheets/petrol-mileage-hisab.md) — `petrol-mileage-hisab`
+- [Doodh Hisab Khata](data-spreadsheets/doodh-hisab-khata.md) — `doodh-hisab-khata`
 
-## design-creative (20)
+## design-creative (32)
 - [Poster Banana](design-creative/poster-banana.md) — `poster-banana`
 - [Logo Vichaar](design-creative/logo-vichaar.md) — `logo-vichaar`
 - [Rang Chunna](design-creative/rang-chunna.md) — `rang-chunna`
@@ -351,8 +531,20 @@
 - [Wallpaper Banana](design-creative/wallpaper-banana.md) — `wallpaper-banana`
 - [Presentation Design](design-creative/presentation-design.md) — `presentation-design`
 - [Brand Kit](design-creative/brand-kit.md) — `brand-kit`
+- [Book Cover Design](design-creative/book-cover-design.md) — `book-cover-design`
+- [Shaadi Album Layout](design-creative/shaadi-album-layout.md) — `shaadi-album-layout`
+- [Mehndi Design Vichaar](design-creative/mehndi-design-vichaar.md) — `mehndi-design-vichaar`
+- [Rangoli Design Plan](design-creative/rangoli-design-plan.md) — `rangoli-design-plan`
+- [Gift Packing Sajawat](design-creative/gift-packing-sajawat.md) — `gift-packing-sajawat`
+- [School Chart Design](design-creative/school-chart-design.md) — `school-chart-design`
+- [Pamphlet Fold Design](design-creative/pamphlet-fold-design.md) — `pamphlet-fold-design`
+- [ID Card Design](design-creative/id-card-design.md) — `id-card-design`
+- [Photo Calendar Design](design-creative/photo-calendar-design.md) — `photo-calendar-design`
+- [Pencil Sketch Shuruaat](design-creative/pencil-sketch-shuruaat.md) — `pencil-sketch-shuruaat`
+- [Calligraphy Naam Lekhan](design-creative/calligraphy-naam-lekhan.md) — `calligraphy-naam-lekhan`
+- [Infographic Design Banana](design-creative/infographic-design-banana.md) — `infographic-design-banana`
 
-## audio-music (20)
+## audio-music (32)
 - [Voice Recording](audio-music/voice-recording.md) — `voice-recording`
 - [Podcast Plan](audio-music/podcast-plan.md) — `podcast-plan`
 - [Audio Edit Basics](audio-music/audio-edit-basics.md) — `audio-edit-basics`
@@ -373,8 +565,20 @@
 - [Mic Test](audio-music/mic-test.md) — `mic-test`
 - [Live Audio Setup](audio-music/live-audio-setup.md) — `live-audio-setup`
 - [Audio Kahani Series](audio-music/audio-kahani-series.md) — `audio-kahani-series`
+- [Guitar Chords Shuruaat](audio-music/guitar-chords-shuruaat.md) — `guitar-chords-shuruaat`
+- [Bansuri Abhyaas Shuruaat](audio-music/bansuri-abhyaas-shuruaat.md) — `bansuri-abhyaas-shuruaat`
+- [Raag Parichay Saral](audio-music/raag-parichay-saral.md) — `raag-parichay-saral`
+- [Lok Geet Sangrah](audio-music/lok-geet-sangrah.md) — `lok-geet-sangrah`
+- [Bachche Geet Playlist](audio-music/bachche-geet-playlist.md) — `bachche-geet-playlist`
+- [Workout Playlist Banana](audio-music/workout-playlist-banana.md) — `workout-playlist-banana`
+- [Padhai Focus Dhun](audio-music/padhai-focus-dhun.md) — `padhai-focus-dhun`
+- [Shaadi Sangeet List](audio-music/shaadi-sangeet-list.md) — `shaadi-sangeet-list`
+- [Karaoke Gaana Taiyaari](audio-music/karaoke-gaana-taiyaari.md) — `karaoke-gaana-taiyaari`
+- [Audiobook Sunna Aadat](audio-music/audiobook-sunna-aadat.md) — `audiobook-sunna-aadat`
+- [Sound Effect Chunna](audio-music/sound-effect-chunna.md) — `sound-effect-chunna`
+- [Dhun Par Lyrics](audio-music/dhun-par-lyrics.md) — `dhun-par-lyrics`
 
-## translation-language (20)
+## translation-language (32)
 - [Hindi English Anuvaad](translation-language/hindi-english-anuvaad.md) — `hindi-english-anuvaad`
 - [English Hindi Anuvaad](translation-language/english-hindi-anuvaad.md) — `english-hindi-anuvaad`
 - [Hinglish Saaf](translation-language/hinglish-saaf.md) — `hinglish-saaf`
@@ -395,8 +599,20 @@
 - [Sawaal Jawab English](translation-language/sawaal-jawab-english.md) — `sawaal-jawab-english`
 - [Boli Samjho](translation-language/boli-samjho.md) — `boli-samjho`
 - [Bhasha Test](translation-language/bhasha-test.md) — `bhasha-test`
+- [Dawa Label Samjho](translation-language/dawa-label-samjho.md) — `dawa-label-samjho`
+- [Bank SMS Samjho](translation-language/bank-sms-samjho.md) — `bank-sms-samjho`
+- [Photo Text Anuvaad](translation-language/photo-text-anuvaad.md) — `photo-text-anuvaad`
+- [Address English Likhna](translation-language/address-english-likhna.md) — `address-english-likhna`
+- [Naam Spelling Jaanch](translation-language/naam-spelling-jaanch.md) — `naam-spelling-jaanch`
+- [Tarih Rakam Shabdon](translation-language/tarih-rakam-shabdon.md) — `tarih-rakam-shabdon`
+- [Doctor English Baat](translation-language/doctor-english-baat.md) — `doctor-english-baat`
+- [Hotel English Baat](translation-language/hotel-english-baat.md) — `hotel-english-baat`
+- [Punjabi Bolchaal Basics](translation-language/punjabi-bolchaal-basics.md) — `punjabi-bolchaal-basics`
+- [Marathi Bolchaal Basics](translation-language/marathi-bolchaal-basics.md) — `marathi-bolchaal-basics`
+- [Shayari Bhaav Anuvaad](translation-language/shayari-bhaav-anuvaad.md) — `shayari-bhaav-anuvaad`
+- [Gaana Lyrics Matlab](translation-language/gaana-lyrics-matlab.md) — `gaana-lyrics-matlab`
 
-## security-authorized (20)
+## security-authorized (32)
 - [Bug Bounty Shuruaat](security-authorized/bug-bounty-shuruaat.md) — `bug-bounty-shuruaat`
 - [Scope Padhna](security-authorized/scope-padhna.md) — `scope-padhna`
 - [Apna Account Test](security-authorized/apna-account-test.md) — `apna-account-test`
@@ -417,8 +633,20 @@
 - [Backup Suraksha](security-authorized/backup-suraksha.md) — `backup-suraksha`
 - [WiFi Suraksha](security-authorized/wifi-suraksha.md) — `wifi-suraksha`
 - [Ethics Hacker](security-authorized/ethics-hacker.md) — `ethics-hacker`
+- [OTP Thagi Roko](security-authorized/otp-thagi-roko.md) — `otp-thagi-roko`
+- [UPI Fraud Jaanch](security-authorized/upi-fraud-jaanch.md) — `upi-fraud-jaanch`
+- [SIM Swap Suraksha](security-authorized/sim-swap-suraksha.md) — `sim-swap-suraksha`
+- [Login History Dekho](security-authorized/login-history-dekho.md) — `login-history-dekho`
+- [QR Code Jaanch](security-authorized/qr-code-jaanch.md) — `qr-code-jaanch`
+- [Public WiFi Savdhaani](security-authorized/public-wifi-savdhaani.md) — `public-wifi-savdhaani`
+- [Data Leak Jaanch](security-authorized/data-leak-jaanch.md) — `data-leak-jaanch`
+- [Apni Website Headers](security-authorized/apni-website-headers.md) — `apni-website-headers`
+- [Apni Site Certificate](security-authorized/apni-site-certificate.md) — `apni-site-certificate`
+- [Duplicate Bug Jaanch](security-authorized/duplicate-bug-jaanch.md) — `duplicate-bug-jaanch`
+- [Lab Abhyaas Plan](security-authorized/lab-abhyaas-plan.md) — `lab-abhyaas-plan`
+- [Recovery Email Jaanch](security-authorized/recovery-email-jaanch.md) — `recovery-email-jaanch`
 
-## legal-admin (20)
+## legal-admin (32)
 - [Aadhaar Sudhar](legal-admin/aadhaar-sudhar.md) — `aadhaar-sudhar`
 - [PAN Card Kaam](legal-admin/pan-card-kaam.md) — `pan-card-kaam`
 - [Voter ID](legal-admin/voter-id.md) — `voter-id`
@@ -439,8 +667,20 @@
 - [Jati Praman](legal-admin/jati-praman.md) — `jati-praman`
 - [Scholarship Form](legal-admin/scholarship-form.md) — `scholarship-form`
 - [Sarkari Form Bharna](legal-admin/sarkari-form-bharna.md) — `sarkari-form-bharna`
+- [Vivah Praman Patra](legal-admin/vivah-praman-patra.md) — `vivah-praman-patra`
+- [Mrityu Praman Patra](legal-admin/mrityu-praman-patra.md) — `mrityu-praman-patra`
+- [Niwas Praman Patra](legal-admin/niwas-praman-patra.md) — `niwas-praman-patra`
+- [E Shram Card](legal-admin/e-shram-card.md) — `e-shram-card`
+- [Ayushman Card Kagaz](legal-admin/ayushman-card-kagaz.md) — `ayushman-card-kagaz`
+- [Gas Connection Transfer](legal-admin/gas-connection-transfer.md) — `gas-connection-transfer`
+- [Vehicle RC Transfer](legal-admin/vehicle-rc-transfer.md) — `vehicle-rc-transfer`
+- [Traffic Challan Samjho](legal-admin/traffic-challan-samjho.md) — `traffic-challan-samjho`
+- [Udyam Registration Kagaz](legal-admin/udyam-registration-kagaz.md) — `udyam-registration-kagaz`
+- [FSSAI License Kagaz](legal-admin/fssai-license-kagaz.md) — `fssai-license-kagaz`
+- [PF UAN Kaam](legal-admin/pf-uan-kaam.md) — `pf-uan-kaam`
+- [Marksheet Naam Sudhar](legal-admin/marksheet-naam-sudhar.md) — `marksheet-naam-sudhar`
 
-## career-jobs (20)
+## career-jobs (32)
 - [Resume Banana](career-jobs/resume-banana.md) — `resume-banana`
 - [Cover Letter](career-jobs/cover-letter.md) — `cover-letter`
 - [Interview Taiyaari](career-jobs/interview-taiyaari.md) — `interview-taiyaari`
@@ -461,8 +701,20 @@
 - [Work From Home Jaanch](career-jobs/work-from-home-jaanch.md) — `work-from-home-jaanch`
 - [Promotion Taiyaari](career-jobs/promotion-taiyaari.md) — `promotion-taiyaari`
 - [Career Badlav](career-jobs/career-badlav.md) — `career-badlav`
+- [Naukri Scam Pehchan](career-jobs/naukri-scam-pehchan.md) — `naukri-scam-pehchan`
+- [Referral Maangna Message](career-jobs/referral-maangna-message.md) — `referral-maangna-message`
+- [HR Call Taiyaari](career-jobs/hr-call-taiyaari.md) — `hr-call-taiyaari`
+- [Group Discussion Abhyaas](career-jobs/group-discussion-abhyaas.md) — `group-discussion-abhyaas`
+- [Aptitude Test Taiyaari](career-jobs/aptitude-test-taiyaari.md) — `aptitude-test-taiyaari`
+- [CTC Breakup Samjho](career-jobs/ctc-breakup-samjho.md) — `ctc-breakup-samjho`
+- [Offer Letter Samjho](career-jobs/offer-letter-samjho.md) — `offer-letter-samjho`
+- [Joining Kagaz Checklist](career-jobs/joining-kagaz-checklist.md) — `joining-kagaz-checklist`
+- [Resignation Letter Likhna](career-jobs/resignation-letter-likhna.md) — `resignation-letter-likhna`
+- [Notice Period Baat](career-jobs/notice-period-baat.md) — `notice-period-baat`
+- [Background Verification Kagaz](career-jobs/background-verification-kagaz.md) — `background-verification-kagaz`
+- [Gap Samjhana Interview](career-jobs/gap-samjhana-interview.md) — `gap-samjhana-interview`
 
-## shopping-consumer (20)
+## shopping-consumer (32)
 - [Phone Chunna](shopping-consumer/phone-chunna.md) — `phone-chunna`
 - [Laptop Chunna](shopping-consumer/laptop-chunna.md) — `laptop-chunna`
 - [TV Chunna](shopping-consumer/tv-chunna.md) — `tv-chunna`
@@ -483,8 +735,20 @@
 - [Bachche Samaan](shopping-consumer/bachche-samaan.md) — `bachche-samaan`
 - [Gift Ideas](shopping-consumer/gift-ideas.md) — `gift-ideas`
 - [Price History Dekho](shopping-consumer/price-history-dekho.md) — `price-history-dekho`
+- [AC Chunna Sahi](shopping-consumer/ac-chunna-sahi.md) — `ac-chunna-sahi`
+- [Inverter Battery Chunna](shopping-consumer/inverter-battery-chunna.md) — `inverter-battery-chunna`
+- [RO Purifier Chunna](shopping-consumer/ro-purifier-chunna.md) — `ro-purifier-chunna`
+- [Earbuds Chunna Sahi](shopping-consumer/earbuds-chunna-sahi.md) — `earbuds-chunna-sahi`
+- [Smartwatch Chunna Sahi](shopping-consumer/smartwatch-chunna-sahi.md) — `smartwatch-chunna-sahi`
+- [Creator Mic Chunna](shopping-consumer/creator-mic-chunna.md) — `creator-mic-chunna`
+- [Mattress Chunna Sahi](shopping-consumer/mattress-chunna-sahi.md) — `mattress-chunna-sahi`
+- [Gold Kharid Jaanch](shopping-consumer/gold-kharid-jaanch.md) — `gold-kharid-jaanch`
+- [Purana Phone Bechna](shopping-consumer/purana-phone-bechna.md) — `purana-phone-bechna`
+- [Exchange Offer Jaanch](shopping-consumer/exchange-offer-jaanch.md) — `exchange-offer-jaanch`
+- [COD Parcel Savdhaani](shopping-consumer/cod-parcel-savdhaani.md) — `cod-parcel-savdhaani`
+- [Shaadi Kharid List](shopping-consumer/shaadi-kharid-list.md) — `shaadi-kharid-list`
 
-## personal-growth (20)
+## personal-growth (32)
 - [Aadat Banana](personal-growth/aadat-banana.md) — `aadat-banana`
 - [Buri Aadat Chhodna](personal-growth/buri-aadat-chhodna.md) — `buri-aadat-chhodna`
 - [Confidence Badhana](personal-growth/confidence-badhana.md) — `confidence-badhana`
@@ -505,8 +769,20 @@
 - [Safai Aadat](personal-growth/safai-aadat.md) — `safai-aadat`
 - [Paise Ki Aadat](personal-growth/paise-ki-aadat.md) — `paise-ki-aadat`
 - [Saal Ka Review](personal-growth/saal-ka-review.md) — `saal-ka-review`
+- [Mana Karna Seekho](personal-growth/mana-karna-seekho.md) — `mana-karna-seekho`
+- [Sunna Seekho Dhyaan](personal-growth/sunna-seekho-dhyaan.md) — `sunna-seekho-dhyaan`
+- [Tulna Band Karo](personal-growth/tulna-band-karo.md) — `tulna-band-karo`
+- [Asafalta Sambhalna Seekho](personal-growth/asafalta-sambhalna-seekho.md) — `asafalta-sambhalna-seekho`
+- [Faisla Lena Seekho](personal-growth/faisla-lena-seekho.md) — `faisla-lena-seekho`
+- [Meditation Shuruaat Roz](personal-growth/meditation-shuruaat-roz.md) — `meditation-shuruaat-roz`
+- [Chhoti Jeet Ginna](personal-growth/chhoti-jeet-ginna.md) — `chhoti-jeet-ginna`
+- [Khud Se Baat](personal-growth/khud-se-baat.md) — `khud-se-baat`
+- [Sharirik Bhasha Sudhar](personal-growth/sharirik-bhasha-sudhar.md) — `sharirik-bhasha-sudhar`
+- [Dhairya Abhyaas Roz](personal-growth/dhairya-abhyaas-roz.md) — `dhairya-abhyaas-roz`
+- [Madad Maangna Seekho](personal-growth/madad-maangna-seekho.md) — `madad-maangna-seekho`
+- [Dosti Nibhana Routine](personal-growth/dosti-nibhana-routine.md) — `dosti-nibhana-routine`
 
-## tech-devices (20)
+## tech-devices (32)
 - [Phone Slow Fix](tech-devices/phone-slow-fix.md) — `phone-slow-fix`
 - [Storage Khali](tech-devices/storage-khali.md) — `storage-khali`
 - [WhatsApp Storage](tech-devices/whatsapp-storage.md) — `whatsapp-storage`
@@ -527,8 +803,20 @@
 - [Battery Bachat](tech-devices/battery-bachat.md) — `battery-bachat`
 - [Update Samjho](tech-devices/update-samjho.md) — `update-samjho`
 - [Computer Slow Fix](tech-devices/computer-slow-fix.md) — `computer-slow-fix`
+- [OTP SMS Gayab](tech-devices/otp-sms-gayab.md) — `otp-sms-gayab`
+- [SIM Network Problem](tech-devices/sim-network-problem.md) — `sim-network-problem`
+- [Mobile Data Khatm](tech-devices/mobile-data-khatm.md) — `mobile-data-khatm`
+- [Hotspot Chalana Seekho](tech-devices/hotspot-chalana-seekho.md) — `hotspot-chalana-seekho`
+- [Charging Problem Fix](tech-devices/charging-problem-fix.md) — `charging-problem-fix`
+- [Phone Garam Hona](tech-devices/phone-garam-hona.md) — `phone-garam-hona`
+- [Play Store Error](tech-devices/play-store-error.md) — `play-store-error`
+- [WhatsApp Backup Restore](tech-devices/whatsapp-backup-restore.md) — `whatsapp-backup-restore`
+- [Voice Typing Hindi](tech-devices/voice-typing-hindi.md) — `voice-typing-hindi`
+- [Lamba Screenshot Lena](tech-devices/lamba-screenshot-lena.md) — `lamba-screenshot-lena`
+- [File Zip Banana](tech-devices/file-zip-banana.md) — `file-zip-banana`
+- [Esim Lagana Samjho](tech-devices/esim-lagana-samjho.md) — `esim-lagana-samjho`
 
-## ai-agent-ops (20)
+## ai-agent-ops (32)
 - [Prompt Likhna](ai-agent-ops/prompt-likhna.md) — `prompt-likhna`
 - [Agent Memory](ai-agent-ops/agent-memory.md) — `agent-memory`
 - [Agent Personality](ai-agent-ops/agent-personality.md) — `agent-personality`
@@ -549,3 +837,15 @@
 - [Suraksha Agent](ai-agent-ops/suraksha-agent.md) — `suraksha-agent`
 - [Nayi Skill Banana](ai-agent-ops/nayi-skill-banana.md) — `nayi-skill-banana`
 - [Agent Review Hafta](ai-agent-ops/agent-review-hafta.md) — `agent-review-hafta`
+- [Kaam Saunpna Agent](ai-agent-ops/kaam-saunpna-agent.md) — `kaam-saunpna-agent`
+- [Source Maangna Agent](ai-agent-ops/source-maangna-agent.md) — `source-maangna-agent`
+- [Token Kharcha Bachat](ai-agent-ops/token-kharcha-bachat.md) — `token-kharcha-bachat`
+- [Model Chunna Kaam](ai-agent-ops/model-chunna-kaam.md) — `model-chunna-kaam`
+- [Permission Seema Agent](ai-agent-ops/permission-seema-agent.md) — `permission-seema-agent`
+- [Agent Log Padhna](ai-agent-ops/agent-log-padhna.md) — `agent-log-padhna`
+- [Subagent Kaam Baantna](ai-agent-ops/subagent-kaam-baantna.md) — `subagent-kaam-baantna`
+- [Agent Test Banana](ai-agent-ops/agent-test-banana.md) — `agent-test-banana`
+- [Prompt Library Banana](ai-agent-ops/prompt-library-banana.md) — `prompt-library-banana`
+- [Sawaal Pehle Agent](ai-agent-ops/sawaal-pehle-agent.md) — `sawaal-pehle-agent`
+- [Rukna Kab Agent](ai-agent-ops/rukna-kab-agent.md) — `rukna-kab-agent`
+- [Lamba Kaam Checkpoint](ai-agent-ops/lamba-kaam-checkpoint.md) — `lamba-kaam-checkpoint`

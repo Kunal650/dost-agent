@@ -4,7 +4,7 @@ title: Deep Work Block
 description: Deep Work Block: gehra kaam ka samay. Jab user ko gehra kaam ka samay ho, ye skill use karo.
 category: productivity
 triggers: [deep work block, gehra kaam ka samay, deep, dip, work, block, gehra, gehraa, kaam, kam, samay, time, productivity, काम, समय, योजना, ध्यान]
-next_skills: [time-audit, energy-management, samay-ki-kadar]
+next_skills: [seema-tay-karo, ek-kaam-ek-samay, samay-ki-kadar]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **deep work schedule**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `time-audit` (Time Audit, productivity) — iske baad samay kahan jata hai par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `energy-management` (Energy Management, productivity) — iske baad taakat ke hisaab se kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `seema-tay-karo` (Seema Tay Karo, productivity) — iske baad kaam aur niji samay ki seema saaf rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ek-kaam-ek-samay` (Ek Kaam Ek Samay, productivity) — iske baad ek samay par ek kaam karke galti ghataana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `samay-ki-kadar` (Samay Ki Kadar, personal-growth) — iske baad samay bachaana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

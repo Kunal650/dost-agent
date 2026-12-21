@@ -14,7 +14,8 @@ from .todos import due_label, open_todos, todo_due
 
 
 def briefing(workspace: Path, now: datetime | None = None,
-             skills_dir: Path | None = None, mausam_fetch=None) -> str:
+             skills_dir: Path | None = None, mausam_fetch=None,
+             currency_fetch=None) -> str:
     now = now or datetime.now()
     data = _load(workspace)
     reminders = [r for r in data["reminders"] if not r.get("done")]
@@ -165,6 +166,17 @@ def briefing(workspace: Path, now: datetime | None = None,
         mausam_line = mausam_briefing_line(workspace, fetch=mausam_fetch)
         if mausam_line:
             lines.append("\n" + mausam_line)
+    except Exception:
+        pass
+    # Currency pasandeeda jodi ka live rate (sirf /currency set ho tab;
+    # internet fail = line nahi, banaya rate kabhi nahi).
+    try:
+        from .money import currency_briefing_line
+
+        currency_line = currency_briefing_line(workspace,
+                                               fetch=currency_fetch)
+        if currency_line:
+            lines.append("\n" + currency_line)
     except Exception:
         pass
     # Countdown (sabse paas wala) + budget chetaavni (sirf 80%+ par).

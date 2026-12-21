@@ -4,7 +4,7 @@ title: Din Ki Planning
 description: Din Ki Planning: aaj ka plan. Jab user ko aaj ka plan ho, ye skill use karo.
 category: productivity
 triggers: [din ki planning, aaj ka plan, din, planning, aaj, aj, plan, productivity, दिन, योजना, समय, काम, ध्यान]
-next_skills: [raat-review, hafta-planning, aadat-banana]
+next_skills: [hafta-planning, raat-review, aadat-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **day plan**. Jawab Hinglish mein, saaf headings ke saath, pehle as
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `raat-review` (Raat Review, productivity) — iske baad din ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `hafta-planning` (Hafta Planning, productivity) — iske baad hafte ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `raat-review` (Raat Review, productivity) — iske baad din ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

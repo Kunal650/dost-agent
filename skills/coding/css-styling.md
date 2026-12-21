@@ -4,7 +4,7 @@ title: CSS Styling
 description: CSS Styling: page sundar banana. Jab user ko page sundar banana ho, ye skill use karo.
 category: coding
 triggers: [css styling, page sundar banana, css, styling, page, sundar, banana, make, bananaa, coding, बनाना, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [html-page-banana, python-script-banana, nayi-skill-banana]
+next_skills: [html-page-banana, mobile-friendly-page, nayi-skill-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `html-page-banana` (HTML Page Banana, coding) — iske baad simple web page par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mobile-friendly-page` (Mobile Friendly Page, coding) — iske baad web page ko phone par sahi dikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `nayi-skill-banana` (Nayi Skill Banana, ai-agent-ops) — iske baad apni skill likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

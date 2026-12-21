@@ -4,7 +4,7 @@ title: Pacing Fix
 description: Pacing Fix: slow hisse tez karna. Jab user ko slow hisse tez karna ho, ye skill use karo.
 category: hindi-writing
 triggers: [pacing fix, slow hisse tez karna, pacing, fix, slow, hisse, tez, hindi writing, hindi, writing, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [suspense-kahani-hook, cliffhanger-ending, shorts-script-45s]
+next_skills: [suspense-kahani-hook, cliffhanger-ending, chapter-timestamp-banana]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `shorts-script-45s` (Shorts Script 45s, youtube-video) — iske baad 45 second ki tez script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chapter-timestamp-banana` (Chapter Timestamp Banana, youtube-video) — iske baad lambe video ke hisse aur samay chinh banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

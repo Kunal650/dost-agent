@@ -4,7 +4,7 @@ title: Referral Maangna
 description: Referral Maangna: dukaandaar se referral. Jab user ko dukaandaar se referral ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [referral maangna, dukaandaar se referral, referral, maangna, maangnaa, mangna, dukaandaar, dukandar, bolosite shop marketing, bolosite, shop, marketing, रेफ़रल, दुकान, व्हाट्सएप, किराना, मिठाई]
-next_skills: [dukaan-pitch-30s, whatsapp-status-copy, dm-script-shop]
+next_skills: [bolke-site-banana, google-review-maangna, dm-script-shop]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **referral script**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-status-copy` (WhatsApp Status Copy, bolosite-shop-marketing) — iske baad status ke liye copy par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bolke-site-banana` (Bolke Site Banana, bolosite-shop-marketing) — iske baad dukaandaar ko bolkar website banana sikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `google-review-maangna` (Google Review Maangna, bolosite-shop-marketing) — iske baad khush grahak se Google review vinamrata se maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dm-script-shop` (DM Script Shop, instagram-social) — iske baad dukaandaar ko pehla DM par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Dialogue Polish
 description: Dialogue Polish: lambe dialogue ko natural banana. Jab user ko lambe dialogue ko natural banana ho, ye skill use karo.
 category: hindi-writing
 triggers: [dialogue polish, lambe dialogue ko natural banana, dialogue, polish, lambe, natural, banana, make, bananaa, hindi writing, hindi, writing, संवाद, बनाना, कहानी, किरदार, रहस्य]
-next_skills: [suspense-kahani-hook, cliffhanger-ending, video-hook-2-second]
+next_skills: [phone-call-scene, mausam-mood-setting, chapter-timestamp-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **edited dialogue block**. Jawab Hinglish mein, saaf headings ke sa
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `phone-call-scene` (Phone Call Scene, hindi-writing) — iske baad phone par baatcheet se raaz aur tanav banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mausam-mood-setting` (Mausam Mood Setting, hindi-writing) — iske baad baarish garmi kohra se scene ka mood banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chapter-timestamp-banana` (Chapter Timestamp Banana, youtube-video) — iske baad lambe video ke hisse aur samay chinh banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

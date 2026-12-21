@@ -4,7 +4,7 @@ title: Photo Scan
 description: Photo Scan: kagaz scan. Jab user ko kagaz scan ho, ye skill use karo.
 category: tech-devices
 triggers: [photo scan, kagaz scan, photo, scan, kagaz, document, tech devices, tech, devices, फोटो, कागज़, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [photo-backup, phone-slow-fix, bug-bounty-shuruaat]
+next_skills: [photo-backup, phone-slow-fix, qr-code-jaanch]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `photo-backup` (Photo Backup, tech-devices) — iske baad tasveer surakshit par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `qr-code-jaanch` (QR Code Jaanch, security-authorized) — iske baad qr scan se pehle link jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

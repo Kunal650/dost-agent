@@ -4,7 +4,7 @@ title: Insight Samjho
 description: Insight Samjho: reach/saves padhna. Jab user ko reach/saves padhna ho, ye skill use karo.
 category: instagram-social
 triggers: [insight samjho, reach/saves padhna, insight, samjho, understand, reach, saves, padhna, padhnaa, instagram social, instagram, social, समझो, रील, कैप्शन, फॉलोअर, दुकान]
-next_skills: [reel-hook-frame, reel-caption-hinglish, dukaan-pitch-30s]
+next_skills: [reach-girna-kaaran, reel-hook-frame, dukaan-pitch-30s]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **insight summary**. Jawab Hinglish mein, saaf headings ke saath, p
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `reach-girna-kaaran` (Reach Girna Kaaran, instagram-social) — iske baad reach achanak girne ki wajah dhoondhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Account Recovery
 description: Account Recovery: khata wapas paana. Jab user ko khata wapas paana ho, ye skill use karo.
 category: security-authorized
 triggers: [account recovery, khata wapas paana, account, recovery, khata, khataa, wapas, paana, paanaa, pana, security authorized, security, authorized, खाता, सुरक्षा, पासवर्ड, बग]
-next_skills: [apna-account-test, bug-bounty-shuruaat, python-script-banana]
+next_skills: [recovery-email-jaanch, apna-account-test, python-script-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **recovery steps**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `recovery-email-jaanch` (Recovery Email Jaanch, security-authorized) — iske baad account recovery email number audit par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `apna-account-test` (Apna Account Test, security-authorized) — iske baad apne account ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

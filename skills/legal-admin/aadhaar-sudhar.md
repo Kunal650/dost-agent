@@ -4,7 +4,7 @@ title: Aadhaar Sudhar
 description: Aadhaar Sudhar: aadhaar mein badlav. Jab user ko aadhaar mein badlav ho, ye skill use karo.
 category: legal-admin
 triggers: [aadhaar sudhar, aadhaar mein badlav, aadhaar, adhar, sudhar, improve, badlav, legal admin, legal, admin, आधार, सुधार, कागज़, फॉर्म, प्रमाण]
-next_skills: [pan-card-kaam, voter-id, pan-aadhaar-kaam]
+next_skills: [pan-card-kaam, marksheet-naam-sudhar, pan-aadhaar-kaam]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `pan-card-kaam` (PAN Card Kaam, legal-admin) — iske baad pan banana/sudhar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `voter-id` (Voter ID, legal-admin) — iske baad matdata pehchan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `marksheet-naam-sudhar` (Marksheet Naam Sudhar, legal-admin) — iske baad board marksheet sudhar kagaz jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `pan-aadhaar-kaam` (PAN Aadhaar Kaam, money-finance) — iske baad dastavej ke kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

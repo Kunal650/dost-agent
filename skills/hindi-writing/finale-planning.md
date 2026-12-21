@@ -4,7 +4,7 @@ title: Finale Planning
 description: Finale Planning: ant ke sawaalon ka jawab. Jab user ko ant ke sawaalon ka jawab ho, ye skill use karo.
 category: hindi-writing
 triggers: [finale planning, ant ke sawaalon ka jawab, finale, planning, ant, sawaalon, sawalon, jawab, hindi writing, hindi, writing, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [cliffhanger-ending, suspense-kahani-hook, series-planning]
+next_skills: [cliffhanger-ending, rahasya-sanket-bichhana, series-planning]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rahasya-sanket-bichhana` (Rahasya Sanket Bichhana, hindi-writing) — iske baad clue pehle bichhana taaki ant vishwas yogya lage par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `series-planning` (Series Planning, youtube-video) — iske baad video series ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

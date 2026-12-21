@@ -4,7 +4,7 @@ title: Volume Barabar
 description: Volume Barabar: awaaz ka star. Jab user ko awaaz ka star ho, ye skill use karo.
 category: audio-music
 triggers: [volume barabar, awaaz ka star, volume, barabar, awaaz, voice, awaz, star, audio music, audio, music, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [voice-recording, audio-edit-basics, video-hook-2-second]
+next_skills: [voice-recording, audio-edit-basics, background-music-level]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `audio-edit-basics` (Audio Edit Basics, audio-music) — iske baad awaaz kaatna jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `background-music-level` (Background Music Level, youtube-video) — iske baad sangeet ko awaz ke neeche sahi star par rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

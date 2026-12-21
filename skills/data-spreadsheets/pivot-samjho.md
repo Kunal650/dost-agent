@@ -4,7 +4,7 @@ title: Pivot Samjho
 description: Pivot Samjho: saar nikaalna. Jab user ko saar nikaalna ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [pivot samjho, saar nikaalna, pivot, samjho, understand, saar, sar, nikaalna, nikaalnaa, nikalna, data spreadsheets, data, spreadsheets, समझो, डेटा, शीट, हिसाब, रिपोर्ट]
-next_skills: [survey-data, formula-samjho, udhaar-samjho]
+next_skills: [bijli-meter-hisab, survey-data, udhaar-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **pivot guide**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `bijli-meter-hisab` (Bijli Meter Hisab, data-spreadsheets) — iske baad meter reading se unit aur bijli bill ka anumaan nikaalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `survey-data` (Survey Data, data-spreadsheets) — iske baad sarvekshan saar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `formula-samjho` (Formula Samjho, data-spreadsheets) — iske baad sum/average seekho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

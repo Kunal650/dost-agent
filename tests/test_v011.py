@@ -23,11 +23,11 @@ def skill_files():
 
 class TestSkillsRound2(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "1.9.0")
+        self.assertEqual(__version__, "2.0.0")
 
     def test_every_skill_has_round2_sections(self):
         files = skill_files()
-        self.assertEqual(len(files), 500)
+        self.assertEqual(len(files), 800)
         for f in files:
             text = f.read_text(encoding="utf-8")
             for section in NEW_SECTIONS:
@@ -48,7 +48,7 @@ class TestSkillsRound2(unittest.TestCase):
     def test_chaining_slugs_valid(self):
         index = load_index(SKILLS)
         slugs = {e["name"] for e in index}
-        self.assertEqual(len(slugs), 500)
+        self.assertEqual(len(slugs), 800)
         for e in index:
             nxt = e.get("next_skills", [])
             self.assertTrue(2 <= len(nxt) <= 3, e["name"])

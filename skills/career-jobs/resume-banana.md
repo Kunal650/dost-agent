@@ -4,7 +4,7 @@ title: Resume Banana
 description: Resume Banana: resume taiyaar. Jab user ko resume taiyaar ho, ye skill use karo.
 category: career-jobs
 triggers: [resume banana, resume taiyaar, resume, banana, make, bananaa, taiyaar, taiyar, career jobs, career, jobs, रिज़्यूमे, बनाना, नौकरी, इंटरव्यू, करियर]
-next_skills: [portfolio-banana, cover-letter, whatsapp-message-saaf]
+next_skills: [portfolio-banana, cover-letter, sawaal-poochhna-seekho]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `portfolio-banana` (Portfolio Banana, career-jobs) — iske baad kaam dikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `cover-letter` (Cover Letter, career-jobs) — iske baad saath patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sawaal-poochhna-seekho` (Sawaal Poochhna Seekho, communication) — iske baad class ya baithak mein spasht aur kaam ka sawaal banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

@@ -4,7 +4,7 @@ title: Invoice Banana
 description: Invoice Banana: saaf invoice. Jab user ko saaf invoice ho, ye skill use karo.
 category: freelance-business
 triggers: [invoice banana, saaf invoice, invoice, banana, make, bananaa, saaf, saf, freelance business, freelance, business, बिल, बनाना, फ्रीलांस, क्लाइंट, गिग, कमाई]
-next_skills: [gig-description, gig-title-seo, invoice-hisab]
+next_skills: [gig-description, fiverr-gig-tasveer, invoice-hisab]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `gig-description` (Gig Description, freelance-business) — iske baad gig ki saaf description par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `fiverr-gig-tasveer` (Fiverr Gig Tasveer, freelance-business) — iske baad gig tasveer par bade akshar aur saaf vaada par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `invoice-hisab` (Invoice Hisab, money-finance) — iske baad bill ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

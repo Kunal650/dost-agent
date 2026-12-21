@@ -4,7 +4,7 @@ title: Warranty Samjho
 description: Warranty Samjho: guarantee niyam. Jab user ko guarantee niyam ho, ye skill use karo.
 category: shopping-consumer
 triggers: [warranty samjho, guarantee niyam, warranty, samjho, understand, guarantee, guaranti, niyam, shopping consumer, shopping, consumer, समझो, खरीदारी, कीमत, बाज़ार, तोहफ़ा]
-next_skills: [emi-kharid-samjho, phone-chunna, udhaar-samjho]
+next_skills: [emi-kharid-samjho, phone-chunna, ppf-khata-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `emi-kharid-samjho` (EMI Kharid Samjho, shopping-consumer) — iske baad kist par kharid par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ppf-khata-samjho` (PPF Khata Samjho, money-finance) — iske baad PPF khaate ke niyam aur lambi bachat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

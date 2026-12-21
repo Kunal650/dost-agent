@@ -4,7 +4,7 @@ title: Price List Sheet
 description: Price List Sheet: daam suchi. Jab user ko daam suchi ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [price list sheet, daam suchi, price, list, sheet, shit, daam, dam, suchi, data spreadsheets, data, spreadsheets, कीमत, सूची, शीट, दाम, डेटा, हिसाब, रिपोर्ट]
-next_skills: [marks-sheet, customer-list, price-decide]
+next_skills: [dropdown-list-banana, vlookup-xlookup-samjho, price-decide]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **price list**. Jawab Hinglish mein, saaf headings ke saath, pehle 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `marks-sheet` (Marks Sheet, data-spreadsheets) — iske baad ank suchi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `customer-list` (Customer List, data-spreadsheets) — iske baad graahak suchi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dropdown-list-banana` (Dropdown List Banana, data-spreadsheets) — iske baad sheet mein chunav suchi banakar galat entry rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `vlookup-xlookup-samjho` (VLOOKUP XLOOKUP Samjho, data-spreadsheets) — iske baad dusri suchi se naam ke aadhaar par daam ya number khojne wala formula par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Yaad Karna
 description: Yaad Karna: yaad rakhne ki trick. Jab user ko yaad rakhne ki trick ho, ye skill use karo.
 category: learning-study
 triggers: [yaad karna, yaad rakhne ki trick, yaad, yad, rakhne, trick, learning study, learning, study, याद, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, aadat-banana]
+next_skills: [diagram-label-practice, spelling-sudhar-drill, aadat-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **memory aids**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `diagram-label-practice` (Diagram Label Practice, learning-study) — iske baad jeev-vigyaan aur bhautik ke diagram ki saaf drawing aur sahi label yaad karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `spelling-sudhar-drill` (Spelling Sudhar Drill, learning-study) — iske baad English shabdon ki aam vartani galtiyon ko samooh banakar yaad karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

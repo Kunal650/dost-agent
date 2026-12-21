@@ -4,7 +4,7 @@ title: HTML Page Banana
 description: HTML Page Banana: simple web page. Jab user ko simple web page ho, ye skill use karo.
 category: coding
 triggers: [html page banana, simple web page, html, page, banana, make, bananaa, simple, web, coding, बनाना, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [web-scraping-saaf, css-styling, nayi-skill-banana]
+next_skills: [mobile-friendly-page, web-scraping-saaf, nayi-skill-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **html file**. Jawab Hinglish mein, saaf headings ke saath, pehle a
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `mobile-friendly-page` (Mobile Friendly Page, coding) — iske baad web page ko phone par sahi dikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `web-scraping-saaf` (Web Scraping Saaf, coding) — iske baad ijazat wali site se data par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `css-styling` (CSS Styling, coding) — iske baad page sundar banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `nayi-skill-banana` (Nayi Skill Banana, ai-agent-ops) — iske baad apni skill likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

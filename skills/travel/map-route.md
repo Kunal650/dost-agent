@@ -4,7 +4,7 @@ title: Map Route
 description: Map Route: raasta samajhna. Jab user ko raasta samajhna ho, ye skill use karo.
 category: travel
 triggers: [map route, raasta samajhna, map, route, raasta, raastaa, rasta, samajhna, samajhnaa, travel, यात्रा, ट्रेन, होटल, टिकट]
-next_skills: [trip-plan, train-jaankari, bank-account-basics]
+next_skills: [weekend-paas-trip, trip-plan, bank-account-basics]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **route summary**. Jawab Hinglish mein, saaf headings ke saath, peh
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `weekend-paas-trip` (Weekend Paas Trip, travel) — iske baad sheher ke paas 2 din ki chhoti yatra ka raasta, rukna aur kharch chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `train-jaankari` (Train Jaankari, travel) — iske baad rail yatra ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bank-account-basics` (Bank Account Basics, money-finance) — iske baad khata samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

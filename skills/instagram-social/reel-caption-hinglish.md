@@ -4,7 +4,7 @@ title: Reel Caption Hinglish
 description: Reel Caption Hinglish: dukaan/shop ke liye caption. Jab user ko dukaan/shop ke liye caption ho, ye skill use karo.
 category: instagram-social
 triggers: [reel caption hinglish, dukaan/shop ke liye caption, reel, ril, caption, hinglish, dukaan, shop, dukan, instagram social, instagram, social, रील, कैप्शन, दुकान, फॉलोअर]
-next_skills: [reel-hook-frame, reel-series-plan, mithai-shop-angle]
+next_skills: [caption-hook-lines, dm-script-shop, mithai-shop-angle]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **caption + hashtags**. Jawab Hinglish mein, saaf headings ke saath
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-series-plan` (Reel Series Plan, instagram-social) — iske baad roz ki reel ka rotation par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `caption-hook-lines` (Caption Hook Lines, instagram-social) — iske baad caption ki pehli line par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dm-script-shop` (DM Script Shop, instagram-social) — iske baad dukaandaar ko pehla DM par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `mithai-shop-angle` (Mithai Shop Angle, bolosite-shop-marketing) — iske baad mithai dukaan ke liye reel par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

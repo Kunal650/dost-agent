@@ -4,7 +4,7 @@ title: Muhavare Samjho
 description: Muhavare Samjho: muhavare ka matlab. Jab user ko muhavare ka matlab ho, ye skill use karo.
 category: translation-language
 triggers: [muhavare samjho, muhavare ka matlab, muhavare, samjho, understand, matlab, translation language, translation, language, समझो, अनुवाद, भाषा, शब्द, हिंदी]
-next_skills: [boli-samjho, hindi-english-anuvaad, science-samjho]
+next_skills: [dawa-label-samjho, bank-sms-samjho, science-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **idiom guide**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `boli-samjho` (Boli Samjho, translation-language) — iske baad kshetriya boli par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dawa-label-samjho` (Dawa Label Samjho, translation-language) — iske baad dawa packet english nirdesh matlab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bank-sms-samjho` (Bank SMS Samjho, translation-language) — iske baad bank debit credit message matlab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `science-samjho` (Science Samjho, learning-study) — iske baad vigyaan saral bhasha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

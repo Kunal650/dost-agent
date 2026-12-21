@@ -4,7 +4,7 @@ title: Language Practice
 description: Language Practice: bhasha abhyaas. Jab user ko bhasha abhyaas ho, ye skill use karo.
 category: learning-study
 triggers: [language practice, bhasha abhyaas, language, practice, bhasha, bhashaa, abhyaas, abhyas, learning study, learning, study, भाषा, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [maths-practice, question-practice, aadat-banana]
+next_skills: [maths-practice, question-practice, sharirik-bhasha-sudhar]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `maths-practice` (Maths Practice, learning-study) — iske baad ganit abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `question-practice` (Question Practice, learning-study) — iske baad sawaal abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sharirik-bhasha-sudhar` (Sharirik Bhasha Sudhar, personal-growth) — iske baad body language aatmavishwas abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

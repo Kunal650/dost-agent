@@ -4,7 +4,7 @@ title: Web Scraping Saaf
 description: Web Scraping Saaf: ijazat wali site se data. Jab user ko ijazat wali site se data ho, ye skill use karo.
 category: coding
 triggers: [web scraping saaf, ijazat wali site se data, web, scraping, saaf, saf, ijazat, site, data, dataa, coding, डेटा, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [html-page-banana, deploy-free, data-agent]
+next_skills: [html-page-banana, mobile-friendly-page, permission-seema-agent]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `html-page-banana` (HTML Page Banana, coding) — iske baad simple web page par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `deploy-free` (Deploy Free, coding) — iske baad free hosting par site par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `data-agent` (Data Agent, ai-agent-ops) — iske baad data samjhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mobile-friendly-page` (Mobile Friendly Page, coding) — iske baad web page ko phone par sahi dikhana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `permission-seema-agent` (Permission Seema Agent, ai-agent-ops) — iske baad agent ijazat seema tay par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

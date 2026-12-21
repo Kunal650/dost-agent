@@ -4,7 +4,7 @@ title: Travel Kharch Hisab
 description: Travel Kharch Hisab: safar kharch ginna. Jab user ko safar kharch ginna ho, ye skill use karo.
 category: travel
 triggers: [travel kharch hisab, safar kharch ginna, travel, kharch, expense, hisab, safar, ginna, ginnaa, यात्रा, खर्च, हिसाब, सफ़र, ट्रेन, होटल, टिकट]
-next_skills: [solo-travel-safety, bus-yatra, invoice-hisab]
+next_skills: [solo-travel-safety, yatra-diary-banana, invoice-hisab]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `solo-travel-safety` (Solo Travel Safety, travel) — iske baad akele safar suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bus-yatra` (Bus Yatra, travel) — iske baad bus safar plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `yatra-diary-banana` (Yatra Diary Banana, travel) — iske baad safar ke sthan, kharch, photo aur yaadon ko diary mein sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `invoice-hisab` (Invoice Hisab, money-finance) — iske baad bill ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

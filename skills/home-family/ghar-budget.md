@@ -4,7 +4,7 @@ title: Ghar Budget
 description: Ghar Budget: ghar kharch. Jab user ko ghar kharch ho, ye skill use karo.
 category: home-family
 triggers: [ghar budget, ghar kharch, ghar, home, budget, kharch, expense, home family, family, घर, बजट, खर्च, परिवार, राशन, सफ़ाई]
-next_skills: [ghar-safai-plan, bachche-padhai-ghar, budget-banana]
+next_skills: [rang-rogan-plan, ghar-safai-plan, budget-banana]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **home budget**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `rang-rogan-plan` (Rang Rogan Plan, home-family) — iske baad ghar rang karane ke rang, samagri aur mistri kharch ka anumaan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bachche-padhai-ghar` (Bachche Padhai Ghar, home-family) — iske baad ghar par padhai mahaul par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

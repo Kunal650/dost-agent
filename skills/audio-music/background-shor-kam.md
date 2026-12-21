@@ -4,7 +4,7 @@ title: Background Shor Kam
 description: Background Shor Kam: shor ghataana. Jab user ko shor ghataana ho, ye skill use karo.
 category: audio-music
 triggers: [background shor kam, shor ghataana, background, shor, kam, ghataana, ghataanaa, ghatana, audio music, audio, music, आवाज़, गाना, संगीत, रिकॉर्डिंग]
-next_skills: [audio-file-chhota, voice-recording, video-hook-2-second]
+next_skills: [audio-file-chhota, voice-recording, background-music-level]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `audio-file-chhota` (Audio File Chhota, audio-music) — iske baad file size ghataana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `background-music-level` (Background Music Level, youtube-video) — iske baad sangeet ko awaz ke neeche sahi star par rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

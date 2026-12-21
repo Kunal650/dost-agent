@@ -4,7 +4,7 @@ title: News Verify
 description: News Verify: khabar ki sachchai. Jab user ko khabar ki sachchai ho, ye skill use karo.
 category: web-research
 triggers: [news verify, khabar ki sachchai, news, verify, khabar, sachchai, web research, web, research, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [topic-research, price-compare, din-ki-planning]
+next_skills: [purani-khabar-tarikh, topic-research, din-ki-planning]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **verification note**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `purani-khabar-tarikh` (Purani Khabar Tarikh, web-research) — iske baad viral khabar ki asal tarikh aur sandarbh jaanchna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `price-compare` (Price Compare, web-research) — iske baad daam tulna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

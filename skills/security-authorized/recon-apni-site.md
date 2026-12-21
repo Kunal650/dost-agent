@@ -4,7 +4,7 @@ title: Recon Apni Site
 description: Recon Apni Site: apni site ki jaankari. Jab user ko apni site ki jaankari ho, ye skill use karo.
 category: security-authorized
 triggers: [recon apni site, apni site ki jaankari, recon, site, jaankari, jankari, security authorized, security, authorized, सुरक्षा, पासवर्ड, बग, खाता]
-next_skills: [file-upload-jaanch, bug-bounty-shuruaat, web-scraping-saaf]
+next_skills: [file-upload-jaanch, apni-website-headers, web-scraping-saaf]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `file-upload-jaanch` (File Upload Jaanch, security-authorized) — iske baad apni site par upload par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `apni-website-headers` (Apni Website Headers, security-authorized) — iske baad apni site security headers jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `web-scraping-saaf` (Web Scraping Saaf, coding) — iske baad ijazat wali site se data par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

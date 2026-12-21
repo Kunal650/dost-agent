@@ -4,7 +4,7 @@ title: Science Samjho
 description: Science Samjho: vigyaan saral bhasha. Jab user ko vigyaan saral bhasha ho, ye skill use karo.
 category: learning-study
 triggers: [science samjho, vigyaan saral bhasha, science, samjho, understand, vigyaan, vigyan, saral, bhasha, language, bhashaa, learning study, learning, study, समझो, भाषा, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [language-practice, study-plan, aadat-banana]
+next_skills: [diagram-label-practice, formula-chart-banana, sharirik-bhasha-sudhar]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **science explainer**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `language-practice` (Language Practice, learning-study) — iske baad bhasha abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `diagram-label-practice` (Diagram Label Practice, learning-study) — iske baad jeev-vigyaan aur bhautik ke diagram ki saaf drawing aur sahi label yaad karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `formula-chart-banana` (Formula Chart Banana, learning-study) — iske baad ganit aur vigyaan ke formula ko vishay-vaar deewar chart mein sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sharirik-bhasha-sudhar` (Sharirik Bhasha Sudhar, personal-growth) — iske baad body language aatmavishwas abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

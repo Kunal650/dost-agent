@@ -4,7 +4,7 @@ title: Concentration Badhao
 description: Concentration Badhao: dhyaan lagana. Jab user ko dhyaan lagana ho, ye skill use karo.
 category: learning-study
 triggers: [concentration badhao, dhyaan lagana, concentration, badhao, dhyaan, dhyan, lagana, laganaa, learning study, learning, study, ध्यान, पढ़ाई, परीक्षा, सीखो, किताब]
-next_skills: [study-plan, notes-short, aadat-banana]
+next_skills: [study-plan, notes-short, sunna-seekho-dhyaan]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 ## Agla kadam (related skills)
 - `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sunna-seekho-dhyaan` (Sunna Seekho Dhyaan, personal-growth) — iske baad dusre ki baat poori sunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

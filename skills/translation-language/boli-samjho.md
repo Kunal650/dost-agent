@@ -4,7 +4,7 @@ title: Boli Samjho
 description: Boli Samjho: kshetriya boli. Jab user ko kshetriya boli ho, ye skill use karo.
 category: translation-language
 triggers: [boli samjho, kshetriya boli, boli, samjho, understand, kshetriya, kshetriyaa, translation language, translation, language, समझो, अनुवाद, भाषा, शब्द, हिंदी]
-next_skills: [muhavare-samjho, hindi-english-anuvaad, science-samjho]
+next_skills: [muhavare-samjho, dawa-label-samjho, science-samjho]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `muhavare-samjho` (Muhavare Samjho, translation-language) — iske baad muhavare ka matlab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `hindi-english-anuvaad` (Hindi English Anuvaad, translation-language) — iske baad hindi se english par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dawa-label-samjho` (Dawa Label Samjho, translation-language) — iske baad dawa packet english nirdesh matlab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `science-samjho` (Science Samjho, learning-study) — iske baad vigyaan saral bhasha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

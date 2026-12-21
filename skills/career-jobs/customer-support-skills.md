@@ -4,7 +4,7 @@ title: Customer Support Skills
 description: Customer Support Skills: graahak seva. Jab user ko graahak seva ho, ye skill use karo.
 category: career-jobs
 triggers: [customer support skills, graahak seva, customer, support, skills, graahak, grahak, seva, sevaa, career jobs, career, jobs, ग्राहक, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [sales-job-skills, resume-banana, whatsapp-message-saaf]
+next_skills: [sales-job-skills, resume-banana, customer-gussa-sambhalna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `sales-job-skills` (Sales Job Skills, career-jobs) — iske baad bikri ka kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `customer-gussa-sambhalna` (Customer Gussa Sambhalna, communication) — iske baad gusse graahak ki shikayat sunna, maafi aur hal prastaav shant lehje mein par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

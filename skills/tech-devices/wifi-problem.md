@@ -4,7 +4,7 @@ title: WiFi Problem
 description: WiFi Problem: wifi nahi chal raha. Jab user ko wifi nahi chal raha ho, ye skill use karo.
 category: tech-devices
 triggers: [wifi problem, wifi nahi chal raha, wifi, problem, nahi, chal, raha, rahaa, tech devices, tech, devices, वाईफ़ाई, फ़ोन, मोबाइल, कंप्यूटर, बैटरी]
-next_skills: [phone-slow-fix, storage-khali, wifi-suraksha]
+next_skills: [charging-problem-fix, sim-network-problem, wifi-suraksha]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **wifi fix steps**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `storage-khali` (Storage Khali, tech-devices) — iske baad jagah banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `charging-problem-fix` (Charging Problem Fix, tech-devices) — iske baad phone charge nahi hona par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `sim-network-problem` (SIM Network Problem, tech-devices) — iske baad mobile signal network gayab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `wifi-suraksha` (WiFi Suraksha, security-authorized) — iske baad ghar wifi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

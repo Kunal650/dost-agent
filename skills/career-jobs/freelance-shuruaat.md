@@ -4,7 +4,7 @@ title: Freelance Shuruaat
 description: Freelance Shuruaat: freelance pehla kadam. Jab user ko freelance pehla kadam ho, ye skill use karo.
 category: career-jobs
 triggers: [freelance shuruaat, freelance pehla kadam, freelance, frilance, shuruaat, beginner, shuruat, pehla, pehlaa, kadam, career jobs, career, jobs, फ्रीलांस, शुरुआत, नौकरी, रिज़्यूमे, इंटरव्यू, करियर]
-next_skills: [resume-banana, cover-letter, whatsapp-message-saaf]
+next_skills: [resume-banana, cover-letter, kaam-update-dena]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 ## Agla kadam (related skills)
 - `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `cover-letter` (Cover Letter, career-jobs) — iske baad saath patra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kaam-update-dena` (Kaam Update Dena, communication) — iske baad boss ya graahak ko kaam ki pragati, rukawat aur agla kadam batana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

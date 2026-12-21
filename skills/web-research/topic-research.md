@@ -4,7 +4,7 @@ title: Topic Research
 description: Topic Research: kisi vishay ki khoj. Jab user ko kisi vishay ki khoj ho, ye skill use karo.
 category: web-research
 triggers: [topic research, kisi vishay ki khoj, topic, research, kisi, vishay, khoj, web research, web, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [research-report, book-summary-khoj, din-ki-planning]
+next_skills: [research-report, interview-sawal-research, din-ki-planning]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `research-report` (Research Report, web-research) — iske baad khoj ko report banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `book-summary-khoj` (Book Summary Khoj, web-research) — iske baad kitab ka saar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `interview-sawal-research` (Interview Sawal Research, web-research) — iske baad mehmaan ya vyakti par pehle khoj karke sawal banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

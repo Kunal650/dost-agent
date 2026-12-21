@@ -4,7 +4,7 @@ title: WhatsApp Message Saaf
 description: WhatsApp Message Saaf: saaf sandesh likhna. Jab user ko saaf sandesh likhna ho, ye skill use karo.
 category: communication
 triggers: [whatsapp message saaf, saaf sandesh likhna, whatsapp, message, saaf, saf, sandesh, likhna, writing, likhnaa, communication, व्हाट्सएप, संदेश, लिखना, पत्र, भाषण, बात]
-next_skills: [group-message, nimantran-sandesh, resume-banana]
+next_skills: [group-message, whatsapp-voice-note, referral-maangna-message]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -85,8 +85,8 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 
 ## Agla kadam (related skills)
 - `group-message` (Group Message, communication) — iske baad samuh ko sandesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `nimantran-sandesh` (Nimantran Sandesh, communication) — iske baad bulawa bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-voice-note` (WhatsApp Voice Note, communication) — iske baad chhota, saaf aur bindu-vaar voice note bhejna bina lambi bakbak par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `referral-maangna-message` (Referral Maangna Message, career-jobs) — iske baad employee referral vinamr message par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

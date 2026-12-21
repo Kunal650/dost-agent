@@ -4,7 +4,7 @@ title: Goal Todo
 description: Goal Todo: bade goal ke chhote kadam. Jab user ko bade goal ke chhote kadam ho, ye skill use karo.
 category: productivity
 triggers: [goal todo, bade goal ke chhote kadam, goal, todo, bade, chhote, kadam, productivity, लक्ष्य, योजना, समय, काम, ध्यान]
-next_skills: [todo-list-saaf, din-ki-planning, lakshya-tay]
+next_skills: [todo-list-saaf, do-minute-niyam, lakshya-tay]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `todo-list-saaf` (Todo List Saaf, productivity) — iske baad bikhri list saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `do-minute-niyam` (Do Minute Niyam, productivity) — iske baad chhote kaam turant niptaakar soochi saaf rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `lakshya-tay` (Lakshya Tay, personal-growth) — iske baad goal chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Prompt Likhna
 description: Prompt Likhna: achha nirdesh. Jab user ko achha nirdesh ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [prompt likhna, achha nirdesh, prompt, likhna, writing, likhnaa, achha, achhaa, nirdesh, ai agent ops, ai, agent, ops, प्रॉम्प्ट, लिखना, एजेंट, स्किल, याद]
-next_skills: [nayi-skill-banana, agent-memory, test-likhna]
+next_skills: [prompt-library-banana, nayi-skill-banana, test-likhna]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **prompt draft**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `prompt-library-banana` (Prompt Library Banana, ai-agent-ops) — iske baad roz prompt save reuse par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `nayi-skill-banana` (Nayi Skill Banana, ai-agent-ops) — iske baad apni skill likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `agent-memory` (Agent Memory, ai-agent-ops) — iske baad yaad rakhwana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

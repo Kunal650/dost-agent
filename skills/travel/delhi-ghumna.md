@@ -4,7 +4,7 @@ title: Delhi Ghumna
 description: Delhi Ghumna: Delhi darshan. Jab user ko Delhi darshan ho, ye skill use karo.
 category: travel
 triggers: [delhi ghumna, delhi darshan, delhi, ghumna, ghumnaa, darshan, travel, यात्रा, ट्रेन, होटल, टिकट]
-next_skills: [trip-plan, train-jaankari, budget-banana]
+next_skills: [mela-utsav-yatra, trip-plan, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **delhi day plan**. Jawab Hinglish mein, saaf headings ke saath, pe
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `mela-utsav-yatra` (Mela Utsav Yatra, travel) — iske baad mela aur sthaniya utsav mein bheed, samay aur suraksha ke saath ghumna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `train-jaankari` (Train Jaankari, travel) — iske baad rail yatra ki taiyaari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

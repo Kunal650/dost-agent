@@ -4,7 +4,7 @@ title: Budget Trip
 description: Budget Trip: kam kharch yatra. Jab user ko kam kharch yatra ho, ye skill use karo.
 category: travel
 triggers: [budget trip, kam kharch yatra, budget, trip, kam, kharch, expense, yatra, travel, yatraa, बजट, खर्च, यात्रा, ट्रेन, होटल, टिकट]
-next_skills: [trip-plan, pahad-trip, budget-banana]
+next_skills: [weekend-paas-trip, trip-plan, budget-banana]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **budget plan**. Jawab Hinglish mein, saaf headings ke saath, pehle
 Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `weekend-paas-trip` (Weekend Paas Trip, travel) — iske baad sheher ke paas 2 din ki chhoti yatra ka raasta, rukna aur kharch chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `pahad-trip` (Pahad Trip, travel) — iske baad pahadi yatra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

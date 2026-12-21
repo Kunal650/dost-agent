@@ -4,7 +4,7 @@ title: YouTube Se Seekho
 description: YouTube Se Seekho: video se seekhna. Jab user ko video se seekhna ho, ye skill use karo.
 category: learning-study
 triggers: [youtube se seekho, video se seekhna, youtube, seekho, learn, sikho, video, seekhna, seekhnaa, sikhna, learning study, learning, study, यूट्यूब, सीखो, वीडियो, पढ़ाई, परीक्षा, किताब]
-next_skills: [english-seekho, study-plan, bolna-seekho]
+next_skills: [english-seekho, coding-logic-seekho, bolna-seekho]
 output_length: 400-800 shabd
 time_estimate: 10-20 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam
 
 ## Agla kadam (related skills)
 - `english-seekho` (English Seekho, learning-study) — iske baad roz ki English par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `coding-logic-seekho` (Coding Logic Seekho, learning-study) — iske baad bina computer ke kram, shart aur dohraav samajhkar program ki soch banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `bolna-seekho` (Bolna Seekho, personal-growth) — iske baad saaf bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

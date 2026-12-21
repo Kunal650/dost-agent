@@ -4,7 +4,7 @@ title: Rent Samjho
 description: Rent Samjho: kiraya aur samjhota. Jab user ko kiraya aur samjhota ho, ye skill use karo.
 category: home-family
 triggers: [rent samjho, kiraya aur samjhota, rent, samjho, understand, kiraya, kirayaa, samjhota, samjhotaa, home family, home, family, समझो, घर, परिवार, राशन, सफ़ाई]
-next_skills: [ghar-safai-plan, rashan-list, udhaar-samjho]
+next_skills: [ghar-kagaz-file, ghar-safai-plan, udhaar-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **rent guide**. Jawab Hinglish mein, saaf headings ke saath, pehle 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `ghar-kagaz-file` (Ghar Kagaz File, home-family) — iske baad bijli bill, kiraya raseed aur pehchan kagaz ki nakal ko file mein sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `rashan-list` (Rashan List, home-family) — iske baad mahine ka rashan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

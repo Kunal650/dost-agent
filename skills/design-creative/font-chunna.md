@@ -4,7 +4,7 @@ title: Font Chunna
 description: Font Chunna: akshar chunna. Jab user ko akshar chunna ho, ye skill use karo.
 category: design-creative
 triggers: [font chunna, akshar chunna, font, chunna, chunnaa, akshar, design creative, design, creative, फ़ॉन्ट, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [rang-chunna, poster-banana, reel-hook-frame]
+next_skills: [school-chart-design, rang-chunna, bina-chehra-reel]
 output_length: 200-400 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,9 +84,9 @@ Deliverable: **font pairing**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `school-chart-design` (School Chart Design, design-creative) — iske baad school chart par bade akshar, tasveer aur bindu sajana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `rang-chunna` (Rang Chunna, design-creative) — iske baad rang jodi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bina-chehra-reel` (Bina Chehra Reel, instagram-social) — iske baad bina chehra dikhaye reel ke format chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

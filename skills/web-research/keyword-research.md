@@ -4,7 +4,7 @@ title: Keyword Research
 description: Keyword Research: search shabd dhoondhna. Jab user ko search shabd dhoondhna ho, ye skill use karo.
 category: web-research
 triggers: [keyword research, search shabd dhoondhna, keyword, research, search, shabd, dhoondhna, dhoondhnaa, dhundhna, web research, web, शब्द, जानकारी, खोज, बाज़ार, कीमत]
-next_skills: [topic-research, competitor-research, din-ki-planning]
+next_skills: [search-operator-trick, topic-research, din-ki-planning]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **keyword list**. Jawab Hinglish mein, saaf headings ke saath, pehl
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `search-operator-trick` (Search Operator Trick, web-research) — iske baad search operator se sahi parinaam jaldi paana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `competitor-research` (Competitor Research, web-research) — iske baad bazaar ke khiladi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

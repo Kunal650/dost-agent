@@ -4,7 +4,7 @@ title: Photo Sudhar
 description: Photo Sudhar: photo behtar karna. Jab user ko photo behtar karna ho, ye skill use karo.
 category: design-creative
 triggers: [photo sudhar, photo behtar karna, photo, sudhar, improve, behtar, design creative, design, creative, फोटो, सुधार, डिज़ाइन, पोस्टर, लोगो, रंग]
-next_skills: [background-hatana, poster-banana, ugc-request]
+next_skills: [background-hatana, shaadi-album-layout, ugc-request]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `background-hatana` (Background Hatana, design-creative) — iske baad photo background par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `shaadi-album-layout` (Shaadi Album Layout, design-creative) — iske baad shaadi album mein photo chunav, kram aur prishth sajawat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

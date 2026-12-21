@@ -1,7 +1,8 @@
 """Paani + neend tracker — roz ki sehat ka chhota hisaab.
 
 /paani [glass] · /paani goal 8 · /paani report
-/neend 7.5 · /neend 23:00 6:30 · /neend report
+/neend 7.5 · /neend 23:00 6:30 · /neend goal 7.5 · /neend report
+/health-report — paani + neend + mood + aadat ka hafta saar ek jagah
 
 Sab local workspace/paani.json + neend.json mein, backup zip mein bhi.
 Ye sirf apna hisaab hai, doctor ki salah nahi — neend/paani ki
@@ -193,7 +194,9 @@ def add_neend(workspace: Path, arg: str,
     haal = ("badhiya neend!" if hours >= 7 else
             "theek hai, thodi aur mile to accha." if hours >= 6 else
             "kam hui dost — aaj jaldi sone ki koshish karo.")
-    return (f"😴 Neend likh li dost: {hours:g} ghante — {haal} "
+    streak = neend_streak(data, now)
+    streak_txt = (f" 🔥 Goal streak {streak} din!" if streak >= 2 else "")
+    return (f"😴 Neend likh li dost: {hours:g} ghante — {haal}{streak_txt} "
             "/neend report se hafta dekho.")
 
 
@@ -207,6 +210,33 @@ def _neend_by_day(data: dict) -> dict[str, float]:
     return days
 
 
+DEFAULT_NEEND_GOAL = 7.0  # ghante
+
+
+def _neend_goal(data: dict) -> float:
+    try:
+        goal = float(data.get("goal", DEFAULT_NEEND_GOAL))
+    except (TypeError, ValueError):
+        goal = DEFAULT_NEEND_GOAL
+    return max(4.0, min(12.0, goal))
+
+
+def neend_streak(data: dict, now: datetime | None = None) -> int:
+    """Lagatar din jinme neend goal pura hua. Aaj abhi likhi na ho to
+    streak kal se ginna shuru hota hai (aaj baaki = streak zinda)."""
+    now = now or datetime.now()
+    goal = _neend_goal(data)
+    days = _neend_by_day(data)
+    day = now.date()
+    if days.get(day.isoformat(), 0) < goal:
+        day -= timedelta(days=1)
+    streak = 0
+    while days.get(day.isoformat(), 0) >= goal:
+        streak += 1
+        day -= timedelta(days=1)
+    return streak
+
+
 def neend_report(workspace: Path, now: datetime | None = None) -> str:
     now = now or datetime.now()
     data = _load(workspace, "neend.json")
@@ -214,7 +244,9 @@ def neend_report(workspace: Path, now: datetime | None = None) -> str:
         return ("😴 Abhi neend likhi hi nahi dost. Shuru karo: "
                 "/neend 7.5 ya /neend 23:00 6:30")
     days = _neend_by_day(data)
-    lines = ["😴 Neend hafta (7-9 ghante acchi maani jati hai):"]
+    goal = _neend_goal(data)
+    lines = [f"😴 Neend hafta (roz ka goal {goal:g} ghante; "
+             "7-9 ghante aam taur par acchi maani jati hai):"]
     total, count = 0.0, 0
     for back in range(6, -1, -1):
         day = now.date() - timedelta(days=back)
@@ -232,6 +264,10 @@ def neend_report(workspace: Path, now: datetime | None = None) -> str:
     if count:
         lines.append(f"   Hafta average: {total / count:.1f} ghante "
                      f"({count} din likha)")
+    streak = neend_streak(data, now)
+    if streak:
+        lines.append(f"   🔥 Goal streak: {streak} din lagatar "
+                     f"{goal:g}+ ghante. Goal badlo: /neend goal 8")
     lines.append("   (Ye sirf hisaab hai, doctor ki salah nahi.)")
     return "\n".join(lines)
 
@@ -248,8 +284,10 @@ def neend_briefing_line(workspace: Path,
             for back in range(7)
             if (now.date() - timedelta(days=back)).isoformat() in days]
     if today is not None:
-        haal = "badhiya!" if today >= 7 else "aaj jaldi sona dost."
-        return f"😴 Kal raat ki neend: {today:g} ghante — {haal}"
+        haal = "badhiya!" if today >= _neend_goal(data) else "aaj jaldi sona dost."
+        streak = neend_streak(data, now)
+        streak_txt = f" 🔥 Streak {streak} din." if streak >= 2 else ""
+        return f"😴 Kal raat ki neend: {today:g} ghante — {haal}{streak_txt}"
     if week:
         return (f"😴 Hafta neend average {sum(week) / len(week):.1f} "
                 "ghante — aaj ki neend likho: /neend 7.5")
@@ -258,8 +296,20 @@ def neend_briefing_line(workspace: Path,
 
 def neend_command(workspace: Path, arg: str,
                   now: datetime | None = None) -> str:
-    """/neend 7.5 · /neend 23:00 6:30 · /neend report."""
+    """/neend 7.5 · /neend 23:00 6:30 · /neend goal 7.5 · /neend report."""
     arg = " ".join(str(arg or "").split())
+    match = re.match(r"^(?:goal|lakshya|target)\s+(\d+(?:\.\d+)?)$",
+                     arg.lower())
+    if match:
+        goal = float(match.group(1))
+        if not 4 <= goal <= 12:
+            return ("😴 Neend goal 4 se 12 ghante mein rakho dost, "
+                    "jaise: /neend goal 7.5")
+        data = _load(workspace, "neend.json")
+        data["goal"] = goal
+        _save(workspace, "neend.json", data)
+        return (f"😴 Roz ka neend goal {goal:g} ghante lag gaya dost. "
+                "Goal pura wale din 🔥 streak banegi.")
     if not arg or arg.lower() in ("report", "hafta", "week", "chart",
                                    "dikhao", "batao", "summary"):
         return neend_report(workspace, now)
@@ -382,3 +432,88 @@ def bmi_command(workspace: Path, arg: str,
                     + bmi(entries[-1]["kg"], height))
     return ("⚖️ BMI aise likho dost: /bmi 70 175 (wazan kg, lambai cm). "
             "Wazan likha ho to sirf lambai bhi chalegi: /bmi 175")
+
+
+# ---------------------------------------------------------------- health report
+
+def health_report(workspace: Path, now: datetime | None = None) -> str:
+    """/health-report — paani + neend + mood + aadat ka hafta saar.
+
+    Sirf apna likha hisaab hai, doctor ki salah nahi. Jo track hi
+    nahi ho raha, woh hissa saaf "nahi likha" ke saath dikhta hai.
+    """
+    now = now or datetime.now()
+    lines = ["🩺 Hafta health report (sirf tumhara likha hisaab):"]
+    # Paani
+    paani = _load(workspace, "paani.json")
+    if paani["entries"]:
+        goal = _paani_goal(paani)
+        by_day: dict[str, int] = {}
+        for entry in paani["entries"]:
+            try:
+                by_day[str(entry.get("date", ""))] = (
+                    by_day.get(str(entry.get("date", "")), 0)
+                    + int(entry.get("glass", 0)))
+            except (TypeError, ValueError):
+                pass
+        week = [by_day.get((now.date() - timedelta(days=b)).isoformat(), 0)
+                for b in range(7)]
+        pure = sum(1 for total in week if total >= goal)
+        lines.append(f"   💧 Paani: hafta average {sum(week) / 7:.1f} "
+                     f"glass/din · goal {goal} glass · {pure}/7 din pura")
+    else:
+        lines.append("   💧 Paani: nahi likha — /paani se shuru karo")
+    # Neend
+    neend = _load(workspace, "neend.json")
+    if neend["entries"]:
+        days = _neend_by_day(neend)
+        week_hours = [days[(now.date() - timedelta(days=b)).isoformat()]
+                      for b in range(7)
+                      if (now.date() - timedelta(days=b)).isoformat() in days]
+        streak = neend_streak(neend, now)
+        lines.append(
+            f"   😴 Neend: hafta average "
+            f"{sum(week_hours) / len(week_hours):.1f} ghante "
+            f"({len(week_hours)} din likha) · goal "
+            f"{_neend_goal(neend):g} ghante"
+            + (f" · 🔥 streak {streak} din" if streak else ""))
+    else:
+        lines.append("   😴 Neend: nahi likhi — /neend 7.5 se shuru karo")
+    # Mood (mood.json seedha padho, circular import se bacho)
+    mood = _load(workspace, "mood.json")
+    scores = []
+    for entry in mood["entries"]:
+        try:
+            day = datetime.fromisoformat(str(entry.get("date", ""))).date()
+            score = int(entry["score"])
+        except (ValueError, KeyError, TypeError):
+            continue
+        if now.date() - timedelta(days=6) <= day <= now.date() \
+                and 1 <= score <= 5:
+            scores.append(score)
+    if scores:
+        lines.append(f"   🌈 Mood: hafta average "
+                     f"{sum(scores) / len(scores):.1f}/5 "
+                     f"({len(scores)} baar likha)")
+    else:
+        lines.append("   🌈 Mood: nahi likha — /mood 4 se shuru karo")
+    # Aadatein
+    try:
+        from .habits import habit_lines
+
+        aadat = habit_lines(workspace, now)
+    except Exception:
+        aadat = []
+    if aadat:
+        lines.append("   🌱 Aadatein:")
+        lines += [f"      {line}" for line in aadat]
+    else:
+        lines.append("   🌱 Aadatein: koi nahi — /aadat add gym se shuru karo")
+    # Wazan (taaza, agar likha ho)
+    wazan = _wazan_entries(_load(workspace, "wazan.json"))
+    if wazan:
+        lines.append(f"   ⚖️ Wazan: taaza {wazan[-1]['kg']:g} kg "
+                     f"({wazan[-1]['date']})")
+    lines.append("   (Ye sirf hisaab hai, doctor ki salah nahi — "
+                 "lagatar dikkat ho to doctor se baat karo.)")
+    return "\n".join(lines)

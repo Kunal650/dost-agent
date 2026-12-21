@@ -4,7 +4,7 @@ title: Barsaat Bimari
 description: Barsaat Bimari: barsaat mein savdhani. Jab user ko barsaat mein savdhani ho, ye skill use karo.
 category: health-habits
 triggers: [barsaat bimari, barsaat mein savdhani, barsaat, barsat, bimari, savdhani, health habits, health, habits, बरसात, सेहत, नींद, दवा, व्यायाम]
-next_skills: [haath-dhona, neend-sudhar, aadat-banana]
+next_skills: [haath-dhona, baal-twacha-routine, aadat-banana]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `haath-dhona` (Haath Dhona, health-habits) — iske baad bimari se bachaav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `baal-twacha-routine` (Baal Twacha Routine, health-habits) — iske baad baal aur twacha ki saral safai aadat aur tez utpaadon se savdhani ki jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

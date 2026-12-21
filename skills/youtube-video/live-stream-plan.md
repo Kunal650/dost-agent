@@ -4,7 +4,7 @@ title: Live Stream Plan
 description: Live Stream Plan: live ka flow aur sawaal. Jab user ko live ka flow aur sawaal ho, ye skill use karo.
 category: youtube-video
 triggers: [live stream plan, live ka flow aur sawaal, live, stream, plan, flow, sawaal, sawal, youtube video, youtube, video, योजना, सवाल, वीडियो, थंबनेल, शीर्षक, चैनल]
-next_skills: [retention-graph-plan, video-hook-2-second, reel-series-plan]
+next_skills: [retention-graph-plan, end-screen-plan, reel-series-plan]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `retention-graph-plan` (Retention Graph Plan, youtube-video) — iske baad beech mein bore hone se bachana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `end-screen-plan` (End Screen Plan, youtube-video) — iske baad video ke ant se agle video par darshak bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `reel-series-plan` (Reel Series Plan, instagram-social) — iske baad roz ki reel ka rotation par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

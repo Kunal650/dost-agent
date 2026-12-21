@@ -4,7 +4,7 @@ title: Galti Sudhar Agent
 description: Galti Sudhar Agent: agent sudharna. Jab user ko agent sudharna ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [galti sudhar agent, agent sudharna, galti, mistake, sudhar, improve, agent, sudharna, sudharnaa, ai agent ops, ai, ops, गलती, सुधार, एजेंट, प्रॉम्प्ट, स्किल, याद]
-next_skills: [agent-memory, agent-personality, python-script-banana]
+next_skills: [agent-memory, agent-personality, error-message-samjho]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -86,7 +86,7 @@ Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam ma
 ## Agla kadam (related skills)
 - `agent-memory` (Agent Memory, ai-agent-ops) — iske baad yaad rakhwana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `agent-personality` (Agent Personality, ai-agent-ops) — iske baad agent ka swabhav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `error-message-samjho` (Error Message Samjho, coding) — iske baad traceback padhkar galti ki line pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits

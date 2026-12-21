@@ -4,7 +4,7 @@ title: Character Sheet
 description: Character Sheet: kirdaar ki aadat, darr aur chahat. Jab user ko kirdaar ki aadat, darr aur chahat ho, ye skill use karo.
 category: hindi-writing
 triggers: [character sheet, character, sheet, shit, kirdaar, kirdar, aadat, adat, darr, chahat, hindi writing, hindi, writing, किरदार, शीट, आदत, कहानी, संवाद, रहस्य]
-next_skills: [horror-atmosphere, suspense-kahani-hook, video-hook-2-second]
+next_skills: [horror-atmosphere, kirdaar-naamkaran, video-hook-2-second]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `horror-atmosphere` (Horror Atmosphere, hindi-writing) — iske baad bina khoon-kharabe ke darr par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kirdaar-naamkaran` (Kirdaar Naamkaran, hindi-writing) — iske baad kirdaar ke swabhaav aur kshetra se milta naam chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

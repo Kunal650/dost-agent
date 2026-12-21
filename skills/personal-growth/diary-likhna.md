@@ -4,7 +4,7 @@ title: Diary Likhna
 description: Diary Likhna: roz ka lekha. Jab user ko roz ka lekha ho, ye skill use karo.
 category: personal-growth
 triggers: [diary likhna, roz ka lekha, diary, likhna, writing, likhnaa, lekha, lekhaa, personal growth, personal, growth, डायरी, लिखना, आदत, लक्ष्य, आत्मविश्वास]
-next_skills: [likhne-ki-aadat, aadat-banana, din-ki-planning]
+next_skills: [likhne-ki-aadat, chhoti-jeet-ginna, din-ki-planning]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -85,7 +85,7 @@ Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam 
 
 ## Agla kadam (related skills)
 - `likhne-ki-aadat` (Likhne Ki Aadat, personal-growth) — iske baad roz likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chhoti-jeet-ginna` (Chhoti Jeet Ginna, personal-growth) — iske baad roz chhoti safalta likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

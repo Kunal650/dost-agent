@@ -4,7 +4,7 @@ title: File Automate
 description: File Automate: files rename/sort. Jab user ko files rename/sort ho, ye skill use karo.
 category: coding
 triggers: [file automate, files rename/sort, file, automate, files, rename, sort, coding, कोड, पाइथन, बग, वेबसाइट]
-next_skills: [python-script-banana, bug-dhoondhna, file-agent]
+next_skills: [terminal-command-basics, csv-data-saaf, file-agent]
 output_length: 80-250 shabd
 time_estimate: 2-5 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **automation script**. Jawab Hinglish mein, saaf headings ke saath,
 Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `bug-dhoondhna` (Bug Dhoondhna, coding) — iske baad error ki jad pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `terminal-command-basics` (Terminal Command Basics, coding) — iske baad terminal mein file folder ke buniyadi command par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `csv-data-saaf` (CSV Data Saaf, coding) — iske baad csv file ke khaali aur dohre record saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `file-agent` (File Agent, ai-agent-ops) — iske baad files sambhalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

@@ -4,7 +4,7 @@ title: Continuity Check
 description: Continuity Check: pichhle episodes se mel khana. Jab user ko pichhle episodes se mel khana ho, ye skill use karo.
 category: hindi-writing
 triggers: [continuity check, pichhle episodes se mel khana, continuity, check, pichhle, episodes, mel, khana, food, khanaa, hindi writing, hindi, writing, खाना, कहानी, किरदार, संवाद, रहस्य]
-next_skills: [suspense-kahani-hook, cliffhanger-ending, title-ctr-check]
+next_skills: [devanagari-shuddhi-check, suspense-kahani-hook, title-ctr-check]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **continuity error list**. Jawab Hinglish mein, saaf headings ke sa
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
+- `devanagari-shuddhi-check` (Devanagari Shuddhi Check, hindi-writing) — iske baad matra anusvaar aur vartani ki galtiyan pakadna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `title-ctr-check` (Title CTR Check, youtube-video) — iske baad title ki click taakat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 

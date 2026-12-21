@@ -4,7 +4,7 @@ title: Loan Hisab Sheet
 description: Loan Hisab Sheet: karz hisaab. Jab user ko karz hisaab ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [loan hisab sheet, karz hisaab, loan, hisab, sheet, shit, karz, hisaab, data spreadsheets, data, spreadsheets, कर्ज़, हिसाब, शीट, डेटा, रिपोर्ट]
-next_skills: [excel-sheet-banana, kharch-sheet, udhaar-samjho]
+next_skills: [date-hisab-formula, petrol-mileage-hisab, udhaar-samjho]
 output_length: 200-450 shabd
 time_estimate: 5-10 minute
 ---
@@ -84,8 +84,8 @@ Deliverable: **loan sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle 
 Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
 
 ## Agla kadam (related skills)
-- `excel-sheet-banana` (Excel Sheet Banana, data-spreadsheets) — iske baad hisaab ki sheet par kaam aaye to ye skill lo, user ko ek line mein sujhao.
-- `kharch-sheet` (Kharch Sheet, data-spreadsheets) — iske baad kharch ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `date-hisab-formula` (Date Hisab Formula, data-spreadsheets) — iske baad do tareekhon ke beech din, umar aur due date nikaalne ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `petrol-mileage-hisab` (Petrol Mileage Hisab, data-spreadsheets) — iske baad gaadi ke petrol, kilometer aur prati kilometer kharch ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 - `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
 Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
