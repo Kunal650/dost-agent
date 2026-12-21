@@ -1,40 +1,5 @@
 # Changelog — Dost Agent
 
-## v2.3.0 — 2026-12-21
-
-- 🗜️ **Quantization pipeline** (Kunal: "Quantization pipeline banao
-  Dost Agent ke liye"; Loyal 6GB ke baad poochha tha kya hum 40B ke
-  saath aisa kar sakte hain). Sach pehle: bada model *banana* nahi,
-  bada model *chhota karke chalana* ho sakta hai. Loyal wali ternary
-  training (quantization-aware training) free mein nahi hoti; GGUF
-  quantization ready model ko compress karta hai, quality thodi
-  girti hai. 40B ko 6GB mein quality ke saath laana isse nahi hoga.
-  - **`tools/quantize_pipeline.py`** (stdlib only) — `table`
-    (7B/14B/27B/32B/40B/70B × F16/Q8_0/Q6_K/Q5_K_M/Q4_K_M/Q3_K_M/
-    Q2_K/IQ2_M/TERNARY size andaza GB mein, quality note Hinglish),
-    `size 40B --quant Q4_K_M` (file ~24.25GB, RAM ~30.1GB andaza),
-    `plan <owner/model> --ram 16` (RAM ke hisaab se sahi quant +
-    exact commands: hf download, llama.cpp convert_hf_to_gguf.py,
-    llama-quantize, llama-server, Dost env `DOST_PROVIDER=local`),
-    `check <file>.gguf` (GGUF magic/version/tensor jaanch + local
-    server `/models` jaanch). **Default mein kuch download/run nahi
-    hota** — commands sirf print hote hain; chalane ke liye explicit
-    `--run` flag (list-form, shell nahi, server command nahi chalta).
-    Model naam jaanch se command injection band; bade download
-    (40B ≈ 80GB) aur license ki chetaavni plan mein saaf.
-  - **Notebook** `training/quantize-free-gpu.ipynb` — Colab/Kaggle
-    free GPU par 7B-class model download → GGUF Q4_K_M quantize →
-    test generate → (optional) HF par apne naam se upload, token
-    `getpass` se chhupa hua, kabhi save nahi. Sach limits: free GPU
-    par 7B–14B realistic, 40B quantize disk/RAM ki wajah se mushkil.
-  - **Guide** `docs/quantization-pipeline.md` — quantize kya hai,
-    Loyal ternary se farak table, size table, kaunsa model kis RAM
-    par, HF upload + license jaanch (Apache/MIT hi apne naam se,
-    attribution ke saath), Dost Agent se jodna.
-  - `/model` list aur `--setup` wizard mein quantize plan ka ishara.
-- 23 naye tests (`tests/test_v230.py`, mock network/runner — asal
-  download/run nahi), kul **337 tests**.
-
 ## v2.2.0 — 2026-12-21
 
 - 💻 **Local big model — Loyal 6GB jaisa raasta** (Kunal: "Build Like
