@@ -51,6 +51,7 @@ from .money import currency_command, emi_command, set_currency_pair
 from .extras import daily_suvichar, generate_password, password_strength
 from .weekly import report_command, weekly_review
 from .planpack import caption_helper, search_save_command
+from .contentpack import calendar_command, script_time, tag_bank, title_helper
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
 from .websearch import page_read, search_command, web_search
@@ -121,6 +122,10 @@ HELP = """Commands:
   /search save <query>  Search save karo (roz briefing mein taaza result; /search saved · /search hatao 1)
   /caption caption.txt  YouTube title/description/tags + Instagram caption ek saath (hashtag limit jaanch)
   /report hafta [whatsapp]  Hafta saar ek command: kharcha+aadat+focus+mood+paani+neend+todo
+  /title <topic>     10 YouTube title options hook ke saath + thumbnail text (3-4 shabd)
+  /script-time script.txt [8]  Script bolne ka time + scene hisaab (8 = target minute, katauti sujhao)
+  /tags <topic>      YouTube tags (500 char) + Instagram hashtags (30) copy format
+  /calendar [hafta]  Content calendar (/calendar add kal <topic> · list · hatao 1)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -243,6 +248,21 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             if _cmd(text, "/caption"):
                 print(caption_helper(cfg.workspace,
                                      text[len("/caption"):].strip()))
+                continue
+            if _cmd(text, "/title", "/titles"):
+                print(title_helper(text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/script-time", "/script"):
+                print(script_time(cfg.workspace,
+                                  text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/tags", "/hashtags"):
+                print(tag_bank(text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/calendar", "/content-calendar"):
+                print(calendar_command(
+                    cfg.workspace,
+                    text.split(None, 1)[1] if " " in text else ""))
                 continue
             if _cmd(text, "/report"):
                 print(report_command(cfg.workspace,

@@ -212,6 +212,11 @@ def briefing(workspace: Path, now: datetime | None = None,
         for line in saved_search_briefing_lines(workspace,
                                                 fetch=search_fetch):
             lines.append("\n" + line)
+        from .contentpack import calendar_briefing_line
+
+        calendar_line = calendar_briefing_line(workspace, now)
+        if calendar_line:
+            lines.append("\n" + calendar_line)
     except Exception:
         pass
     try:

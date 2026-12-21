@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.8.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-2.9.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-408%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-425%20passing-brightgreen)](#tests)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -105,10 +105,19 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   YouTube title/description/tags + Instagram caption ek saath banta hai
   (hashtag limit jaanch ke saath). Setup guide:
   [docs/publish-youtube-instagram.md](docs/publish-youtube-instagram.md)
+- **Content creator pack** — `/title band lift ki kahani` se 10 YouTube
+  title options hook ke saath (lambai jaanch) + thumbnail text sujhao
+  (3-4 shabd); `/script-time script.txt 8` script ka bolne ka time,
+  scene hisaab aur target minute par katauti sujhao; `/tags <topic>`
+  YouTube tags (500 character limit) + Instagram hashtags (30) copy
+  format mein; `/calendar add kal <topic>` content calendar — hafta
+  view, briefing mein aaj/kal ka content, web panel card. Video taiyaar
+  ho to publish queue se jodo (auto-publish phir bhi nahi hoga).
+  Ye sujhao hain, viral ka vaada nahi.
 - **Voice** — web chat mein mic se Hindi mein bolo, jawab suno (browser ki
   free Web Speech API); Hindi voice commands Devanagari/Roman dono chalte
   hain, `/voice-help` poori list deta hai
-- **74 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
+- **78 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
   sahi tool khud chalata hai; ek request mein 5 tool steps tak chain
   (jaise mausam dekho → reminder lagao → note likho). Bada kaam ho to
   `/plan <kaam>` ya "plan bana kar karo" bolo — pehle chhota plan
@@ -367,7 +376,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-408 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+425 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -382,7 +391,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        408 tests
+tests/        425 tests
 ```
 
 ## License

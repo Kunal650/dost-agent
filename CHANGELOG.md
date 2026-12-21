@@ -1,5 +1,29 @@
 # Changelog — Dost Agent
 
+## v2.9.0 — 2026-12-21
+
+- 🎬 **Title/thumbnail helper** — `/title <topic>` se 10 YouTube title
+  options hook ke saath, lambai jaanch (✅ 60 character ke andar,
+  limit 100) + thumbnail text sujhao 3-4 shabd bade akshar mein.
+  Sujhao hain, viral ka vaada nahi — clickbait chetaavni ke saath.
+- ⏱️ **Script timer** — `/script-time script.txt [target-minute]`
+  bolne ka time andaza (130 shabd/minute, dheere/tez range bhi),
+  `## Scene 1` heading se scene-war hisaab, lambi line (30+ shabd)
+  chetaavni, target diya ho to kitne shabd kaatne/jodne hain.
+- 🏷️ **Hashtag/tag bank** — `/tags <topic>` YouTube tags kul 500
+  character limit ke andar + Instagram hashtags 30 limit ke andar,
+  dono copy-paste format mein.
+- 🗓️ **Content calendar** — `/calendar add kal <topic>` (date/aaj/
+  kal/parso), `/calendar` hafta view, `/calendar list|hatao <n>`,
+  briefing mein aaj/kal ka content, web panel card, backup zip mein
+  `content-calendar.json`. Video taiyaar ho to publish queue se
+  jodne ka ishara — auto-publish phir bhi kabhi nahi.
+- 🛠️ **4 naye tools (kul 78)** — `title_helper`, `script_time`,
+  `tag_bank`, `content_calendar`.
+- Tests 425/425 (408 + 17 naye test_v290: title lambai, script
+  time/scene/katauti, tag limits, calendar add/hafta/briefing/panel/
+  backup, tools), verify_skills PASS 800.
+
 ## v2.8.0 — 2026-12-21
 
 - 📤 **Publish schedule queue** — `/publish queue add youtube

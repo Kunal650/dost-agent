@@ -41,7 +41,7 @@ class V120Base(unittest.TestCase):
 
 class TestVersion(V120Base):
     def test_version(self):
-        self.assertEqual(__version__, "2.8.0")
+        self.assertEqual(__version__, "2.9.0")
 
 
 class TestKharchaCsv(V120Base):

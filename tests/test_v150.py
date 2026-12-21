@@ -29,7 +29,7 @@ class V150Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "2.8.0")
+        self.assertEqual(__version__, "2.9.0")
 
     def test_reminder_edit_inline_form_no_prompt(self):
         self.assertIn("editform", PAGE)

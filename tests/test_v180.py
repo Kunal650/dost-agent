@@ -202,7 +202,7 @@ class PolishTests(unittest.TestCase):
         self.assertIn("/api/health", PAGE)
         self.assertIn("Mood · 💧 Paani", PAGE)
         self.assertIn("/currency 100 usd inr", PAGE)
-        self.assertEqual(__version__, "2.8.0")
+        self.assertEqual(__version__, "2.9.0")
 
 
 if __name__ == "__main__":

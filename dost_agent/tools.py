@@ -220,6 +220,24 @@ _spec("weekly_report", "📝 Din ka plan",
       "Hafta report ek saar: kharcha, aadat, focus, mood, paani, neend, todo (whatsapp format bhi)",
       {"format": _O + ("whatsapp = WhatsApp copy-paste format",)},
       {"format": "whatsapp"})
+_spec("title_helper", "🎬 Content",
+      "Topic se 10 YouTube title options hook ke saath + thumbnail text sujhao (lambai jaanch)",
+      {"topic": _S + ("video topic",)},
+      {"topic": "band lift ki kahani"})
+_spec("script_time", "🎬 Content",
+      "Script file ka bolne ka time, scene hisaab, target minute par katauti sujhao",
+      {"path": _S + ("script .txt/.md file workspace mein",),
+       "target": _O + ("target minute, jaise 8",)},
+      {"path": "script.txt", "target": "8"})
+_spec("tag_bank", "🎬 Content",
+      "Topic se YouTube tags (500 char limit) + Instagram hashtags (30 limit) copy format",
+      {"topic": _S + ("video topic",)},
+      {"topic": "band lift ki kahani"})
+_spec("content_calendar", "🎬 Content",
+      "Content calendar: add/list/hafta/hatao (plan yaad rakho, publish queue alag hai)",
+      {"action": _S + ("add / list / hafta / hatao",),
+       "details": _O + ("add: '<date/aaj/kal> <topic>' · hatao: number",)},
+      {"action": "add", "details": "kal band lift ki kahani"})
 _spec("publish_instagram", "📤 Publish",
       "Instagram Reel official Graph API se (public https video URL chahiye, bina user confirm sirf dry-run preview)",
       {"video_url": _S + ("public https:// video URL (.mp4/.mov)",),
@@ -240,7 +258,7 @@ _READ_ONLY_TOOLS = {
     "transliterate", "dictionary", "emi_calc", "emi_compare", "image_info",
     "zip_list", "markdown_table", "json_format", "regex_test", "clean_text",
     "tool_history", "publish_status", "caption_helper",
-    "weekly_report",
+    "weekly_report", "title_helper", "script_time", "tag_bank",
 }
 # Network/model wale tools ko zyada samay; baaki sab par default timeout.
 _LONG_TIMEOUTS = {
@@ -358,7 +376,10 @@ Rules:
   time par yaad aayegi, auto-publish kabhi nahi hoga, asal publish user
   khud /publish queue confirm se karega. Roz taaza result chahiye ho to
   saved_search save karo. Caption file se title/tags/caption banana ho
-  to caption_helper, hafta saar maange to weekly_report tool.""")
+  to caption_helper, hafta saar maange to weekly_report tool. Video
+  title/thumbnail ke liye title_helper, script ka bolne ka time
+  script_time, tags/hashtags tag_bank, content plan content_calendar
+  tool se karo — viral ka vaada kabhi mat karo, sujhao bolo.""")
     return "\n".join(lines)
 
 
@@ -935,6 +956,29 @@ class ToolBox:
                     self.workspace,
                     whatsapp=str(args.get("format", "")).strip().lower()
                     == "whatsapp")
+            if name == "title_helper":
+                from .contentpack import title_helper
+
+                return title_helper(str(args.get("topic", "")))
+            if name == "script_time":
+                from .contentpack import script_time
+
+                raw = str(args.get("path", ""))
+                target = str(args.get("target", "")).strip()
+                return script_time(self.workspace,
+                                   raw + (" " + target if target else ""))
+            if name == "tag_bank":
+                from .contentpack import tag_bank
+
+                return tag_bank(str(args.get("topic", "")))
+            if name == "content_calendar":
+                from .contentpack import calendar_command
+
+                action = str(args.get("action", "hafta")).strip().lower()
+                details = str(args.get("details", "")).strip()
+                return calendar_command(
+                    self.workspace,
+                    action + (" " + details if details else ""))
             if name in ("publish_youtube", "publish_instagram"):
                 return self._publish(name, args)
             return f"Unknown tool: {name}"

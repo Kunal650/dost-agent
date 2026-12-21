@@ -30,7 +30,7 @@ class V100Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "2.8.0")
+        self.assertEqual(__version__, "2.9.0")
 
     # --- setup wizard ---
     def test_recommend_model_by_ram(self):
