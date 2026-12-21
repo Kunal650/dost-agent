@@ -37,7 +37,7 @@ class V130Base(unittest.TestCase):
 
 class TestVersion(V130Base):
     def test_version(self):
-        self.assertEqual(__version__, "2.6.0")
+        self.assertEqual(__version__, "2.7.0")
 
 
 class TestFocusBreak(V130Base):

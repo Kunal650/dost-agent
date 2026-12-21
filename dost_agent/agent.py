@@ -61,13 +61,15 @@ def parse_plan(text: str, max_steps: int = 5) -> list[dict]:
 
 class Agent:
     def __init__(self, cfg: Config, provider=None, confirm_write: Callable | None = None,
-                 model_lister: Callable | None = None):
+                 model_lister: Callable | None = None,
+                 confirm_publish: Callable | None = None):
         self.cfg = cfg
         self.provider = provider or make_provider(cfg)
         # Demo mode mein model summary nahi ban sakta — extractive chalega.
         chat_fn = None if getattr(self.provider, "name", "") == "demo" else self.provider.chat
         self.tools = ToolBox(
-            cfg.workspace, cfg.memory_file, confirm_write=confirm_write, chat_fn=chat_fn
+            cfg.workspace, cfg.memory_file, confirm_write=confirm_write, chat_fn=chat_fn,
+            confirm_publish=confirm_publish,
         )
         self.history: list[dict] = []
         self.session_id = new_session_id()

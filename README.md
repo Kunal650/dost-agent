@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.6.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-2.7.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-368%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-386%20passing-brightgreen)](#tests)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -90,10 +90,20 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   2026-12-21 check) ya `BRAVE_API_KEY` ($5/mahina credit, card chahiye) —
   key kabhi chat mein mat bhejo. Offline ho to agent saaf bolta hai,
   khabar invent nahi karta
+- **YouTube/Instagram publish (official API)** — password login kabhi
+  nahi (account ban ka risk hai). Ek baar OAuth/Meta setup karke token
+  env mein lagao, phir `/publish youtube video.mp4 Title` dry-run preview
+  dega aur `/publish youtube confirm ...` asal upload karega (privacy
+  default private, resumable upload). Instagram Reel Graph API se:
+  `/publish instagram <public-https-video-url> caption` — Business/
+  Creator account aur public video URL chahiye, ye Meta ka rule hai.
+  Model khud confirm karke publish nahi kar sakta; asal publish sirf
+  tumhari haan ke baad. Setup guide:
+  [docs/publish-youtube-instagram.md](docs/publish-youtube-instagram.md)
 - **Voice** — web chat mein mic se Hindi mein bolo, jawab suno (browser ki
   free Web Speech API); Hindi voice commands Devanagari/Roman dono chalte
   hain, `/voice-help` poori list deta hai
-- **67 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
+- **70 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
   sahi tool khud chalata hai; ek request mein 5 tool steps tak chain
   (jaise mausam dekho → reminder lagao → note likho). Bada kaam ho to
   `/plan <kaam>` ya "plan bana kar karo" bolo — pehle chhota plan
@@ -293,6 +303,7 @@ Chat ke andar `/help` likho to poori list milegi. Main wale:
 | Backup | `/export` · `/import <file>` |
 | Voice commands | `/voice-help` |
 | Tools / plan | `/tools` · `/tools history` · `/plan <bada kaam>` |
+| Publish | `/publish status` · `/publish youtube <file> <title>` (confirm = asal) · `/publish instagram <url> <caption>` |
 
 Chalane ke tareeke:
 
@@ -322,7 +333,10 @@ python -m dost_agent --demo       :: bina model ke check
 Ye bade cloud agent jaisa powerful **nahi** hai:
 
 - Smartness tumhare PC aur model par depend karti hai (chhota model = simple jawab).
-- Khud browser kholkar Instagram/YouTube login karke publish **nahi** karega.
+- Password daalkar browser se Instagram/YouTube login **nahi** karega
+  (rules ke khilaf hai, account ban ho sakta hai). Publish official API
+  se hota hai, ek baar ke OAuth/Meta setup ke baad, hamesha tumhare
+  confirm par — guide: [docs/publish-youtube-instagram.md](docs/publish-youtube-instagram.md).
 - Free cloud tiers ki daily limit hoti hai — "hamesha free" guarantee sirf
   local model ki hai.
 - 40B model khud train karna free mein possible nahi hai (lakhon GPU-ghante
@@ -344,7 +358,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-368 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+386 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -359,7 +373,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        368 tests
+tests/        386 tests
 ```
 
 ## License

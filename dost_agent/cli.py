@@ -53,6 +53,7 @@ from .weekly import weekly_review
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
 from .websearch import page_read, search_command, web_search
+from .publish import publish_command
 
 HELP = """Commands:
   /remember <baat>   MEMORY.md mein hamesha ke liye yaad karo
@@ -112,6 +113,9 @@ HELP = """Commands:
   /tools [naam]      Agent ke saare tools category ke saath (/tools mausam = detail)
   /tools history     Is session mein chale tools + results ("usi file ko phir kholo" bhi chalega)
   /plan <kaam>       Bada kaam plan karke karo (pehle plan, phir steps; "plan bana kar karo" bhi)
+  /publish status    YouTube/Instagram publish setup hai ya nahi (official API, password login nahi)
+  /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
+  /publish instagram <video-url> <caption>  Reel preview (asal: confirm jodo; public https URL chahiye)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -154,11 +158,19 @@ def _confirm_write(path: Path, content: str) -> bool:
     return input("Allow karun? [y/N] ").strip().lower() in ("y", "yes", "haan")
 
 
+def _confirm_publish(tool_name: str, what: str) -> bool:
+    print(f"\n📤 Agent publish karna chahta hai: {what}")
+    print("Ye asal publish hoga — public duniya ko dikh sakta hai.")
+    return input("Pakka publish karun? [y/N] ").strip().lower() in (
+        "y", "yes", "haan", "confirm")
+
+
 def run_cli(cfg: Config, demo: bool = False) -> None:
     agent = Agent(
         cfg,
         provider=DemoProvider() if demo else None,
         confirm_write=_confirm_write,
+        confirm_publish=_confirm_publish,
     )
     print("🤝 Dost Agent — Hinglish personal agent (free, local-first)")
     print(f"Provider: {'demo' if demo else cfg.provider} | Model: {cfg.model}")
@@ -226,6 +238,10 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 continue
             if text == "/page" or text.startswith("/page "):
                 print(page_read(text[len("/page"):].strip()))
+                continue
+            if _cmd(text, "/publish"):
+                print(publish_command(cfg.workspace,
+                                      text[len("/publish"):].strip()))
                 continue
             if text.startswith("/note "):
                 print(add_note(cfg.workspace, text[len("/note "):]))

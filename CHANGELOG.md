@@ -1,5 +1,42 @@
 # Changelog — Dost Agent
 
+## v2.7.0 — 2026-12-21
+
+- 📤 **YouTube/Instagram publish pack — official API raasta** (Kunal:
+  "mujhe Next update me mera Dost agent Ye khud Instagram/YouTube par
+  login karke publish kar skta hai"). Password login automation
+  jaan-bujhkar nahi banaya: platform rules ke khilaf hai, account
+  block/ban ho sakta hai, password rakhna khatarnak hai. Iske badle:
+  - **YouTube Data API v3 OAuth** — ek baar authorize, token sirf env
+    mein (`YOUTUBE_ACCESS_TOKEN` ya refresh token + client id/secret,
+    agent access token khud refresh karta hai). Resumable chunk upload,
+    title/description/tags, **privacy default private**, #Shorts note,
+    copyright/AI-disclosure reminder. Quota sach (2026-12-21 check):
+    uploads ka apna bucket, default 100/day per project.
+  - **Instagram Graph API Reels** — Business/Creator account + Facebook
+    Page linked, token env mein (`INSTAGRAM_ACCESS_TOKEN` + `IG_USER_ID`).
+    Container → `FINISHED` poll → `media_publish` flow. Video ka
+    **public https URL** chahiye (Meta khud fetch karta hai) — local file
+    nahi chalegi, ye saaf likha hai. Limit sach: 50 published posts /
+    rolling 24h plan karo, container 24h mein expire, Reel 300 MB tak.
+  - **Confirm guard pakka** — bina confirm sirf dry-run preview, kuch
+    publish nahi hota. Chat mein model confirm=true likh de tab bhi asal
+    publish tabhi hoga jab user khud haan kahe (CLI y/N; web mein publish
+    tool hamesha preview). Galti se public post nahi hoga.
+  - **Commands + tools** — `/publish status` (token hai/nahi, value kabhi
+    nahi), `/publish youtube [confirm] <file> <title>`,
+    `/publish instagram [confirm] <video-url> <caption>`; 3 naye tools
+    (`publish_status`, `publish_youtube`, `publish_instagram`, kul 70).
+    File workspace sandbox mein, size/format jaanch, token mask, API
+    error Hinglish mein bina token dikhaye.
+  - **Guide** — `docs/publish-youtube-instagram.md`: Google Cloud +
+    OAuth consent + refresh token, Meta app + IG Business + Page link,
+    quota/limit, ban risk, suraksha niyam — Hinglish step-by-step.
+- Tests 386/386 (368 + 18 naye test_v270: dry-run, confirm guard,
+  token-missing guidance, YouTube resumable shape + refresh flow,
+  Instagram container poll/publish, error masking — mock network, asal
+  publish/token nahi), verify_skills PASS 800.
+
 ## v2.6.0 — 2026-12-21
 
 - 🌐 **Internet search upgrade** (Kunal: "mujhe Next update me mera Dost

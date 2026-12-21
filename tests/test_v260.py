@@ -1,4 +1,4 @@
-"""v2.6.0: internet search upgrade — mock network, live API nahi."""
+"""v2.7.0: internet search upgrade — mock network, live API nahi."""
 import unittest
 from unittest.mock import patch
 
@@ -178,7 +178,7 @@ class IntentAndToolTest(unittest.TestCase):
         self.assertIn("web_page", TOOL_SPECS)
         self.assertTrue(TOOL_SPECS["web_search"]["read_only"])
         self.assertTrue(TOOL_SPECS["web_page"]["read_only"])
-        self.assertEqual(len(TOOL_SPECS), 67)
+        self.assertEqual(len(TOOL_SPECS), 70)
         self.assertIn("web_page", tools_help())
 
     def test_web_ui_markers(self):

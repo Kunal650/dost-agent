@@ -42,7 +42,7 @@ def make_agent(tmp, replies):
 
 class TestRegistry(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "2.6.0")
+        self.assertEqual(__version__, "2.7.0")
 
     def test_registry_complete(self):
         self.assertGreaterEqual(len(TOOL_SPECS), 58)

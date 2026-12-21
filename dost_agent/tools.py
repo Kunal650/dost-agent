@@ -189,6 +189,23 @@ _spec("clean_text", "🔢 Hisaab/Text", "Duplicate lines hatao ya lines sort kar
       {"text": "chai\ndoodh\nchai", "action": "dedupe"})
 _spec("tool_history", "🛠️ Tools", "Is session mein chale tools aur unke results dekho",
       {}, {})
+_spec("publish_status", "📤 Publish", "YouTube/Instagram publish setup hai ya nahi (token value kabhi nahi dikhta)",
+      {}, {})
+_spec("publish_youtube", "📤 Publish",
+      "YouTube par video upload official API se (bina user confirm sirf dry-run preview, privacy default private)",
+      {"file": _S + ("workspace ki video file",),
+       "title": _S + ("video title",),
+       "description": _O + ("description",),
+       "tags": _O + ("comma wale tags",),
+       "privacy": _O + ("private/unlisted/public, default private",),
+       "confirm": _O + ("confirm = user se poochhkar asal upload",)},
+      {"file": "video.mp4", "title": "Meri Kahani", "privacy": "private"})
+_spec("publish_instagram", "📤 Publish",
+      "Instagram Reel official Graph API se (public https video URL chahiye, bina user confirm sirf dry-run preview)",
+      {"video_url": _S + ("public https:// video URL (.mp4/.mov)",),
+       "caption": _O + ("caption + hashtags",),
+       "confirm": _O + ("confirm = user se poochhkar asal publish",)},
+      {"video_url": "https://example.com/reel.mp4", "caption": "Meri reel"})
 
 # Safe read-only tools: timeout/error par ek baar retry ho sakta hai.
 # Kuch save/badlav karne wale tools kabhi auto-retry nahi hote.
@@ -202,13 +219,16 @@ _READ_ONLY_TOOLS = {
     "age_calc", "days_between", "text_stats", "format_text", "proofread",
     "transliterate", "dictionary", "emi_calc", "emi_compare", "image_info",
     "zip_list", "markdown_table", "json_format", "regex_test", "clean_text",
-    "tool_history",
+    "tool_history", "publish_status",
 }
 # Network/model wale tools ko zyada samay; baaki sab par default timeout.
 _LONG_TIMEOUTS = {
     "web_search": 25.0, "web_page": 20.0, "url_title": 12.0, "mausam": 20.0,
     "currency_convert": 20.0, "summarize_file": 60.0, "journal_week": 60.0,
     "briefing": 30.0, "regex_test": 3.0, "zip_extract": 30.0,
+    # Publish: bada upload/processing samay le sakta hai. Timeout par
+    # sach report hota hai ki natija pakka nahi — retry kabhi nahi.
+    "publish_youtube": 1800.0, "publish_instagram": 600.0,
 }
 for _name, _tool_spec in TOOL_SPECS.items():
     _tool_spec["read_only"] = _name in _READ_ONLY_TOOLS
@@ -302,7 +322,17 @@ Rules:
 - Bade kaam par user plan maange to pehle chhota plan banao, phir ek-ek
   step chalao. Koi step fail ho to replan ya sach report — aadha kaam
   pura mat bolo.
-- "Aaj ka plan/briefing" maange to briefing tool.""")
+- "Aaj ka plan/briefing" maange to briefing tool.
+- YouTube/Instagram publish maange to publish_youtube/publish_instagram
+  tool use karo — ye official API raasta hai. Password login, browser
+  automation ya token maangna bilkul mana hai; token user env mein
+  lagata hai, chat mein kabhi mat maango. Bina confirm ke sirf dry-run
+  preview dikhta hai; confirm=true likhne par bhi asal publish tabhi
+  hoga jab user khud haan kahe — tum khud confirm invent mat karo.
+  YouTube privacy default private rakho, public tabhi jab user saaf
+  kahe. Instagram ke liye public https video URL chahiye, local file
+  nahi chalegi — ye sach user ko batao. Setup na ho to publish_status
+  se haalat dikhao aur docs/publish-youtube-instagram.md ka ishara do.""")
     return "\n".join(lines)
 
 
@@ -419,6 +449,7 @@ class ToolBox:
         search_fn: Callable[[str], str] | None = None,
         chat_fn: Callable[[list[dict]], str] | None = None,
         timeout_seconds: float | None = None,
+        confirm_publish: Callable[[str, str], bool] | None = None,
     ):
         self.workspace = workspace.resolve()
         self.workspace.mkdir(parents=True, exist_ok=True)
@@ -429,6 +460,12 @@ class ToolBox:
         self.chat_fn = chat_fn  # summarize ke liye model; None = extractive
         # Tests chhota timeout dete hain; default registry wala per-tool.
         self.timeout_seconds = timeout_seconds
+        # Publish guard: model confirm=true likh de tab bhi asal publish
+        # tabhi hoga jab user khud haan kahe. Callback na ho (web/demo)
+        # to publish tool hamesha dry-run preview hi dega.
+        self.confirm_publish = confirm_publish
+        # Tests mock network yahan dete hain; default asal API call.
+        self.publish_http_fn = None
         # Session tool-result memory: "usi file", "woh wala total" ke liye.
         self.history: list[dict] = []
 
@@ -827,11 +864,59 @@ class ToolBox:
                                   str(args.get("action", "dedupe")))
             if name == "tool_history":
                 return format_tool_history(self.history)
+            if name == "publish_status":
+                from .publish import publish_status
+
+                return publish_status()
+            if name in ("publish_youtube", "publish_instagram"):
+                return self._publish(name, args)
             return f"Unknown tool: {name}"
         except (ValueError, OSError) as exc:
             return f"Tool error: {exc}"
         except Exception:
             return "Tool error: kuch gadbad ho gayi dost, phir try karo."
+
+    def _publish(self, name: str, args: dict) -> str:
+        """Publish tool: bina user ki haan ke sirf dry-run preview.
+
+        Model confirm=true likh de, tab bhi asal publish tabhi hoga jab
+        confirm_publish callback user se poochhkar haan laaye. Callback
+        hi na ho (web/demo) to hamesha preview — galti se public post
+        kabhi nahi hoga.
+        """
+        from .publish import is_confirm, publish_instagram, publish_youtube
+
+        wants_confirm = is_confirm(args.get("confirm", ""))
+        approved = False
+        if wants_confirm and self.confirm_publish is not None:
+            if name == "publish_youtube":
+                what = (f"YouTube upload: {args.get('file', '')} — "
+                        f"\"{args.get('title', '')}\" "
+                        f"(privacy: {args.get('privacy') or 'private'})")
+            else:
+                what = (f"Instagram Reel publish: "
+                        f"{args.get('video_url', '')} — "
+                        f"\"{str(args.get('caption', ''))[:120]}\"")
+            approved = bool(self.confirm_publish(name, what))
+        if name == "publish_youtube":
+            result = publish_youtube(
+                self.workspace, str(args.get("file", "")),
+                str(args.get("title", "")),
+                description=str(args.get("description", "")),
+                tags=str(args.get("tags", "")),
+                privacy=str(args.get("privacy") or "private"),
+                confirm=approved, http_fn=self.publish_http_fn)
+        else:
+            result = publish_instagram(
+                str(args.get("video_url", "")),
+                caption=str(args.get("caption", "")),
+                confirm=approved, http_fn=self.publish_http_fn)
+        if wants_confirm and not approved:
+            result += ("\n🛑 Asal publish nahi hua: user ki haan nahi mili. "
+                       "Model khud confirm karke publish nahi kar sakta — "
+                       "user preview dekhkar khud confirm karega "
+                       "(/publish youtube confirm ... ya chat mein haan).")
+        return result
 
     def _read(self, raw: str) -> str:
         path = self._safe_path(raw)
