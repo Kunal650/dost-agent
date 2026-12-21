@@ -7,12 +7,19 @@ from pathlib import Path
 from .agent import Agent
 from .config import Config
 from .memory import remember
+from .notes import add_note, add_reminder, due_reminders, list_notes, list_reminders
 from .providers import DemoProvider
 from .skills import list_categories, show_skill
+from .websearch import web_search
 
 HELP = """Commands:
   /remember <baat>   MEMORY.md mein hamesha ke liye yaad karo
   /memory            Memory file dikhao
+  /search <query>    Internet par free search (bina API key)
+  /note <baat>       Note save karo
+  /notes             Saare notes dekho
+  /remind <kab> <kaam>  Reminder set karo (jaise: /remind kal 10:00 video banana)
+  /reminders         Saare reminders dekho
   /skills            500 skills ki categories aur count
   /skill <name>      Ek skill ki poori detail
   /help              Ye help
@@ -35,6 +42,12 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
     print("🤝 Dost Agent — Hinglish personal agent (free, local-first)")
     print(f"Provider: {'demo' if demo else cfg.provider} | Model: {cfg.model}")
     print("Type /help for commands, /quit to exit.\n")
+    due = due_reminders(cfg.workspace)
+    if due:
+        print("⏰ Reminder due hai dost:")
+        for item in due:
+            print(f"   - {item}")
+        print()
     while True:
         try:
             text = input("Tum: ").strip()
@@ -60,6 +73,21 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text.startswith("/remember "):
             print(remember(cfg.memory_file, text[len("/remember "):]))
+            continue
+        if text.startswith("/search "):
+            print(web_search(text[len("/search "):]))
+            continue
+        if text.startswith("/note "):
+            print(add_note(cfg.workspace, text[len("/note "):]))
+            continue
+        if text == "/notes":
+            print(list_notes(cfg.workspace))
+            continue
+        if text.startswith("/remind "):
+            print(add_reminder(cfg.workspace, text[len("/remind "):]))
+            continue
+        if text == "/reminders":
+            print(list_reminders(cfg.workspace))
             continue
         print(f"\nDost: {agent.chat(text)}\n")
 

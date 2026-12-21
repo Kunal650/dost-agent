@@ -16,6 +16,10 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 - 🧠 **Memory** — `MEMORY.md` mein baatein yaad rakhta hai (`/remember ...`)
 - 🎭 **Personality** — `SOUL.md` badlo, agent ka andaaz badal jayega
 - 🛠️ **Tools** — apne `workspace/` folder mein file padhna/likhna/list karna
+- 🔎 **Web search** — bina API key ke free internet search (DuckDuckGo);
+  taaza jaankari par agent khud search karke source link deta hai
+- 📝 **Notes + reminders** — `/note`, `/remind kal 10:00 video banana`;
+  sab local file mein, due reminder start par dikhta hai
 - 🎯 **500 Skills** — 25 categories (Hindi writing, YouTube, Instagram, freelance, dukaan marketing, coding, paisa, research…); har message par best 1–3 skills khud match hokar agent ko steps + safety limits deti hain
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
@@ -63,7 +67,26 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/skills` (categories + count), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+
+> **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
+> (install link + exact `ollama pull` command). Model pull na ho to bhi
+> wahi command bata dega — raw error nahi milega.
+
+## 🔎 Web search + 📝 notes/reminders (v0.2)
+
+- **Search:** koi API key/account nahi — DuckDuckGo lite se free results.
+  Agent taaza baat (news, price, date) par khud `web_search` tool chalata
+  hai aur source link ke saath jawab deta hai. Internet na ho to saaf
+  bolta hai, jaankari banata nahi. Khud search karna ho: `/search <query>`.
+  > Free web search via DuckDuckGo lite — no key, no account. The agent
+  > searches for fresh facts and cites sources; offline it says so.
+- **Notes/reminders:** `/note <baat>` · `/notes` ·
+  `/remind kal 10:00 video banana` · `/remind aaj 18:00 call` ·
+  `/remind 2026-12-25 09:00 gift` · `/reminders`.
+  Sab `workspace/notes.json` mein local rehta hai (GitHub par nahi jata).
+  Due reminders CLI start hote hi dikh jate hain; agent chat se bhi
+  note/reminder set kar sakta hai ("kal 10 baje yaad dilana").
 
 ## 🎯 500 Skills / The skill catalog
 
@@ -132,7 +155,8 @@ Bina Ollama/network ke chalte hain (demo + fake provider).
 ## Project structure
 
 ```
-dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, agent, cli, web
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, skills, websearch, notes, agent, cli, web
+CHANGELOG.md  har version mein kya naya aaya
 skills/       500 skills (25 categories) + index.json/index.md
 tools/        generate_skills.py, verify_skills.py
 SOUL.md       agent ki personality

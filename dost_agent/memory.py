@@ -38,10 +38,19 @@ TOOL: read_file {"path": "note.txt"}
 TOOL: write_file {"path": "note.txt", "content": "likhne wala text"}
 TOOL: list_files {"path": "."}
 TOOL: remember {"text": "jo baat hamesha yaad rakhni hai"}
+TOOL: web_search {"query": "jo internet par dhoondhna hai"}
+TOOL: add_note {"text": "note ki baat"}
+TOOL: list_notes {}
+TOOL: add_reminder {"text": "kal 10:00 video banana"}
+TOOL: list_reminders {}
 
 Rules:
 - Ek baar mein ek hi TOOL line. Tool ka result milne ke baad aage ka jawab do.
 - Files sirf agent ke workspace folder ke andar milti hain. Bahar ki file maangna mana hai.
 - Jab tool ki zaroorat na ho, seedha normal jawab do — TOOL line mat likho.
 - User kuch yaad rakhne ko kahe to remember tool use karo.
+- Taaza jaankari (news, price, date, "aaj kya hua") chahiye ho to web_search use karo,
+  aur jawab mein source link do. Search fail ho to saaf bolo, jaankari mat banao.
+- Note/reminder maange to add_note/add_reminder use karo (reminder mein time aise:
+  "kal 10:00 kaam", "aaj 18:00 kaam", "2026-12-25 09:00 kaam").
 """

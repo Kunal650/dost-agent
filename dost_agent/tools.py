@@ -34,12 +34,14 @@ class ToolBox:
         workspace: Path,
         memory_file: Path,
         confirm_write: Callable[[Path, str], bool] | None = None,
+        search_fn: Callable[[str], str] | None = None,
     ):
         self.workspace = workspace.resolve()
         self.workspace.mkdir(parents=True, exist_ok=True)
         self.memory_file = memory_file
         # Default: writes allowed inside the sandbox. CLI passes a prompt.
         self.confirm_write = confirm_write or (lambda path, content: True)
+        self.search_fn = search_fn  # tests inject a fake; default = real search
 
     def _safe_path(self, raw: str) -> Path:
         candidate = (self.workspace / str(raw)).resolve()
@@ -59,6 +61,27 @@ class ToolBox:
                 from .memory import remember
 
                 return remember(self.memory_file, str(args.get("text", "")))
+            if name == "web_search":
+                from .websearch import web_search
+
+                fn = self.search_fn or web_search
+                return fn(str(args.get("query", "")))
+            if name == "add_note":
+                from .notes import add_note
+
+                return add_note(self.workspace, str(args.get("text", "")))
+            if name == "list_notes":
+                from .notes import list_notes
+
+                return list_notes(self.workspace)
+            if name == "add_reminder":
+                from .notes import add_reminder
+
+                return add_reminder(self.workspace, str(args.get("text", "")))
+            if name == "list_reminders":
+                from .notes import list_reminders
+
+                return list_reminders(self.workspace)
             return f"Unknown tool: {name}"
         except (ValueError, OSError) as exc:
             return f"Tool error: {exc}"

@@ -32,6 +32,19 @@ def _post_json(url: str, payload: dict, headers: dict | None = None, timeout: in
         raise ProviderError(f"Could not reach provider: {exc}") from exc
 
 
+def ollama_help(model: str) -> str:
+    """Friendly first-run help, shown when Ollama/model is missing."""
+    return (
+        "Ollama se connect nahi ho paya dost. Setup 3 step ka hai:\n"
+        "1. Ollama install karo: https://ollama.com/download\n"
+        f"2. Model pull karo:  ollama pull {model}\n"
+        "   (8GB RAM ho to chhota model: ollama pull qwen2.5:3b, "
+        "phir chalao: python -m dost_agent --model qwen2.5:3b)\n"
+        "3. Ollama app/serve chalu rakho, phir dobara: python -m dost_agent\n"
+        "Bina model ke sirf check karna ho to: python -m dost_agent --demo"
+    )
+
+
 class OllamaProvider:
     """Local model via Ollama. Free forever, works offline."""
 
@@ -41,10 +54,20 @@ class OllamaProvider:
         self.cfg = cfg
 
     def chat(self, messages: list[dict]) -> str:
-        result = _post_json(
-            f"{self.cfg.ollama_host}/api/chat",
-            {"model": self.cfg.model, "messages": messages, "stream": False},
-        )
+        try:
+            result = _post_json(
+                f"{self.cfg.ollama_host}/api/chat",
+                {"model": self.cfg.model, "messages": messages, "stream": False},
+            )
+        except ProviderError as exc:
+            msg = str(exc)
+            if "HTTP 404" in msg:  # Ollama chala, par model pull nahi hai
+                raise ProviderError(
+                    f"Model '{self.cfg.model}' pull nahi hai. Pehle ye chalao:\n"
+                    f"  ollama pull {self.cfg.model}\n"
+                    "Phir dobara python -m dost_agent chalao."
+                ) from exc
+            raise ProviderError(ollama_help(self.cfg.model)) from exc
         return result.get("message", {}).get("content", "").strip()
 
 
