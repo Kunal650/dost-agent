@@ -31,6 +31,7 @@ from .health import add_paani, neend_report, paani_report, wazan_report
 from .countdown import countdown_list
 from .mood import add_mood, mood_report
 from .providers import DemoProvider
+from .tools import TOOL_SPECS, tools_help
 
 PAGE = """<!doctype html>
 <html lang="hi"><head><meta charset="utf-8">
@@ -128,6 +129,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
   form{padding:8px 10px 12px}
   form button{padding:12px 12px}
   #bar button{padding:7px 9px;font-size:13px}
+  .toolstatus{font-size:12px;opacity:.75;margin-top:4px}
   header{font-size:15px}
 }
 </style></head><body>
@@ -142,6 +144,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <button type="button" id="searchbtn">🔍 Chat search</button>
 <button type="button" id="exportbtn" title="Current chat Markdown file mein download karo">📄 Export chat</button>
 <button type="button" id="palettebtn" title="Quick commands (Ctrl+K)">⌨️ Commands</button>
+<button type="button" id="toolsbtn" title="Agent ke saare tools dekho">🛠️ Tools</button>
 <button type="button" id="voicebtn" title="Bolkar dene wale commands dekho">🎙️ Voice help</button>
 <button type="button" id="speak" title="Jawab awaaz mein suno (browser ki free voice)">🔊 Sunao: band</button>
 <button type="button" id="notifybtn" title="Due reminder par browser notification">🔔 Reminder alert: band</button>
@@ -151,6 +154,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <div id="searchbar"><input id="search" placeholder="Chat mein dhoondho…" autocomplete="off"><button type="button" id="allsearch">🔎 Saari chats</button></div>
 <div id="palette"><div class="box"><input id="palinput" placeholder="Command dhoondho… (Esc band)" autocomplete="off"><div id="pallist"></div></div></div>
 <div id="voicecard" style="display:none;padding:8px 16px"></div>
+<div id="toolscard" style="display:none;padding:8px 16px"></div>
 <div id="hist"></div>
 <div id="panel"></div>
 <div id="chat"><div class="msg dost">Namaste dost! Main tumhara free personal agent hoon. Kuch bhi poochho.</div></div>
@@ -193,7 +197,7 @@ chat.appendChild(d);window.scrollTo(0,document.body.scrollHeight);return span;}
 form.onsubmit=async e=>{e.preventDefault();const text=box.value.trim();if(!text)return;box.value='';lastUser=text;add(text,'me');
 const wait=add('Soch raha hoon','dost');wait.classList.add('typing');
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
-const data=await r.json();wait.textContent=data.reply||data.error||'Kuch gadbad ho gayi.';}
+const data=await r.json();wait.textContent=data.reply||data.error||'Kuch gadbad ho gayi.';if(data.tools_used&&data.tools_used.length){const t=document.createElement('div');t.className='toolstatus';t.textContent='🛠️ Tools chale: '+data.tools_used.map(x=>(x.ok?'✅ ':'❌ ')+x.name).join(' → ');wait.parentElement.appendChild(t);}}
 catch(err){wait.textContent='Server se jawab nahi aaya: '+err;}
 wait.classList.remove('typing');window.scrollTo(0,document.body.scrollHeight);
 if(speakOn&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(wait.textContent);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u);}};
@@ -208,6 +212,17 @@ voicecard.innerHTML='<div class="card"><h3 style="margin:4px 0">🎙️ Bolkar b
 +'<p style="margin:8px 0 2px">💡 Ek baar mein ek command, saaf bolo. Jawab sunna ho to 🔊 Sunao on karo.</p></div>';
 voicecard.style.display='block';
 voicecard.querySelectorAll('button[data-say]').forEach(b=>b.onclick=()=>{box.value=b.dataset.say;voicecard.style.display='none';form.requestSubmit();});};
+const toolscard=document.getElementById('toolscard');
+document.getElementById('toolsbtn').onclick=async()=>{
+if(toolscard.style.display==='block'){toolscard.style.display='none';return;}
+try{const data=await (await fetch('/api/tools')).json();
+const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.margin='4px 0';
+pre.textContent=data.help||'Tools list nahi mili.';
+toolscard.innerHTML='';const card=document.createElement('div');card.className='card';
+const h=document.createElement('h3');h.style.margin='4px 0';h.textContent='🛠️ Agent ke tools — chat mein bas kaam bolo, sahi tool khud chalega';
+card.appendChild(h);card.appendChild(pre);toolscard.appendChild(card);}
+catch(e){toolscard.textContent='Tools list nahi mili dost.';}
+toolscard.style.display='block';};
 // Voice: browser ka free Web Speech API — koi server/paid API nahi.
 let speakOn=false;
 const speakBtn=document.getElementById('speak');
@@ -711,6 +726,10 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "countdown": countdown_list(cfg.workspace),
                     "wazan": wazan_report(cfg.workspace),
                 })
+            elif self.path == "/api/tools":
+                self._json({"help": tools_help(),
+                            "tools": sorted(TOOL_SPECS),
+                            "count": len(TOOL_SPECS)})
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})
             elif self.path in ("/", "/index.html"):
@@ -847,7 +866,8 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 return
             try:
                 reply = agent.chat(str(payload.get("message", ""))[:8000])
-                out = {"reply": reply}
+                out = {"reply": reply,
+                       "tools_used": list(agent.last_tool_steps)}
             except Exception:  # keep UI alive, andar ki baat bahar nahi
                 out = {"error": "Kuch gadbad ho gayi dost, phir try karo."}
             self._json(out)

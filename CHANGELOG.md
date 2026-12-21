@@ -1,5 +1,34 @@
 # Changelog — Dost Agent
 
+## v2.4.0 — 2026-12-21
+
+- 🛠️ **Tool-use improvement — agent ab doosre tools se kaam aur achhe se
+  karta hai** (Kunal: "Now Need More Improvement To Doing Work To Using
+  Other Tools"). Quantization pipeline nahi jodi gayi (Kunal ne hatayi thi).
+  - **Tool registry** — saare 58 tools ek registry mein: category, saaf
+    description, args schema, example. `/tools` list category ke saath,
+    `/tools <naam>` detail; model ki tool instructions bhi registry se
+    banti hain, isliye list kabhi purani nahi padti. Galat args par
+    friendly Hinglish error + example, galat tool naam par sahi naam ka
+    sujhao ("mausamm" → "shayad mausam").
+  - **Multi-step chaining** — ek request mein 5 tool steps tak; model ek
+    jawab mein kai TOOL lines de to ek-ek karke chalte hain, har result
+    agle step ko milta hai (mausam → reminder → note). Wahi call dobara
+    nahi chalti, limit poori ho to sach report: kya hua, kya nahi hua.
+  - **6 naye tools** — `file_search` (workspace naam/content search),
+    `text_stats` (shabd/char + padhne/bolne ka time), `date_calc`
+    ("2026-12-22 + 30 din"), `csv_summary` (rows/columns/number total),
+    `url_title` (public page title, SSRF guard: private/localhost/
+    redirect-to-private band, timeout + size limit), `format_text`
+    (bullets/numbered/WhatsApp copy-paste format).
+  - **Safety** — sandbox workspace ke andar hi, delete tool hai hi nahi,
+    write/output size limit, tool output mein secret jaisi cheez mask.
+  - **Web UI** — jawab ke neeche "🛠️ Tools chale: ✅ mausam →
+    ✅ add_reminder" status, 🛠️ Tools button + help card, `/api/tools`.
+- Tests 335/335 (314 + 21 naye test_v240: chaining mock provider,
+  validation, SSRF block, sandbox escape, naye tools), verify_skills
+  PASS 800.
+
 ## v2.2.0 — 2026-12-21
 
 - 💻 **Local big model — Loyal 6GB jaisa raasta** (Kunal: "Build Like

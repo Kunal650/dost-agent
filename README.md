@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-2.4.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-314%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-335%20passing-brightgreen)](#tests)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -84,6 +84,15 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
 - **Voice** — web chat mein mic se Hindi mein bolo, jawab suno (browser ki
   free Web Speech API); Hindi voice commands Devanagari/Roman dono chalte
   hain, `/voice-help` poori list deta hai
+- **58 tools, multi-step kaam** — chat mein bas kaam bolo, agent sahi tool
+  khud chalata hai; ek request mein 5 tool steps tak chain (jaise mausam
+  dekho → reminder lagao → note likho), fail step sach mein batata hai,
+  aadha kaam chhupata nahi. `/tools` saari list category ke saath,
+  `/tools mausam` ek tool ki detail; web chat mein jawab ke neeche
+  "🛠️ Tools chale: ✅ mausam → ✅ add_reminder" status dikhta hai.
+  Naye tools: workspace file search, shabd gin-ti + padhne ka time,
+  date hisaab, CSV summary, public page ka title (private/localhost
+  address suraksha se band), copy-paste format (bullets/WhatsApp list)
 - **File tools** — apne `workspace/` sandbox ke andar file padhna/likhna;
   `/summarize` txt/md/csv/pdf (PDF page select bhi, scanned PDF par saaf mana)
 - **Hindi helper** — `/hindi` Devanagari↔Roman, `/proofread` spelling sudhaar,
@@ -315,7 +324,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-314 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+335 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -330,7 +339,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        314 tests
+tests/        335 tests
 ```
 
 ## License

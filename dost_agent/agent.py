@@ -20,7 +20,7 @@ from .skills import (
     record_feedback,
     record_skill_use,
 )
-from .tools import ToolBox, parse_tool_call
+from .tools import ToolBox, parse_tool_calls
 
 
 class Agent:
@@ -37,6 +37,9 @@ class Agent:
         self.session_id = new_session_id()
         self.last_user_text = ""
         self.last_skill_names: list[str] = []
+        # Pichhle jawab mein chale tools: [{"name":..., "ok": bool}] —
+        # web UI chhota status dikhata hai.
+        self.last_tool_steps: list[dict] = []
         # Tests fake lister dete hain; default asli Ollama /api/tags.
         self.model_lister = model_lister or (
             lambda: list_ollama_models(cfg.ollama_host)
@@ -197,6 +200,7 @@ class Agent:
 
     def chat(self, user_text: str) -> str:
         self.last_user_text = user_text
+        self.last_tool_steps = []
         # Hindi natural commands ("hisaab karo...", "kharcha 200 chai")
         # bina model ke seedha chalte hain — tez aur pakka.
         from .intents import route_intent
@@ -211,26 +215,64 @@ class Agent:
             save_session(self.cfg.workspace, self.session_id, self.history)
             return intent_reply
         self.history.append({"role": "user", "content": user_text})
+        # Multi-step tool chaining: ek request mein zyada se zyada
+        # max_tool_steps (default 5) tool steps. Model ek jawab mein kai
+        # TOOL lines de to woh ek-ek karke chalte hain, har result agle
+        # step ko milta hai. Fail step chhupta nahi — model ko bhi milta
+        # hai aur last_tool_steps mein bhi dikhta hai.
+        max_steps = max(1, int(self.cfg.max_tool_steps or 5))
         reply = ""
-        for step in range(self.cfg.max_tool_steps + 1):
+        steps_done = 0
+        seen_calls: set[str] = set()
+        while True:
             messages = [{"role": "system",
-                         "content": self.system_prompt(user_text, record=step == 0)}] + self.history
+                         "content": self.system_prompt(
+                             user_text, record=steps_done == 0)}] + self.history
             try:
                 reply = self.provider.chat(messages)
             except ProviderError as exc:
                 reply = f"⚠️ {exc}"
                 break
-            call = parse_tool_call(reply)
-            if call is None:
+            calls = parse_tool_calls(reply)
+            if not calls:
                 break
-            name, args = call
-            result = self.tools.run(name, args)
+            if steps_done >= max_steps:
+                reply = self._tool_limit_reply()
+                break
             self.history.append({"role": "assistant", "content": reply})
-            self.history.append(
-                {"role": "user", "content": f"TOOL RESULT ({name}):\n{result}"}
-            )
-        else:
-            reply = reply or "Tool loop zyada lamba ho gaya, ruk gaya."
+            for name, args in calls:
+                if steps_done >= max_steps:
+                    self.history.append({"role": "user", "content":
+                        f"TOOL RESULT ({name}):\nTool step limit "
+                        f"({max_steps}) poori ho gayi, ye step nahi chala."})
+                    continue
+                key = f"{name}:{sorted(args.items())!r}"
+                if key in seen_calls:
+                    result = (f"Yehi tool ({name}) isi args ke saath pehle "
+                              "chal chuka hai dost, dobara nahi chalaya.")
+                    ok = False
+                else:
+                    seen_calls.add(key)
+                    result = self.tools.run(name, args)
+                    ok = not result.startswith(
+                        ("Tool error", "Unknown tool"))
+                steps_done += 1
+                self.last_tool_steps.append({"name": name, "ok": ok})
+                self.history.append(
+                    {"role": "user",
+                     "content": f"TOOL RESULT ({name}):\n{result}"})
         self.history.append({"role": "assistant", "content": reply})
         save_session(self.cfg.workspace, self.session_id, self.history)
         return reply
+
+    def _tool_limit_reply(self) -> str:
+        done = [s["name"] for s in self.last_tool_steps if s["ok"]]
+        failed = [s["name"] for s in self.last_tool_steps if not s["ok"]]
+        parts = ["🛠️ Tool step limit poori ho gayi dost, yahin ruk gaya."]
+        if done:
+            parts.append(f"Ho gaya: {', '.join(done)}.")
+        if failed:
+            parts.append(f"Nahi hua: {', '.join(failed)}.")
+        parts.append("Baaki kaam alag message mein bolo, wahan se aage "
+                     "badha dunga.")
+        return " ".join(parts)

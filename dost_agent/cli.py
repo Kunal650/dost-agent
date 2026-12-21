@@ -41,6 +41,7 @@ from .notes import (
 from .setup_wizard import setup_report
 from .summarize import summarize_file
 from .voice_help import voice_help_text
+from .tools import tools_help
 from .mausam import mausam_command
 from .mood import mood_command
 from .health import (bmi_command, health_report, neend_command,
@@ -106,6 +107,7 @@ HELP = """Commands:
   /budget 10000      Mahina kharcha budget (/budget = haal, /budget band = hatao)
   /wazan 70          Wazan likho kg mein (/wazan report · /bmi 70 175 BMI hisaab)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
+  /tools [naam]      Agent ke saare tools category ke saath (/tools mausam = detail)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -183,6 +185,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 continue
             if text in ("/voice-help", "/voice", "/awaaz", "/आवाज़"):
                 print(voice_help_text())
+                continue
+            if _cmd(text, "/tools", "/tool"):
+                print(tools_help(text.split(None, 1)[1] if " " in text else ""))
                 continue
             if text == "/memory":
                 try:
