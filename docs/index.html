@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dost Agent — Free Hinglish AI Agent with 500 Skills</title>
+<meta name="description" content="Dost Agent is a free, open-source Hinglish personal AI agent with 500 skills. Runs locally on Ollama — no subscription, no API bill.">
+<meta property="og:title" content="Dost Agent — Free Hinglish AI Agent, 500 Skills">
+<meta property="og:description" content="500 skills wala free personal AI agent jo tumhare apne PC par chalta hai. No subscription, no API bill.">
+<meta property="og:image" content="social-preview.png">
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#9da7b3;--accent:#f0883e;--accent2:#3fb950}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 20px 64px}
+  header{text-align:center;padding:48px 0 8px}
+  h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 8px}
+  .pitch{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:720px;margin:0 auto 24px}
+  .pitch strong{color:var(--text)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text);background:var(--card)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#16100a}
+  .btn:hover{filter:brightness(1.12)}
+  .preview{width:100%;height:auto;border:1px solid var(--border);border-radius:14px;margin:16px 0 8px}
+  h2{font-size:1.5rem;margin:44px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  ol.steps li{margin-bottom:10px}
+  code{background:#21262d;padding:2px 7px;border-radius:6px;font-size:.92em;word-break:break-all}
+  pre{background:#010409;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+  pre code{background:none;padding:0}
+  .honest{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;color:var(--muted)}
+  .honest strong{color:var(--text)}
+  footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.92rem}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🤝 Dost Agent</h1>
+    <p class="pitch"><strong>500 skills wala free Hinglish personal AI agent</strong> jo tumhare
+    apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.</p>
+    <p class="pitch">A free, open-source, local-first personal AI agent. It runs an open model
+    on your own computer, remembers things in plain Markdown files, and chats in Hinglish
+    from your terminal or browser.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Kunal650/dost-agent">⭐ Star on GitHub</a>
+      <a class="btn" href="https://github.com/Kunal650/dost-agent/releases/tag/v0.5.0">⬇️ Latest release v0.5.0</a>
+      <a class="btn" href="https://github.com/Kunal650/dost-agent/discussions/1">💬 Join the discussion</a>
+    </div>
+    <img class="preview" src="social-preview.png" alt="Dost Agent — Free Hinglish AI Agent, 500 Skills" width="1280" height="640">
+  </header>
+
+  <h2>🎯 500 Skills, 25 Categories</h2>
+  <p>Har message par agent khud sahi skill chun leta hai — Hindi writing, YouTube video,
+  Instagram, freelance, dukaan marketing, coding, paisa, career, research aur bhi.
+  <code>/why</code> se pata chalta hai kaunsi skill kyun chuni, aur "ye skill galat thi"
+  bolne par agent seekh bhi leta hai.</p>
+  <p>On every message the agent auto-matches the best of its 500 skills (25 categories × 20)
+  and loads its steps and safety rules — no setup needed.</p>
+
+  <h2>✨ Features</h2>
+  <div class="grid">
+    <div class="card"><h3>💬 Hinglish Chat</h3><p>Terminal ya browser/phone (ghar ke Wi-Fi) se chat. CLI + tiny local web UI, dark mode ke saath.</p></div>
+    <div class="card"><h3>🧠 Memory + Personality</h3><p><code>MEMORY.md</code> mein baatein yaad, <code>SOUL.md</code> se andaaz badlo. Sab plain files, tumhare control mein.</p></div>
+    <div class="card"><h3>🔎 Free Web Search</h3><p>Bina API key ke internet search. Taaza jaankari par khud search karke source link deta hai.</p></div>
+    <div class="card"><h3>🎙️ Voice</h3><p>Web chat mein mic se bolo, jawab suno — browser ki free voice, koi paid API nahi.</p></div>
+    <div class="card"><h3>📝 Notes, Reminders, Todo</h3><p><code>/remind kal 10:00 video banana</code> — Hinglish time samajhta hai. <code>/briefing</code> mein din ka plan.</p></div>
+    <div class="card"><h3>📔 Journal + History</h3><p>Daily journal, weekly summary, har chat auto-save — <code>/history</code>, <code>/resume</code>, export bhi.</p></div>
+    <div class="card"><h3>📄 File Summary</h3><p><code>/summarize kahani.txt</code> — txt/md/csv ka summary, sandbox folder ke andar hi.</p></div>
+    <div class="card"><h3>✏️ Hindi Helper</h3><p>Devanagari↔Roman convert aur Hinglish proofread — offline, bina model ke bhi.</p></div>
+    <div class="card"><h3>🧮 Calculator + Units</h3><p><code>/calc 15% of 2000</code>, <code>/calc 10 km to miles</code> — safe calculator, live currency rate invent nahi hota.</p></div>
+    <div class="card"><h3>📦 Backup</h3><p><code>/export</code> se memory+notes+chats ki zip, <code>/import</code> se restore — validation ke saath.</p></div>
+    <div class="card"><h3>🤖 Model Picker</h3><p><code>/model</code> se Ollama models list aur bina restart switch. Optional free Gemini/Groq tier apni key se.</p></div>
+    <div class="card"><h3>🔒 Safe by Default</h3><p>Files sirf apne <code>workspace/</code> sandbox mein, koi unrestricted shell nahi, risky kaam se pehle confirm.</p></div>
+  </div>
+
+  <h2>⚡ Install — 3 Steps</h2>
+  <ol class="steps">
+    <li><strong>Python 3.10+</strong> aur <strong>Ollama</strong> install karo —
+      <a href="https://www.python.org/downloads/">python.org</a> ·
+      <a href="https://ollama.com/download">ollama.com</a></li>
+    <li>Model pull karo: <code>ollama pull qwen2.5:7b</code> (16 GB RAM) —
+      8 GB RAM ho to <code>ollama pull qwen2.5:3b</code></li>
+    <li>Repo clone karke chalao — koi <code>pip install</code> nahi chahiye (stdlib-only):</li>
+  </ol>
+  <pre><code>git clone https://github.com/Kunal650/dost-agent.git
+cd dost-agent
+python -m dost_agent          # terminal chat
+python -m dost_agent --web    # browser chat
+python -m dost_agent --demo   # bina model ke check</code></pre>
+
+  <h2>🙏 Sach baat / Honest limits</h2>
+  <div class="honest">
+    <p><strong>Ye cloud agent jaisa powerful nahi hai.</strong> Jawab ki quality tumhare PC
+    aur local model par depend karti hai — chhota model matlab simple jawab. Ye khud
+    Instagram/YouTube par login karke publish nahi kar sakta, aur internet search ke
+    alawa live data nahi laata. Badle mein: <strong>hamesha free, private, aur tumhara
+    data tumhare PC par hi rehta hai.</strong></p>
+    <p>It won't match a big cloud model, and it can't log into your accounts for you.
+    In return it's free forever, private, and your data never leaves your computer.</p>
+  </div>
+
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Kunal650/dost-agent">⭐ GitHub par Star karo</a>
+    <a class="btn" href="https://github.com/Kunal650/dost-agent#readme">📖 Full README</a>
+  </div>
+
+  <footer>
+    Dost Agent · MIT License · Made by <a href="https://github.com/Kunal650">Kunal Kumar Roshan</a> ·
+    <a href="https://github.com/Kunal650/dost-agent">github.com/Kunal650/dost-agent</a>
+  </footer>
+</div>
+</body>
+</html>
