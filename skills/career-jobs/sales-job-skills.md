@@ -4,6 +4,9 @@ title: Sales Job Skills
 description: Sales Job Skills: bikri ka kaam. Jab user ko bikri ka kaam ho, ye skill use karo.
 category: career-jobs
 triggers: [sales job skills, bikri ka kaam, sales, job, skills, bikri, kaam, work, kam, career jobs, career, jobs]
+next_skills: [customer-support-skills, typing-job, email-lekhan]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Sales Job Skills
@@ -34,6 +37,15 @@ Record: [kahan apply kiya, kab]
 
 Namuna bharav — "Sales Job Skills" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **sales basics**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Naukri ke liye bikri ka kaam chahiye, tajurba kam hai."
+Jawab ka namuna: sales basics sach par rakho, har point ke saath asal kaam ka namuna. Ant mein aaj ka ek kadam (apply/follow-up) aur naukri ke naam par paisa dene se chetaavni.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, sales basics ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, bikri ka kaam ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Resume mein sach hai, badha-chadha nahi?
 - [ ] Har application ka record hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Sales Job Skills" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **sales basics**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `customer-support-skills` (Customer Support Skills, career-jobs) — iske baad graahak seva par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `typing-job` (Typing Job, career-jobs) — iske baad typing ka kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Naukri ke naam par paisa maangne walo se bacho. Jhootha anubhav kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Brand Kit
 description: Brand Kit: dukaan ki pehchan. Jab user ko dukaan ki pehchan ho, ye skill use karo.
 category: design-creative
 triggers: [brand kit, dukaan ki pehchan, brand, kit, dukaan, shop, dukan, pehchan, design creative, design, creative]
+next_skills: [banner-design, poster-banana, reel-caption-hinglish]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Brand Kit
@@ -34,6 +37,15 @@ Khaali jagah: [bheed nahi]
 
 Namuna bharav — "Brand Kit" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **brand kit sheet**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mere liye dukaan ki pehchan banana hai, dukaan par lagega."
+Jawab ka namuna: brand kit sheet bada text pehle, 2-3 rang, khaali jagah ke saath varnan karo. Chhote size mein padha jayega ya nahi — ye jaanch bhi batao. Dusre ka design copy nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, brand kit sheet ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, dukaan ki pehchan ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Chhote size mein bhi padha jata hai?
 - [ ] Rang 3 se zyada to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Brand Kit" ke liye: upar wale template mein apni asal jaankar
 
 ## Output format
 Deliverable: **brand kit sheet**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `banner-design` (Banner Design, design-creative) — iske baad dukaan banner par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Dusre ka design/logo copy mat karo. Muft font/photo ka license dekho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

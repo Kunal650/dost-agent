@@ -4,6 +4,9 @@ title: Truelancer Proposal
 description: Truelancer Proposal: Indian client ke liye. Jab user ko Indian client ke liye ho, ye skill use karo.
 category: freelance-business
 triggers: [truelancer proposal, indian client ke liye, truelancer, proposal, indian, client, freelance business, freelance, business]
+next_skills: [proposal-lekhan, client-sawal-jawab, budget-banana]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Truelancer Proposal
@@ -34,6 +37,15 @@ Delivery: [samay + revision ki hadd likhit mein]
 
 Namuna bharav — "Truelancer Proposal" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **proposal draft**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Freelance mein Indian client ke liye kaise karun, pehla client chahiye."
+Jawab ka namuna: proposal draft seedha istemal layak do, phir 3 chhote kadam aaj ke liye. Daam/samay likhit mein rakho aur scam wali chetaavni ek line mein do.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, proposal draft ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, Indian client ke liye ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam kaam ke hisaab se hai, andaze se nahi?
 - [ ] Sample asli kaam dikhata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Truelancer Proposal" ke liye: upar wale template mein apni as
 
 ## Output format
 Deliverable: **proposal draft**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `proposal-lekhan` (Proposal Lekhan, freelance-business) — iske baad job par proposal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `client-sawal-jawab` (Client Sawal Jawab, freelance-business) — iske baad buyer ke sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe vaade aur fake review kabhi nahi. Payment platform ke bahar le jaane wale scam se bacho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

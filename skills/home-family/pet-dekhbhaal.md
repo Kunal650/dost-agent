@@ -4,6 +4,9 @@ title: Pet Dekhbhaal
 description: Pet Dekhbhaal: paltu jaanwar. Jab user ko paltu jaanwar ho, ye skill use karo.
 category: home-family
 triggers: [pet dekhbhaal, paltu jaanwar, pet, dekhbhaal, dekhbhal, paltu, jaanwar, janwar, home family, home, family]
+next_skills: [kapde-dhona, buzurg-dekhbhaal, budget-banana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Pet Dekhbhaal
@@ -34,6 +37,15 @@ Mahina: [bill/budget review]
 
 Namuna bharav — "Pet Dekhbhaal" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **pet care routine**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ghar mein paltu jaanwar ka bandobast karna hai."
+Jawab ka namuna: pet care routine zimmedaari baant kar do (kaun, kab), list aisi ki fridge par lag sake. Bijli/gas ka bada kaam mistri ko — ye ek line zaroor.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, pet care routine ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, paltu jaanwar ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Kaam likhe hue hain, yaad par nahi?
 - [ ] Zimmedaari baanti hui hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Pet Dekhbhaal" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **pet care routine**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `kapde-dhona` (Kapde Dhona, home-family) — iske baad kapdon ki dekhbhaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `buzurg-dekhbhaal` (Buzurg Dekhbhaal, home-family) — iske baad bado ki seva par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Bijli/gas ke kaam mein savdhani; bada kaam mistri se karwao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

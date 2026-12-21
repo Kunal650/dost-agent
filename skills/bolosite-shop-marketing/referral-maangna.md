@@ -4,6 +4,9 @@ title: Referral Maangna
 description: Referral Maangna: dukaandaar se referral. Jab user ko dukaandaar se referral ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [referral maangna, dukaandaar se referral, referral, maangna, maangnaa, mangna, dukaandaar, dukandar, bolosite shop marketing, bolosite, shop, marketing]
+next_skills: [dukaan-pitch-30s, whatsapp-status-copy, dm-script-shop]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Referral Maangna
@@ -34,6 +37,15 @@ Bandobast: [link unke WhatsApp status par lagao]
 
 Namuna bharav — "Referral Maangna" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **referral script**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ek kirana dukaan wale ko dukaandaar se referral samjhana hai."
+Jawab ka namuna: referral script dukaandaar ki bhasha mein do — pehle free fayda (bolne se website, WhatsApp order), Pro baad mein. Example ko example hi bolo, jhootha customer kabhi mat ginnao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, referral script ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, dukaandaar se referral ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Demo unki apni dukaan par dikhaya?
 - [ ] Har daava bolosite.in se mel khata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Referral Maangna" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **referral script**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-status-copy` (WhatsApp Status Copy, bolosite-shop-marketing) — iske baad status ke liye copy par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dm-script-shop` (DM Script Shop, instagram-social) — iske baad dukaandaar ko pehla DM par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe customer/testimonial/count kabhi mat banao. Example shop ko example hi bolo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

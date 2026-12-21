@@ -4,6 +4,9 @@ title: Hotel Chunna
 description: Hotel Chunna: rukne ki jagah. Jab user ko rukne ki jagah ho, ye skill use karo.
 category: travel
 triggers: [hotel chunna, rukne ki jagah, hotel, chunna, chunnaa, rukne, jagah, travel]
+next_skills: [photo-spots, trip-plan, budget-banana]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Hotel Chunna
@@ -34,6 +37,15 @@ Wapsi: [pehle se tay]
 
 Namuna bharav — "Hotel Chunna" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **hotel shortlist criteria**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Yatra ke liye rukne ki jagah chahiye, budget kam hai."
+Jawab ka namuna: hotel shortlist criteria din ke hisaab se do, kharch alag-alag (aana-jaana/rukna/khana), ek din halka rakho. Keemat booking se pehle khud jaanchne ko bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, hotel shortlist criteria ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, rukne ki jagah ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Ticket/hotel ki keemat booking se pehle jaanchi?
 - [ ] Dastavej ki photo phone mein hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Hotel Chunna" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **hotel shortlist criteria**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `photo-spots` (Photo Spots, travel) — iske baad tasveer ki jagah par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ticket/hotel ki keemat badalti hai; booking se pehle khud jaancho. Anjaan link par payment mat karo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

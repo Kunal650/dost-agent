@@ -4,6 +4,9 @@ title: Meeting Baat
 description: Meeting Baat: baithak mein bolna. Jab user ko baithak mein bolna ho, ye skill use karo.
 category: communication
 triggers: [meeting baat, baithak mein bolna, meeting, miting, baat, bat, baithak, bolna, bolnaa, communication]
+next_skills: [public-speaking, interview-baat, salary-baat]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Meeting Baat
@@ -34,6 +37,15 @@ Ant: [dhanyavaad + samay]
 
 Namuna bharav — "Meeting Baat" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **talking points**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe baithak mein bolna hai, baat bigadne ka darr hai."
+Jawab ka namuna: talking points ready-to-send roop mein do — chhota, saaf, ilzaam bina. Saath mein bolo kab bhejna hai aur gusse mein bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, talking points ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, baithak mein bolna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Baat chhoti aur saaf hai?
 - [ ] Gusse mein to nahi bheja ja raha?
@@ -50,6 +62,13 @@ Namuna bharav — "Meeting Baat" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **talking points**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `public-speaking` (Public Speaking, communication) — iske baad logo ke saamne bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `interview-baat` (Interview Baat, communication) — iske baad saakshatkaar jawab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `salary-baat` (Salary Baat, career-jobs) — iske baad vetan par baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kisi ko dhamki/gali wala sandesh kabhi mat likho. Niji jaankari aage mat badhao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

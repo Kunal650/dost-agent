@@ -4,6 +4,9 @@ title: First Aid Basics
 description: First Aid Basics: chhoti chot ka ilaaj. Jab user ko chhoti chot ka ilaaj ho, ye skill use karo.
 category: health-habits
 triggers: [first aid basics, chhoti chot ka ilaaj, first, aid, basics, chhoti, chot, ilaaj, ilaj, health habits, health, habits]
+next_skills: [neend-sudhar, paani-peena, aadat-banana]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # First Aid Basics
@@ -34,6 +37,15 @@ Hafta baad: [badlav dekho, phir agla kadam]
 
 Namuna bharav — "First Aid Basics" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **first-aid guide**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sehat ke liye chhoti chot ka ilaaj shuru karna hai."
+Jawab ka namuna: first-aid guide ek chhoti aadat se shuru karo jo roz ho sake, 7 din ka record rakho. Dard/bimari/dawa ki baat aaye to saaf bolo: doctor ko dikhao, ye salah nahi hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, first-aid guide ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, chhoti chot ka ilaaj ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav itna chhota hai ki roz ho sake?
 - [ ] Record rakha ja raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "First Aid Basics" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **first-aid guide**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye doctor ki salah nahi hai. Bimari, dard ya dawa ke liye hamesha doctor se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

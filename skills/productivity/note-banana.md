@@ -4,6 +4,9 @@ title: Note Banana
 description: Note Banana: saaf notes. Jab user ko saaf notes ho, ye skill use karo.
 category: productivity
 triggers: [note banana, saaf notes, note, banana, make, bananaa, saaf, saf, notes, productivity]
+next_skills: [meeting-notes, todo-list-saaf, bolna-seekho]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Note Banana
@@ -34,6 +37,15 @@ Hafta: [ek din halka rakho]
 
 Namuna bharav — "Note Banana" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **structured notes**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Din bhar busy rehta hoon, saaf notes kaise karun?"
+Jawab ka namuna: structured notes aaj se shuru hone layak do — 3 se zyada 'zaroori' nahi. Har kadam ke saath samay likho aur raat ke review ka ek sawaal do.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, structured notes ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, saaf notes ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] List mein 3 se zyada 'zaroori' to nahi?
 - [ ] Bada kaam chhote hisso mein tota hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Note Banana" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **structured notes**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `meeting-notes` (Meeting Notes, productivity) — iske baad baatcheet ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `todo-list-saaf` (Todo List Saaf, productivity) — iske baad bikhri list saaf karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bolna-seekho` (Bolna Seekho, personal-growth) — iske baad saaf bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Thakaan ko nazarandaaz mat karo; neend aur aaram bhi plan ka hissa hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

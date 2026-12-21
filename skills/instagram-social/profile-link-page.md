@@ -4,6 +4,9 @@ title: Profile Link Page
 description: Profile Link Page: bio link ka sahi use. Jab user ko bio link ka sahi use ho, ye skill use karo.
 category: instagram-social
 triggers: [profile link page, bio link ka sahi use, profile, link, page, bio, sahi, use, instagram social, instagram, social]
+next_skills: [bio-optimizer, trending-audio-check, google-profile-tip]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Profile Link Page
@@ -34,6 +37,15 @@ Caption: [hook line + fayda + link/CTA]
 
 Namuna bharav — "Profile Link Page" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **link page plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri dukaan ki reel ke liye bio link ka sahi use chahiye."
+Jawab ka namuna: link page plan ready-to-post roop mein do — copy-paste karne layak. Saath mein ek line: kab post karna aur pehle ghante kya karna hai. Jhootha daava bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, link page plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, bio link ka sahi use ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehla frame bina awaaz ke bhi samajh aata hai?
 - [ ] Ek reel mein sirf ek idea hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Profile Link Page" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **link page plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `bio-optimizer` (Bio Optimizer, instagram-social) — iske baad bio mein saaf vaada par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `trending-audio-check` (Trending Audio Check, instagram-social) — iske baad audio use karna safe hai ya nahi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `google-profile-tip` (Google Profile Tip, bolosite-shop-marketing) — iske baad Google par dukaan + link par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Fake followers/likes kabhi nahi; spam DM/comment nahi. Dusron ki photo bina ijazat nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

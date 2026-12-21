@@ -4,6 +4,9 @@ title: Dawa Yaad
 description: Dawa Yaad: dawa ka samay. Jab user ko dawa ka samay ho, ye skill use karo.
 category: health-habits
 triggers: [dawa yaad, dawa ka samay, dawa, dawaa, yaad, yad, samay, time, health habits, health, habits]
+next_skills: [neend-sudhar, paani-peena, samay-ki-kadar]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Dawa Yaad
@@ -34,6 +37,15 @@ Hafta baad: [badlav dekho, phir agla kadam]
 
 Namuna bharav — "Dawa Yaad" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **medicine reminder plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sehat ke liye dawa ka samay shuru karna hai."
+Jawab ka namuna: medicine reminder plan ek chhoti aadat se shuru karo jo roz ho sake, 7 din ka record rakho. Dard/bimari/dawa ki baat aaye to saaf bolo: doctor ko dikhao, ye salah nahi hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, medicine reminder plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, dawa ka samay ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav itna chhota hai ki roz ho sake?
 - [ ] Record rakha ja raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Dawa Yaad" ke liye: upar wale template mein apni asal jaankar
 
 ## Output format
 Deliverable: **medicine reminder plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `samay-ki-kadar` (Samay Ki Kadar, personal-growth) — iske baad samay bachaana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye doctor ki salah nahi hai. Bimari, dard ya dawa ke liye hamesha doctor se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

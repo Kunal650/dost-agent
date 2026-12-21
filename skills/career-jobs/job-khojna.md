@@ -4,6 +4,9 @@ title: Job Khojna
 description: Job Khojna: naukri dhoondhna. Jab user ko naukri dhoondhna ho, ye skill use karo.
 category: career-jobs
 triggers: [job khojna, naukri dhoondhna, job, khojna, khojnaa, naukri, dhoondhna, dhoondhnaa, dhundhna, career jobs, career, jobs]
+next_skills: [govt-job-taiyaari, internship-khoj, whatsapp-message-saaf]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Job Khojna
@@ -34,6 +37,15 @@ Record: [kahan apply kiya, kab]
 
 Namuna bharav — "Job Khojna" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **job shortlist**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Naukri ke liye naukri dhoondhna chahiye, tajurba kam hai."
+Jawab ka namuna: job shortlist sach par rakho, har point ke saath asal kaam ka namuna. Ant mein aaj ka ek kadam (apply/follow-up) aur naukri ke naam par paisa dene se chetaavni.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, job shortlist ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, naukri dhoondhna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Resume mein sach hai, badha-chadha nahi?
 - [ ] Har application ka record hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Job Khojna" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **job shortlist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `govt-job-taiyaari` (Govt Job Taiyaari, career-jobs) — iske baad sarkari naukri par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `internship-khoj` (Internship Khoj, career-jobs) — iske baad prashikshan khojna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Naukri ke naam par paisa maangne walo se bacho. Jhootha anubhav kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

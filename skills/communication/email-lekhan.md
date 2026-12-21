@@ -4,6 +4,9 @@ title: Email Lekhan
 description: Email Lekhan: kaam ka email. Jab user ko kaam ka email ho, ye skill use karo.
 category: communication
 triggers: [email lekhan, kaam ka email, email, lekhan, kaam, work, kam, communication]
+next_skills: [speech-lekhan, whatsapp-message-saaf, email-job-apply]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Email Lekhan
@@ -34,6 +37,15 @@ Ant: [dhanyavaad + samay]
 
 Namuna bharav — "Email Lekhan" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **email draft**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe kaam ka email hai, baat bigadne ka darr hai."
+Jawab ka namuna: email draft ready-to-send roop mein do — chhota, saaf, ilzaam bina. Saath mein bolo kab bhejna hai aur gusse mein bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, email draft ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, kaam ka email ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Baat chhoti aur saaf hai?
 - [ ] Gusse mein to nahi bheja ja raha?
@@ -50,6 +62,13 @@ Namuna bharav — "Email Lekhan" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **email draft**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `speech-lekhan` (Speech Lekhan, communication) — iske baad bhashan likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `email-job-apply` (Email Job Apply, career-jobs) — iske baad email se aavedan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kisi ko dhamki/gali wala sandesh kabhi mat likho. Niji jaankari aage mat badhao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

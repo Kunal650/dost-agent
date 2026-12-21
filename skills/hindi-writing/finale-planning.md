@@ -4,6 +4,9 @@ title: Finale Planning
 description: Finale Planning: ant ke sawaalon ka jawab. Jab user ko ant ke sawaalon ka jawab ho, ye skill use karo.
 category: hindi-writing
 triggers: [finale planning, ant ke sawaalon ka jawab, finale, planning, ant, sawaalon, sawalon, jawab, hindi writing, hindi, writing]
+next_skills: [cliffhanger-ending, suspense-kahani-hook, series-planning]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Finale Planning
@@ -34,6 +37,15 @@ Ant: [adhoora sawaal — agla hissa sunna pade]
 
 Namuna bharav — "Finale Planning" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **finale outline**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri suspense kahani ke liye ant ke sawaalon ka jawab chahiye, audience phone par sunne wale hain."
+Jawab ka namuna: pehle 1 line mein mood pakdo, phir finale outline do — har option ke saath ek line mein kyun kaam karega. Aakhir mein bolo: "Inmein se jo pasand aaye, usi par agla scene banata hoon."
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, finale outline ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, ant ke sawaalon ka jawab ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehli 3 line mein sawaal khada hua?
 - [ ] Har scene mein kuch naya hua, sirf baatein nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Finale Planning" ke liye: upar wale template mein apni asal j
 
 ## Output format
 Deliverable: **finale outline**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `series-planning` (Series Planning, youtube-video) — iske baad video series ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Original kaam likho; kisi aur ki kahani copy mat karo. Bachchon se juda koi galat content kabhi nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

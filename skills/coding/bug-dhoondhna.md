@@ -4,6 +4,9 @@ title: Bug Dhoondhna
 description: Bug Dhoondhna: error ki jad pakadna. Jab user ko error ki jad pakadna ho, ye skill use karo.
 category: coding
 triggers: [bug dhoondhna, error ki jad pakadna, bug, dhoondhna, dhoondhnaa, dhundhna, error, jad, pakadna, pakadnaa, coding]
+next_skills: [regex-helper, python-script-banana, prompt-likhna]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Bug Dhoondhna
@@ -34,6 +37,15 @@ README: [chalane ke steps]
 
 Namuna bharav — "Bug Dhoondhna" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **bug report + fix**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe error ki jad pakadna hai, Python seekh raha hoon."
+Jawab ka namuna: pehle chhota chalta hua bug report + fix do, phir har hisse ko 1-1 line mein samjhao, ant mein chalane ka command aur ek test example. Password/key code mein kabhi nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, bug report + fix ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, error ki jad pakadna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Code chalakar test kiya, sirf likha nahi?
 - [ ] Error aane par saaf message aata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Bug Dhoondhna" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **bug report + fix**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `regex-helper` (Regex Helper, coding) — iske baad pattern se text dhoondhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Dusre ka code bina license dekhe copy mat karo. Password/key code mein kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

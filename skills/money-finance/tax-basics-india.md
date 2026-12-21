@@ -4,6 +4,9 @@ title: Tax Basics India
 description: Tax Basics India: tax ki buniyadi baat. Jab user ko tax ki buniyadi baat ho, ye skill use karo.
 category: money-finance
 triggers: [tax basics india, tax ki buniyadi baat, tax, basics, india, indiaa, buniyadi, baat, bat, money finance, money, finance]
+next_skills: [bank-account-basics, share-bazaar-basics, rate-badhana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Tax Basics India
@@ -34,6 +37,15 @@ Mahina ant: [hisaab milao]
 
 Namuna bharav — "Tax Basics India" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **tax summary**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Paise ko lekar tax ki buniyadi baat samajhna hai, aamdani kam hai."
+Jawab ka namuna: tax summary asal numberon ke namune ke saath do (namuna hai, saaf bolo), bachat pehle alag. Ant mein: ye jaankari hai, financial salah nahi; bada faisla expert se.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, tax summary ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, tax ki buniyadi baat ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Aamdani-kharch likha hua hai, andaza nahi?
 - [ ] Bachat kharch se pehle alag hui?
@@ -50,6 +62,13 @@ Namuna bharav — "Tax Basics India" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **tax summary**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `bank-account-basics` (Bank Account Basics, money-finance) — iske baad khata samajhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `share-bazaar-basics` (Share Bazaar Basics, money-finance) — iske baad bazaar ki buniyad par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rate-badhana` (Rate Badhana, freelance-business) — iske baad daam badhane ki baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Nivesh ki guarantee kabhi mat do. Ye jaankari hai, financial salah nahi; bada faisla expert se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

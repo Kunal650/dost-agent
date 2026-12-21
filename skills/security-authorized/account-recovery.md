@@ -4,6 +4,9 @@ title: Account Recovery
 description: Account Recovery: khata wapas paana. Jab user ko khata wapas paana ho, ye skill use karo.
 category: security-authorized
 triggers: [account recovery, khata wapas paana, account, recovery, khata, khataa, wapas, paana, paanaa, pana, security authorized, security, authorized]
+next_skills: [apna-account-test, bug-bounty-shuruaat, python-script-banana]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Account Recovery
@@ -34,6 +37,15 @@ Report: [kadam + saboot + asar saaf shabdon mein]
 
 Namuna bharav — "Account Recovery" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **recovery steps**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Apne account par khata wapas paana jaanchna hai, ijazat hai."
+Jawab ka namuna: recovery steps sirf apne/authorized scope mein kadam-dar-kadam do, saboot kaise rakhna hai batao. Asli user ka data chhuna mana hai — ye pehle bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, recovery steps ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, khata wapas paana ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Har test scope ke andar hai?
 - [ ] Asli user ka data chhua to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Account Recovery" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **recovery steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `apna-account-test` (Apna Account Test, security-authorized) — iske baad apne account ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Bina ijazat kisi system mein ghusna apradh hai. Ye skills sirf apne ya authorized bug-bounty scope ke liye hain. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

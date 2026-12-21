@@ -4,6 +4,9 @@ title: Backup Data
 description: Backup Data: data surakshit. Jab user ko data surakshit ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [backup data, data surakshit, backup, data, dataa, surakshit, data spreadsheets, spreadsheets]
+next_skills: [data-saaf-karna, survey-data, budget-banana]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Backup Data
@@ -34,6 +37,15 @@ Backup: [copy alag jagah]
 
 Namuna bharav — "Backup Data" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **backup plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sheet mein data surakshit karna hai, data thoda bikhra hai."
+Jawab ka namuna: backup plan column ke naam aur ek bhari hui namuna row ke saath do, formula likh kar dikhao aur total haath se milane ko bolo. Niji data share karne se pehle chetaavni.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, backup plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, data surakshit ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Total haath ke hisaab se milta hai?
 - [ ] Duplicate entry jaanchi?
@@ -50,6 +62,13 @@ Namuna bharav — "Backup Data" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **backup plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `data-saaf-karna` (Data Saaf Karna, data-spreadsheets) — iske baad galat entry sudharna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `survey-data` (Survey Data, data-spreadsheets) — iske baad sarvekshan saar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Niji data (phone, paisa) share karne se pehle socho; sheet kise dikh rahi hai jaancho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

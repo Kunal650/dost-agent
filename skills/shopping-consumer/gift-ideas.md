@@ -4,6 +4,9 @@ title: Gift Ideas
 description: Gift Ideas: tohfa vichaar. Jab user ko tohfa vichaar ho, ye skill use karo.
 category: shopping-consumer
 triggers: [gift ideas, tohfa vichaar, gift, ideas, tohfa, tohfaa, vichaar, vichar, shopping consumer, shopping, consumer]
+next_skills: [phone-chunna, laptop-chunna, side-income-ideas]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Gift Ideas
@@ -34,6 +37,15 @@ Bill sambhal kar rakho
 
 Namuna bharav — "Gift Ideas" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **gift list**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Kharidne se pehle tohfa vichaar samajhna hai, budget tay hai."
+Jawab ka namuna: gift list zaroorat ke hisaab se do, 2-3 jagah daam milane aur return niyam padhne ko bolo. Bahut sasta = dhokha ho sakta hai, ye yaad dilao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, gift list ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, tohfa vichaar ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam 2-3 jagah milaya?
 - [ ] Review ki tareekh/photo dekhi?
@@ -50,6 +62,13 @@ Namuna bharav — "Gift Ideas" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **gift list**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `laptop-chunna` (Laptop Chunna, shopping-consumer) — iske baad laptop chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `side-income-ideas` (Side Income Ideas, money-finance) — iske baad extra kamai ke vichaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Anjaan link/QR par payment mat karo. Bahut sasta matlab aksar dhokha. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

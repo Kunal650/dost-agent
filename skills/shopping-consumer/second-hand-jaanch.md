@@ -4,6 +4,9 @@ title: Second Hand Jaanch
 description: Second Hand Jaanch: purani cheez jaanchna. Jab user ko purani cheez jaanchna ho, ye skill use karo.
 category: shopping-consumer
 triggers: [second hand jaanch, purani cheez jaanchna, second, hand, jaanch, check, janch, purani, cheez, chiz, jaanchna, jaanchnaa, janchna, shopping consumer]
+next_skills: [sale-jaanch, phone-chunna, price-decide]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Second Hand Jaanch
@@ -34,6 +37,15 @@ Bill sambhal kar rakho
 
 Namuna bharav — "Second Hand Jaanch" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **used-item checklist**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Kharidne se pehle purani cheez jaanchna samajhna hai, budget tay hai."
+Jawab ka namuna: used-item checklist zaroorat ke hisaab se do, 2-3 jagah daam milane aur return niyam padhne ko bolo. Bahut sasta = dhokha ho sakta hai, ye yaad dilao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, used-item checklist ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, purani cheez jaanchna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam 2-3 jagah milaya?
 - [ ] Review ki tareekh/photo dekhi?
@@ -50,6 +62,13 @@ Namuna bharav — "Second Hand Jaanch" ke liye: upar wale template mein apni asa
 
 ## Output format
 Deliverable: **used-item checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `sale-jaanch` (Sale Jaanch, shopping-consumer) — iske baad chhoot asli hai par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Anjaan link/QR par payment mat karo. Bahut sasta matlab aksar dhokha. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

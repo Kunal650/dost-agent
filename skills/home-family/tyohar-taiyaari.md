@@ -4,6 +4,9 @@ title: Tyohar Taiyaari
 description: Tyohar Taiyaari: tyohar ka plan. Jab user ko tyohar ka plan ho, ye skill use karo.
 category: home-family
 triggers: [tyohar taiyaari, tyohar ka plan, tyohar, taiyaari, taiyari, plan, home family, home, family]
+next_skills: [mehmaan-taiyaari, chhat-barsaat, bachat-plan]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Tyohar Taiyaari
@@ -34,6 +37,15 @@ Mahina: [bill/budget review]
 
 Namuna bharav — "Tyohar Taiyaari" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **festival checklist**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ghar mein tyohar ka plan ka bandobast karna hai."
+Jawab ka namuna: festival checklist zimmedaari baant kar do (kaun, kab), list aisi ki fridge par lag sake. Bijli/gas ka bada kaam mistri ko — ye ek line zaroor.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, festival checklist ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, tyohar ka plan ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Kaam likhe hue hain, yaad par nahi?
 - [ ] Zimmedaari baanti hui hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Tyohar Taiyaari" ke liye: upar wale template mein apni asal j
 
 ## Output format
 Deliverable: **festival checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `mehmaan-taiyaari` (Mehmaan Taiyaari, home-family) — iske baad mehmaan nawazi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `chhat-barsaat` (Chhat Barsaat, home-family) — iske baad barsaat taiyaari ghar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bachat-plan` (Bachat Plan, money-finance) — iske baad bachat ka lakshya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Bijli/gas ke kaam mein savdhani; bada kaam mistri se karwao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

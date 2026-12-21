@@ -4,6 +4,9 @@ title: Stress Kam
 description: Stress Kam: tanaav ghataana. Jab user ko tanaav ghataana ho, ye skill use karo.
 category: health-habits
 triggers: [stress kam, tanaav ghataana, stress, kam, tanaav, tanav, ghataana, ghataanaa, ghatana, health habits, health, habits]
+next_skills: [mobile-kam, neend-sudhar, gussa-sambhalna]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Stress Kam
@@ -34,6 +37,15 @@ Hafta baad: [badlav dekho, phir agla kadam]
 
 Namuna bharav — "Stress Kam" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **calm routine**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sehat ke liye tanaav ghataana shuru karna hai."
+Jawab ka namuna: calm routine ek chhoti aadat se shuru karo jo roz ho sake, 7 din ka record rakho. Dard/bimari/dawa ki baat aaye to saaf bolo: doctor ko dikhao, ye salah nahi hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, calm routine ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, tanaav ghataana ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav itna chhota hai ki roz ho sake?
 - [ ] Record rakha ja raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Stress Kam" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **calm routine**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `mobile-kam` (Mobile Kam, health-habits) — iske baad screen time ghataana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gussa-sambhalna` (Gussa Sambhalna, personal-growth) — iske baad gussa kam karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye doctor ki salah nahi hai. Bimari, dard ya dawa ke liye hamesha doctor se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

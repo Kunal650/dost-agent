@@ -4,6 +4,9 @@ title: Diary Likhna
 description: Diary Likhna: roz ka lekha. Jab user ko roz ka lekha ho, ye skill use karo.
 category: personal-growth
 triggers: [diary likhna, roz ka lekha, diary, likhna, writing, likhnaa, lekha, lekhaa, personal growth, personal, growth]
+next_skills: [likhne-ki-aadat, aadat-banana, din-ki-planning]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Diary Likhna
@@ -34,6 +37,15 @@ Mahina review: [kya badla, agla kadam]
 
 Namuna bharav — "Diary Likhna" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **diary template**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Khud ko badalne ke liye roz ka lekha shuru karna hai."
+Jawab ka namuna: diary template itna chhota rakho ki roz ho sake, record ka tareeka do. Ek din choote to sab khatm nahi — ye himmat wali baat ant mein zaroor.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, diary template ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, roz ka lekha ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav roz ho sakta hai, bojh to nahi?
 - [ ] Record chal raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Diary Likhna" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **diary template**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `likhne-ki-aadat` (Likhne Ki Aadat, personal-growth) — iske baad roz likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Khud ko dusro se tolna band karo; apni raftaar hi sahi hai. Man bahut bhaari ho to apno/doctor se baat karo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

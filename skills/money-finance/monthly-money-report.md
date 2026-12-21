@@ -4,6 +4,9 @@ title: Monthly Money Report
 description: Monthly Money Report: mahine ka paisa report. Jab user ko mahine ka paisa report ho, ye skill use karo.
 category: money-finance
 triggers: [monthly money report, mahine ka paisa report, monthly, money, report, mahine, paisa, paisaa, money finance, finance]
+next_skills: [emergency-fund, budget-banana, monthly-income-report]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Monthly Money Report
@@ -34,6 +37,15 @@ Mahina ant: [hisaab milao]
 
 Namuna bharav — "Monthly Money Report" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **money report**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Paise ko lekar mahine ka paisa report samajhna hai, aamdani kam hai."
+Jawab ka namuna: money report asal numberon ke namune ke saath do (namuna hai, saaf bolo), bachat pehle alag. Ant mein: ye jaankari hai, financial salah nahi; bada faisla expert se.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, money report ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, mahine ka paisa report ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Aamdani-kharch likha hua hai, andaza nahi?
 - [ ] Bachat kharch se pehle alag hui?
@@ -50,6 +62,13 @@ Namuna bharav — "Monthly Money Report" ke liye: upar wale template mein apni a
 
 ## Output format
 Deliverable: **money report**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `emergency-fund` (Emergency Fund, money-finance) — iske baad mushkil ke liye paisa par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `monthly-income-report` (Monthly Income Report, freelance-business) — iske baad mahine ki kamai ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Nivesh ki guarantee kabhi mat do. Ye jaankari hai, financial salah nahi; bada faisla expert se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Price History Dekho
 description: Price History Dekho: daam ka itihaas. Jab user ko daam ka itihaas ho, ye skill use karo.
 category: shopping-consumer
 triggers: [price history dekho, daam ka itihaas, price, history, dekho, daam, dam, itihaas, itihas, shopping consumer, shopping, consumer]
+next_skills: [phone-chunna, laptop-chunna, price-decide]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Price History Dekho
@@ -34,6 +37,15 @@ Bill sambhal kar rakho
 
 Namuna bharav — "Price History Dekho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **price note**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Kharidne se pehle daam ka itihaas samajhna hai, budget tay hai."
+Jawab ka namuna: price note zaroorat ke hisaab se do, 2-3 jagah daam milane aur return niyam padhne ko bolo. Bahut sasta = dhokha ho sakta hai, ye yaad dilao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, price note ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, daam ka itihaas ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam 2-3 jagah milaya?
 - [ ] Review ki tareekh/photo dekhi?
@@ -50,6 +62,13 @@ Namuna bharav — "Price History Dekho" ke liye: upar wale template mein apni as
 
 ## Output format
 Deliverable: **price note**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `phone-chunna` (Phone Chunna, shopping-consumer) — iske baad mobile chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `laptop-chunna` (Laptop Chunna, shopping-consumer) — iske baad laptop chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Anjaan link/QR par payment mat karo. Bahut sasta matlab aksar dhokha. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

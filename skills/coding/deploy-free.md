@@ -4,6 +4,9 @@ title: Deploy Free
 description: Deploy Free: free hosting par site. Jab user ko free hosting par site ho, ye skill use karo.
 category: coding
 triggers: [deploy free, free hosting par site, deploy, free, fri, hosting, site, coding]
+next_skills: [web-scraping-saaf, python-script-banana, prompt-likhna]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Deploy Free
@@ -34,6 +37,15 @@ README: [chalane ke steps]
 
 Namuna bharav — "Deploy Free" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **deploy steps**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe free hosting par site hai, Python seekh raha hoon."
+Jawab ka namuna: pehle chhota chalta hua deploy steps do, phir har hisse ko 1-1 line mein samjhao, ant mein chalane ka command aur ek test example. Password/key code mein kabhi nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, deploy steps ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, free hosting par site ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Code chalakar test kiya, sirf likha nahi?
 - [ ] Error aane par saaf message aata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Deploy Free" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **deploy steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `web-scraping-saaf` (Web Scraping Saaf, coding) — iske baad ijazat wali site se data par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Dusre ka code bina license dekhe copy mat karo. Password/key code mein kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

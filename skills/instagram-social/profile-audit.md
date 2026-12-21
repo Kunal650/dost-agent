@@ -4,6 +4,9 @@ title: Profile Audit
 description: Profile Audit: profile ki pehli jhalak. Jab user ko profile ki pehli jhalak ho, ye skill use karo.
 category: instagram-social
 triggers: [profile audit, profile ki pehli jhalak, profile, audit, pehli, jhalak, instagram social, instagram, social]
+next_skills: [behind-scenes, caption-hook-lines, google-profile-tip]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Profile Audit
@@ -34,6 +37,15 @@ Caption: [hook line + fayda + link/CTA]
 
 Namuna bharav — "Profile Audit" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **audit notes**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri dukaan ki reel ke liye profile ki pehli jhalak chahiye."
+Jawab ka namuna: audit notes ready-to-post roop mein do — copy-paste karne layak. Saath mein ek line: kab post karna aur pehle ghante kya karna hai. Jhootha daava bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, audit notes ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, profile ki pehli jhalak ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehla frame bina awaaz ke bhi samajh aata hai?
 - [ ] Ek reel mein sirf ek idea hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Profile Audit" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **audit notes**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `behind-scenes` (Behind Scenes, instagram-social) — iske baad kaam ke peeche ki jhalak par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `caption-hook-lines` (Caption Hook Lines, instagram-social) — iske baad caption ki pehli line par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `google-profile-tip` (Google Profile Tip, bolosite-shop-marketing) — iske baad Google par dukaan + link par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Fake followers/likes kabhi nahi; spam DM/comment nahi. Dusron ki photo bina ijazat nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

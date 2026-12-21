@@ -4,6 +4,9 @@ title: Feedback Dena
 description: Feedback Dena: sudhar ki baat kehna. Jab user ko sudhar ki baat kehna ho, ye skill use karo.
 category: communication
 triggers: [feedback dena, sudhar ki baat kehna, feedback, fidback, dena, denaa, sudhar, improve, baat, bat, kehna, kehnaa, communication]
+next_skills: [feedback-lena, dhanyavaad-note, salary-baat]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Feedback Dena
@@ -34,6 +37,15 @@ Ant: [dhanyavaad + samay]
 
 Namuna bharav — "Feedback Dena" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **feedback draft**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe sudhar ki baat kehna hai, baat bigadne ka darr hai."
+Jawab ka namuna: feedback draft ready-to-send roop mein do — chhota, saaf, ilzaam bina. Saath mein bolo kab bhejna hai aur gusse mein bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, feedback draft ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, sudhar ki baat kehna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Baat chhoti aur saaf hai?
 - [ ] Gusse mein to nahi bheja ja raha?
@@ -50,6 +62,13 @@ Namuna bharav — "Feedback Dena" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **feedback draft**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `feedback-lena` (Feedback Lena, communication) — iske baad aalochan sunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dhanyavaad-note` (Dhanyavaad Note, communication) — iske baad shukriya kehna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `salary-baat` (Salary Baat, career-jobs) — iske baad vetan par baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kisi ko dhamki/gali wala sandesh kabhi mat likho. Niji jaankari aage mat badhao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

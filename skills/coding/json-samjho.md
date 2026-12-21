@@ -4,6 +4,9 @@ title: JSON Samjho
 description: JSON Samjho: json padhna/likhna. Jab user ko json padhna/likhna ho, ye skill use karo.
 category: coding
 triggers: [json samjho, json padhna/likhna, json, samjho, understand, padhna, padhnaa, likhna, writing, likhnaa, coding]
+next_skills: [test-likhna, api-samjho, prompt-likhna]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # JSON Samjho
@@ -34,6 +37,15 @@ README: [chalane ke steps]
 
 Namuna bharav — "JSON Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **json examples**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe json padhna/likhna hai, Python seekh raha hoon."
+Jawab ka namuna: pehle chhota chalta hua json examples do, phir har hisse ko 1-1 line mein samjhao, ant mein chalane ka command aur ek test example. Password/key code mein kabhi nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, json examples ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, json padhna/likhna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Code chalakar test kiya, sirf likha nahi?
 - [ ] Error aane par saaf message aata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "JSON Samjho" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **json examples**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `api-samjho` (API Samjho, coding) — iske baad API call karna seekho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `prompt-likhna` (Prompt Likhna, ai-agent-ops) — iske baad achha nirdesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Dusre ka code bina license dekhe copy mat karo. Password/key code mein kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

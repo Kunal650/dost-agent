@@ -4,6 +4,9 @@ title: Code Review
 description: Code Review: code ki kamzori. Jab user ko code ki kamzori ho, ye skill use karo.
 category: coding
 triggers: [code review, code ki kamzori, code, review, kamzori, coding]
+next_skills: [test-likhna, performance-fix, agent-se-code]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Code Review
@@ -34,6 +37,15 @@ README: [chalane ke steps]
 
 Namuna bharav — "Code Review" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **review notes**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe code ki kamzori hai, Python seekh raha hoon."
+Jawab ka namuna: pehle chhota chalta hua review notes do, phir har hisse ko 1-1 line mein samjhao, ant mein chalane ka command aur ek test example. Password/key code mein kabhi nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, review notes ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, code ki kamzori ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Code chalakar test kiya, sirf likha nahi?
 - [ ] Error aane par saaf message aata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Code Review" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **review notes**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `test-likhna` (Test Likhna, coding) — iske baad code ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `performance-fix` (Performance Fix, coding) — iske baad slow code tez karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `agent-se-code` (Agent Se Code, ai-agent-ops) — iske baad code likhwana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Dusre ka code bina license dekhe copy mat karo. Password/key code mein kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

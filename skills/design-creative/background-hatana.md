@@ -4,6 +4,9 @@ title: Background Hatana
 description: Background Hatana: photo background. Jab user ko photo background ho, ye skill use karo.
 category: design-creative
 triggers: [background hatana, photo background, background, hatana, hatanaa, photo, design creative, design, creative]
+next_skills: [photo-sudhar, poster-banana, ugc-request]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Background Hatana
@@ -34,6 +37,15 @@ Khaali jagah: [bheed nahi]
 
 Namuna bharav — "Background Hatana" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **bg removal steps**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mere liye photo background banana hai, dukaan par lagega."
+Jawab ka namuna: bg removal steps bada text pehle, 2-3 rang, khaali jagah ke saath varnan karo. Chhote size mein padha jayega ya nahi — ye jaanch bhi batao. Dusre ka design copy nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, bg removal steps ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, photo background ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Chhote size mein bhi padha jata hai?
 - [ ] Rang 3 se zyada to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Background Hatana" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **bg removal steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `photo-sudhar` (Photo Sudhar, design-creative) — iske baad photo behtar karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `poster-banana` (Poster Banana, design-creative) — iske baad poster ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Dusre ka design/logo copy mat karo. Muft font/photo ka license dekho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

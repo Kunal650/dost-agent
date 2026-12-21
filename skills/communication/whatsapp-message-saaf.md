@@ -4,6 +4,9 @@ title: WhatsApp Message Saaf
 description: WhatsApp Message Saaf: saaf sandesh likhna. Jab user ko saaf sandesh likhna ho, ye skill use karo.
 category: communication
 triggers: [whatsapp message saaf, saaf sandesh likhna, whatsapp, message, saaf, saf, sandesh, likhna, writing, likhnaa, communication]
+next_skills: [group-message, nimantran-sandesh, resume-banana]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # WhatsApp Message Saaf
@@ -34,6 +37,15 @@ Ant: [dhanyavaad + samay]
 
 Namuna bharav — "WhatsApp Message Saaf" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **message draft**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe saaf sandesh likhna hai, baat bigadne ka darr hai."
+Jawab ka namuna: message draft ready-to-send roop mein do — chhota, saaf, ilzaam bina. Saath mein bolo kab bhejna hai aur gusse mein bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, message draft ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, saaf sandesh likhna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Baat chhoti aur saaf hai?
 - [ ] Gusse mein to nahi bheja ja raha?
@@ -50,6 +62,13 @@ Namuna bharav — "WhatsApp Message Saaf" ke liye: upar wale template mein apni 
 
 ## Output format
 Deliverable: **message draft**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `group-message` (Group Message, communication) — iske baad samuh ko sandesh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `nimantran-sandesh` (Nimantran Sandesh, communication) — iske baad bulawa bhejna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kisi ko dhamki/gali wala sandesh kabhi mat likho. Niji jaankari aage mat badhao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

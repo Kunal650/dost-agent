@@ -1,5 +1,23 @@
 # Changelog — Dost Agent
 
+## v0.11.0 — 2026-12-21
+
+- 🎯 **500 skills round 2 (istemaal mein aur smart)** — har skill mein ab:
+  - 🧩 **Namuna jawab (worked example)** — achhe jawab ka aakaar usi
+    skill ke focus/deliverable se bana, saaf namuna bola gaya hai
+    (copy karne ke liye nahi, asal jaankari se jawab bane).
+  - 🔗 **Agla kadam chaining** — har skill 2-3 related skills sujhati
+    hai (same category se 2 sabse milti-julti + related category se 1).
+    Asli slugs `next_skills` frontmatter + `index.json` mein; verifier
+    aur tests jaanchte hain ki har slug maujood hai, khud ka nahi.
+  - 🌱 **Level ke hisaab se** — shuruaati ko simple bhasha + chhota
+    roop pehle, tajurbe wale ko options ki tulna + edge case.
+  - ⏱️ **Samay/lambai guidance** — frontmatter mein `output_length`
+    aur `time_estimate`, Output format mein bhi likha.
+- 🔎 Matching waisa hi sahi (sample Hinglish sawaal test-verified);
+  ginti wahi 500 = 25×20, sab generator-driven aur regenerable.
+- Tests: 131/131 (122 purane + 9 naye skills round-2 tests).
+
 ## v0.10.0 — 2026-12-21
 
 - 🎯 **500 skills upgrade (gehrai, sirf ginti nahi)** — har skill mein

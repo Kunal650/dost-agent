@@ -4,6 +4,9 @@ title: Deep Work Block
 description: Deep Work Block: gehra kaam ka samay. Jab user ko gehra kaam ka samay ho, ye skill use karo.
 category: productivity
 triggers: [deep work block, gehra kaam ka samay, deep, dip, work, block, gehra, gehraa, kaam, kam, samay, time, productivity]
+next_skills: [time-audit, energy-management, samay-ki-kadar]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Deep Work Block
@@ -34,6 +37,15 @@ Hafta: [ek din halka rakho]
 
 Namuna bharav — "Deep Work Block" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **deep work schedule**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Din bhar busy rehta hoon, gehra kaam ka samay kaise karun?"
+Jawab ka namuna: deep work schedule aaj se shuru hone layak do — 3 se zyada 'zaroori' nahi. Har kadam ke saath samay likho aur raat ke review ka ek sawaal do.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, deep work schedule ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, gehra kaam ka samay ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] List mein 3 se zyada 'zaroori' to nahi?
 - [ ] Bada kaam chhote hisso mein tota hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Deep Work Block" ke liye: upar wale template mein apni asal j
 
 ## Output format
 Deliverable: **deep work schedule**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `time-audit` (Time Audit, productivity) — iske baad samay kahan jata hai par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `energy-management` (Energy Management, productivity) — iske baad taakat ke hisaab se kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `samay-ki-kadar` (Samay Ki Kadar, personal-growth) — iske baad samay bachaana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Thakaan ko nazarandaaz mat karo; neend aur aaram bhi plan ka hissa hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Price Board Photo
 description: Price Board Photo: rate board se website. Jab user ko rate board se website ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [price board photo, rate board se website, price, board, photo, rate, website, bolosite shop marketing, bolosite, shop, marketing]
+next_skills: [kirana-angle, dukaan-pitch-30s, ugc-request]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Price Board Photo
@@ -34,6 +37,15 @@ Bandobast: [link unke WhatsApp status par lagao]
 
 Namuna bharav — "Price Board Photo" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **photo-to-site steps**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ek kirana dukaan wale ko rate board se website samjhana hai."
+Jawab ka namuna: photo-to-site steps dukaandaar ki bhasha mein do — pehle free fayda (bolne se website, WhatsApp order), Pro baad mein. Example ko example hi bolo, jhootha customer kabhi mat ginnao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, photo-to-site steps ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, rate board se website ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Demo unki apni dukaan par dikhaya?
 - [ ] Har daava bolosite.in se mel khata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Price Board Photo" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **photo-to-site steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `kirana-angle` (Kirana Angle, bolosite-shop-marketing) — iske baad kirana rate list angle par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe customer/testimonial/count kabhi mat banao. Example shop ko example hi bolo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

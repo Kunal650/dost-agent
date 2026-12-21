@@ -4,6 +4,9 @@ title: Revision Handle
 description: Revision Handle: baar-baar badlav sambhalna. Jab user ko baar-baar badlav sambhalna ho, ye skill use karo.
 category: freelance-business
 triggers: [revision handle, baar-baar badlav sambhalna, revision, handle, baar, bar, badlav, sambhalna, sambhalnaa, freelance business, freelance, business]
+next_skills: [gig-title-seo, gig-description, budget-banana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Revision Handle
@@ -34,6 +37,15 @@ Delivery: [samay + revision ki hadd likhit mein]
 
 Namuna bharav — "Revision Handle" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **revision reply**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Freelance mein baar-baar badlav sambhalna kaise karun, pehla client chahiye."
+Jawab ka namuna: revision reply seedha istemal layak do, phir 3 chhote kadam aaj ke liye. Daam/samay likhit mein rakho aur scam wali chetaavni ek line mein do.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, revision reply ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, baar-baar badlav sambhalna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam kaam ke hisaab se hai, andaze se nahi?
 - [ ] Sample asli kaam dikhata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Revision Handle" ke liye: upar wale template mein apni asal j
 
 ## Output format
 Deliverable: **revision reply**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gig-description` (Gig Description, freelance-business) — iske baad gig ki saaf description par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe vaade aur fake review kabhi nahi. Payment platform ke bahar le jaane wale scam se bacho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

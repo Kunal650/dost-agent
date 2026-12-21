@@ -4,6 +4,9 @@ title: Consumer Shikayat
 description: Consumer Shikayat: graahak shikayat. Jab user ko graahak shikayat ho, ye skill use karo.
 category: legal-admin
 triggers: [consumer shikayat, graahak shikayat, consumer, shikayat, graahak, customer, grahak, legal admin, legal, admin]
+next_skills: [police-complaint-likho, aadhaar-sudhar, budget-banana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Consumer Shikayat
@@ -34,6 +37,15 @@ Record: [tareekh aur sthiti note karo]
 
 Namuna bharav — "Consumer Shikayat" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **consumer complaint**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Kagaz ke kaam mein graahak shikayat hai, kahan se shuru karun?"
+Jawab ka namuna: consumer complaint kagaz list + kadam + raseed ke saath do. Saaf bolo ye kanooni salah nahi hai, bade mamle mein vakil/daftar se poochho.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, consumer complaint ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, graahak shikayat ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Asal kagaz ki copy surakshit hai?
 - [ ] Naam/tareekh har jagah ek jaisi hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Consumer Shikayat" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **consumer complaint**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `police-complaint-likho` (Police Complaint Likho, legal-admin) — iske baad shikayat darj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadhaar-sudhar` (Aadhaar Sudhar, legal-admin) — iske baad aadhaar mein badlav par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye kanooni salah nahi hai. Bade mamle mein vakil se salah lo. Jhootha kagaz kabhi mat banao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

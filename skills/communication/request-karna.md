@@ -4,6 +4,9 @@ title: Request Karna
 description: Request Karna: vinamr maang. Jab user ko vinamr maang ho, ye skill use karo.
 category: communication
 triggers: [request karna, vinamr maang, request, vinamr, maang, mang, communication]
+next_skills: [whatsapp-message-saaf, email-lekhan, resume-banana]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Request Karna
@@ -34,6 +37,15 @@ Ant: [dhanyavaad + samay]
 
 Namuna bharav — "Request Karna" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **request message**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mujhe vinamr maang hai, baat bigadne ka darr hai."
+Jawab ka namuna: request message ready-to-send roop mein do — chhota, saaf, ilzaam bina. Saath mein bolo kab bhejna hai aur gusse mein bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, request message ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, vinamr maang ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Baat chhoti aur saaf hai?
 - [ ] Gusse mein to nahi bheja ja raha?
@@ -50,6 +62,13 @@ Namuna bharav — "Request Karna" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **request message**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `email-lekhan` (Email Lekhan, communication) — iske baad kaam ka email par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kisi ko dhamki/gali wala sandesh kabhi mat likho. Niji jaankari aage mat badhao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

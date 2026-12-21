@@ -4,6 +4,9 @@ title: Bhasha Test
 description: Bhasha Test: bhasha jaanch. Jab user ko bhasha jaanch ho, ye skill use karo.
 category: translation-language
 triggers: [bhasha test, bhasha jaanch, bhasha, language, bhashaa, test, jaanch, check, janch, translation language, translation]
+next_skills: [bhasha-abhyaas-roz, kahani-anuvaad, self-test]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Bhasha Test
@@ -34,6 +37,15 @@ Zor se padhkar natural jaancho
 
 Namuna bharav — "Bhasha Test" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **language quiz**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "bhasha jaanch karke do, padhne wala aam aadmi hai."
+Jawab ka namuna: language quiz bhaav badal kar do, naam/number/tareekh dobara milao. Mushkil shabd ke neeche chhota matlab bhi do taaki seekh bhi ho.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, language quiz ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, bhasha jaanch ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Matlab wahi hai jo asal mein tha?
 - [ ] Naam, number, tareekh sahi hain?
@@ -50,6 +62,13 @@ Namuna bharav — "Bhasha Test" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **language quiz**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `bhasha-abhyaas-roz` (Bhasha Abhyaas Roz, translation-language) — iske baad roz abhyaas par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kahani-anuvaad` (Kahani Anuvaad, translation-language) — iske baad kahani dusri bhasha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `self-test` (Self Test, learning-study) — iske baad khud ki jaanch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kanooni/medical kagaz ka anuvaad expert se jaanchwao; galti mehngi pad sakti hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

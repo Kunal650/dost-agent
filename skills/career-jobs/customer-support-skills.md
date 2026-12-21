@@ -4,6 +4,9 @@ title: Customer Support Skills
 description: Customer Support Skills: graahak seva. Jab user ko graahak seva ho, ye skill use karo.
 category: career-jobs
 triggers: [customer support skills, graahak seva, customer, support, skills, graahak, grahak, seva, sevaa, career jobs, career, jobs]
+next_skills: [sales-job-skills, resume-banana, whatsapp-message-saaf]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Customer Support Skills
@@ -34,6 +37,15 @@ Record: [kahan apply kiya, kab]
 
 Namuna bharav — "Customer Support Skills" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **support scripts**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Naukri ke liye graahak seva chahiye, tajurba kam hai."
+Jawab ka namuna: support scripts sach par rakho, har point ke saath asal kaam ka namuna. Ant mein aaj ka ek kadam (apply/follow-up) aur naukri ke naam par paisa dene se chetaavni.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, support scripts ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, graahak seva ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Resume mein sach hai, badha-chadha nahi?
 - [ ] Har application ka record hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Customer Support Skills" ke liye: upar wale template mein apn
 
 ## Output format
 Deliverable: **support scripts**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `sales-job-skills` (Sales Job Skills, career-jobs) — iske baad bikri ka kaam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `resume-banana` (Resume Banana, career-jobs) — iske baad resume taiyaar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `whatsapp-message-saaf` (WhatsApp Message Saaf, communication) — iske baad saaf sandesh likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Naukri ke naam par paisa maangne walo se bacho. Jhootha anubhav kabhi mat likho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

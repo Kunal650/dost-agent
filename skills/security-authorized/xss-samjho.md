@@ -4,6 +4,9 @@ title: XSS Samjho
 description: XSS Samjho: script ghusna samjho. Jab user ko script ghusna samjho ho, ye skill use karo.
 category: security-authorized
 triggers: [xss samjho, script ghusna samjho, xss, samjho, understand, script, ghusna, ghusnaa, security authorized, security, authorized]
+next_skills: [idor-samjho, cvss-samjho, python-script-banana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # XSS Samjho
@@ -34,6 +37,15 @@ Report: [kadam + saboot + asar saaf shabdon mein]
 
 Namuna bharav — "XSS Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **xss explainer**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Apne account par script ghusna samjho jaanchna hai, ijazat hai."
+Jawab ka namuna: xss explainer sirf apne/authorized scope mein kadam-dar-kadam do, saboot kaise rakhna hai batao. Asli user ka data chhuna mana hai — ye pehle bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, xss explainer ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, script ghusna samjho ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Har test scope ke andar hai?
 - [ ] Asli user ka data chhua to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "XSS Samjho" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **xss explainer**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `idor-samjho` (IDOR Samjho, security-authorized) — iske baad adhikar jaanch apne data par par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `cvss-samjho` (CVSS Samjho, security-authorized) — iske baad khatre ka star par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Bina ijazat kisi system mein ghusna apradh hai. Ye skills sirf apne ya authorized bug-bounty scope ke liye hain. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Pahad Trip
 description: Pahad Trip: pahadi yatra. Jab user ko pahadi yatra ho, ye skill use karo.
 category: travel
 triggers: [pahad trip, pahadi yatra, pahad, trip, pahadi, yatra, travel, yatraa]
+next_skills: [trip-plan, budget-trip, budget-banana]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Pahad Trip
@@ -34,6 +37,15 @@ Wapsi: [pehle se tay]
 
 Namuna bharav — "Pahad Trip" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **hill trip plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Yatra ke liye pahadi yatra chahiye, budget kam hai."
+Jawab ka namuna: hill trip plan din ke hisaab se do, kharch alag-alag (aana-jaana/rukna/khana), ek din halka rakho. Keemat booking se pehle khud jaanchne ko bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, hill trip plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, pahadi yatra ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Ticket/hotel ki keemat booking se pehle jaanchi?
 - [ ] Dastavej ki photo phone mein hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Pahad Trip" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **hill trip plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `trip-plan` (Trip Plan, travel) — iske baad yatra ka naksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-trip` (Budget Trip, travel) — iske baad kam kharch yatra par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ticket/hotel ki keemat badalti hai; booking se pehle khud jaancho. Anjaan link par payment mat karo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

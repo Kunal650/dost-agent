@@ -4,6 +4,9 @@ title: Repurpose Video
 description: Repurpose Video: ek video se shorts/reels. Jab user ko ek video se shorts/reels ho, ye skill use karo.
 category: youtube-video
 triggers: [repurpose video, ek video se shorts/reels, repurpose, video, shorts, reels, rils, youtube video, youtube]
+next_skills: [shorts-script-45s, video-hook-2-second, ugc-request]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Repurpose Video
@@ -34,6 +37,15 @@ Ant: [payoff + agle video ka ishara]
 
 Namuna bharav — "Repurpose Video" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **repurpose map**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mere video ke liye ek video se shorts/reels batao, channel naya hai."
+Jawab ka namuna: repurpose map number karke do, sabse majboot pehle. Har ek ke saath chhoti wajah (kyun rukega darshak). Ant mein ek sawaal: "Kaunsa wala final karun, usi hisaab se aage badhta hoon?"
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, repurpose map ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, ek video se shorts/reels ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehle 2 second mein rukne ki wajah hai?
 - [ ] Title aur thumbnail ek hi vaada karte hain?
@@ -50,6 +62,13 @@ Namuna bharav — "Repurpose Video" ke liye: upar wale template mein apni asal j
 
 ## Output format
 Deliverable: **repurpose map**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `shorts-script-45s` (Shorts Script 45s, youtube-video) — iske baad 45 second ki tez script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `ugc-request` (UGC Request, instagram-social) — iske baad customer se photo/video maangna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Copyrighted music/video mat use karo; AI content hai to disclosure do. Views ki guarantee kabhi mat do. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

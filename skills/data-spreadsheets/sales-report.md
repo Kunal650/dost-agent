@@ -4,6 +4,9 @@ title: Sales Report
 description: Sales Report: bikri report. Jab user ko bikri report ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [sales report, bikri report, sales, report, bikri, data spreadsheets, data, spreadsheets]
+next_skills: [report-dashboard, excel-sheet-banana, monthly-money-report]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Sales Report
@@ -34,6 +37,15 @@ Backup: [copy alag jagah]
 
 Namuna bharav — "Sales Report" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **sales summary**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sheet mein bikri report karna hai, data thoda bikhra hai."
+Jawab ka namuna: sales summary column ke naam aur ek bhari hui namuna row ke saath do, formula likh kar dikhao aur total haath se milane ko bolo. Niji data share karne se pehle chetaavni.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, sales summary ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, bikri report ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Total haath ke hisaab se milta hai?
 - [ ] Duplicate entry jaanchi?
@@ -50,6 +62,13 @@ Namuna bharav — "Sales Report" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **sales summary**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `report-dashboard` (Report Dashboard, data-spreadsheets) — iske baad ek nazar report par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `excel-sheet-banana` (Excel Sheet Banana, data-spreadsheets) — iske baad hisaab ki sheet par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `monthly-money-report` (Monthly Money Report, money-finance) — iske baad mahine ka paisa report par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Niji data (phone, paisa) share karne se pehle socho; sheet kise dikh rahi hai jaancho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

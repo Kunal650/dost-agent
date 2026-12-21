@@ -4,6 +4,9 @@ title: Password Suraksha
 description: Password Suraksha: majboot password. Jab user ko majboot password ho, ye skill use karo.
 category: security-authorized
 triggers: [password suraksha, majboot password, password, suraksha, security, surakshaa, majboot, majbut, security authorized, authorized]
+next_skills: [2fa-lagana, api-suraksha-basics, security-code-check]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Password Suraksha
@@ -34,6 +37,15 @@ Report: [kadam + saboot + asar saaf shabdon mein]
 
 Namuna bharav — "Password Suraksha" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **password guide**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Apne account par majboot password jaanchna hai, ijazat hai."
+Jawab ka namuna: password guide sirf apne/authorized scope mein kadam-dar-kadam do, saboot kaise rakhna hai batao. Asli user ka data chhuna mana hai — ye pehle bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, password guide ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, majboot password ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Har test scope ke andar hai?
 - [ ] Asli user ka data chhua to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Password Suraksha" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **password guide**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `2fa-lagana` (2FA Lagana, security-authorized) — iske baad do kadam suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `api-suraksha-basics` (API Suraksha Basics, security-authorized) — iske baad api suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `security-code-check` (Security Code Check, coding) — iske baad code mein suraksha chhed par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Bina ijazat kisi system mein ghusna apradh hai. Ye skills sirf apne ya authorized bug-bounty scope ke liye hain. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

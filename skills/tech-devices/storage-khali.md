@@ -4,6 +4,9 @@ title: Storage Khali
 description: Storage Khali: jagah banana. Jab user ko jagah banana ho, ye skill use karo.
 category: tech-devices
 triggers: [storage khali, jagah banana, storage, khali, jagah, banana, make, bananaa, tech devices, tech, devices]
+next_skills: [whatsapp-storage, pdf-banana, bug-bounty-shuruaat]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Storage Khali
@@ -34,6 +37,15 @@ Update: [samay par karo]
 
 Namuna bharav — "Storage Khali" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **storage cleanup**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Device mein jagah banana ki pareshaani hai."
+Jawab ka namuna: storage cleanup sabse aasan jaanch se shuru karo (restart/backup), har kadam ke baad 'hua kya?' OTP/password kisi ko nahi — ye chetaavni har baar.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, storage cleanup ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, jagah banana ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Backup liya badlav se pehle?
 - [ ] Anjaan app/link to nahi khola?
@@ -50,6 +62,13 @@ Namuna bharav — "Storage Khali" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **storage cleanup**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `whatsapp-storage` (WhatsApp Storage, tech-devices) — iske baad whatsapp bhar gaya par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `pdf-banana` (PDF Banana, tech-devices) — iske baad pdf banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bug-bounty-shuruaat` (Bug Bounty Shuruaat, security-authorized) — iske baad program chunna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 OTP/password kisi ko mat do, chahe woh bank/company ka naam le. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

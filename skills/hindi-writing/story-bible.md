@@ -4,6 +4,9 @@ title: Story Bible
 description: Story Bible: poori series ka record. Jab user ko poori series ka record ho, ye skill use karo.
 category: hindi-writing
 triggers: [story bible, poori series ka record, story, bible, poori, puri, series, record, hindi writing, hindi, writing]
+next_skills: [suspense-kahani-hook, cliffhanger-ending, series-planning]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Story Bible
@@ -34,6 +37,15 @@ Ant: [adhoora sawaal — agla hissa sunna pade]
 
 Namuna bharav — "Story Bible" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **story bible document**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri suspense kahani ke liye poori series ka record chahiye, audience phone par sunne wale hain."
+Jawab ka namuna: pehle 1 line mein mood pakdo, phir story bible document do — har option ke saath ek line mein kyun kaam karega. Aakhir mein bolo: "Inmein se jo pasand aaye, usi par agla scene banata hoon."
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, story bible document ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, poori series ka record ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehli 3 line mein sawaal khada hua?
 - [ ] Har scene mein kuch naya hua, sirf baatein nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Story Bible" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **story bible document**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `series-planning` (Series Planning, youtube-video) — iske baad video series ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Original kaam likho; kisi aur ki kahani copy mat karo. Bachchon se juda koi galat content kabhi nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

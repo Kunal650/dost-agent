@@ -4,6 +4,9 @@ title: EMI Kharid Samjho
 description: EMI Kharid Samjho: kist par kharid. Jab user ko kist par kharid ho, ye skill use karo.
 category: shopping-consumer
 triggers: [emi kharid samjho, kist par kharid, emi, kharid, samjho, understand, kist, shopping consumer, shopping, consumer]
+next_skills: [online-order-safety, warranty-samjho, emi-samjho]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # EMI Kharid Samjho
@@ -34,6 +37,15 @@ Bill sambhal kar rakho
 
 Namuna bharav — "EMI Kharid Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **emi explainer**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Kharidne se pehle kist par kharid samajhna hai, budget tay hai."
+Jawab ka namuna: emi explainer zaroorat ke hisaab se do, 2-3 jagah daam milane aur return niyam padhne ko bolo. Bahut sasta = dhokha ho sakta hai, ye yaad dilao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, emi explainer ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, kist par kharid ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam 2-3 jagah milaya?
 - [ ] Review ki tareekh/photo dekhi?
@@ -50,6 +62,13 @@ Namuna bharav — "EMI Kharid Samjho" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **emi explainer**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `online-order-safety` (Online Order Safety, shopping-consumer) — iske baad online kharid suraksha par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `warranty-samjho` (Warranty Samjho, shopping-consumer) — iske baad guarantee niyam par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `emi-samjho` (EMI Samjho, money-finance) — iske baad kist ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Anjaan link/QR par payment mat karo. Bahut sasta matlab aksar dhokha. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

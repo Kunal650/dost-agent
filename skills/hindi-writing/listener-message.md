@@ -4,6 +4,9 @@ title: Listener Message
 description: Listener Message: episode ke saath chhota sandesh. Jab user ko episode ke saath chhota sandesh ho, ye skill use karo.
 category: hindi-writing
 triggers: [listener message, episode ke saath chhota sandesh, listener, message, episode, chhota, chhotaa, sandesh, hindi writing, hindi, writing]
+next_skills: [cliffhanger-ending, serial-episode-outline, video-hook-2-second]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Listener Message
@@ -34,6 +37,15 @@ Ant: [adhoora sawaal — agla hissa sunna pade]
 
 Namuna bharav — "Listener Message" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **400-char listener message**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri suspense kahani ke liye episode ke saath chhota sandesh chahiye, audience phone par sunne wale hain."
+Jawab ka namuna: pehle 1 line mein mood pakdo, phir 400-char listener message do — har option ke saath ek line mein kyun kaam karega. Aakhir mein bolo: "Inmein se jo pasand aaye, usi par agla scene banata hoon."
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, 400-char listener message ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, episode ke saath chhota sandesh ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehli 3 line mein sawaal khada hua?
 - [ ] Har scene mein kuch naya hua, sirf baatein nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Listener Message" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **400-char listener message**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `serial-episode-outline` (Serial Episode Outline, hindi-writing) — iske baad roz ke episode ki chain outline par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `video-hook-2-second` (Video Hook 2 Second, youtube-video) — iske baad pehle 2 second mein rokna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Original kaam likho; kisi aur ki kahani copy mat karo. Bachchon se juda koi galat content kabhi nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

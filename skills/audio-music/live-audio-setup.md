@@ -4,6 +4,9 @@ title: Live Audio Setup
 description: Live Audio Setup: live awaaz setup. Jab user ko live awaaz setup ho, ye skill use karo.
 category: audio-music
 triggers: [live audio setup, live awaaz setup, live, audio, setup, awaaz, voice, awaz, audio music, music]
+next_skills: [audio-edit-basics, subtitle-audio-se, live-stream-plan]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Live Audio Setup
@@ -34,6 +37,15 @@ Sunna: [headphone se galti pakdo]
 
 Namuna bharav — "Live Audio Setup" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **setup checklist**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Awaaz ko lekar live awaaz setup karna hai, phone se record karta hoon."
+Jawab ka namuna: setup checklist kadam-dar-kadam do — jagah, doori, take, phir headphone se sunna. Copyrighted gaana bina ijazat nahi, ye saaf bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, setup checklist ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, live awaaz setup ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Awaaz saaf hai, goonj to nahi?
 - [ ] Music awaaz se halka hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Live Audio Setup" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **setup checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `audio-edit-basics` (Audio Edit Basics, audio-music) — iske baad awaaz kaatna jodna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `subtitle-audio-se` (Subtitle Audio Se, audio-music) — iske baad awaaz se upshirshak par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `live-stream-plan` (Live Stream Plan, youtube-video) — iske baad live ka flow aur sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Copyrighted gaana bina ijazat mat use karo. Kisi ki awaaz ki nakal dhokhe ke liye kabhi nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

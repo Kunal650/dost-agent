@@ -4,6 +4,9 @@ title: Shop Followup
 description: Shop Followup: visit ke baad follow-up. Jab user ko visit ke baad follow-up ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [shop followup, visit ke baad follow-up, shop, followup, visit, follow, bolosite shop marketing, bolosite, marketing]
+next_skills: [market-visit-plan, mithai-shop-angle, reel-caption-hinglish]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Shop Followup
@@ -34,6 +37,15 @@ Bandobast: [link unke WhatsApp status par lagao]
 
 Namuna bharav — "Shop Followup" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **follow-up message**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ek kirana dukaan wale ko visit ke baad follow-up samjhana hai."
+Jawab ka namuna: follow-up message dukaandaar ki bhasha mein do — pehle free fayda (bolne se website, WhatsApp order), Pro baad mein. Example ko example hi bolo, jhootha customer kabhi mat ginnao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, follow-up message ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, visit ke baad follow-up ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Demo unki apni dukaan par dikhaya?
 - [ ] Har daava bolosite.in se mel khata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Shop Followup" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **follow-up message**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `market-visit-plan` (Market Visit Plan, bolosite-shop-marketing) — iske baad bazaar mein dukaan visit par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mithai-shop-angle` (Mithai Shop Angle, bolosite-shop-marketing) — iske baad mithai dukaan ke liye reel par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe customer/testimonial/count kabhi mat banao. Example shop ko example hi bolo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

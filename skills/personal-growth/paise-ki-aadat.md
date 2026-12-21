@@ -4,6 +4,9 @@ title: Paise Ki Aadat
 description: Paise Ki Aadat: bachat aadat. Jab user ko bachat aadat ho, ye skill use karo.
 category: personal-growth
 triggers: [paise ki aadat, bachat aadat, paise, aadat, adat, bachat, saving, personal growth, personal, growth]
+next_skills: [aadat-banana, buri-aadat-chhodna, subah-routine]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Paise Ki Aadat
@@ -34,6 +37,15 @@ Mahina review: [kya badla, agla kadam]
 
 Namuna bharav — "Paise Ki Aadat" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **money habit**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Khud ko badalne ke liye bachat aadat shuru karna hai."
+Jawab ka namuna: money habit itna chhota rakho ki roz ho sake, record ka tareeka do. Ek din choote to sab khatm nahi — ye himmat wali baat ant mein zaroor.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, money habit ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, bachat aadat ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav roz ho sakta hai, bojh to nahi?
 - [ ] Record chal raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Paise Ki Aadat" ke liye: upar wale template mein apni asal ja
 
 ## Output format
 Deliverable: **money habit**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `buri-aadat-chhodna` (Buri Aadat Chhodna, personal-growth) — iske baad aadat todna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `subah-routine` (Subah Routine, productivity) — iske baad subah ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Khud ko dusro se tolna band karo; apni raftaar hi sahi hai. Man bahut bhaari ho to apno/doctor se baat karo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

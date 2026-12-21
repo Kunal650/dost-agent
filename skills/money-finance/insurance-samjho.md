@@ -4,6 +4,9 @@ title: Insurance Samjho
 description: Insurance Samjho: beema ki buniyad. Jab user ko beema ki buniyad ho, ye skill use karo.
 category: money-finance
 triggers: [insurance samjho, beema ki buniyad, insurance, samjho, understand, beema, beemaa, bima, buniyad, money finance, money, finance]
+next_skills: [share-bazaar-basics, udhaar-samjho, gig-title-seo]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Insurance Samjho
@@ -34,6 +37,15 @@ Mahina ant: [hisaab milao]
 
 Namuna bharav — "Insurance Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **insurance guide**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Paise ko lekar beema ki buniyad samajhna hai, aamdani kam hai."
+Jawab ka namuna: insurance guide asal numberon ke namune ke saath do (namuna hai, saaf bolo), bachat pehle alag. Ant mein: ye jaankari hai, financial salah nahi; bada faisla expert se.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, insurance guide ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, beema ki buniyad ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Aamdani-kharch likha hua hai, andaza nahi?
 - [ ] Bachat kharch se pehle alag hui?
@@ -50,6 +62,13 @@ Namuna bharav — "Insurance Samjho" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **insurance guide**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `share-bazaar-basics` (Share Bazaar Basics, money-finance) — iske baad bazaar ki buniyad par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Nivesh ki guarantee kabhi mat do. Ye jaankari hai, financial salah nahi; bada faisla expert se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Clinic Angle
 description: Clinic Angle: clinic timing angle. Jab user ko clinic timing angle ho, ye skill use karo.
 category: bolosite-shop-marketing
 triggers: [clinic angle, clinic timing angle, clinic, angle, timing, bolosite shop marketing, bolosite, shop, marketing]
+next_skills: [mithai-shop-angle, kirana-angle, reel-hook-frame]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Clinic Angle
@@ -34,6 +37,15 @@ Bandobast: [link unke WhatsApp status par lagao]
 
 Namuna bharav — "Clinic Angle" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **reel script**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ek kirana dukaan wale ko clinic timing angle samjhana hai."
+Jawab ka namuna: reel script dukaandaar ki bhasha mein do — pehle free fayda (bolne se website, WhatsApp order), Pro baad mein. Example ko example hi bolo, jhootha customer kabhi mat ginnao.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, reel script ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, clinic timing angle ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Demo unki apni dukaan par dikhaya?
 - [ ] Har daava bolosite.in se mel khata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Clinic Angle" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **reel script**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `mithai-shop-angle` (Mithai Shop Angle, bolosite-shop-marketing) — iske baad mithai dukaan ke liye reel par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kirana-angle` (Kirana Angle, bolosite-shop-marketing) — iske baad kirana rate list angle par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe customer/testimonial/count kabhi mat banao. Example shop ko example hi bolo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Ghar Budget
 description: Ghar Budget: ghar kharch. Jab user ko ghar kharch ho, ye skill use karo.
 category: home-family
 triggers: [ghar budget, ghar kharch, ghar, home, budget, kharch, expense, home family, family]
+next_skills: [ghar-safai-plan, bachche-padhai-ghar, budget-banana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Ghar Budget
@@ -34,6 +37,15 @@ Mahina: [bill/budget review]
 
 Namuna bharav — "Ghar Budget" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **home budget**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Ghar mein ghar kharch ka bandobast karna hai."
+Jawab ka namuna: home budget zimmedaari baant kar do (kaun, kab), list aisi ki fridge par lag sake. Bijli/gas ka bada kaam mistri ko — ye ek line zaroor.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, home budget ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, ghar kharch ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Kaam likhe hue hain, yaad par nahi?
 - [ ] Zimmedaari baanti hui hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Ghar Budget" ke liye: upar wale template mein apni asal jaank
 
 ## Output format
 Deliverable: **home budget**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `ghar-safai-plan` (Ghar Safai Plan, home-family) — iske baad safai ka calendar par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bachche-padhai-ghar` (Bachche Padhai Ghar, home-family) — iske baad ghar par padhai mahaul par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Bijli/gas ke kaam mein savdhani; bada kaam mistri se karwao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Analytics Samjho
 description: Analytics Samjho: views/CTR/retention padhna. Jab user ko views/CTR/retention padhna ho, ye skill use karo.
 category: youtube-video
 triggers: [analytics samjho, views/ctr/retention padhna, analytics, samjho, understand, views, ctr, retention, padhna, padhnaa, youtube video, youtube, video]
+next_skills: [title-ctr-check, retention-graph-plan, insight-samjho]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Analytics Samjho
@@ -34,6 +37,15 @@ Ant: [payoff + agle video ka ishara]
 
 Namuna bharav — "Analytics Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **simple analytics report**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Mere video ke liye views/CTR/retention padhna batao, channel naya hai."
+Jawab ka namuna: simple analytics report number karke do, sabse majboot pehle. Har ek ke saath chhoti wajah (kyun rukega darshak). Ant mein ek sawaal: "Kaunsa wala final karun, usi hisaab se aage badhta hoon?"
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, simple analytics report ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, views/CTR/retention padhna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehle 2 second mein rukne ki wajah hai?
 - [ ] Title aur thumbnail ek hi vaada karte hain?
@@ -50,6 +62,13 @@ Namuna bharav — "Analytics Samjho" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **simple analytics report**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `title-ctr-check` (Title CTR Check, youtube-video) — iske baad title ki click taakat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `retention-graph-plan` (Retention Graph Plan, youtube-video) — iske baad beech mein bore hone se bachana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `insight-samjho` (Insight Samjho, instagram-social) — iske baad reach/saves padhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Copyrighted music/video mat use karo; AI content hai to disclosure do. Views ki guarantee kabhi mat do. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Exam Revision
 description: Exam Revision: pariksha se pehle dohrana. Jab user ko pariksha se pehle dohrana ho, ye skill use karo.
 category: learning-study
 triggers: [exam revision, pariksha se pehle dohrana, exam, revision, pariksha, parikshaa, dohrana, dohranaa, learning study, learning, study]
+next_skills: [study-plan, notes-short, aadat-banana]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Exam Revision
@@ -34,6 +37,15 @@ Hafta test: [khud ko jaancho]
 
 Namuna bharav — "Exam Revision" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **revision plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Padhai mein pariksha se pehle dohrana mushkil lagta hai, roz 1 ghanta milta hai."
+Jawab ka namuna: revision plan roz ke chhote hisso mein do, har hisse ke baad bina dekhe yaad karne ka test. Galti list banane ko bolo — wahi asal sudhar hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, revision plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, pariksha se pehle dohrana ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Padhne ke baad bina dekhe suna sakte ho?
 - [ ] Galtiyon ki list ban rahi hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Exam Revision" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **revision plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `notes-short` (Notes Short, learning-study) — iske baad lambe chapter ke notes par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Exam mein nakal ki madad kabhi nahi. Samajhna ratne se behtar hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

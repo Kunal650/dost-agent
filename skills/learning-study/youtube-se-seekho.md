@@ -4,6 +4,9 @@ title: YouTube Se Seekho
 description: YouTube Se Seekho: video se seekhna. Jab user ko video se seekhna ho, ye skill use karo.
 category: learning-study
 triggers: [youtube se seekho, video se seekhna, youtube, seekho, learn, sikho, video, seekhna, seekhnaa, sikhna, learning study, learning, study]
+next_skills: [english-seekho, study-plan, bolna-seekho]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # YouTube Se Seekho
@@ -34,6 +37,15 @@ Hafta test: [khud ko jaancho]
 
 Namuna bharav — "YouTube Se Seekho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **learning playlist plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Padhai mein video se seekhna mushkil lagta hai, roz 1 ghanta milta hai."
+Jawab ka namuna: learning playlist plan roz ke chhote hisso mein do, har hisse ke baad bina dekhe yaad karne ka test. Galti list banane ko bolo — wahi asal sudhar hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, learning playlist plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, video se seekhna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Padhne ke baad bina dekhe suna sakte ho?
 - [ ] Galtiyon ki list ban rahi hai?
@@ -50,6 +62,13 @@ Namuna bharav — "YouTube Se Seekho" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **learning playlist plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `english-seekho` (English Seekho, learning-study) — iske baad roz ki English par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `bolna-seekho` (Bolna Seekho, personal-growth) — iske baad saaf bolna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Exam mein nakal ki madad kabhi nahi. Samajhna ratne se behtar hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

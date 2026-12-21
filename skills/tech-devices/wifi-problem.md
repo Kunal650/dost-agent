@@ -4,6 +4,9 @@ title: WiFi Problem
 description: WiFi Problem: wifi nahi chal raha. Jab user ko wifi nahi chal raha ho, ye skill use karo.
 category: tech-devices
 triggers: [wifi problem, wifi nahi chal raha, wifi, problem, nahi, chal, raha, rahaa, tech devices, tech, devices]
+next_skills: [phone-slow-fix, storage-khali, wifi-suraksha]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # WiFi Problem
@@ -34,6 +37,15 @@ Update: [samay par karo]
 
 Namuna bharav — "WiFi Problem" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **wifi fix steps**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Device mein wifi nahi chal raha ki pareshaani hai."
+Jawab ka namuna: wifi fix steps sabse aasan jaanch se shuru karo (restart/backup), har kadam ke baad 'hua kya?' OTP/password kisi ko nahi — ye chetaavni har baar.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, wifi fix steps ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, wifi nahi chal raha ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Backup liya badlav se pehle?
 - [ ] Anjaan app/link to nahi khola?
@@ -50,6 +62,13 @@ Namuna bharav — "WiFi Problem" ke liye: upar wale template mein apni asal jaan
 
 ## Output format
 Deliverable: **wifi fix steps**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `phone-slow-fix` (Phone Slow Fix, tech-devices) — iske baad phone dheema par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `storage-khali` (Storage Khali, tech-devices) — iske baad jagah banana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `wifi-suraksha` (WiFi Suraksha, security-authorized) — iske baad ghar wifi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 OTP/password kisi ko mat do, chahe woh bank/company ka naam le. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Bio Optimizer
 description: Bio Optimizer: bio mein saaf vaada. Jab user ko bio mein saaf vaada ho, ye skill use karo.
 category: instagram-social
 triggers: [bio optimizer, bio mein saaf vaada, bio, optimizer, saaf, saf, vaada, vaadaa, vada, instagram social, instagram, social]
+next_skills: [profile-link-page, giveaway-rules-saaf, dukaan-pitch-30s]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Bio Optimizer
@@ -34,6 +37,15 @@ Caption: [hook line + fayda + link/CTA]
 
 Namuna bharav — "Bio Optimizer" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **3 bio options**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri dukaan ki reel ke liye bio mein saaf vaada chahiye."
+Jawab ka namuna: 3 bio options ready-to-post roop mein do — copy-paste karne layak. Saath mein ek line: kab post karna aur pehle ghante kya karna hai. Jhootha daava bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, 3 bio options ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, bio mein saaf vaada ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehla frame bina awaaz ke bhi samajh aata hai?
 - [ ] Ek reel mein sirf ek idea hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Bio Optimizer" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **3 bio options**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `profile-link-page` (Profile Link Page, instagram-social) — iske baad bio link ka sahi use par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `giveaway-rules-saaf` (Giveaway Rules Saaf, instagram-social) — iske baad bina jhooth ke giveaway par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `dukaan-pitch-30s` (Dukaan Pitch 30s, bolosite-shop-marketing) — iske baad 30 second ki pitch par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Fake followers/likes kabhi nahi; spam DM/comment nahi. Dusron ki photo bina ijazat nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

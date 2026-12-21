@@ -4,6 +4,9 @@ title: Source Quality
 description: Source Quality: source bharosemand hai. Jab user ko source bharosemand hai ho, ye skill use karo.
 category: web-research
 triggers: [source quality, source bharosemand hai, source, quality, bharosemand, web research, web, research]
+next_skills: [topic-research, price-compare, din-ki-planning]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Source Quality
@@ -34,6 +37,15 @@ Natija: [faisle ke liye saar]
 
 Namuna bharav — "Source Quality" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **source rating**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "source bharosemand hai par sahi jaankari chahiye, faisla lena hai."
+Jawab ka namuna: source rating mein tathya aur raay alag rakho, har bade daave ke saath source + tareekh. Jo pakka nahi, use saaf "andaza" bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, source rating ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, source bharosemand hai ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Kam se kam 2-3 source mile?
 - [ ] Tareekh dekhi, purani khabar to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Source Quality" ke liye: upar wale template mein apni asal ja
 
 ## Output format
 Deliverable: **source rating**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `price-compare` (Price Compare, web-research) — iske baad daam tulna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Afwaah ko tathya mat bano. Purani jaankari ko nayi mat batao; tareekh hamesha dekho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

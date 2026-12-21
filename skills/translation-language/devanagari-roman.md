@@ -4,6 +4,9 @@ title: Devanagari Roman
 description: Devanagari Roman: lipi badalna. Jab user ko lipi badalna ho, ye skill use karo.
 category: translation-language
 triggers: [devanagari roman, lipi badalna, devanagari, roman, lipi, badalna, badalnaa, translation language, translation, language]
+next_skills: [roman-devanagari, subtitle-anuvaad, study-plan]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Devanagari Roman
@@ -34,6 +37,15 @@ Zor se padhkar natural jaancho
 
 Namuna bharav — "Devanagari Roman" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **transliteration**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "lipi badalna karke do, padhne wala aam aadmi hai."
+Jawab ka namuna: transliteration bhaav badal kar do, naam/number/tareekh dobara milao. Mushkil shabd ke neeche chhota matlab bhi do taaki seekh bhi ho.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, transliteration ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, lipi badalna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Matlab wahi hai jo asal mein tha?
 - [ ] Naam, number, tareekh sahi hain?
@@ -50,6 +62,13 @@ Namuna bharav — "Devanagari Roman" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **transliteration**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `roman-devanagari` (Roman Devanagari, translation-language) — iske baad roman se hindi lipi par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `subtitle-anuvaad` (Subtitle Anuvaad, translation-language) — iske baad upshirshak badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kanooni/medical kagaz ka anuvaad expert se jaanchwao; galti mehngi pad sakti hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Subah Routine
 description: Subah Routine: subah ki aadat. Jab user ko subah ki aadat ho, ye skill use karo.
 category: productivity
 triggers: [subah routine, subah ki aadat, subah, routine, aadat, adat, productivity]
+next_skills: [habit-tracker, din-ki-planning, subah-jaldi-uthna]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Subah Routine
@@ -34,6 +37,15 @@ Hafta: [ek din halka rakho]
 
 Namuna bharav — "Subah Routine" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **morning routine**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Din bhar busy rehta hoon, subah ki aadat kaise karun?"
+Jawab ka namuna: morning routine aaj se shuru hone layak do — 3 se zyada 'zaroori' nahi. Har kadam ke saath samay likho aur raat ke review ka ek sawaal do.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, morning routine ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, subah ki aadat ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] List mein 3 se zyada 'zaroori' to nahi?
 - [ ] Bada kaam chhote hisso mein tota hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Subah Routine" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **morning routine**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `habit-tracker` (Habit Tracker, productivity) — iske baad aadat ginna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `subah-jaldi-uthna` (Subah Jaldi Uthna, personal-growth) — iske baad jaldi uthna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Thakaan ko nazarandaaz mat karo; neend aur aaram bhi plan ka hissa hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

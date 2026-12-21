@@ -4,6 +4,9 @@ title: Fact Check Claim
 description: Fact Check Claim: daave ki jaanch. Jab user ko daave ki jaanch ho, ye skill use karo.
 category: web-research
 triggers: [fact check claim, daave ki jaanch, fact, check, claim, daave, dave, jaanch, janch, web research, web, research]
+next_skills: [product-review-check, topic-research, din-ki-planning]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Fact Check Claim
@@ -34,6 +37,15 @@ Natija: [faisle ke liye saar]
 
 Namuna bharav — "Fact Check Claim" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **fact-check verdict**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "daave ki jaanch par sahi jaankari chahiye, faisla lena hai."
+Jawab ka namuna: fact-check verdict mein tathya aur raay alag rakho, har bade daave ke saath source + tareekh. Jo pakka nahi, use saaf "andaza" bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, fact-check verdict ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, daave ki jaanch ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Kam se kam 2-3 source mile?
 - [ ] Tareekh dekhi, purani khabar to nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Fact Check Claim" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **fact-check verdict**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `product-review-check` (Product Review Check, web-research) — iske baad review asli hai ya fake par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `topic-research` (Topic Research, web-research) — iske baad kisi vishay ki khoj par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `din-ki-planning` (Din Ki Planning, productivity) — iske baad aaj ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Afwaah ko tathya mat bano. Purani jaankari ko nayi mat batao; tareekh hamesha dekho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

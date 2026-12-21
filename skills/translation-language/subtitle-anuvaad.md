@@ -4,6 +4,9 @@ title: Subtitle Anuvaad
 description: Subtitle Anuvaad: upshirshak badalna. Jab user ko upshirshak badalna ho, ye skill use karo.
 category: translation-language
 triggers: [subtitle anuvaad, upshirshak badalna, subtitle, anuvaad, translation, anuvad, upshirshak, badalna, badalnaa, translation language, language]
+next_skills: [letter-anuvaad, caption-anuvaad, study-plan]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Subtitle Anuvaad
@@ -34,6 +37,15 @@ Zor se padhkar natural jaancho
 
 Namuna bharav — "Subtitle Anuvaad" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **translated subtitles**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "upshirshak badalna karke do, padhne wala aam aadmi hai."
+Jawab ka namuna: translated subtitles bhaav badal kar do, naam/number/tareekh dobara milao. Mushkil shabd ke neeche chhota matlab bhi do taaki seekh bhi ho.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, translated subtitles ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, upshirshak badalna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Matlab wahi hai jo asal mein tha?
 - [ ] Naam, number, tareekh sahi hain?
@@ -50,6 +62,13 @@ Namuna bharav — "Subtitle Anuvaad" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **translated subtitles**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `letter-anuvaad` (Letter Anuvaad, translation-language) — iske baad patra badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `caption-anuvaad` (Caption Anuvaad, translation-language) — iske baad social caption badalna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `study-plan` (Study Plan, learning-study) — iske baad padhai ka plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Kanooni/medical kagaz ka anuvaad expert se jaanchwao; galti mehngi pad sakti hai. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

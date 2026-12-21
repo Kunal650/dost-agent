@@ -4,6 +4,9 @@ title: RTI Samjho
 description: RTI Samjho: jaankari ka adhikar. Jab user ko jaankari ka adhikar ho, ye skill use karo.
 category: legal-admin
 triggers: [rti samjho, jaankari ka adhikar, rti, samjho, understand, jaankari, jankari, adhikar, legal admin, legal, admin]
+next_skills: [ration-card, rent-agreement-samjho, udhaar-samjho]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # RTI Samjho
@@ -34,6 +37,15 @@ Record: [tareekh aur sthiti note karo]
 
 Namuna bharav — "RTI Samjho" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **rti guide**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Kagaz ke kaam mein jaankari ka adhikar hai, kahan se shuru karun?"
+Jawab ka namuna: rti guide kagaz list + kadam + raseed ke saath do. Saaf bolo ye kanooni salah nahi hai, bade mamle mein vakil/daftar se poochho.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, rti guide ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, jaankari ka adhikar ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Asal kagaz ki copy surakshit hai?
 - [ ] Naam/tareekh har jagah ek jaisi hai?
@@ -50,6 +62,13 @@ Namuna bharav — "RTI Samjho" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **rti guide**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `ration-card` (Ration Card, legal-admin) — iske baad rashan card jaankari par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `rent-agreement-samjho` (Rent Agreement Samjho, legal-admin) — iske baad kiraya samjhota par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `udhaar-samjho` (Udhaar Samjho, money-finance) — iske baad karz ka bojh par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye kanooni salah nahi hai. Bade mamle mein vakil se salah lo. Jhootha kagaz kabhi mat banao. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

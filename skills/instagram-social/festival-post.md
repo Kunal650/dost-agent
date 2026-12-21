@@ -4,6 +4,9 @@ title: Festival Post
 description: Festival Post: tyohar par post. Jab user ko tyohar par post ho, ye skill use karo.
 category: instagram-social
 triggers: [festival post, tyohar par post, festival, post, tyohar, instagram social, instagram, social]
+next_skills: [reel-hook-frame, reel-caption-hinglish, festival-offer-page]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Festival Post
@@ -34,6 +37,15 @@ Caption: [hook line + fayda + link/CTA]
 
 Namuna bharav — "Festival Post" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **festival post draft**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri dukaan ki reel ke liye tyohar par post chahiye."
+Jawab ka namuna: festival post draft ready-to-post roop mein do — copy-paste karne layak. Saath mein ek line: kab post karna aur pehle ghante kya karna hai. Jhootha daava bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, festival post draft ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, tyohar par post ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehla frame bina awaaz ke bhi samajh aata hai?
 - [ ] Ek reel mein sirf ek idea hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Festival Post" ke liye: upar wale template mein apni asal jaa
 
 ## Output format
 Deliverable: **festival post draft**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-caption-hinglish` (Reel Caption Hinglish, instagram-social) — iske baad dukaan/shop ke liye caption par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `festival-offer-page` (Festival Offer Page, bolosite-shop-marketing) — iske baad tyohar offer page copy par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Fake followers/likes kabhi nahi; spam DM/comment nahi. Dusron ki photo bina ijazat nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

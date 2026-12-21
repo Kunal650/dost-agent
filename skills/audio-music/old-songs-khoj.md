@@ -4,6 +4,9 @@ title: Old Songs Khoj
 description: Old Songs Khoj: purane gaane dhoondhna. Jab user ko purane gaane dhoondhna ho, ye skill use karo.
 category: audio-music
 triggers: [old songs khoj, purane gaane dhoondhna, old, songs, khoj, purane, gaane, gane, dhoondhna, dhoondhnaa, dhundhna, audio music, audio, music]
+next_skills: [voice-recording, podcast-plan, channel-audit]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Old Songs Khoj
@@ -34,6 +37,15 @@ Sunna: [headphone se galti pakdo]
 
 Namuna bharav — "Old Songs Khoj" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **song shortlist**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Awaaz ko lekar purane gaane dhoondhna karna hai, phone se record karta hoon."
+Jawab ka namuna: song shortlist kadam-dar-kadam do — jagah, doori, take, phir headphone se sunna. Copyrighted gaana bina ijazat nahi, ye saaf bolo.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, song shortlist ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, purane gaane dhoondhna ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Awaaz saaf hai, goonj to nahi?
 - [ ] Music awaaz se halka hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Old Songs Khoj" ke liye: upar wale template mein apni asal ja
 
 ## Output format
 Deliverable: **song shortlist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `voice-recording` (Voice Recording, audio-music) — iske baad saaf awaaz record par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `podcast-plan` (Podcast Plan, audio-music) — iske baad podcast shuru karna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `channel-audit` (Channel Audit, youtube-video) — iske baad channel ki kamzori dhoondhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Copyrighted gaana bina ijazat mat use karo. Kisi ki awaaz ki nakal dhokhe ke liye kabhi nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

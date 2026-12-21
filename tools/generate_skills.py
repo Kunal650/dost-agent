@@ -2,8 +2,11 @@
 """Generate exactly 500 agent skills (25 categories x 20) for Kunal's free open-source agent.
 Each entry: "Title|specific focus|deliverable". v0.10: har skill mein input sawaal,
 kadam-dar-kadam workflow, ready template/example, quality checklist, aam galtiyan
-aur Hinglish+English+spelling-variant triggers — sab per-category EXTRA data aur
-skill ke apne focus/deliverable se banta hai, isliye gehrai bhi hai aur regenerable bhi.
+aur Hinglish+English+spelling-variant triggers. v0.11 (round 2): har skill mein
+worked "Namuna jawab", "Agla kadam" related-skill chaining (asli slugs, verifier
+jaanchta hai), beginner/advanced level guidance, aur frontmatter mein
+output_length + time_estimate — sab per-category data aur skill ke apne
+focus/deliverable se banta hai, isliye gehrai bhi hai aur regenerable bhi.
 Run: python3 tools/generate_skills.py   (regenerates skills/, skills/index.json, skills/index.md)
 """
 import json, re, shutil
@@ -705,6 +708,95 @@ EXTRA = {
  ["Agent ko password/OTP dena","Bina jaanche natija aage bhej dena","Ek saath bahut bada kaam dena","Galti par niyam na sudharna"]),
 }
 
+# --- v0.11 skills round 2 -------------------------------------------------
+# EXAMPLE: har category ke liye worked-example ka dhancha. {title}/{focus}/
+# {deliverable} skill ke apne shabdon se bharte hain. Ye sirf namuna hai —
+# asal jawab user ki asal jaankari se bane, namune ko copy na karo.
+EXAMPLE = {
+"hindi-writing": ["User: \"Meri suspense kahani ke liye {focus} chahiye, audience phone par sunne wale hain.\"",
+ "Jawab ka namuna: pehle 1 line mein mood pakdo, phir {deliverable} do — har option ke saath ek line mein kyun kaam karega. Aakhir mein bolo: \"Inmein se jo pasand aaye, usi par agla scene banata hoon.\""],
+"youtube-video": ["User: \"Mere video ke liye {focus} batao, channel naya hai.\"",
+ "Jawab ka namuna: {deliverable} number karke do, sabse majboot pehle. Har ek ke saath chhoti wajah (kyun rukega darshak). Ant mein ek sawaal: \"Kaunsa wala final karun, usi hisaab se aage badhta hoon?\""],
+"instagram-social": ["User: \"Meri dukaan ki reel ke liye {focus} chahiye.\"",
+ "Jawab ka namuna: {deliverable} ready-to-post roop mein do — copy-paste karne layak. Saath mein ek line: kab post karna aur pehle ghante kya karna hai. Jhootha daava bilkul nahi."],
+"freelance-business": ["User: \"Freelance mein {focus} kaise karun, pehla client chahiye.\"",
+ "Jawab ka namuna: {deliverable} seedha istemal layak do, phir 3 chhote kadam aaj ke liye. Daam/samay likhit mein rakho aur scam wali chetaavni ek line mein do."],
+"bolosite-shop-marketing": ["User: \"Ek kirana dukaan wale ko {focus} samjhana hai.\"",
+ "Jawab ka namuna: {deliverable} dukaandaar ki bhasha mein do — pehle free fayda (bolne se website, WhatsApp order), Pro baad mein. Example ko example hi bolo, jhootha customer kabhi mat ginnao."],
+"coding": ["User: \"Mujhe {focus} hai, Python seekh raha hoon.\"",
+ "Jawab ka namuna: pehle chhota chalta hua {deliverable} do, phir har hisse ko 1-1 line mein samjhao, ant mein chalane ka command aur ek test example. Password/key code mein kabhi nahi."],
+"web-research": ["User: \"{focus} par sahi jaankari chahiye, faisla lena hai.\"",
+ "Jawab ka namuna: {deliverable} mein tathya aur raay alag rakho, har bade daave ke saath source + tareekh. Jo pakka nahi, use saaf \"andaza\" bolo."],
+"productivity": ["User: \"Din bhar busy rehta hoon, {focus} kaise karun?\"",
+ "Jawab ka namuna: {deliverable} aaj se shuru hone layak do — 3 se zyada 'zaroori' nahi. Har kadam ke saath samay likho aur raat ke review ka ek sawaal do."],
+"money-finance": ["User: \"Paise ko lekar {focus} samajhna hai, aamdani kam hai.\"",
+ "Jawab ka namuna: {deliverable} asal numberon ke namune ke saath do (namuna hai, saaf bolo), bachat pehle alag. Ant mein: ye jaankari hai, financial salah nahi; bada faisla expert se."],
+"learning-study": ["User: \"Padhai mein {focus} mushkil lagta hai, roz 1 ghanta milta hai.\"",
+ "Jawab ka namuna: {deliverable} roz ke chhote hisso mein do, har hisse ke baad bina dekhe yaad karne ka test. Galti list banane ko bolo — wahi asal sudhar hai."],
+"health-habits": ["User: \"Sehat ke liye {focus} shuru karna hai.\"",
+ "Jawab ka namuna: {deliverable} ek chhoti aadat se shuru karo jo roz ho sake, 7 din ka record rakho. Dard/bimari/dawa ki baat aaye to saaf bolo: doctor ko dikhao, ye salah nahi hai."],
+"travel": ["User: \"Yatra ke liye {focus} chahiye, budget kam hai.\"",
+ "Jawab ka namuna: {deliverable} din ke hisaab se do, kharch alag-alag (aana-jaana/rukna/khana), ek din halka rakho. Keemat booking se pehle khud jaanchne ko bolo."],
+"home-family": ["User: \"Ghar mein {focus} ka bandobast karna hai.\"",
+ "Jawab ka namuna: {deliverable} zimmedaari baant kar do (kaun, kab), list aisi ki fridge par lag sake. Bijli/gas ka bada kaam mistri ko — ye ek line zaroor."],
+"communication": ["User: \"Mujhe {focus} hai, baat bigadne ka darr hai.\"",
+ "Jawab ka namuna: {deliverable} ready-to-send roop mein do — chhota, saaf, ilzaam bina. Saath mein bolo kab bhejna hai aur gusse mein bilkul nahi."],
+"data-spreadsheets": ["User: \"Sheet mein {focus} karna hai, data thoda bikhra hai.\"",
+ "Jawab ka namuna: {deliverable} column ke naam aur ek bhari hui namuna row ke saath do, formula likh kar dikhao aur total haath se milane ko bolo. Niji data share karne se pehle chetaavni."],
+"design-creative": ["User: \"Mere liye {focus} banana hai, dukaan par lagega.\"",
+ "Jawab ka namuna: {deliverable} bada text pehle, 2-3 rang, khaali jagah ke saath varnan karo. Chhote size mein padha jayega ya nahi — ye jaanch bhi batao. Dusre ka design copy nahi."],
+"audio-music": ["User: \"Awaaz ko lekar {focus} karna hai, phone se record karta hoon.\"",
+ "Jawab ka namuna: {deliverable} kadam-dar-kadam do — jagah, doori, take, phir headphone se sunna. Copyrighted gaana bina ijazat nahi, ye saaf bolo."],
+"translation-language": ["User: \"{focus} karke do, padhne wala aam aadmi hai.\"",
+ "Jawab ka namuna: {deliverable} bhaav badal kar do, naam/number/tareekh dobara milao. Mushkil shabd ke neeche chhota matlab bhi do taaki seekh bhi ho."],
+"security-authorized": ["User: \"Apne account par {focus} jaanchna hai, ijazat hai.\"",
+ "Jawab ka namuna: {deliverable} sirf apne/authorized scope mein kadam-dar-kadam do, saboot kaise rakhna hai batao. Asli user ka data chhuna mana hai — ye pehle bolo."],
+"legal-admin": ["User: \"Kagaz ke kaam mein {focus} hai, kahan se shuru karun?\"",
+ "Jawab ka namuna: {deliverable} kagaz list + kadam + raseed ke saath do. Saaf bolo ye kanooni salah nahi hai, bade mamle mein vakil/daftar se poochho."],
+"career-jobs": ["User: \"Naukri ke liye {focus} chahiye, tajurba kam hai.\"",
+ "Jawab ka namuna: {deliverable} sach par rakho, har point ke saath asal kaam ka namuna. Ant mein aaj ka ek kadam (apply/follow-up) aur naukri ke naam par paisa dene se chetaavni."],
+"shopping-consumer": ["User: \"Kharidne se pehle {focus} samajhna hai, budget tay hai.\"",
+ "Jawab ka namuna: {deliverable} zaroorat ke hisaab se do, 2-3 jagah daam milane aur return niyam padhne ko bolo. Bahut sasta = dhokha ho sakta hai, ye yaad dilao."],
+"personal-growth": ["User: \"Khud ko badalne ke liye {focus} shuru karna hai.\"",
+ "Jawab ka namuna: {deliverable} itna chhota rakho ki roz ho sake, record ka tareeka do. Ek din choote to sab khatm nahi — ye himmat wali baat ant mein zaroor."],
+"tech-devices": ["User: \"Device mein {focus} ki pareshaani hai.\"",
+ "Jawab ka namuna: {deliverable} sabse aasan jaanch se shuru karo (restart/backup), har kadam ke baad 'hua kya?' OTP/password kisi ko nahi — ye chetaavni har baar."],
+"ai-agent-ops": ["User: \"Agent se {focus} karwana hai, natija sahi chahiye.\"",
+ "Jawab ka namuna: {deliverable} saaf brief ke roop mein do — kaam, maksad, hadd. Chhota test pehle, natija khud jaancho. Password/OTP agent ko kabhi nahi."],
+}
+
+# Chaining: har category ki ek related category — teesri related skill wahan se.
+RELATED_CAT = {
+ "hindi-writing": "youtube-video", "youtube-video": "instagram-social",
+ "instagram-social": "bolosite-shop-marketing", "freelance-business": "money-finance",
+ "bolosite-shop-marketing": "instagram-social", "coding": "ai-agent-ops",
+ "web-research": "productivity", "productivity": "personal-growth",
+ "money-finance": "freelance-business", "learning-study": "personal-growth",
+ "health-habits": "personal-growth", "travel": "money-finance",
+ "home-family": "money-finance", "communication": "career-jobs",
+ "data-spreadsheets": "money-finance", "design-creative": "instagram-social",
+ "audio-music": "youtube-video", "translation-language": "learning-study",
+ "security-authorized": "coding", "legal-admin": "money-finance",
+ "career-jobs": "communication", "shopping-consumer": "money-finance",
+ "personal-growth": "productivity", "tech-devices": "security-authorized",
+ "ai-agent-ops": "coding",
+}
+
+def estimate_output(deliverable):
+    """Deliverable ke shabdon se output lambai + samay ka andaza."""
+    d = deliverable.lower()
+    if any(w in d for w in ("full", "document", "bible", "report", "audit",
+                            "outline", "calendar", "map", "plan")):
+        return "400-800 shabd", "10-20 minute"
+    if any(w in d for w in ("message", "caption", "title", "hook", "wish",
+                            "note", "pitch", "script", "draft", "copy")):
+        return "80-250 shabd", "2-5 minute"
+    if any(w in d for w in ("list", "options", "ideas", "table", "sheet",
+                            "checklist", "template", "guide", "steps")):
+        return "200-450 shabd", "5-10 minute"
+    return "200-400 shabd", "5-10 minute"
+
+
 # Hindi shabd -> English trigger shabd (matching behtar karne ke liye)
 EN_TRIGGER = {
  "kahani":"story","hook":"hook","kirdaar":"character","dialogue":"dialogue",
@@ -759,51 +851,115 @@ def slugify(text):
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s
 
+def _word_set(text):
+    return {w for w in re.findall(r"[a-z]+", text.lower())
+            if len(w) > 2 and w not in STOP}
+
+def related_skills(skill, catalog):
+    """Agla kadam: same category se 2 sabse milti-julti + related category se 1.
+    Milna title/focus ke saajha shabdon se napta hai; barabari par catalog
+    order. Hamesha asli slugs, khud ko kabhi nahi."""
+    mine = _word_set(skill["title"] + " " + skill["focus"])
+    # Aam shabd (kahani/video/paisa) har skill mein hain — unka wazan kam,
+    # khaas shabd (hook/cliffhanger/emi) ka zyada, taaki chaining asal
+    # kaam se jude, sirf category ke aam shabd se nahi.
+    df = {}
+    for s in catalog:
+        for w in _word_set(s["title"] + " " + s["focus"]):
+            df[w] = df.get(w, 0) + 1
+    def ranked(pool):
+        scored = []
+        for i, other in enumerate(pool):
+            if other["slug"] == skill["slug"]:
+                continue
+            overlap = sum(1.0 / df[w] for w in
+                          mine & _word_set(other["title"] + " " + other["focus"]))
+            scored.append((-overlap, i, other))
+        return [o for _, _, o in sorted(scored, key=lambda x: (x[0], x[1]))]
+    same = ranked([s for s in catalog if s["category"] == skill["category"]])
+    rel_cat = RELATED_CAT.get(skill["category"], skill["category"])
+    related = ranked([s for s in catalog if s["category"] == rel_cat])
+    picks = same[:2]
+    for cand in related:
+        if cand["slug"] not in {p["slug"] for p in picks}:
+            picks.append(cand)
+            break
+    if len(picks) < 3:  # related category bhi wahi nikli to same se teesri
+        for cand in same[2:]:
+            if cand["slug"] not in {p["slug"] for p in picks}:
+                picks.append(cand)
+                break
+    assert len(picks) == 3, (skill["slug"], picks)
+    return picks
+
 def main():
     skills_dir = ROOT / "skills"
     skills_dir.mkdir(exist_ok=True)
-    for old in skills_dir.iterdir():  # clear category dirs, keep README.md
-        if old.is_dir():
-            shutil.rmtree(old)
-    index = []
+    # Pass 1: poora catalog banao taaki chaining asli slugs chun sake.
+    catalog = []
     seen = set()
     for category, (steps, safety, items) in DATA.items():
         assert len(items) == 20, (category, len(items))
-        inputs, template, checklist, mistakes = EXTRA[category]
-        cat_dir = skills_dir / category
-        cat_dir.mkdir(parents=True)
         for entry in items:
             title, focus, deliverable = [p.strip() for p in entry.split("|")]
             slug = slugify(title)
             assert slug not in seen, slug
             seen.add(slug)
-            desc = f"{title}: {focus}. Jab user ko {focus} ho, ye skill use karo."
-            triggers = make_triggers(title, focus, category)
-            inputs_md = "\n".join(f"- {q}" for q in inputs)
-            workflow = [
-                f"Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): {inputs[0]}",
-            ]
-            for i, s in enumerate(steps):
-                tie = [f"khaas taur par {focus} par dhyaan do",
-                       f"ye kadam {focus} ko seedha asar karta hai",
-                       f"yahan {title.lower()} ki asal taakat hai",
-                       f"{deliverable} ki neev yahi kadam hai",
-                       f"ant mein {focus} dobara jaancho"][i % 5]
-                workflow.append(f"{s} — {tie}.")
-            workflow.append(f"Deliverable taiyaar karo: **{deliverable}**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.")
-            steps_md = "\n".join(f"{i+1}. {s}" for i, s in enumerate(workflow))
-            template_md = "\n".join(template)
-            checklist_md = "\n".join(f"- [ ] {c}" for c in checklist + [
-                f"Deliverable poora hai: {deliverable}?",
-                f"Kaam {focus} par kendrit hai, idhar-udhar to nahi bhatka?",
-            ])
-            mistakes_md = "\n".join(f"- {m}" for m in mistakes)
-            body = f"""---
+            catalog.append({"slug": slug, "title": title, "focus": focus,
+                            "deliverable": deliverable, "category": category})
+    assert len(catalog) == 500, len(catalog)
+    for old in skills_dir.iterdir():  # clear category dirs, keep README.md
+        if old.is_dir():
+            shutil.rmtree(old)
+    index = []
+    for skill in catalog:
+        category = skill["category"]
+        steps, safety, _items = DATA[category]
+        inputs, template, checklist, mistakes = EXTRA[category]
+        title, focus, deliverable, slug = (skill["title"], skill["focus"],
+                                          skill["deliverable"], skill["slug"])
+        cat_dir = skills_dir / category
+        cat_dir.mkdir(parents=True, exist_ok=True)
+        desc = f"{title}: {focus}. Jab user ko {focus} ho, ye skill use karo."
+        triggers = make_triggers(title, focus, category)
+        next_picks = related_skills(skill, catalog)
+        next_slugs = [p["slug"] for p in next_picks]
+        output_length, time_estimate = estimate_output(deliverable)
+        inputs_md = "\n".join(f"- {q}" for q in inputs)
+        workflow = [
+            f"Pehle ye jaankari pakki karo (na mile to ek sawaal poochho, andaza mat lagao): {inputs[0]}",
+        ]
+        for i, s in enumerate(steps):
+            tie = [f"khaas taur par {focus} par dhyaan do",
+                   f"ye kadam {focus} ko seedha asar karta hai",
+                   f"yahan {title.lower()} ki asal taakat hai",
+                   f"{deliverable} ki neev yahi kadam hai",
+                   f"ant mein {focus} dobara jaancho"][i % 5]
+            workflow.append(f"{s} — {tie}.")
+        workflow.append(f"Deliverable taiyaar karo: **{deliverable}**. Phir neeche wali quality checklist se khud jaancho, jo point fail ho use theek karke hi jawab do.")
+        steps_md = "\n".join(f"{i+1}. {s}" for i, s in enumerate(workflow))
+        template_md = "\n".join(template)
+        example_md = "\n".join(
+            line.format(title=title, focus=focus, deliverable=deliverable)
+            for line in EXAMPLE[category])
+        checklist_md = "\n".join(f"- [ ] {c}" for c in checklist + [
+            f"Deliverable poora hai: {deliverable}?",
+            f"Kaam {focus} par kendrit hai, idhar-udhar to nahi bhatka?",
+        ])
+        mistakes_md = "\n".join(f"- {m}" for m in mistakes)
+        next_md = "\n".join(
+            f"- `{p['slug']}` ({p['title']}, {p['category']}) — iske baad "
+            f"{p['focus']} par kaam aaye to ye skill lo, user ko ek line mein sujhao."
+            for p in next_picks)
+        body = f"""---
 name: {slug}
 title: {title}
 description: {desc}
 category: {category}
 triggers: [{", ".join(triggers)}]
+next_skills: [{", ".join(next_slugs)}]
+output_length: {output_length}
+time_estimate: {time_estimate}
 ---
 
 # {title}
@@ -823,6 +979,14 @@ Jo jaankari na mile, ek chhota sawaal poochho. Bina pooche andaza lagakar lamba 
 
 Namuna bharav — "{title}" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **{deliverable}**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+{example_md}
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, {deliverable} ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, {focus} ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 {checklist_md}
 
@@ -831,14 +995,22 @@ Namuna bharav — "{title}" ke liye: upar wale template mein apni asal jaankari 
 
 ## Output format
 Deliverable: **{deliverable}**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: {output_length} · Samay ka andaza: {time_estimate} (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+{next_md}
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 {safety} Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.
 """
-            (cat_dir / f"{slug}.md").write_text(body, encoding="utf-8")
-            index.append({"name": slug, "title": title, "category": category,
-                          "description": desc, "triggers": triggers,
-                          "path": f"skills/{category}/{slug}.md"})
+        (cat_dir / f"{slug}.md").write_text(body, encoding="utf-8")
+        index.append({"name": slug, "title": title, "category": category,
+                      "description": desc, "triggers": triggers,
+                      "next_skills": next_slugs,
+                      "output_length": output_length,
+                      "time_estimate": time_estimate,
+                      "path": f"skills/{category}/{slug}.md"})
     assert len(index) == 500, len(index)
     (skills_dir / "index.json").write_text(json.dumps(
         {"total": len(index), "categories": {c: 20 for c in DATA}, "skills": index},

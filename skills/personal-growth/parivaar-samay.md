@@ -4,6 +4,9 @@ title: Parivaar Samay
 description: Parivaar Samay: ghar walo ko samay. Jab user ko ghar walo ko samay ho, ye skill use karo.
 category: personal-growth
 triggers: [parivaar samay, ghar walo ko samay, parivaar, family, parivar, samay, time, ghar, home, walo, personal growth, personal, growth]
+next_skills: [samay-ki-kadar, aadat-banana, time-audit]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Parivaar Samay
@@ -34,6 +37,15 @@ Mahina review: [kya badla, agla kadam]
 
 Namuna bharav — "Parivaar Samay" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **family time plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Khud ko badalne ke liye ghar walo ko samay shuru karna hai."
+Jawab ka namuna: family time plan itna chhota rakho ki roz ho sake, record ka tareeka do. Ek din choote to sab khatm nahi — ye himmat wali baat ant mein zaroor.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, family time plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, ghar walo ko samay ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav roz ho sakta hai, bojh to nahi?
 - [ ] Record chal raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Parivaar Samay" ke liye: upar wale template mein apni asal ja
 
 ## Output format
 Deliverable: **family time plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `samay-ki-kadar` (Samay Ki Kadar, personal-growth) — iske baad samay bachaana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `aadat-banana` (Aadat Banana, personal-growth) — iske baad nayi aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `time-audit` (Time Audit, productivity) — iske baad samay kahan jata hai par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Khud ko dusro se tolna band karo; apni raftaar hi sahi hai. Man bahut bhaari ho to apno/doctor se baat karo. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

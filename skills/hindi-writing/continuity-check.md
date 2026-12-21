@@ -4,6 +4,9 @@ title: Continuity Check
 description: Continuity Check: pichhle episodes se mel khana. Jab user ko pichhle episodes se mel khana ho, ye skill use karo.
 category: hindi-writing
 triggers: [continuity check, pichhle episodes se mel khana, continuity, check, pichhle, episodes, mel, khana, food, khanaa, hindi writing, hindi, writing]
+next_skills: [suspense-kahani-hook, cliffhanger-ending, title-ctr-check]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Continuity Check
@@ -34,6 +37,15 @@ Ant: [adhoora sawaal — agla hissa sunna pade]
 
 Namuna bharav — "Continuity Check" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **continuity error list**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri suspense kahani ke liye pichhle episodes se mel khana chahiye, audience phone par sunne wale hain."
+Jawab ka namuna: pehle 1 line mein mood pakdo, phir continuity error list do — har option ke saath ek line mein kyun kaam karega. Aakhir mein bolo: "Inmein se jo pasand aaye, usi par agla scene banata hoon."
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, continuity error list ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, pichhle episodes se mel khana ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehli 3 line mein sawaal khada hua?
 - [ ] Har scene mein kuch naya hua, sirf baatein nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Continuity Check" ke liye: upar wale template mein apni asal 
 
 ## Output format
 Deliverable: **continuity error list**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `suspense-kahani-hook` (Suspense Kahani Hook, hindi-writing) — iske baad pehli 3 line mein raaz wala hook par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `cliffhanger-ending` (Cliffhanger Ending, hindi-writing) — iske baad episode ke ant mein adhoora sawaal par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `title-ctr-check` (Title CTR Check, youtube-video) — iske baad title ki click taakat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Original kaam likho; kisi aur ki kahani copy mat karo. Bachchon se juda koi galat content kabhi nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

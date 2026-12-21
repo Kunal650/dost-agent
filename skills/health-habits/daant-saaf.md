@@ -4,6 +4,9 @@ title: Daant Saaf
 description: Daant Saaf: munh ki safai. Jab user ko munh ki safai ho, ye skill use karo.
 category: health-habits
 triggers: [daant saaf, munh ki safai, daant, dant, saaf, saf, munh, safai, health habits, health, habits]
+next_skills: [khana-plan-saaf, neend-sudhar, safai-aadat]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Daant Saaf
@@ -34,6 +37,15 @@ Hafta baad: [badlav dekho, phir agla kadam]
 
 Namuna bharav — "Daant Saaf" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **dental routine**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sehat ke liye munh ki safai shuru karna hai."
+Jawab ka namuna: dental routine ek chhoti aadat se shuru karo jo roz ho sake, 7 din ka record rakho. Dard/bimari/dawa ki baat aaye to saaf bolo: doctor ko dikhao, ye salah nahi hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, dental routine ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, munh ki safai ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav itna chhota hai ki roz ho sake?
 - [ ] Record rakha ja raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Daant Saaf" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **dental routine**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `khana-plan-saaf` (Khana Plan Saaf, health-habits) — iske baad saaf khana plan par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `safai-aadat` (Safai Aadat, personal-growth) — iske baad aaspas saaf par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye doctor ki salah nahi hai. Bimari, dard ya dawa ke liye hamesha doctor se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: Reel Caption Hinglish
 description: Reel Caption Hinglish: dukaan/shop ke liye caption. Jab user ko dukaan/shop ke liye caption ho, ye skill use karo.
 category: instagram-social
 triggers: [reel caption hinglish, dukaan/shop ke liye caption, reel, ril, caption, hinglish, dukaan, shop, dukan, instagram social, instagram, social]
+next_skills: [reel-hook-frame, reel-series-plan, mithai-shop-angle]
+output_length: 80-250 shabd
+time_estimate: 2-5 minute
 ---
 
 # Reel Caption Hinglish
@@ -34,6 +37,15 @@ Caption: [hook line + fayda + link/CTA]
 
 Namuna bharav — "Reel Caption Hinglish" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **caption + hashtags**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Meri dukaan ki reel ke liye dukaan/shop ke liye caption chahiye."
+Jawab ka namuna: caption + hashtags ready-to-post roop mein do — copy-paste karne layak. Saath mein ek line: kab post karna aur pehle ghante kya karna hai. Jhootha daava bilkul nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, caption + hashtags ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, dukaan/shop ke liye caption ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Pehla frame bina awaaz ke bhi samajh aata hai?
 - [ ] Ek reel mein sirf ek idea hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Reel Caption Hinglish" ke liye: upar wale template mein apni 
 
 ## Output format
 Deliverable: **caption + hashtags**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 80-250 shabd · Samay ka andaza: 2-5 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `reel-hook-frame` (Reel Hook Frame, instagram-social) — iske baad pehla frame rokne wala par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `reel-series-plan` (Reel Series Plan, instagram-social) — iske baad roz ki reel ka rotation par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `mithai-shop-angle` (Mithai Shop Angle, bolosite-shop-marketing) — iske baad mithai dukaan ke liye reel par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Fake followers/likes kabhi nahi; spam DM/comment nahi. Dusron ki photo bina ijazat nahi. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

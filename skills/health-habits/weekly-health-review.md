@@ -4,6 +4,9 @@ title: Weekly Health Review
 description: Weekly Health Review: hafte ki sehat. Jab user ko hafte ki sehat ho, ye skill use karo.
 category: health-habits
 triggers: [weekly health review, hafte ki sehat, weekly, wikly, health, review, hafte, sehat, health habits, habits]
+next_skills: [neend-sudhar, paani-peena, saal-ka-review]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Weekly Health Review
@@ -34,6 +37,15 @@ Hafta baad: [badlav dekho, phir agla kadam]
 
 Namuna bharav — "Weekly Health Review" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **health review**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sehat ke liye hafte ki sehat shuru karna hai."
+Jawab ka namuna: health review ek chhoti aadat se shuru karo jo roz ho sake, 7 din ka record rakho. Dard/bimari/dawa ki baat aaye to saaf bolo: doctor ko dikhao, ye salah nahi hai.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, health review ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, hafte ki sehat ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Badlav itna chhota hai ki roz ho sake?
 - [ ] Record rakha ja raha hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Weekly Health Review" ke liye: upar wale template mein apni a
 
 ## Output format
 Deliverable: **health review**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `neend-sudhar` (Neend Sudhar, health-habits) — iske baad neend ki aadat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `paani-peena` (Paani Peena, health-habits) — iske baad roz paani ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `saal-ka-review` (Saal Ka Review, personal-growth) — iske baad saal peeche dekho par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Ye doctor ki salah nahi hai. Bimari, dard ya dawa ke liye hamesha doctor se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

@@ -4,6 +4,9 @@ title: UPI Safety
 description: UPI Safety: online payment suraksha. Jab user ko online payment suraksha ho, ye skill use karo.
 category: money-finance
 triggers: [upi safety, online payment suraksha, upi, safety, online, payment, suraksha, security, surakshaa, money finance, money, finance]
+next_skills: [budget-banana, kharch-track, gig-title-seo]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # UPI Safety
@@ -34,6 +37,15 @@ Mahina ant: [hisaab milao]
 
 Namuna bharav — "UPI Safety" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **safety checklist**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Paise ko lekar online payment suraksha samajhna hai, aamdani kam hai."
+Jawab ka namuna: safety checklist asal numberon ke namune ke saath do (namuna hai, saaf bolo), bachat pehle alag. Ant mein: ye jaankari hai, financial salah nahi; bada faisla expert se.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, safety checklist ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, online payment suraksha ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Aamdani-kharch likha hua hai, andaza nahi?
 - [ ] Bachat kharch se pehle alag hui?
@@ -50,6 +62,13 @@ Namuna bharav — "UPI Safety" ke liye: upar wale template mein apni asal jaanka
 
 ## Output format
 Deliverable: **safety checklist**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `budget-banana` (Budget Banana, money-finance) — iske baad mahine ka budget par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kharch-track` (Kharch Track, money-finance) — iske baad kharch likhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Nivesh ki guarantee kabhi mat do. Ye jaankari hai, financial salah nahi; bada faisla expert se poochho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

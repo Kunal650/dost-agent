@@ -4,6 +4,9 @@ title: Excel Sheet Banana
 description: Excel Sheet Banana: hisaab ki sheet. Jab user ko hisaab ki sheet ho, ye skill use karo.
 category: data-spreadsheets
 triggers: [excel sheet banana, hisaab ki sheet, excel, sheet, shit, banana, make, bananaa, hisaab, hisab, data spreadsheets, data, spreadsheets]
+next_skills: [kharch-sheet, loan-hisab-sheet, emi-samjho]
+output_length: 400-800 shabd
+time_estimate: 10-20 minute
 ---
 
 # Excel Sheet Banana
@@ -34,6 +37,15 @@ Backup: [copy alag jagah]
 
 Namuna bharav — "Excel Sheet Banana" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **spreadsheet plan**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Sheet mein hisaab ki sheet karna hai, data thoda bikhra hai."
+Jawab ka namuna: spreadsheet plan column ke naam aur ek bhari hui namuna row ke saath do, formula likh kar dikhao aur total haath se milane ko bolo. Niji data share karne se pehle chetaavni.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, spreadsheet plan ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, hisaab ki sheet ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Total haath ke hisaab se milta hai?
 - [ ] Duplicate entry jaanchi?
@@ -50,6 +62,13 @@ Namuna bharav — "Excel Sheet Banana" ke liye: upar wale template mein apni asa
 
 ## Output format
 Deliverable: **spreadsheet plan**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 400-800 shabd · Samay ka andaza: 10-20 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `kharch-sheet` (Kharch Sheet, data-spreadsheets) — iske baad kharch ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `loan-hisab-sheet` (Loan Hisab Sheet, data-spreadsheets) — iske baad karz hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `emi-samjho` (EMI Samjho, money-finance) — iske baad kist ka hisaab par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Niji data (phone, paisa) share karne se pehle socho; sheet kise dikh rahi hai jaancho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

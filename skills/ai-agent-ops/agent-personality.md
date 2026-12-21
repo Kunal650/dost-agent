@@ -4,6 +4,9 @@ title: Agent Personality
 description: Agent Personality: agent ka swabhav. Jab user ko agent ka swabhav ho, ye skill use karo.
 category: ai-agent-ops
 triggers: [agent personality, agent ka swabhav, agent, personality, swabhav, ai agent ops, ai, ops]
+next_skills: [agent-memory, kaam-todo-agent, python-script-banana]
+output_length: 200-400 shabd
+time_estimate: 5-10 minute
 ---
 
 # Agent Personality
@@ -34,6 +37,15 @@ Achha prompt save kar lo
 
 Namuna bharav — "Agent Personality" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **personality file**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Agent se agent ka swabhav karwana hai, natija sahi chahiye."
+Jawab ka namuna: personality file saaf brief ke roop mein do — kaam, maksad, hadd. Chhota test pehle, natija khud jaancho. Password/OTP agent ko kabhi nahi.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, personality file ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, agent ka swabhav ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Brief mein maksad aur hadd saaf hai?
 - [ ] Natija jaancha, andha bharosa nahi?
@@ -50,6 +62,13 @@ Namuna bharav — "Agent Personality" ke liye: upar wale template mein apni asal
 
 ## Output format
 Deliverable: **personality file**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-400 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `agent-memory` (Agent Memory, ai-agent-ops) — iske baad yaad rakhwana par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `kaam-todo-agent` (Kaam Todo Agent, ai-agent-ops) — iske baad bada kaam baantna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `python-script-banana` (Python Script Banana, coding) — iske baad roz ke kaam ki script par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Agent ko password/OTP kabhi mat do. Paisa ya publish wala kaam hamesha khud jaancho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.

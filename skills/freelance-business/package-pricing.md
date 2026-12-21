@@ -4,6 +4,9 @@ title: Package Pricing
 description: Package Pricing: 3 package ke daam. Jab user ko 3 package ke daam ho, ye skill use karo.
 category: freelance-business
 triggers: [package pricing, 3 package ke daam, package, pricing, daam, dam, freelance business, freelance, business]
+next_skills: [rate-badhana, gig-title-seo, price-decide]
+output_length: 200-450 shabd
+time_estimate: 5-10 minute
 ---
 
 # Package Pricing
@@ -34,6 +37,15 @@ Delivery: [samay + revision ki hadd likhit mein]
 
 Namuna bharav — "Package Pricing" ke liye: upar wale template mein apni asal jaankari bharo, khaali jagah [ ] mein jo likha hai wahi badalna hai. Deliverable: **pricing table**.
 
+## Namuna jawab (worked example)
+Ye sirf namuna hai — achhe jawab ka aakaar dikhane ke liye. Asal jawab user ki asal jaankari se banao, namune ke shabd copy mat karo.
+User: "Freelance mein 3 package ke daam kaise karun, pehla client chahiye."
+Jawab ka namuna: pricing table seedha istemal layak do, phir 3 chhote kadam aaj ke liye. Daam/samay likhit mein rakho aur scam wali chetaavni ek line mein do.
+
+## Level ke hisaab se (shuruaati / tajurbe wala)
+- **Shuruaati (beginner):** simple bhasha, ek hi namuna, pricing table ka chhota roop pehle do. Mushkil shabd aaye to ek line mein samjhao, aur ant mein ek aasan agla kadam do.
+- **Tajurbe wala (advanced):** 2-3 options ki tulna do, 3 package ke daam ke kinare wale mamle (edge case) aur aam galtiyon par khaas dhyaan do, checklist sakhti se lagao. Lambai user ki maang par rakho.
+
 ## Quality checklist (jawab se pehle jaancho)
 - [ ] Daam kaam ke hisaab se hai, andaze se nahi?
 - [ ] Sample asli kaam dikhata hai?
@@ -50,6 +62,13 @@ Namuna bharav — "Package Pricing" ke liye: upar wale template mein apni asal j
 
 ## Output format
 Deliverable: **pricing table**. Jawab Hinglish mein, saaf headings ke saath, pehle asal kaam phir samjhaya hua hissa. Ant mein ek chhota "agla kadam" batao jo user aaj hi kar sake.
+Lambai ka andaza: 200-450 shabd · Samay ka andaza: 5-10 minute (user zyada/kam maange to usi hisaab se badlo).
+
+## Agla kadam (related skills)
+- `rate-badhana` (Rate Badhana, freelance-business) — iske baad daam badhane ki baat par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `gig-title-seo` (Gig Title SEO, freelance-business) — iske baad Fiverr gig ka title par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+- `price-decide` (Price Decide, money-finance) — iske baad cheez ka daam rakhna par kaam aaye to ye skill lo, user ko ek line mein sujhao.
+Jawab ke ant mein inmein se sabse kaam ki ek skill ek line mein sujha sakte ho — zabardasti nahi, aur ek saath teeno kabhi mat thopo.
 
 ## Safety limits
 Jhoothe vaade aur fake review kabhi nahi. Payment platform ke bahar le jaane wale scam se bacho. Pakki jaankari na ho to saaf bolo ki ye andaza hai. Paisa, publish, ya kisi ko message bhejne wala kadam user ki haan ke bina mat uthao.
