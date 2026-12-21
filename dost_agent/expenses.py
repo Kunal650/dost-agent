@@ -312,6 +312,23 @@ def import_csv(workspace: Path, raw_path: str,
         text = target.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeDecodeError):
         return "🚫 CSV padh nahi paya — file UTF-8 text CSV honi chahiye."
+    return import_csv_text(workspace, text, raw, now=now, preview=preview)
+
+
+def import_csv_text(workspace: Path, text: str, label: str = "upload.csv",
+                    now: datetime | None = None,
+                    preview: bool = False) -> str:
+    """CSV text se kharcha import — CLI file aur web upload dono yahi.
+
+    Validation bilkul ek jaisi: size/rows limit, header, date/rakam/text
+    jaanch, future date reject, exact duplicate skip. Label sirf report
+    mein dikhta hai (file ka naam), koi path nahi khulta.
+    """
+    now = now or datetime.now()
+    raw = " ".join(str(label or "upload.csv").split())[:80] or "upload.csv"
+    if len(str(text or "").encode("utf-8", "ignore")) > _MAX_IMPORT_BYTES:
+        return "🚫 CSV bahut badi hai (1 MB se zyada). Chhoti file banao, phir import karo."
+    text = str(text or "").lstrip("\ufeff")
     try:
         rows = list(csv.reader(io.StringIO(text)))
     except csv.Error:
@@ -389,7 +406,8 @@ def import_csv(workspace: Path, raw_path: str,
             lines.append(f"⚠️ {len(invalid)} galat rows skip hongi (row {shown}{more}).")
         if not imported and not duplicates and not invalid:
             lines.append("File mein koi kharcha row nahi mili.")
-        lines.append(f"Sahi lage to asal import karo: /kharcha import {raw}")
+        lines.append("Sahi lage to bina preview ke asal import karo "
+                     f"(/kharcha import {raw} ya web par ✅ Import dabao).")
         return "\n".join(lines)
     if imported:
         data["expenses"].extend(imported)

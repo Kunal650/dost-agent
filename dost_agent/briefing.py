@@ -92,6 +92,16 @@ def briefing(workspace: Path, now: datetime | None = None,
                 lines.append("\n" + chart)
     except Exception:
         pass
+    # Focus cycle: aaj ke session + lamba break kitna door (sirf jab
+    # focus istemaal hua ho, warna khaali).
+    try:
+        from .focus import focus_briefing_line
+
+        focus_line = focus_briefing_line(workspace, now)
+        if focus_line:
+            lines.append("\n" + focus_line)
+    except Exception:
+        pass
     streaks = repeat_streaks(workspace)
     if streaks:
         lines.append("\n🔥 Repeat streaks (lage raho!):")

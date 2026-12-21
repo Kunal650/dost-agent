@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .agent import Agent
 from .config import Config
 from .history import chat_markdown, list_sessions, pin_session, rename_session, search_chats, tag_session
-from .expenses import expense_report
+from .expenses import expense_report, import_csv_text
 from .journal import format_journal
 from .notes import (
     done_reminder,
@@ -48,6 +48,16 @@ html[data-theme="dark"][data-color="purple"]{--accent:#a855f7;--accent-fg:#faf5f
 .remrow .what{flex:1;min-width:140px}
 .remrow button{background:var(--bar-btn);color:var(--bar-fg);border:1px solid var(--bar-border);
 padding:6px 10px;font-size:13px;border-radius:10px;cursor:pointer}
+.editform{display:none;gap:6px;flex-wrap:wrap;width:100%;padding:6px 0 2px}
+.editform.open{display:flex}
+.editform input{flex:1;min-width:200px;padding:9px;border-radius:10px;
+border:1px solid var(--bar-border);background:var(--card);color:var(--fg);font-size:15px}
+.editform .hint{width:100%;font-size:12px;color:var(--bar-fg)}
+.uploadrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:8px}
+.uploadrow button{background:var(--bar-btn);color:var(--bar-fg);border:1px solid var(--bar-border);
+padding:7px 11px;font-size:13px;border-radius:10px;cursor:pointer}
+.uploadrow button:disabled{opacity:.45;cursor:not-allowed}
+.uploadrow .fname{font-size:13px;color:var(--bar-fg)}
 *{box-sizing:border-box}
 body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
 header{padding:14px 18px;background:var(--accent);color:var(--accent-fg);font-weight:700}
@@ -271,12 +281,24 @@ snz.onclick=()=>reminderAction(r.number,'snooze','kal');row.appendChild(snz);
 const snz2=document.createElement('button');snz2.textContent='😴 1 ghanta';
 snz2.onclick=()=>reminderAction(r.number,'snooze','1 ghanta');row.appendChild(snz2);
 const edt=document.createElement('button');edt.textContent='✏️ Edit';
-edt.title='Time ya kaam badlo';
-edt.onclick=()=>{const change=prompt(
-'Reminder badlo — time, kaam ya dono (jaise: kal 11:30 video banana):',
-r.edit_text||r.text);
-if(change&&change.trim())reminderAction(r.number,'edit','',change.trim());};
+edt.title='Time ya kaam badlo — form khulega';
 row.appendChild(edt);
+const form2=document.createElement('div');form2.className='editform';
+const ein=document.createElement('input');ein.value=r.edit_text||r.text;
+ein.setAttribute('aria-label','Reminder badlo');
+const save=document.createElement('button');save.textContent='💾 Save karo';
+const cancel=document.createElement('button');cancel.textContent='✖️ Band';
+const hint=document.createElement('span');hint.className='hint';
+hint.textContent='Time, kaam ya dono badlo — jaise: kal 11:30 video banana · roz 9:00 gym';
+form2.appendChild(ein);form2.appendChild(save);form2.appendChild(cancel);
+form2.appendChild(hint);row.appendChild(form2);
+edt.onclick=()=>{form2.classList.toggle('open');
+if(form2.classList.contains('open')){ein.focus();ein.select();}};
+cancel.onclick=()=>form2.classList.remove('open');
+const doSave=()=>{if(ein.value.trim())reminderAction(r.number,'edit','',ein.value.trim());};
+save.onclick=doSave;
+ein.onkeydown=e=>{if(e.key==='Enter')doSave();
+if(e.key==='Escape')form2.classList.remove('open');};
 rcard.appendChild(row);});
 panel.appendChild(rcard);
 panel.style.display='flex';};
@@ -357,10 +379,49 @@ addbtn.onclick=()=>{if(inp.value.trim())todoAction('add','',inp.value.trim());};
 inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim())todoAction('add','',inp.value.trim());};
 addrow.appendChild(inp);addrow.appendChild(addbtn);tcard.appendChild(addrow);
 panel.appendChild(tcard);
-[['📔 Journal',data.journal],['🌱 Aadatein',data.habits],['💸 Kharcha (mahina)',data.kharcha]].forEach(([title,body])=>{
+[['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina)',data.habits]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
 card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
+// Kharcha card + CSV upload: pehle preview (kuch save nahi), phir confirm.
+const kcard=document.createElement('div');kcard.className='card';
+const kh=document.createElement('h3');kh.textContent='💸 Kharcha (mahina)';kcard.appendChild(kh);
+kcard.appendChild(document.createTextNode(data.kharcha||''));
+const urow=document.createElement('div');urow.className='uploadrow';
+const fileIn=document.createElement('input');fileIn.type='file';
+fileIn.accept='.csv,text/csv';fileIn.style.display='none';
+const pick=document.createElement('button');pick.textContent='📥 Kharcha CSV chuno';
+const fname=document.createElement('span');fname.className='fname';
+fname.textContent='date,amount_inr,text,category wala CSV';
+const prev=document.createElement('button');prev.textContent='👀 Preview dekho';
+prev.disabled=true;
+const confirm=document.createElement('button');confirm.textContent='✅ Import karo';
+confirm.disabled=true;
+let csvText='',csvName='';
+pick.onclick=()=>fileIn.click();
+fileIn.onchange=()=>{const f=fileIn.files[0];if(!f)return;
+if(f.size>1000000){add('🚫 CSV bahut badi hai dost (1 MB se zyada). Chhoti file chuno.','dost');return;}
+const reader=new FileReader();
+reader.onload=()=>{csvText=String(reader.result||'');csvName=f.name;
+fname.textContent=f.name;prev.disabled=false;confirm.disabled=true;
+add('📄 '+f.name+' mil gaya. Pehle 👀 Preview dekho — kuch save nahi hoga.','dost');};
+reader.onerror=()=>add('🚫 File padh nahi paya dost. UTF-8 CSV chuno.','dost');
+reader.readAsText(f);};
+async function kharchaImport(preview){
+const r=await (await fetch('/api/kharcha-import',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({csv:csvText,filename:csvName,preview:preview})})).json();
+if(r.reply)add(r.reply,'dost');
+if(r.error)add('🚫 '+r.error,'dost');
+return r;}
+prev.onclick=async()=>{const r=await kharchaImport(true);
+if(r.reply&&r.reply.includes('naye kharche judenge'))confirm.disabled=false;};
+confirm.onclick=async()=>{confirm.disabled=true;prev.disabled=true;
+await kharchaImport(false);
+panel.style.display='none';document.getElementById('todobtn').click();};
+urow.appendChild(fileIn);urow.appendChild(pick);urow.appendChild(prev);
+urow.appendChild(confirm);urow.appendChild(fname);
+kcard.appendChild(urow);panel.appendChild(kcard);
 panel.style.display='flex';};
 // Export current chat as Markdown download.
 document.getElementById('exportbtn').onclick=async()=>{
@@ -495,17 +556,28 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             if self.path not in ("/api/chat", "/api/resume", "/api/pin-chat",
                                  "/api/rename-chat", "/api/export-chat",
                                  "/api/reminder-action", "/api/tag-chat",
-                                 "/api/todo-action", "/api/focus"):
+                                 "/api/todo-action", "/api/focus",
+                                 "/api/kharcha-import"):
                 self.send_response(404)
                 self.end_headers()
                 return
-            length = min(int(self.headers.get("Content-Length", 0)), 100_000)
+            # Kharcha CSV upload 1 MB tak ja sakta hai; baaki sab chhota.
+            cap = 1_200_000 if self.path == "/api/kharcha-import" else 100_000
+            length = min(int(self.headers.get("Content-Length", 0)), cap)
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
                              "/api/reminder-action", "/api/tag-chat",
-                             "/api/todo-action", "/api/focus"):
+                             "/api/todo-action", "/api/focus",
+                             "/api/kharcha-import"):
                 try:
                     payload = json.loads(self.rfile.read(length) or b"{}")
-                    if self.path == "/api/focus":
+                    if self.path == "/api/kharcha-import":
+                        reply = import_csv_text(
+                            cfg.workspace,
+                            str(payload.get("csv", "")),
+                            str(payload.get("filename", "upload.csv"))[:80],
+                            preview=bool(payload.get("preview", True)))
+                        self._json({"reply": reply})
+                    elif self.path == "/api/focus":
                         action = str(payload.get("action", "status"))
                         if action == "start":
                             reply = focus_command(

@@ -25,7 +25,7 @@ class V140Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "1.4.0")
+        self.assertEqual(__version__, "1.5.0")
 
     def test_demo_assets_exist_and_labelled(self):
         gif = ROOT / "docs" / "demo.gif"
@@ -89,7 +89,7 @@ class V140Tests(unittest.TestCase):
         self.assertIn("2 naye kharche judenge", out)
         self.assertIn("₹700", out)
         self.assertIn("1 galat rows skip hongi", out)
-        self.assertIn("asal import karo: /kharcha import in.csv", out)
+        self.assertIn("asal import karo (/kharcha import in.csv", out)
         # Kuch save nahi hua: asal import ab bhi 2 hi jodega.
         out = import_csv(self.ws, "in.csv", now=NOW)
         self.assertIn("2 naye kharche", out)

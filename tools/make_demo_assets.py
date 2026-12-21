@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from dost_agent.expenses import kharcha_command  # noqa: E402
+from dost_agent.briefing import briefing  # noqa: E402
+from dost_agent.expenses import import_csv_text, kharcha_command  # noqa: E402
 from dost_agent.focus import focus_command  # noqa: E402
 from dost_agent.habits import aadat_command  # noqa: E402
 from dost_agent.notes import add_reminder  # noqa: E402
@@ -93,6 +94,20 @@ def demo_lines() -> list[list[tuple[str, tuple]]]:
             aadat_command(ws, "done gym", now=now - timedelta(days=i))
         steps.append(("Tum: /aadat mahina",
                       aadat_command(ws, "mahina", now=now)))
+        # v1.5 frames: briefing mein focus cycle + kharcha CSV preview
+        # (web upload bhi yahi preview dikhata hai, kuch save nahi hota).
+        focus_command(ws, "done", now=now + timedelta(minutes=26))
+        steps.append(("Tum: /briefing (focus cycle ke saath)",
+                      "\n".join(
+                          line for line in briefing(ws, now=now).splitlines()
+                          if "Focus:" in line or "Aadatein" in line
+                          or "gym" in line)[:600]))
+        demo_csv = ("date,amount_inr,text,category\n"
+                    "2026-12-20,200,chai,khana-peena\n"
+                    "2026-12-21,500,petrol,safar\n")
+        steps.append(("Web: Kharcha CSV upload -> Preview",
+                      import_csv_text(ws, demo_csv, "demo-kharcha.csv",
+                                      now=now, preview=True)))
         for say, reply in steps:
             lines = [(say, ACCENT)]
             lines += [(line, FG) for line in reply.splitlines()[:9]]

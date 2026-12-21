@@ -1,5 +1,27 @@
 # Changelog — Dost Agent
 
+## v1.5.0 — 2026-12-21
+
+- ✏️ **Reminder edit inline form (web)** — Notes/Reminders panel mein
+  ✏️ Edit dabate hi wahi proper form khulta hai (purana prompt gaya):
+  time/kaam badlo, 💾 Save / ✖️ Band, Enter = save, Esc = band.
+  Repeat aur streak bane rehte hain.
+- ⏱️ **Focus cycle briefing mein** — `/briefing` ab aaj ke focus
+  session + minute aur cycle haalat dikhati hai (jaise "Cycle 2/4 —
+  2 aur session ke baad 15 minute ka lamba break"); chalu timer ho to
+  woh bhi. Focus kabhi istemaal na hua ho to line nahi aati.
+- 🌱 **Aadat mahina web panel mein** — Todo/Journal panel ki Aadatein
+  card ab hafta chart ke saath 30-din mahina chart bhi dikhati hai
+  (`/aadat report` bhi dono deta hai).
+- 📥 **Kharcha CSV web upload** — Kharcha card se CSV chuno →
+  👀 Preview dekho (dry-run, kuch save nahi) → ✅ Import karo confirm.
+  Validation CLI import jaisi hi: 1 MB limit, header/date/rakam/text
+  jaanch, future date reject, exact duplicate skip, galat rows report.
+- 🎬 **Demo GIF refresh** — ab 8 frames: briefing (focus cycle ke
+  saath) aur kharcha CSV preview frame joda; asal functions demo data
+  par, har frame "DEMO data" labelled.
+- Tests: 192/192 (183 purane + 9 naye v1.5 tests), verify_skills PASS.
+
 ## v1.4.0 — 2026-12-21
 
 - 🎬 **Demo GIF + screenshot** — `docs/demo.gif` (6 frames) aur

@@ -2,7 +2,7 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.4.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
@@ -43,7 +43,7 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
 
 ## 🎬 Demo GIF (demo data)
 
-![Dost Agent demo — reminder, kharcha, aadat, focus, voice help](docs/demo.gif)
+![Dost Agent demo — reminder, kharcha, aadat, focus, briefing, CSV preview](docs/demo.gif)
 
 Ye frames **asli agent ke jawab** hain jo demo data par chalakar banaye
 gaye hain (`tools/make_demo_assets.py`) — har frame par "DEMO data"
@@ -130,17 +130,22 @@ https://github.com/Kunal650/dost-agent
 - 📄 **Kharcha CSV export/import** — `/kharcha export` (mahina/aaj/sab) aur
   `/kharcha import exports/kharcha-sab.csv` (duplicate skip, galat rows
   report ke saath; file sirf workspace ke andar se); pehle dekhna ho to
-  `/kharcha import <file> preview` — dry-run, kuch save nahi hota
+  `/kharcha import <file> preview` — dry-run, kuch save nahi hota.
+  **Web UI mein bhi**: Todo/Journal panel ke Kharcha card se CSV chuno →
+  👀 Preview (kuch save nahi) → ✅ Import confirm, wahi safety jaanch
 - ✏️ **Reminder edit** — `/remind-edit 1 kal 11:30` sirf time,
   `/remind-edit 1 naya kaam` sirf kaam, dono ek saath bhi; web
-  Notes/Reminders panel mein bhi ✏️ Edit button
+  Notes/Reminders panel mein ✏️ Edit dabate hi **inline form** khulta
+  hai (prompt nahi) — Save/Cancel, Enter = save, Esc = band
 - 🎙️ **Hindi voice commands + help card** — web mic par bolo "याद दिलाओ
   कल १० बजे वीडियो", "खर्चा २०० चाय", "आदत जोड़ो जिम", "फोकस करो",
   "ब्रेक लो" — Devanagari + Roman dono seedha command bante hain.
   Web UI mein 🎙️ Voice help card (click = command bhej do) aur CLI mein
   `/voice-help` poori list deta hai
-- 📊 **Briefing top skill** — hafta ki sabse zyada chuni skill
-  `/briefing` mein (dated use hisaab se)
+- 📊 **Briefing top skill + focus cycle** — hafta ki sabse zyada chuni
+  skill aur aaj ke focus session + cycle haalat (jaise Cycle 2/4, lamba
+  break kitna door) `/briefing` mein; aadat **hafta + mahina chart**
+  web Todo/Journal panel mein bhi dikhta hai
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
 ## 🚀 v1.0 — polish release

@@ -206,11 +206,15 @@ def monthly_chart(workspace: Path, now: datetime | None = None) -> str:
 
 
 def habit_report(workspace: Path, now: datetime | None = None) -> str:
-    """Aadat list + hafta chart ek saath (/aadat report)."""
+    """Aadat list + hafta + mahina chart ek saath (/aadat report, web panel)."""
     chart = weekly_chart(workspace, now)
     if not chart:
         return list_habits(workspace, now)
-    return list_habits(workspace, now) + "\n\n" + chart
+    report = list_habits(workspace, now) + "\n\n" + chart
+    month = monthly_chart(workspace, now)
+    if month:
+        report += "\n\n" + month
+    return report
 
 
 def habit_lines(workspace: Path, now: datetime | None = None) -> list[str]:

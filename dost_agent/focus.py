@@ -275,6 +275,46 @@ def focus_report(workspace: Path, now: datetime | None = None) -> str:
     return "\n".join(lines)
 
 
+def focus_briefing_line(workspace: Path,
+                        now: datetime | None = None) -> str:
+    """Briefing ke liye ek line: aaj ke session + cycle haalat.
+
+    Kuch bhi na hua ho (na session, na chalu timer) to khaali string —
+    briefing mein shor nahi. Cycle wahi hai jo lamba break tay karta hai.
+    """
+    now = now or datetime.now()
+    data = _load(workspace)
+    today = [s for s in data["sessions"]
+             if str(s.get("completed", ""))[:10] == now.strftime("%Y-%m-%d")]
+    active = _active(data)
+    cycle = int(data.get("cycle_sessions", 0))
+    if not today and not cycle and active is None:
+        return ""
+    parts = []
+    if active is not None:
+        try:
+            ends = datetime.fromisoformat(active["ends"])
+        except (ValueError, KeyError):
+            ends = None
+        if ends is not None and ends > now:
+            left = max(1, round((ends - now).total_seconds() / 60))
+            kind = "☕ Break" if active.get("kind") == "break" else "⏱️ Focus"
+            parts.append(f"{kind} chalu hai (~{left} minute baaki)")
+    if today:
+        total = sum(int(s.get("minutes", 0)) for s in today)
+        parts.append(f"aaj {len(today)} session, {total} minute focus 🎯")
+    elif cycle:
+        parts.append("aaj abhi focus session nahi hua")
+    if cycle >= LONG_BREAK_EVERY:
+        parts.append(f"🔁 Cycle {cycle}/{LONG_BREAK_EVERY} — lamba break banta "
+                     f"hai: /focus break long 🌴")
+    else:
+        parts.append(f"🔁 Cycle {cycle}/{LONG_BREAK_EVERY} — "
+                     f"{LONG_BREAK_EVERY - cycle} aur session ke baad "
+                     f"{LONG_BREAK_MINUTES} minute ka lamba break")
+    return "⏱️ Focus: " + " · ".join(parts)
+
+
 def focus_command(workspace: Path, arg: str = "",
                   now: datetime | None = None) -> str:
     arg = " ".join(str(arg or "").split())
