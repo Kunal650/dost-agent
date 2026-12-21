@@ -76,7 +76,8 @@ def currency(amount, from_code: str, to_code: str,
     except (TypeError, ValueError):
         amount = 0.0
     src, dst = _code(from_code), _code(to_code)
-    if amount <= 0 or not src or not dst:
+    if amount <= 0 or amount != amount or amount == float("inf") \
+            or not src or not dst:
         return ("💱 Aise likho dost: /currency 100 usd inr · "
                 "/currency 5000 inr usd · /currency 50 euro rupaye")
     if src == dst:
@@ -84,14 +85,17 @@ def currency(amount, from_code: str, to_code: str,
     fetch = fetch or _fetch_json
     try:
         data = fetch(RATE_URL.format(base=src))
-        rates = data.get("rates") or {}
-        rate = rates.get(dst)
+        if not isinstance(data, dict) or not isinstance(data.get("rates"), dict):
+            raise ValueError("rate service ka jawab samajh nahi aaya")
+        rate = data["rates"].get(dst)
         if data.get("result") != "success" or rate is None:
             return (f"💱 {src}→{dst} ka rate service par nahi mila dost. "
                     "Code check karo (jaise usd, inr, eur) aur phir likho.")
         rate = float(rate)
+        if rate <= 0 or rate != rate or rate == float("inf"):
+            raise ValueError("rate galat aaya")
     except (urllib.error.URLError, OSError, ValueError, KeyError,
-            TypeError) as exc:
+            TypeError, AttributeError) as exc:
         return ("💱 Live rate la nahi paya dost — internet band lagta hai "
                 "ya service jawab nahi de rahi. Banaya hua rate nahi "
                 f"dunga; net chale to phir likho. ({type(exc).__name__})")
@@ -285,11 +289,14 @@ def currency_briefing_line(workspace, fetch=None) -> str:
     fetch = fetch or _fetch_json
     try:
         data = fetch(RATE_URL.format(base=src))
-        rate = float((data.get("rates") or {})[dst])
-        if data.get("result") != "success":
+        if not isinstance(data, dict) or not isinstance(data.get("rates"), dict):
+            return ""
+        rate = float(data["rates"][dst])
+        if data.get("result") != "success" or rate <= 0 \
+                or rate != rate or rate == float("inf"):
             return ""
     except (urllib.error.URLError, OSError, ValueError, KeyError,
-            TypeError):
+            TypeError, AttributeError):
         return ""
     sym_dst = _SYMBOLS.get(dst, dst + " ")
     return f"💱 Aaj ka rate: 1 {src} = {sym_dst}{_fmt(rate)} {dst} (live)"

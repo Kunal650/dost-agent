@@ -8,7 +8,7 @@ from pathlib import Path
 def _read(path: Path) -> str:
     try:
         return path.read_text(encoding="utf-8").strip()
-    except FileNotFoundError:
+    except (OSError, ValueError):  # missing / galat encoding = khaali
         return ""
 
 
@@ -23,10 +23,12 @@ def load_system_prompt(soul_file: Path, memory_file: Path) -> str:
 
 
 def remember(memory_file: Path, text: str) -> str:
-    text = text.strip()
+    text = str(text or "").strip()
     if not text:
         return "Kuch yaad karne ko mila hi nahi."
     line = f"- [{date.today().isoformat()}] {text}\n"
+    memory_file = Path(memory_file)
+    memory_file.parent.mkdir(parents=True, exist_ok=True)
     with memory_file.open("a", encoding="utf-8") as fh:
         fh.write(line)
     return f"Yaad kar liya: {text}"

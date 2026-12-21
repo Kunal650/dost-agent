@@ -51,7 +51,7 @@ class Agent:
         self.history = [
             {"role": m.get("role", "user"), "content": str(m.get("content", ""))}
             for m in data["messages"]
-            if m.get("role") in ("user", "assistant")
+            if isinstance(m, dict) and m.get("role") in ("user", "assistant")
         ]
         self.session_id = data["id"]
         return f"Purani chat khul gayi: {data.get('title', '')} ({len(self.history)} messages). Aage bolo!"
@@ -185,7 +185,10 @@ class Agent:
         # bina model ke seedha chalte hain — tez aur pakka.
         from .intents import route_intent
 
-        intent_reply = route_intent(self.cfg.workspace, user_text)
+        try:
+            intent_reply = route_intent(self.cfg.workspace, user_text)
+        except Exception:
+            intent_reply = None  # intent gadbad ho to normal chat chale
         if intent_reply is not None:
             self.history.append({"role": "user", "content": user_text})
             self.history.append({"role": "assistant", "content": intent_reply})

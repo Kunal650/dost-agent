@@ -1,5 +1,30 @@
 # Changelog — Dost Agent
 
+## v2.0.1 — 2026-12-21
+
+- 🐛 **Deep bug hunt + fixes** — poora code edge cases se parkha gaya:
+  - Corrupt / galat-shape JSON data file (notes, habits, focus, kharcha,
+    journal, todo, mood, countdown, health) par agent crash nahi hota;
+    galat entries chhod kar sahi data bacha rehta hai. Galat encoding
+    (binary) file bhi sambhal jati hai.
+  - Calculator: bahut bade number, `0**-1`, `(-1)**0.5` jaise hisaab par
+    traceback ki jagah saaf Hinglish mana.
+  - Kharcha CSV export mein Excel formula injection band (`=...` se
+    shuru text ab text hi rehta hai, formula nahi banta).
+  - Web UI: galat/bada request body, galat Content-Length aur corrupt
+    data par connection crash ki jagah friendly error; andar ke Python
+    error user ko nahi dikhte; security headers jode.
+  - CLI: ek command ki gadbad se poora CLI band nahi hota; `/focusxyz`
+    jaise milte-julte naam galti se asli command nahi bante
+    (`/journalxyz` journal entry nahi banayega).
+  - Currency/mausam service galat shape ka jawab de ya negative rate
+    aaye to saaf mana — banaya rate/mausam kabhi nahi.
+  - Backup zip mein ek hi file do baar ho to import roka jata hai;
+    zip-slip (path traversal) pehle se band tha, dobara verify kiya.
+  - Plugin skill file galat encoding ki ho, skill index kharab ho, ya
+    chat history mein kharab entries hon — sab sambhal jata hai.
+  - 18 naye regression tests (`tests/test_v201.py`), kul **277 tests**.
+
 ## v2.0.0 — 2026-12-21
 
 - 🎯 **800 Best Skills** — catalog 500 se badhkar **800 built-in skills**

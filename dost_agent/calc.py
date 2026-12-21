@@ -24,8 +24,12 @@ _CONSTANTS = {"pi": math.pi, "e": math.e}
 def _eval_node(node: ast.AST) -> float:
     if isinstance(node, ast.Expression):
         return _eval_node(node.body)
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
-        return float(node.value)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) \
+            and not isinstance(node.value, bool):
+        value = float(node.value)  # bahut bada int -> OverflowError, upar pakda jayega
+        if not math.isfinite(value):
+            raise ValueError("Number bahut bada hai dost, chhota hisaab do.")
+        return value
     if isinstance(node, ast.Name) and node.id in _CONSTANTS:
         return _CONSTANTS[node.id]
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
@@ -49,7 +53,8 @@ def _eval_node(node: ast.AST) -> float:
             ast.Pow: lambda a, b: a ** b,
         }
         result = ops[type(node.op)](left, right)
-        if not math.isfinite(result) or abs(result) > _MAX_RESULT:
+        if isinstance(result, complex) or not math.isfinite(result) \
+                or abs(result) > _MAX_RESULT:
             raise ValueError("Jawab bahut bada ho gaya, chhota hisaab do.")
         return result
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCTIONS:
@@ -57,13 +62,18 @@ def _eval_node(node: ast.AST) -> float:
             raise ValueError("Function ka format galat hai.")
         args = [_eval_node(a) for a in node.args]
         try:
-            return float(_FUNCTIONS[node.func.id](*args))
-        except (ValueError, TypeError) as exc:
+            value = float(_FUNCTIONS[node.func.id](*args))
+        except (ValueError, TypeError, OverflowError) as exc:
             raise ValueError(f"Hisaab nahi ho paya: {exc}") from exc
+        if not math.isfinite(value) or abs(value) > _MAX_RESULT:
+            raise ValueError("Jawab bahut bada ho gaya, chhota hisaab do.")
+        return value
     raise ValueError("Ye hisaab samajh nahi aaya. Sirf numbers aur + - * / ( ) use karo.")
 
 
 def _fmt(value: float) -> str:
+    if not math.isfinite(value):
+        return "bahut bada number"
     if value == int(value) and abs(value) < 1e15:
         return f"{int(value):,}"
     return f"{value:,.6f}".rstrip("0").rstrip(".")
@@ -79,12 +89,18 @@ def calculate(expression: str) -> str:
     m = re.fullmatch(r"([\d.]+)\s*%\s*(?:of|ka|ki)\s*([\d.]+)", text, re.I)
     if m:
         pct, base = float(m.group(1)), float(m.group(2))
+        if not (math.isfinite(pct) and math.isfinite(base)) \
+                or abs(base * pct / 100) > _MAX_RESULT:
+            return "⚠️ Jawab bahut bada ho gaya, chhota hisaab do."
         return f"{_fmt(pct)}% of {_fmt(base)} = {_fmt(base * pct / 100)}"
     try:
         tree = ast.parse(text, mode="eval")
         result = _eval_node(tree)
-    except (SyntaxError, ValueError) as exc:
-        return f"⚠️ {exc if isinstance(exc, ValueError) else 'Hisaab ka format galat hai.'} Example: /calc (1250+499)*2"
+    except (SyntaxError, ValueError, OverflowError, ZeroDivisionError,
+            RecursionError) as exc:
+        msg = str(exc) if isinstance(exc, ValueError) and str(exc) else \
+            "Hisaab ka format galat hai ya jawab bahut bada hai."
+        return f"⚠️ {msg} Example: /calc (1250+499)*2"
     return f"{expression.strip()} = {_fmt(result)}"
 
 
@@ -170,6 +186,8 @@ def convert(text: str) -> str | None:
     if not m:
         return None
     amount = float(m.group(1).replace(",", ""))
+    if not math.isfinite(amount):
+        return "⚠️ Number bahut bada hai dost, chhota number do."
     src = _SYMBOL_TO_CODE.get(m.group(2), m.group(2).lower())
     dst = _SYMBOL_TO_CODE.get(m.group(3), m.group(3).lower())
     src = _TEMP_CANON.get(src, src)

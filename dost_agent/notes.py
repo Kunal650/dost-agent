@@ -20,16 +20,31 @@ def _store_path(workspace: Path) -> Path:
 
 
 def _load(workspace: Path) -> dict:
-    path = _store_path(workspace)
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, dict):
-            data.setdefault("notes", [])
-            data.setdefault("reminders", [])
-            return data
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        pass
-    return {"notes": [], "reminders": []}
+    # Corrupt / galat-shape file par crash nahi — galat entries chhod do,
+    # sahi notes/reminders bache rahein (safestore dekho).
+    from .safestore import dict_entries, load_store
+
+    data = load_store(_store_path(workspace), {"notes": [], "reminders": []})
+    data["notes"] = [
+        {**n, "text": str(n.get("text", ""))}
+        for n in dict_entries(data, "notes") if str(n.get("text", "")).strip()
+    ]
+    reminders = []
+    for r in dict_entries(data, "reminders"):
+        try:
+            datetime.fromisoformat(str(r.get("when", "")))
+        except ValueError:
+            continue  # bina sahi time wala reminder chal hi nahi sakta
+        r = {**r, "text": str(r.get("text", "")), "when": str(r["when"])}
+        try:
+            r["streak"] = max(0, int(r.get("streak", 0)))
+        except (TypeError, ValueError):
+            r["streak"] = 0
+        if r.get("repeat") not in ("daily", "weekly"):
+            r.pop("repeat", None)
+        reminders.append(r)
+    data["reminders"] = reminders
+    return data
 
 
 def _save(workspace: Path, data: dict) -> None:

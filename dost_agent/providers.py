@@ -68,7 +68,11 @@ class OllamaProvider:
                     "Phir dobara python -m dost_agent chalao."
                 ) from exc
             raise ProviderError(ollama_help(self.cfg.model)) from exc
-        return result.get("message", {}).get("content", "").strip()
+        message = result.get("message") if isinstance(result, dict) else None
+        content = message.get("content", "") if isinstance(message, dict) else ""
+        if not isinstance(content, str) or not content.strip():
+            raise ProviderError("Ollama se khaali/ajeeb jawab aaya dost, phir try karo.")
+        return content.strip()
 
 
 class GeminiProvider:
@@ -99,8 +103,9 @@ class GeminiProvider:
         result = _post_json(url, payload, headers={"x-goog-api-key": self.cfg.gemini_api_key})
         try:
             parts = result["candidates"][0]["content"]["parts"]
-            return "".join(p.get("text", "") for p in parts).strip()
-        except (KeyError, IndexError) as exc:
+            return "".join(str(p.get("text", "")) for p in parts
+                           if isinstance(p, dict)).strip()
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
             raise ProviderError(f"Unexpected Gemini response: {str(result)[:300]}") from exc
 
 
@@ -119,8 +124,8 @@ class GroqProvider:
             headers={"Authorization": f"Bearer {self.cfg.groq_api_key}"},
         )
         try:
-            return result["choices"][0]["message"]["content"].strip()
-        except (KeyError, IndexError) as exc:
+            return str(result["choices"][0]["message"]["content"]).strip()
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
             raise ProviderError(f"Unexpected Groq response: {str(result)[:300]}") from exc
 
 

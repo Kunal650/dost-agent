@@ -242,8 +242,8 @@ document.getElementById('histbtn').onclick=async()=>{
 if(hist.style.display==='flex'){hist.style.display='none';return;}
 const data=await (await fetch('/api/history')).json();
 hist.innerHTML='';
-if(!data.sessions.length){hist.textContent='Abhi koi purani chat save nahi hai.';}
-data.sessions.forEach(s=>{const row=document.createElement('div');row.className='histrow';
+if(!(data.sessions||[]).length){hist.textContent='Abhi koi purani chat save nahi hai.';}
+(data.sessions||[]).forEach(s=>{const row=document.createElement('div');row.className='histrow';
 const b=document.createElement('button');b.className='main';
 b.textContent=(s.pinned?'📌 ':'🕘 ')+s.title+((s.tags&&s.tags.length)?' #'+s.tags.join(' #'):'')+' ('+s.count+' messages)';
 b.onclick=async()=>{const r=await (await fetch('/api/resume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id})})).json();
@@ -357,9 +357,9 @@ const data=await (await fetch('/api/search-chats?q='+encodeURIComponent(q))).jso
 panel.innerHTML='';panel.dataset.kind='search';
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');
-h.textContent='🔎 "'+q+'" — '+(data.results.length?data.results.length+' chat mili':'koi chat nahi mili');
+h.textContent='🔎 "'+q+'" — '+((data.results||[]).length?(data.results||[]).length+' chat mili':'koi chat nahi mili');
 card.appendChild(h);panel.appendChild(card);
-data.results.forEach(r=>{const b=document.createElement('button');
+(data.results||[]).forEach(r=>{const b=document.createElement('button');
 b.textContent='🕘 '+r.title+' — '+r.snippet;
 b.style.cssText='background:var(--card);color:var(--fg);border:1px solid var(--border);text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer';
 b.onclick=async()=>{const res=await (await fetch('/api/resume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:r.id})})).json();
@@ -635,15 +635,55 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
         def log_message(self, *args):  # quiet
             pass
 
-        def _json(self, out: dict):
+        def _json(self, out: dict, status: int = 200):
             body = json.dumps(out, ensure_ascii=False).encode("utf-8")
-            self.send_response(200)
+            self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
             self.end_headers()
             self.wfile.write(body)
 
+        def _payload(self, cap: int) -> dict | None:
+            """Request body -> dict. Galat/bada body = friendly error, crash nahi."""
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except (TypeError, ValueError):
+                length = -1
+            if length < 0:
+                self._json({"error": "Request samajh nahi aaya dost, "
+                                     "page refresh karke phir try karo."}, 400)
+                return None
+            if length > cap:
+                self._json({"error": "Ye bahut bada hai dost — chhota "
+                                     "message/file bhejo."}, 413)
+                return None
+            try:
+                payload = json.loads(self.rfile.read(length) or b"{}")
+            except (ValueError, OSError):
+                self._json({"error": "Request samajh nahi aaya dost, "
+                                     "page refresh karke phir try karo."}, 400)
+                return None
+            if not isinstance(payload, dict):
+                self._json({"error": "Request samajh nahi aaya dost, "
+                                     "page refresh karke phir try karo."}, 400)
+                return None
+            return payload
+
         def do_GET(self):
+            try:
+                self._get()
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            except Exception:
+                try:
+                    self._json({"error": "Kuch gadbad ho gayi dost, "
+                                         "page refresh karke phir try karo."}, 500)
+                except Exception:
+                    pass
+
+        def _get(self):
             if self.path.startswith("/api/search-chats"):
                 from urllib.parse import parse_qs, urlparse
 
@@ -678,6 +718,8 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(body)))
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Referrer-Policy", "no-referrer")
                 self.end_headers()
                 self.wfile.write(body)
             else:
@@ -698,13 +740,14 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 return
             # Kharcha CSV upload 1 MB tak ja sakta hai; baaki sab chhota.
             cap = 1_200_000 if self.path == "/api/kharcha-import" else 100_000
-            length = min(int(self.headers.get("Content-Length", 0)), cap)
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
                              "/api/reminder-action", "/api/tag-chat",
                              "/api/todo-action", "/api/focus",
                              "/api/kharcha-import", "/api/health"):
+                payload = self._payload(cap)
+                if payload is None:
+                    return
                 try:
-                    payload = json.loads(self.rfile.read(length) or b"{}")
                     if self.path == "/api/health":
                         action = str(payload.get("action", ""))
                         value = str(payload.get("value", ""))[:50]
@@ -784,23 +827,29 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                             self._json({"error": "Pehle kuch chat karo, phir export hoga."})
                         else:
                             self._json({"filename": got[0], "markdown": got[1]})
-                except Exception as exc:
-                    self._json({"error": str(exc)})
+                except Exception:
+                    self._json({"error": "Kuch gadbad ho gayi dost, "
+                                         "phir try karo."}, 500)
                 return
             if self.path == "/api/resume":
+                payload = self._payload(cap)
+                if payload is None:
+                    return
                 try:
-                    payload = json.loads(self.rfile.read(length) or b"{}")
                     note = agent.resume(str(payload.get("id", "")))
                     self._json({"reply": note, "messages": agent.history})
-                except Exception as exc:
-                    self._json({"error": str(exc), "messages": []})
+                except Exception:
+                    self._json({"error": "Chat khul nahi payi dost, "
+                                         "phir try karo.", "messages": []}, 500)
+                return
+            payload = self._payload(cap)
+            if payload is None:
                 return
             try:
-                payload = json.loads(self.rfile.read(length) or b"{}")
                 reply = agent.chat(str(payload.get("message", ""))[:8000])
                 out = {"reply": reply}
-            except Exception as exc:  # keep UI alive
-                out = {"error": str(exc)}
+            except Exception:  # keep UI alive, andar ki baat bahar nahi
+                out = {"error": "Kuch gadbad ho gayi dost, phir try karo."}
             self._json(out)
 
     server = ThreadingHTTPServer((host, port), Handler)

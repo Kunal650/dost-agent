@@ -63,8 +63,9 @@ def mausam(city: str, fetch: Callable[[str], dict] | None = None) -> str:
     try:
         geo = fetch(GEO_URL + "?" + urllib.parse.urlencode(
             {"name": city, "count": 1, "language": "en", "format": "json"}))
-        results = geo.get("results") or []
-        if not results:
+        results = geo.get("results") if isinstance(geo, dict) else None
+        if not isinstance(results, list) or not results \
+                or not isinstance(results[0], dict):
             return (f"🌦️ \"{city}\" naam ka sheher nahi mila dost. "
                     "Spelling check karke phir likho, jaise: /mausam Delhi")
         place = results[0]
@@ -80,12 +81,15 @@ def mausam(city: str, fetch: Callable[[str], dict] | None = None) -> str:
                       "precipitation_probability_max,weather_code"),
             "timezone": "auto", "forecast_days": 3,
         }))
-    except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
+    except (urllib.error.URLError, OSError, ValueError, KeyError,
+            TypeError, AttributeError, IndexError) as exc:
         return ("🌦️ Mausam la nahi paya dost — internet band lagta hai ya "
                 "service jawab nahi de rahi. Banaya hua mausam nahi dunga; "
                 f"net chale to phir likho: /mausam {city} ({type(exc).__name__})")
-    current = data.get("current") or {}
-    daily = data.get("daily") or {}
+    if not isinstance(data, dict):
+        data = {}
+    current = data.get("current") if isinstance(data.get("current"), dict) else {}
+    daily = data.get("daily") if isinstance(data.get("daily"), dict) else {}
     lines = [f"🌦️ {name}" + (f" ({area})" if area else "") + " ka mausam:"]
     lines.append(
         f"   Abhi: {_code_text(current.get('weather_code'))} · "
@@ -93,18 +97,23 @@ def mausam(city: str, fetch: Callable[[str], dict] | None = None) -> str:
         f"(mehsoos {_num(current.get('apparent_temperature'), '°C')}) · "
         f"nami {_num(current.get('relative_humidity_2m'), '%')} · "
         f"hawa {_num(current.get('wind_speed_10m'), ' km/h')}")
-    days = daily.get("time") or []
+    days = daily.get("time") if isinstance(daily.get("time"), list) else []
     labels = ("Aaj", "Kal", "Parso")
+
+    def _at(key, i):
+        values = daily.get(key)
+        return values[i] if isinstance(values, list) and i < len(values) else None
+
     for i, day in enumerate(days[:3]):
         label = labels[i] if i < len(labels) else str(day)
-        rain = (daily.get("precipitation_probability_max") or [None] * 3)[i]
+        rain = _at("precipitation_probability_max", i)
         rain_text = (f" · baarish ka chance {_num(rain, '%')}"
                      if rain is not None else "")
         lines.append(
             f"   {label} ({day}): "
-            f"{_code_text((daily.get('weather_code') or [None] * 3)[i])} · "
-            f"{_num((daily.get('temperature_2m_min') or [None] * 3)[i], '°C')}"
-            f"–{_num((daily.get('temperature_2m_max') or [None] * 3)[i], '°C')}"
+            f"{_code_text(_at('weather_code', i))} · "
+            f"{_num(_at('temperature_2m_min', i), '°C')}"
+            f"–{_num(_at('temperature_2m_max', i), '°C')}"
             f"{rain_text}")
     lines.append("   (Source: Open-Meteo, free — andaza hai, pakka vaada nahi.)")
     return "\n".join(lines)

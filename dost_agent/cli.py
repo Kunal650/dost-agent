@@ -126,6 +126,22 @@ _FEEDBACK_PHRASES = {
 }
 
 
+def _cmd(text: str, *names: str) -> bool:
+    """Command match: '/focus', '/focus 25' chalega, '/focusxyz' nahi.
+
+    Naam ke turant baad akshar ho to woh doosra (anjaan) command hai —
+    galti se /journalxyz journal entry na ban jaye.
+    """
+    for name in names:
+        if text == name:
+            return True
+        if text.startswith(name) and len(text) > len(name) \
+                and not text[len(name)].isalpha() \
+                and text[len(name)] != "-":
+            return True
+    return False
+
+
 def _confirm_write(path: Path, content: str) -> bool:
     print(f"\n✍️ Agent file likhna chahta hai: {path} ({len(content)} chars)")
     print(content[:400] + ("…" if len(content) > 400 else ""))
@@ -141,7 +157,10 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
     print("🤝 Dost Agent — Hinglish personal agent (free, local-first)")
     print(f"Provider: {'demo' if demo else cfg.provider} | Model: {cfg.model}")
     print("Type /help for commands, /quit to exit.\n")
-    due = due_reminders(cfg.workspace)
+    try:
+        due = due_reminders(cfg.workspace)
+    except Exception:
+        due = []
     if due:
         print("⏰ Reminder due hai dost:")
         for item in due:
@@ -149,261 +168,274 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
         print()
     while True:
         try:
-            text = input("Tum: ").strip()
+            try:
+                text = input("Tum: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\nAlvida dost! 👋")
+                return
+            if not text:
+                continue
+            if text in ("/quit", "/exit"):
+                print("Alvida dost! 👋")
+                return
+            if text == "/help":
+                print(HELP)
+                continue
+            if text in ("/voice-help", "/voice", "/awaaz", "/आवाज़"):
+                print(voice_help_text())
+                continue
+            if text == "/memory":
+                try:
+                    print(cfg.memory_file.read_text(encoding="utf-8")
+                          if cfg.memory_file.exists() else "(memory khaali hai)")
+                except (OSError, ValueError):
+                    print("(memory file padh nahi paya dost — encoding gadbad lagti hai)")
+                continue
+            if text == "/skills":
+                print(list_categories(cfg.skills_dir, cfg.my_skills_dir))
+                continue
+            if text in ("/skills stats", "/skills-stats"):
+                print(format_skill_stats(cfg.workspace, cfg.skills_dir))
+                continue
+            if text.startswith("/skill "):
+                print(show_skill(cfg.skills_dir, text[len("/skill "):], cfg.my_skills_dir))
+                continue
+            if text.startswith("/remember "):
+                print(remember(cfg.memory_file, text[len("/remember "):]))
+                continue
+            if text.startswith("/search "):
+                print(web_search(text[len("/search "):]))
+                continue
+            if text.startswith("/note "):
+                print(add_note(cfg.workspace, text[len("/note "):]))
+                continue
+            if text == "/notes":
+                print(list_notes(cfg.workspace))
+                continue
+            if _cmd(text, "/remind-edit", "/reminder-edit"):
+                parts = text.split(None, 2)
+                print(edit_reminder(cfg.workspace,
+                                    parts[1] if len(parts) > 1 else "",
+                                    parts[2] if len(parts) > 2 else ""))
+                continue
+            if text.startswith("/remind "):
+                print(add_reminder(cfg.workspace, text[len("/remind "):]))
+                continue
+            if text == "/reminders":
+                print(list_reminders(cfg.workspace))
+                continue
+            if _cmd(text, "/done"):
+                print(done_reminder(cfg.workspace, text[len("/done"):].strip()))
+                continue
+            if _cmd(text, "/snooze"):
+                parts = text[len("/snooze"):].strip().split(None, 1)
+                print(snooze_reminder(cfg.workspace, parts[0] if parts else "",
+                                      parts[1] if len(parts) > 1 else "kal"))
+                continue
+            if _cmd(text, "/calc"):
+                print(calc_command(text[len("/calc"):].strip()))
+                continue
+            if text == "/export" or text.startswith("/export "):  # /export-chat alag hai
+                print(export_backup(cfg.workspace, cfg.memory_file,
+                                    text[len("/export"):].strip()))
+                continue
+            if _cmd(text, "/import"):
+                target = text[len("/import"):].strip()
+                if not target:
+                    print("Backup file ka path do: /import backups/dost-backup-....zip")
+                    continue
+                print(f"⚠️ Import se memory aur notes backup wale ho jayenge "
+                      f"(purana data safety backup mein save hoga): {target}")
+                if input("Pakka import karun? [y/N] ").strip().lower() in ("y", "yes", "haan"):
+                    print(import_backup(cfg.workspace, cfg.memory_file, target))
+                else:
+                    print("Import cancel kar diya.")
+                continue
+            if _cmd(text, "/why"):
+                print(agent.why(text[len("/why"):].strip()))
+                continue
+            if text == "/briefing":
+                print(briefing(cfg.workspace, skills_dir=cfg.skills_dir))
+                continue
+            if text in ("/week", "/hafta", "/weekly"):
+                print(weekly_review(cfg.workspace))
+                continue
+            if text == "/history" or text.startswith("/history "):
+                print(format_history(cfg.workspace,
+                                     text[len("/history"):].strip().lstrip("#")))
+                continue
+            if _cmd(text, "/tag-chat"):
+                parts = text[len("/tag-chat"):].strip().split(None, 1)
+                print(tag_session(cfg.workspace, parts[0] if parts else "",
+                                  parts[1] if len(parts) > 1 else ""))
+                continue
+            if _cmd(text, "/search-chat"):
+                print(format_search_chats(cfg.workspace, text[len("/search-chat"):].strip()))
+                continue
+            if _cmd(text, "/resume"):
+                print(agent.resume(text[len("/resume"):].strip()))
+                continue
+            if text == "/new":
+                print(agent.new_chat())
+                continue
+            if text.startswith("/summarize "):
+                print(summarize_file(cfg.workspace, text[len("/summarize "):].strip(), chat_fn=agent.tools.chat_fn))
+                continue
+            if text.startswith("/hindi "):
+                print(transliterate(text[len("/hindi "):]))
+                continue
+            if text.startswith("/proofread "):
+                print(proofread(text[len("/proofread "):]))
+                continue
+            if text.lower() in _FEEDBACK_PHRASES:
+                print(agent.skill_feedback(_FEEDBACK_PHRASES[text.lower()]))
+                continue
+            if _cmd(text, "/rename-chat"):
+                parts = text[len("/rename-chat"):].strip().split(None, 1)
+                print(rename_session(cfg.workspace, parts[0] if parts else "",
+                                     parts[1] if len(parts) > 1 else ""))
+                continue
+            if _cmd(text, "/pin-chat"):
+                print(pin_session(cfg.workspace, text[len("/pin-chat"):].strip(), True))
+                continue
+            if _cmd(text, "/unpin-chat"):
+                print(pin_session(cfg.workspace, text[len("/unpin-chat"):].strip(), False))
+                continue
+            if _cmd(text, "/shabd"):
+                print(shabd_lookup(text[len("/shabd"):].strip()))
+                continue
+            if _cmd(text, "/export-chat"):
+                print(export_chat_markdown(cfg.workspace, text[len("/export-chat"):].strip() or "1"))
+                continue
+            if _cmd(text, "/forget-chat"):
+                ref = text[len("/forget-chat"):].strip()
+                data = load_session(cfg.workspace, ref) if ref else None
+                if data is None:
+                    print("Ye chat nahi mili. /history se number dekho, phir /forget-chat <number>.")
+                    continue
+                print(f"⚠️ Ye chat hamesha ke liye delete hogi: {data.get('title', '')}")
+                if input("Pakka delete karun? [y/N] ").strip().lower() in ("y", "yes", "haan"):
+                    print(delete_session(cfg.workspace, data["id"]))
+                    if agent.session_id == data["id"]:
+                        agent.new_chat()
+                else:
+                    print("Delete cancel kar diya.")
+                continue
+            if _cmd(text, "/model"):
+                print(agent.model_command(text[len("/model"):].strip()))
+                continue
+            if text == "/status":
+                print(agent.status())
+                continue
+            if _cmd(text, "/journal"):
+                arg = text[len("/journal"):].strip()
+                if not arg:
+                    print(format_journal(cfg.workspace))
+                elif arg.lower() in ("week", "hafta", "summary"):
+                    print(journal_week(cfg.workspace, chat_fn=agent.tools.chat_fn))
+                else:
+                    print(add_journal(cfg.workspace, arg))
+                continue
+            if text == "/todos":
+                print(list_todos(cfg.workspace))
+                continue
+            if _cmd(text, "/todo-done"):
+                print(done_todo(cfg.workspace, text[len("/todo-done"):].strip()))
+                continue
+            if _cmd(text, "/todo"):
+                print(todo_command(cfg.workspace, text[len("/todo"):].strip()))
+                continue
+            if _cmd(text, "/kharcha"):
+                print(kharcha_command(cfg.workspace, text[len("/kharcha"):].strip()))
+                continue
+            if _cmd(text, "/focus"):
+                print(focus_command(cfg.workspace, text[len("/focus"):].strip()))
+                continue
+            if _cmd(text, "/aadat", "/habit"):
+                arg = text.split(None, 1)[1] if " " in text else ""
+                print(aadat_command(cfg.workspace, arg.strip()))
+                continue
+            if _cmd(text, "/mausam", "/weather"):
+                print(mausam_command(cfg.workspace,
+                                     text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/paani", "/water"):
+                print(paani_command(cfg.workspace,
+                                    text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/neend", "/sleep"):
+                print(neend_command(cfg.workspace,
+                                    text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/currency", "/rate"):
+                arg = text.split(None, 1)[1] if " " in text else ""
+                if arg.strip().lower().startswith(("set ", "lagao ", "yaad karo ")):
+                    print(set_currency_pair(cfg.workspace,
+                                            arg.strip().split(None, 1)[1]))
+                else:
+                    print(currency_command(arg))
+                continue
+            if _cmd(text, "/health-report", "/health", "/sehat-report"):
+                print(health_report(cfg.workspace))
+                continue
+            if _cmd(text, "/emi"):
+                print(emi_command(text[len("/emi"):].strip()))
+                continue
+            if _cmd(text, "/password-check"):
+                print(password_strength(text[len("/password-check"):].strip()))
+                continue
+            if _cmd(text, "/mood"):
+                print(mood_command(cfg.workspace, text[len("/mood"):].strip()))
+                continue
+            if _cmd(text, "/password"):
+                print(generate_password(text[len("/password"):].strip() or 16))
+                continue
+            if _cmd(text, "/countdown", "/ginti"):
+                print(countdown_command(cfg.workspace,
+                                        text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/convert", "/badlo"):
+                print(convert_command(text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/umar", "/age"):
+                print(umar_command(text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/din"):
+                print(din_command(text[len("/din"):].strip()))
+                continue
+            if _cmd(text, "/budget"):
+                print(budget_command(cfg.workspace, text[len("/budget"):].strip()))
+                continue
+            if _cmd(text, "/wazan", "/weight"):
+                print(wazan_command(cfg.workspace,
+                                    text.split(None, 1)[1] if " " in text else ""))
+                continue
+            if _cmd(text, "/bmi"):
+                print(bmi_command(cfg.workspace, text[len("/bmi"):].strip()))
+                continue
+            if text in ("/suvichar", "/quote", "/aaj-ka-suvichar"):
+                print(daily_suvichar())
+                continue
+            if _cmd(text, "/skill-feedback"):
+                arg = text[len("/skill-feedback"):].strip()
+                if not arg:
+                    print(format_feedback(cfg.workspace))
+                else:
+                    parts = arg.split(None, 1)
+                    print(agent.skill_feedback(parts[0], parts[1] if len(parts) > 1 else ""))
+                continue
+            if text.startswith("/"):
+                print("Ye command nahi hai dost. /help se saare commands dekho.")
+                continue
+            print(f"\nDost: {agent.chat(text)}\n")
         except (EOFError, KeyboardInterrupt):
             print("\nAlvida dost! 👋")
             return
-        if not text:
-            continue
-        if text in ("/quit", "/exit"):
-            print("Alvida dost! 👋")
-            return
-        if text == "/help":
-            print(HELP)
-            continue
-        if text in ("/voice-help", "/voice", "/awaaz", "/आवाज़"):
-            print(voice_help_text())
-            continue
-        if text == "/memory":
-            print(cfg.memory_file.read_text(encoding="utf-8") if cfg.memory_file.exists() else "(memory khaali hai)")
-            continue
-        if text == "/skills":
-            print(list_categories(cfg.skills_dir, cfg.my_skills_dir))
-            continue
-        if text in ("/skills stats", "/skills-stats"):
-            print(format_skill_stats(cfg.workspace, cfg.skills_dir))
-            continue
-        if text.startswith("/skill "):
-            print(show_skill(cfg.skills_dir, text[len("/skill "):], cfg.my_skills_dir))
-            continue
-        if text.startswith("/remember "):
-            print(remember(cfg.memory_file, text[len("/remember "):]))
-            continue
-        if text.startswith("/search "):
-            print(web_search(text[len("/search "):]))
-            continue
-        if text.startswith("/note "):
-            print(add_note(cfg.workspace, text[len("/note "):]))
-            continue
-        if text == "/notes":
-            print(list_notes(cfg.workspace))
-            continue
-        if text.startswith(("/remind-edit", "/reminder-edit")):
-            parts = text.split(None, 2)
-            print(edit_reminder(cfg.workspace,
-                                parts[1] if len(parts) > 1 else "",
-                                parts[2] if len(parts) > 2 else ""))
-            continue
-        if text.startswith("/remind "):
-            print(add_reminder(cfg.workspace, text[len("/remind "):]))
-            continue
-        if text == "/reminders":
-            print(list_reminders(cfg.workspace))
-            continue
-        if text.startswith("/done"):
-            print(done_reminder(cfg.workspace, text[len("/done"):].strip()))
-            continue
-        if text.startswith("/snooze"):
-            parts = text[len("/snooze"):].strip().split(None, 1)
-            print(snooze_reminder(cfg.workspace, parts[0] if parts else "",
-                                  parts[1] if len(parts) > 1 else "kal"))
-            continue
-        if text.startswith("/calc"):
-            print(calc_command(text[len("/calc"):].strip()))
-            continue
-        if text == "/export" or text.startswith("/export "):  # /export-chat alag hai
-            print(export_backup(cfg.workspace, cfg.memory_file,
-                                text[len("/export"):].strip()))
-            continue
-        if text.startswith("/import"):
-            target = text[len("/import"):].strip()
-            if not target:
-                print("Backup file ka path do: /import backups/dost-backup-....zip")
-                continue
-            print(f"⚠️ Import se memory aur notes backup wale ho jayenge "
-                  f"(purana data safety backup mein save hoga): {target}")
-            if input("Pakka import karun? [y/N] ").strip().lower() in ("y", "yes", "haan"):
-                print(import_backup(cfg.workspace, cfg.memory_file, target))
-            else:
-                print("Import cancel kar diya.")
-            continue
-        if text.startswith("/why"):
-            print(agent.why(text[len("/why"):].strip()))
-            continue
-        if text == "/briefing":
-            print(briefing(cfg.workspace, skills_dir=cfg.skills_dir))
-            continue
-        if text in ("/week", "/hafta", "/weekly"):
-            print(weekly_review(cfg.workspace))
-            continue
-        if text == "/history" or text.startswith("/history "):
-            print(format_history(cfg.workspace,
-                                 text[len("/history"):].strip().lstrip("#")))
-            continue
-        if text.startswith("/tag-chat"):
-            parts = text[len("/tag-chat"):].strip().split(None, 1)
-            print(tag_session(cfg.workspace, parts[0] if parts else "",
-                              parts[1] if len(parts) > 1 else ""))
-            continue
-        if text.startswith("/search-chat"):
-            print(format_search_chats(cfg.workspace, text[len("/search-chat"):].strip()))
-            continue
-        if text.startswith("/resume"):
-            print(agent.resume(text[len("/resume"):].strip()))
-            continue
-        if text == "/new":
-            print(agent.new_chat())
-            continue
-        if text.startswith("/summarize "):
-            print(summarize_file(cfg.workspace, text[len("/summarize "):].strip(), chat_fn=agent.tools.chat_fn))
-            continue
-        if text.startswith("/hindi "):
-            print(transliterate(text[len("/hindi "):]))
-            continue
-        if text.startswith("/proofread "):
-            print(proofread(text[len("/proofread "):]))
-            continue
-        if text.lower() in _FEEDBACK_PHRASES:
-            print(agent.skill_feedback(_FEEDBACK_PHRASES[text.lower()]))
-            continue
-        if text.startswith("/rename-chat"):
-            parts = text[len("/rename-chat"):].strip().split(None, 1)
-            print(rename_session(cfg.workspace, parts[0] if parts else "",
-                                 parts[1] if len(parts) > 1 else ""))
-            continue
-        if text.startswith("/pin-chat"):
-            print(pin_session(cfg.workspace, text[len("/pin-chat"):].strip(), True))
-            continue
-        if text.startswith("/unpin-chat"):
-            print(pin_session(cfg.workspace, text[len("/unpin-chat"):].strip(), False))
-            continue
-        if text.startswith("/shabd"):
-            print(shabd_lookup(text[len("/shabd"):].strip()))
-            continue
-        if text.startswith("/export-chat"):
-            print(export_chat_markdown(cfg.workspace, text[len("/export-chat"):].strip() or "1"))
-            continue
-        if text.startswith("/forget-chat"):
-            ref = text[len("/forget-chat"):].strip()
-            data = load_session(cfg.workspace, ref) if ref else None
-            if data is None:
-                print("Ye chat nahi mili. /history se number dekho, phir /forget-chat <number>.")
-                continue
-            print(f"⚠️ Ye chat hamesha ke liye delete hogi: {data.get('title', '')}")
-            if input("Pakka delete karun? [y/N] ").strip().lower() in ("y", "yes", "haan"):
-                print(delete_session(cfg.workspace, data["id"]))
-                if agent.session_id == data["id"]:
-                    agent.new_chat()
-            else:
-                print("Delete cancel kar diya.")
-            continue
-        if text.startswith("/model"):
-            print(agent.model_command(text[len("/model"):].strip()))
-            continue
-        if text == "/status":
-            print(agent.status())
-            continue
-        if text.startswith("/journal"):
-            arg = text[len("/journal"):].strip()
-            if not arg:
-                print(format_journal(cfg.workspace))
-            elif arg.lower() in ("week", "hafta", "summary"):
-                print(journal_week(cfg.workspace, chat_fn=agent.tools.chat_fn))
-            else:
-                print(add_journal(cfg.workspace, arg))
-            continue
-        if text == "/todos":
-            print(list_todos(cfg.workspace))
-            continue
-        if text.startswith("/todo-done"):
-            print(done_todo(cfg.workspace, text[len("/todo-done"):].strip()))
-            continue
-        if text.startswith("/todo"):
-            print(todo_command(cfg.workspace, text[len("/todo"):].strip()))
-            continue
-        if text.startswith("/kharcha"):
-            print(kharcha_command(cfg.workspace, text[len("/kharcha"):].strip()))
-            continue
-        if text.startswith("/focus"):
-            print(focus_command(cfg.workspace, text[len("/focus"):].strip()))
-            continue
-        if text.startswith(("/aadat", "/habit")):
-            arg = text.split(None, 1)[1] if " " in text else ""
-            print(aadat_command(cfg.workspace, arg.strip()))
-            continue
-        if text.startswith(("/mausam", "/weather")):
-            print(mausam_command(cfg.workspace,
-                                 text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith(("/paani", "/water")):
-            print(paani_command(cfg.workspace,
-                                text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith(("/neend", "/sleep")):
-            print(neend_command(cfg.workspace,
-                                text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith(("/currency", "/rate")):
-            arg = text.split(None, 1)[1] if " " in text else ""
-            if arg.strip().lower().startswith(("set ", "lagao ", "yaad karo ")):
-                print(set_currency_pair(cfg.workspace,
-                                        arg.strip().split(None, 1)[1]))
-            else:
-                print(currency_command(arg))
-            continue
-        if text.startswith(("/health-report", "/health", "/sehat-report")):
-            print(health_report(cfg.workspace))
-            continue
-        if text.startswith("/emi"):
-            print(emi_command(text[len("/emi"):].strip()))
-            continue
-        if text.startswith("/password-check"):
-            print(password_strength(text[len("/password-check"):].strip()))
-            continue
-        if text.startswith("/mood"):
-            print(mood_command(cfg.workspace, text[len("/mood"):].strip()))
-            continue
-        if text.startswith("/password"):
-            print(generate_password(text[len("/password"):].strip() or 16))
-            continue
-        if text.startswith(("/countdown", "/ginti")):
-            print(countdown_command(cfg.workspace,
-                                    text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith(("/convert", "/badlo")):
-            print(convert_command(text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith(("/umar", "/age")):
-            print(umar_command(text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith("/din"):
-            print(din_command(text[len("/din"):].strip()))
-            continue
-        if text.startswith("/budget"):
-            print(budget_command(cfg.workspace, text[len("/budget"):].strip()))
-            continue
-        if text.startswith(("/wazan", "/weight")):
-            print(wazan_command(cfg.workspace,
-                                text.split(None, 1)[1] if " " in text else ""))
-            continue
-        if text.startswith("/bmi"):
-            print(bmi_command(cfg.workspace, text[len("/bmi"):].strip()))
-            continue
-        if text in ("/suvichar", "/quote", "/aaj-ka-suvichar"):
-            print(daily_suvichar())
-            continue
-        if text.startswith("/skill-feedback"):
-            arg = text[len("/skill-feedback"):].strip()
-            if not arg:
-                print(format_feedback(cfg.workspace))
-            else:
-                parts = arg.split(None, 1)
-                print(agent.skill_feedback(parts[0], parts[1] if len(parts) > 1 else ""))
-            continue
-        if text.startswith("/"):
-            print("Ye command nahi hai dost. /help se saare commands dekho.")
-            continue
-        print(f"\nDost: {agent.chat(text)}\n")
+        except Exception:
+            # Ek command ki gadbad se poora CLI band nahi hoga,
+            # traceback bhi user ko nahi dikhega.
+            print("⚠️ Kuch gadbad ho gayi dost — woh kaam nahi hua. "
+                  "Phir try karo, ya /help dekho.")
 
 
 def main(argv: list[str] | None = None) -> None:

@@ -26,6 +26,8 @@ def new_session_id() -> str:
 
 def _title_from(messages: list[dict]) -> str:
     for msg in messages:
+        if not isinstance(msg, dict):
+            continue
         if msg.get("role") == "user" and not str(msg.get("content", "")).startswith("TOOL RESULT"):
             title = " ".join(str(msg["content"]).split())
             return title[:60] + ("…" if len(title) > 60 else "")
@@ -34,6 +36,7 @@ def _title_from(messages: list[dict]) -> str:
 
 def save_session(workspace: Path, session_id: str, messages: list[dict]) -> None:
     """Session save karo. Khaali chat save nahi hoti; error par chup (chat na ruke)."""
+    messages = [m for m in (messages or []) if isinstance(m, dict)]
     if not messages or not _ID_RE.match(session_id or ""):
         return
     try:
@@ -56,7 +59,7 @@ def save_session(workspace: Path, session_id: str, messages: list[dict]) -> None
                 if old.get("custom_title") and old.get("title"):
                     title = str(old["title"])
                     custom_title = True
-            except (json.JSONDecodeError, OSError):
+            except (ValueError, OSError):
                 pass
         data = {
             "id": session_id,
@@ -80,15 +83,17 @@ def list_sessions(workspace: Path) -> list[dict]:
         for path in folder.glob("*.json"):
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
-            except (json.JSONDecodeError, OSError):
+            except (ValueError, OSError):
                 continue
-            if isinstance(data, dict) and data.get("id"):
+            if isinstance(data, dict) and isinstance(data.get("id"), str) \
+                    and _ID_RE.match(data["id"]):
                 sessions.append(
                     {
                         "id": data["id"],
-                        "title": data.get("title", "(bina title)"),
-                        "updated": data.get("updated", ""),
-                        "count": len(data.get("messages", [])),
+                        "title": str(data.get("title") or "(bina title)"),
+                        "updated": str(data.get("updated") or ""),
+                        "count": len(data["messages"])
+                        if isinstance(data.get("messages"), list) else 0,
                         "pinned": bool(data.get("pinned")),
                         "tags": [str(x) for x in data.get("tags", [])]
                         if isinstance(data.get("tags"), list) else [],
@@ -116,10 +121,17 @@ def load_session(workspace: Path, ref: str) -> dict | None:
     path = _chats_dir(workspace) / f"{session_id}.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
+    except (ValueError, OSError):
         return None
     if not isinstance(data, dict) or not isinstance(data.get("messages"), list):
         return None
+    data["messages"] = [
+        {"role": str(m.get("role", "user")),
+         "content": str(m.get("content", ""))}
+        for m in data["messages"] if isinstance(m, dict)
+    ]
+    data["id"] = session_id
+    data["title"] = str(data.get("title") or "(bina title)")
     return data
 
 
@@ -223,18 +235,23 @@ def search_chats(workspace: Path, query: str, limit: int = 10) -> list[dict]:
     for path in sorted(folder.glob("*.json"), reverse=True)[:200]:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
+        except (ValueError, OSError):
             continue
-        if not isinstance(data, dict) or not data.get("id"):
+        if not isinstance(data, dict) or not isinstance(data.get("id"), str):
             continue
         title = str(data.get("title", ""))
         snippet = ""
-        if needle.lstrip("#") in [str(x).lower() for x in data.get("tags", [])]:
+        tags = data.get("tags") if isinstance(data.get("tags"), list) else []
+        if needle.lstrip("#") in [str(x).lower() for x in tags]:
             snippet = title + "  #" + needle.lstrip("#")
         elif needle in title.lower():
             snippet = title
         else:
-            for msg in data.get("messages", []):
+            messages = data.get("messages") \
+                if isinstance(data.get("messages"), list) else []
+            for msg in messages:
+                if not isinstance(msg, dict):
+                    continue
                 content = str(msg.get("content", ""))
                 if content.startswith("TOOL RESULT"):
                     continue

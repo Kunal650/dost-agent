@@ -145,8 +145,12 @@ def load_index(skills_dir: Path) -> list[dict]:
     if skills_dir not in _cache:
         try:
             data = json.loads((skills_dir / "index.json").read_text(encoding="utf-8"))
-            _cache[skills_dir] = data.get("skills", [])
-        except (FileNotFoundError, json.JSONDecodeError):
+            raw = data.get("skills", []) if isinstance(data, dict) else []
+            _cache[skills_dir] = [
+                e for e in raw
+                if isinstance(e, dict) and e.get("name")
+            ] if isinstance(raw, list) else []
+        except (OSError, ValueError):
             _cache[skills_dir] = []
     return _cache[skills_dir]
 
@@ -199,7 +203,7 @@ def load_custom_skills(custom_dir: Path | None) -> list[dict]:
             if path.stat().st_size > MAX_CUSTOM_BYTES:
                 continue
             text = path.read_text(encoding="utf-8")
-        except OSError:
+        except (OSError, ValueError):
             continue
         meta, body = _parse_frontmatter(text)
         name = meta.get("name", path.stem).strip().lower()
@@ -234,7 +238,7 @@ def _triggers(skills_dir: Path, entry: dict) -> list[str]:
         path = skills_dir.parent / entry.get("path", "")
         try:
             head = path.read_text(encoding="utf-8")[:2000]
-        except OSError:
+        except (OSError, ValueError):
             return entry["_triggers"]
         m = re.search(r"^triggers:\s*\[(.*?)\]\s*$", head, re.M)
         if m:
@@ -255,19 +259,30 @@ def load_feedback(workspace: Path) -> dict:
     """{skill_name: {"up": n, "down": n}} — file na ho/kharab ho to {}."""
     try:
         data = json.loads(_feedback_path(workspace).read_text(encoding="utf-8"))
-        if isinstance(data, dict):
-            return {
-                str(k): {"up": int(v.get("up", 0)), "down": int(v.get("down", 0))}
-                for k, v in data.items() if isinstance(v, dict)
-            }
-    except (FileNotFoundError, json.JSONDecodeError, OSError, ValueError):
-        pass
-    return {}
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out = {}
+    for k, v in data.items():
+        if not isinstance(v, dict):
+            continue
+        try:
+            out[str(k)] = {"up": max(0, int(v.get("up", 0))),
+                           "down": max(0, int(v.get("down", 0)))}
+        except (TypeError, ValueError):
+            continue  # ek kharab entry, baaki feedback bacha rahe
+    return out
 
 
 def feedback_bonus(feedback: dict | None, skill_name: str) -> int:
     entry = (feedback or {}).get(skill_name) or {}
-    net = int(entry.get("up", 0)) - int(entry.get("down", 0))
+    if not isinstance(entry, dict):
+        return 0
+    try:
+        net = int(entry.get("up", 0)) - int(entry.get("down", 0))
+    except (TypeError, ValueError):
+        return 0
     return max(-9, min(9, net * 3))
 
 
@@ -307,17 +322,23 @@ def load_skill_stats(workspace: Path) -> dict:
     """{skill_name: {"count": n, "last_used": "2026-12-21"}} — kharab file = {}."""
     try:
         data = json.loads(_stats_path(workspace).read_text(encoding="utf-8"))
-        if isinstance(data, dict):
-            return {
-                str(k): {"count": int(v.get("count", 0)),
-                         "last_used": str(v.get("last_used", "")),
-                         "uses": [str(d) for d in v.get("uses", [])]
-                         if isinstance(v.get("uses"), list) else []}
-                for k, v in data.items() if isinstance(v, dict)
-            }
-    except (FileNotFoundError, json.JSONDecodeError, OSError, ValueError):
-        pass
-    return {}
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out = {}
+    for k, v in data.items():
+        if not isinstance(v, dict):
+            continue
+        try:
+            count = max(0, int(v.get("count", 0)))
+        except (TypeError, ValueError):
+            continue
+        out[str(k)] = {"count": count,
+                       "last_used": str(v.get("last_used", "")),
+                       "uses": [str(d) for d in v.get("uses", [])]
+                       if isinstance(v.get("uses"), list) else []}
+    return out
 
 
 def record_skill_use(workspace: Path, names, now=None) -> dict:
@@ -460,10 +481,12 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
             body = entry["_body"]
             out.append({**entry, "score": score, "content": body, "why": why})
             continue
-        path = skills_dir.parent / entry.get("path", "")
+        path = (skills_dir.parent / str(entry.get("path", ""))).resolve()
         try:
+            if Path(skills_dir).resolve() not in path.parents:
+                continue  # index bahar ki file dikhaye to kabhi mat padho
             body = path.read_text(encoding="utf-8")
-        except OSError:
+        except (OSError, ValueError):
             continue
         if body.startswith("---"):  # strip frontmatter, keep the guidance
             body = body.split("---", 2)[-1].strip()
@@ -571,17 +594,19 @@ def list_categories(skills_dir: Path, custom_dir: Path | None = None) -> str:
 def show_skill(skills_dir: Path, name: str,
                custom_dir: Path | None = None) -> str:
     skills_dir = Path(skills_dir)
-    name = name.strip().lower()
+    name = str(name or "").strip().lower()
     for entry in load_custom_skills(custom_dir):
         if entry["name"] == name:
             return (f"# {entry['title']} (tumhari apni skill)\n\n"
                     f"{entry.get('description', '')}\n\n{entry['_body']}")
     for entry in load_index(skills_dir):
         if entry["name"] == name:
-            path = skills_dir.parent / entry["path"]
+            path = (skills_dir.parent / str(entry.get("path", ""))).resolve()
             try:
+                if skills_dir.resolve() not in path.parents:
+                    break  # index mein bahar ka path ho to kabhi mat padho
                 return path.read_text(encoding="utf-8")
-            except OSError:
+            except (OSError, ValueError):
                 break
     close = [e["name"] for e in
              load_index(skills_dir) + load_custom_skills(custom_dir)

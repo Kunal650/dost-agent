@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.0.0)
+[![Version](https://img.shields.io/badge/version-2.0.1-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v2.0.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-259%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-277%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 800 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.

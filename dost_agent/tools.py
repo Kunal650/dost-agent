@@ -52,6 +52,8 @@ class ToolBox:
         return candidate
 
     def run(self, name: str, args: dict) -> str:
+        if not isinstance(args, dict):
+            args = {}
         try:
             if name == "read_file":
                 return self._read(args.get("path", ""))
@@ -277,6 +279,8 @@ class ToolBox:
             return f"Unknown tool: {name}"
         except (ValueError, OSError) as exc:
             return f"Tool error: {exc}"
+        except Exception:
+            return "Tool error: kuch gadbad ho gayi dost, phir try karo."
 
     def _read(self, raw: str) -> str:
         path = self._safe_path(raw)

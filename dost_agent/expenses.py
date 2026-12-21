@@ -36,13 +36,29 @@ def _store_path(workspace: Path) -> Path:
 
 
 def _load(workspace: Path) -> dict:
-    try:
-        data = json.loads(_store_path(workspace).read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("expenses"), list):
-            return data
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        pass
-    return {"expenses": []}
+    import math
+
+    from .safestore import clean_list_store
+
+    data = clean_list_store(_store_path(workspace), "expenses")
+    cleaned = []
+    for e in data["expenses"]:
+        try:
+            amount = float(e.get("amount", 0))
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(amount):
+            continue
+        cleaned.append({**e, "amount": amount,
+                        "text": str(e.get("text", "")),
+                        "category": str(e.get("category", "anya")),
+                        "created": str(e.get("created", ""))})
+    data["expenses"] = cleaned
+    budget = data.get("budget")
+    if not isinstance(budget, (int, float)) or isinstance(budget, bool) \
+            or not math.isfinite(float(budget)) or budget <= 0:
+        data.pop("budget", None)
+    return data
 
 
 def month_total(data: dict, now: datetime) -> float:
@@ -236,6 +252,12 @@ def expense_report(workspace: Path, scope: str = "mahina",
     return "\n".join(lines)
 
 
+def _csv_safe(value) -> str:
+    """Excel formula injection rokna: =,+,-,@ se shuru cell ko text banao."""
+    text = str(value or "")
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
 def export_csv(workspace: Path, scope: str = "mahina",
                now: datetime | None = None) -> str:
     """/kharcha export [mahina|aaj|sab] — CSV file workspace/exports/ mein.
@@ -266,7 +288,8 @@ def export_csv(workspace: Path, scope: str = "mahina",
     writer.writerow(["date", "amount_inr", "text", "category"])
     for e in chosen:
         writer.writerow([str(e.get("created", ""))[:10], f"{e['amount']:g}",
-                         e.get("text", ""), e.get("category", "anya")])
+                         _csv_safe(e.get("text", "")),
+                         _csv_safe(e.get("category", "anya"))])
     folder = Path(workspace) / "exports"
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / filename

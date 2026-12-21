@@ -19,13 +19,9 @@ DEFAULT_PAANI_GOAL = 8  # glass
 
 
 def _load(workspace: Path, name: str) -> dict:
-    try:
-        data = json.loads((Path(workspace) / name).read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("entries"), list):
-            return data
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        pass
-    return {"entries": []}
+    from .safestore import clean_list_store
+
+    return clean_list_store(Path(workspace) / name, "entries")
 
 
 def _save(workspace: Path, name: str, data: dict) -> None:

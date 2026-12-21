@@ -92,6 +92,9 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
 
 def _validate(zf: zipfile.ZipFile) -> dict:
     infos = zf.infolist()
+    names = [i.filename for i in infos if not i.filename.endswith("/")]
+    if len(names) != len(set(names)):
+        raise ValueError("Backup mein ek hi file do baar hai — import roka gaya.")
     if len(infos) > MAX_ENTRIES:
         raise ValueError("Backup mein bahut zyada files hain.")
     if sum(i.file_size for i in infos) > MAX_TOTAL_BYTES:

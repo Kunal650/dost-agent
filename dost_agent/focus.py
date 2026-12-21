@@ -26,18 +26,25 @@ def _store_path(workspace: Path) -> Path:
 
 
 def _load(workspace: Path) -> dict:
-    try:
-        data = json.loads(_store_path(workspace).read_text(encoding="utf-8"))
-        if isinstance(data, dict):
-            data.setdefault("sessions", [])
-            data.setdefault("breaks", [])
-            data.setdefault("cycle_sessions", 0)
-            data.setdefault("daily_goal", 0)
-            return data
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        pass
-    return {"sessions": [], "breaks": [], "cycle_sessions": 0,
-            "daily_goal": 0}
+    from .safestore import dict_entries, load_store
+
+    data = load_store(_store_path(workspace), {})
+    data["sessions"] = dict_entries(data, "sessions")
+    data["breaks"] = dict_entries(data, "breaks")
+    for key in ("cycle_sessions", "daily_goal"):
+        try:
+            data[key] = max(0, int(data.get(key, 0)))
+        except (TypeError, ValueError):
+            data[key] = 0
+    active = data.get("active")
+    if isinstance(active, dict):
+        try:
+            datetime.fromisoformat(str(active.get("ends", "")))
+        except ValueError:
+            data.pop("active", None)  # galat time wala timer = koi timer nahi
+    else:
+        data.pop("active", None)
+    return data
 
 
 def _save(workspace: Path, data: dict) -> None:

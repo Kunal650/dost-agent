@@ -17,13 +17,14 @@ def _store_path(workspace: Path) -> Path:
 
 
 def _load(workspace: Path) -> dict:
-    try:
-        data = json.loads(_store_path(workspace).read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("entries"), list):
-            return data
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        pass
-    return {"entries": []}
+    from .safestore import clean_list_store
+
+    data = clean_list_store(_store_path(workspace), "entries")
+    data["entries"] = [
+        {**e, "date": str(e.get("date", "")), "text": str(e.get("text", ""))}
+        for e in data["entries"] if str(e.get("text", "")).strip()
+    ]
+    return data
 
 
 def _save(workspace: Path, data: dict) -> None:
