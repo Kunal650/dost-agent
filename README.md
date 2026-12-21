@@ -1,0 +1,114 @@
+# 🤝 Dost Agent — Free Personal AI Agent (Hinglish)
+
+**Bolo, aur tumhara agent kaam kare.** Dost Agent ek open-source personal AI
+agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
+(Ollama), koi subscription nahi, koi API bill nahi.
+
+> Dost Agent is a free, open-source, local-first personal AI agent.
+> It runs an open model on your own computer via Ollama, remembers things
+> in plain Markdown files, can read/write files in its own workspace, and
+> offers a CLI plus a tiny local web chat. Optional free cloud tiers
+> (Gemini/Groq) can be added with your own free API keys.
+
+## Kya kar sakta hai / What it does
+
+- 💬 **Chat** — Hinglish mein, CLI ya browser/phone (ghar ke Wi-Fi) se
+- 🧠 **Memory** — `MEMORY.md` mein baatein yaad rakhta hai (`/remember ...`)
+- 🎭 **Personality** — `SOUL.md` badlo, agent ka andaaz badal jayega
+- 🛠️ **Tools** — apne `workspace/` folder mein file padhna/likhna/list karna
+- 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
+
+## Sach wali limit / Honest limits
+
+Ye Muse jaisa bada cloud agent **nahi** hai:
+
+- Smartness tumhare PC aur model par depend karti hai (chhota model = simple jawab).
+- Khud browser kholkar Instagram/YouTube login karke publish **nahi** karega.
+- Shell commands chalana jaan-bujh kar band rakha hai (safety ke liye).
+- Free cloud tiers (Gemini/Groq) ki daily limit hoti hai — "forever" guarantee sirf local model ki hai.
+
+## Install (Windows)
+
+1. **Python** install karo: https://www.python.org/downloads/ (3.10+)
+   - Install karte time **"Add python.exe to PATH"** tick karna.
+2. **Ollama** install karo: https://ollama.com/download
+3. Model pull karo — PC ki RAM ke hisaab se:
+
+   | RAM | Model | Command |
+   |---|---|---|
+   | 8 GB | chhota, tez | `ollama pull qwen2.5:3b` |
+   | 16 GB | **recommended** | `ollama pull qwen2.5:7b` |
+   | 32 GB+ | bada, smart | `ollama pull qwen2.5:14b` |
+
+4. Ye repo download/clone karo, folder mein jao. **Koi pip install nahi chahiye**
+   — sirf Python standard library use hoti hai.
+
+## Chalao / Run
+
+```bat
+:: Chat (terminal)
+python -m dost_agent
+
+:: 8GB RAM wala model use karna ho to
+python -m dost_agent --model qwen2.5:3b
+
+:: Browser chat (http://127.0.0.1:8765)
+python -m dost_agent --web
+
+:: Phone se (ghar ka Wi-Fi, PC ka IP browser mein kholo)
+python -m dost_agent --web --host 0.0.0.0
+
+:: Bina model ke demo (sab theek hai ya nahi, check karne ke liye)
+python -m dost_agent --demo
+```
+
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/help`, `/quit`
+
+## Optional: free cloud model (zyada smart, daily limit ke saath)
+
+Local model na chale to agent free cloud tier par gir jayega (fallback).
+Key **sirf environment variable** mein rakho — code ya GitHub mein kabhi nahi:
+
+```bat
+set GEMINI_API_KEY=tumhari_free_key
+:: ya
+set GROQ_API_KEY=tumhari_free_key
+python -m dost_agent
+```
+
+Free keys: Gemini — https://aistudio.google.com/apikey ·
+Groq — https://console.groq.com/keys
+`.env.example` mein saare options diye hain (woh file sirf example hai,
+asli key usmein bhi mat likho agar repo public hai).
+
+## Safety notes
+
+- Agent sirf apne `workspace/` folder ke andar file padh/likh sakta hai.
+  Bahar ka path doge to mana kar dega.
+- CLI mein file likhne se pehle agent **tumse poochhta hai** (y/N).
+- Koi shell command nahi chalta. Koi password/OTP agent ko mat do.
+- `--host 0.0.0.0` sirf ghar ke Wi-Fi par chalao, public Wi-Fi par kabhi nahi.
+- `MEMORY.md` mein private baatein hain to GitHub push se pehle use
+  `.gitignore` mein daal do, warna duniya padh legi.
+
+## Tests
+
+```bat
+python -m unittest discover -s tests -v
+```
+
+Bina Ollama/network ke chalte hain (demo + fake provider).
+
+## Project structure
+
+```
+dost_agent/   config, providers (Ollama/Gemini/Groq/demo), memory, tools, agent, cli, web
+SOUL.md       agent ki personality
+MEMORY.md     agent ki yaad
+workspace/    agent ki files (sandbox)
+tests/        smoke tests
+```
+
+## License
+
+MIT — free use karo, badlo, baanto. Author: Kunal Kumar Roshan.

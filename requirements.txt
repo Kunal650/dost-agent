@@ -1,0 +1,2 @@
+# Kuch nahi! Dost Agent sirf Python standard library use karta hai.
+# Nothing to install — Python 3.10+ is enough.

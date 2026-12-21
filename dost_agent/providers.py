@@ -1,0 +1,164 @@
+"""Chat providers: local Ollama first, optional free cloud tiers, demo mode.
+
+All network calls use plain HTTPS via urllib (stdlib). API keys come only
+from environment variables (see config.py) and are never logged.
+"""
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.request
+
+from .config import Config
+
+
+class ProviderError(RuntimeError):
+    pass
+
+
+def _post_json(url: str, payload: dict, headers: dict | None = None, timeout: int = 120) -> dict:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method="POST")
+    req.add_header("Content-Type", "application/json")
+    for key, value in (headers or {}).items():
+        req.add_header(key, value)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace")[:300]
+        raise ProviderError(f"HTTP {exc.code} from provider: {body}") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise ProviderError(f"Could not reach provider: {exc}") from exc
+
+
+class OllamaProvider:
+    """Local model via Ollama. Free forever, works offline."""
+
+    name = "ollama"
+
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+
+    def chat(self, messages: list[dict]) -> str:
+        result = _post_json(
+            f"{self.cfg.ollama_host}/api/chat",
+            {"model": self.cfg.model, "messages": messages, "stream": False},
+        )
+        return result.get("message", {}).get("content", "").strip()
+
+
+class GeminiProvider:
+    """Google Gemini free tier (optional). Key from GEMINI_API_KEY env."""
+
+    name = "gemini"
+
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+
+    def chat(self, messages: list[dict]) -> str:
+        system = "\n".join(m["content"] for m in messages if m["role"] == "system")
+        contents = [
+            {
+                "role": "model" if m["role"] == "assistant" else "user",
+                "parts": [{"text": m["content"]}],
+            }
+            for m in messages
+            if m["role"] in ("user", "assistant")
+        ]
+        payload: dict = {"contents": contents}
+        if system:
+            payload["systemInstruction"] = {"parts": [{"text": system}]}
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self.cfg.gemini_model}:generateContent"
+        )
+        result = _post_json(url, payload, headers={"x-goog-api-key": self.cfg.gemini_api_key})
+        try:
+            parts = result["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in parts).strip()
+        except (KeyError, IndexError) as exc:
+            raise ProviderError(f"Unexpected Gemini response: {str(result)[:300]}") from exc
+
+
+class GroqProvider:
+    """Groq free tier (optional). Key from GROQ_API_KEY env."""
+
+    name = "groq"
+
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+
+    def chat(self, messages: list[dict]) -> str:
+        result = _post_json(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {"model": self.cfg.groq_model, "messages": messages},
+            headers={"Authorization": f"Bearer {self.cfg.groq_api_key}"},
+        )
+        try:
+            return result["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError) as exc:
+            raise ProviderError(f"Unexpected Groq response: {str(result)[:300]}") from exc
+
+
+class DemoProvider:
+    """No model needed. Proves the chat loop works; replies are canned."""
+
+    name = "demo"
+
+    def chat(self, messages: list[dict]) -> str:
+        last = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
+        if last.startswith("TOOL RESULT"):
+            return f"Demo mode: tool chal gaya. Result mila:\n{last.split(':', 1)[-1].strip()[:500]}"
+        return (
+            "Demo mode hai dost — abhi koi model connected nahi hai. "
+            "Ollama install karke model pull karo, phir main asli jawab dunga. "
+            f"Tumne kaha: {last[:200]}"
+        )
+
+
+def make_provider(cfg: Config):
+    """Pick a provider. auto = Ollama, falling back to cloud keys if set."""
+    choice = cfg.provider
+    if choice == "demo":
+        return DemoProvider()
+    if choice == "ollama":
+        return OllamaProvider(cfg)
+    if choice == "gemini":
+        if not cfg.gemini_api_key:
+            raise ProviderError("GEMINI_API_KEY env set nahi hai.")
+        return GeminiProvider(cfg)
+    if choice == "groq":
+        if not cfg.groq_api_key:
+            raise ProviderError("GROQ_API_KEY env set nahi hai.")
+        return GroqProvider(cfg)
+    if choice == "auto":
+        return AutoProvider(cfg)
+    raise ProviderError(f"Unknown DOST_PROVIDER: {choice!r} (auto/ollama/gemini/groq/demo)")
+
+
+class AutoProvider:
+    """Try local Ollama first; if unreachable, use a free cloud key if set."""
+
+    name = "auto"
+
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+        self.chain = [OllamaProvider(cfg)]
+        if cfg.gemini_api_key:
+            self.chain.append(GeminiProvider(cfg))
+        if cfg.groq_api_key:
+            self.chain.append(GroqProvider(cfg))
+
+    def chat(self, messages: list[dict]) -> str:
+        errors = []
+        for provider in self.chain:
+            try:
+                return provider.chat(messages)
+            except ProviderError as exc:
+                errors.append(f"{provider.name}: {exc}")
+        raise ProviderError(
+            "Koi provider nahi chala. Ollama chal raha hai? "
+            "(`ollama serve` + model pull karo) ya GEMINI_API_KEY/GROQ_API_KEY set karo.\n"
+            + "\n".join(errors)
+        )

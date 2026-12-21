@@ -1,0 +1,88 @@
+"""Safe file tools, sandboxed inside the agent workspace folder.
+
+No shell execution at all — by design. The model can only read/write/list
+files inside `workspace/`, and writes can require human confirmation.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Callable
+
+TOOL_RE = re.compile(r"^TOOL:\s*(\w+)\s*(\{.*\})\s*$", re.MULTILINE)
+MAX_READ_BYTES = 200_000
+
+
+def parse_tool_call(text: str) -> tuple[str, dict] | None:
+    """Find the first `TOOL: name {json}` line in a model reply."""
+    match = TOOL_RE.search(text or "")
+    if not match:
+        return None
+    try:
+        args = json.loads(match.group(2))
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(args, dict):
+        return None
+    return match.group(1), args
+
+
+class ToolBox:
+    def __init__(
+        self,
+        workspace: Path,
+        memory_file: Path,
+        confirm_write: Callable[[Path, str], bool] | None = None,
+    ):
+        self.workspace = workspace.resolve()
+        self.workspace.mkdir(parents=True, exist_ok=True)
+        self.memory_file = memory_file
+        # Default: writes allowed inside the sandbox. CLI passes a prompt.
+        self.confirm_write = confirm_write or (lambda path, content: True)
+
+    def _safe_path(self, raw: str) -> Path:
+        candidate = (self.workspace / str(raw)).resolve()
+        if candidate != self.workspace and self.workspace not in candidate.parents:
+            raise ValueError(f"Workspace ke bahar ki file allowed nahi hai: {raw}")
+        return candidate
+
+    def run(self, name: str, args: dict) -> str:
+        try:
+            if name == "read_file":
+                return self._read(args.get("path", ""))
+            if name == "write_file":
+                return self._write(args.get("path", ""), str(args.get("content", "")))
+            if name == "list_files":
+                return self._list(args.get("path", "."))
+            if name == "remember":
+                from .memory import remember
+
+                return remember(self.memory_file, str(args.get("text", "")))
+            return f"Unknown tool: {name}"
+        except (ValueError, OSError) as exc:
+            return f"Tool error: {exc}"
+
+    def _read(self, raw: str) -> str:
+        path = self._safe_path(raw)
+        if not path.is_file():
+            return f"File nahi mili: {raw}"
+        data = path.read_bytes()[:MAX_READ_BYTES]
+        return data.decode("utf-8", "replace")
+
+    def _write(self, raw: str, content: str) -> str:
+        path = self._safe_path(raw)
+        if not self.confirm_write(path, content):
+            return "User ne write cancel kar diya."
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        return f"Likh diya: {path.relative_to(self.workspace)} ({len(content)} chars)"
+
+    def _list(self, raw: str) -> str:
+        path = self._safe_path(raw or ".")
+        if not path.is_dir():
+            return f"Folder nahi mila: {raw}"
+        entries = sorted(
+            (("📁 " if p.is_dir() else "📄 ") + p.name) for p in path.iterdir()
+        )
+        return "\n".join(entries) if entries else "(khaali folder hai)"

@@ -1,0 +1,18 @@
+# Secrets — kabhi commit mat karo
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Agent ki private files (example MEMORY.md repo mein hai;
+# apni asli private memory ho to neeche wali line uncomment karo)
+# MEMORY.md
+workspace/*
+!workspace/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

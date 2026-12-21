@@ -1,0 +1,79 @@
+"""Command-line chat:  python -m dost_agent [--demo] [--web]"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from .agent import Agent
+from .config import Config
+from .memory import remember
+from .providers import DemoProvider
+
+HELP = """Commands:
+  /remember <baat>   MEMORY.md mein hamesha ke liye yaad karo
+  /memory            Memory file dikhao
+  /help              Ye help
+  /quit              Band karo
+Baaki jo likhoge, agent se chat hogi."""
+
+
+def _confirm_write(path: Path, content: str) -> bool:
+    print(f"\n✍️ Agent file likhna chahta hai: {path} ({len(content)} chars)")
+    print(content[:400] + ("…" if len(content) > 400 else ""))
+    return input("Allow karun? [y/N] ").strip().lower() in ("y", "yes", "haan")
+
+
+def run_cli(cfg: Config, demo: bool = False) -> None:
+    agent = Agent(
+        cfg,
+        provider=DemoProvider() if demo else None,
+        confirm_write=_confirm_write,
+    )
+    print("🤝 Dost Agent — Hinglish personal agent (free, local-first)")
+    print(f"Provider: {'demo' if demo else cfg.provider} | Model: {cfg.model}")
+    print("Type /help for commands, /quit to exit.\n")
+    while True:
+        try:
+            text = input("Tum: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nAlvida dost! 👋")
+            return
+        if not text:
+            continue
+        if text in ("/quit", "/exit"):
+            print("Alvida dost! 👋")
+            return
+        if text == "/help":
+            print(HELP)
+            continue
+        if text == "/memory":
+            print(cfg.memory_file.read_text(encoding="utf-8") if cfg.memory_file.exists() else "(memory khaali hai)")
+            continue
+        if text.startswith("/remember "):
+            print(remember(cfg.memory_file, text[len("/remember "):]))
+            continue
+        print(f"\nDost: {agent.chat(text)}\n")
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="dost-agent", description="Free Hinglish personal AI agent")
+    parser.add_argument("--demo", action="store_true", help="Bina model ke demo mode")
+    parser.add_argument("--web", action="store_true", help="Browser chat UI chalao")
+    parser.add_argument("--host", default="127.0.0.1", help="Web host (phone ke liye 0.0.0.0)")
+    parser.add_argument("--port", type=int, default=8765, help="Web port")
+    parser.add_argument("--model", default=None, help="Ollama model naam (default qwen2.5:7b)")
+    args = parser.parse_args(argv)
+
+    cfg = Config.from_env()
+    if args.model:
+        cfg.model = args.model
+    if args.web:
+        from .web import run_web
+
+        run_web(cfg, host=args.host, port=args.port, demo=args.demo)
+    else:
+        run_cli(cfg, demo=args.demo)
+
+
+if __name__ == "__main__":
+    main()
