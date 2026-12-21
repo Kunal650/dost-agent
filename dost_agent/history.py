@@ -44,12 +44,15 @@ def save_session(workspace: Path, session_id: str, messages: list[dict]) -> None
         title = _title_from(messages)
         custom_title = False
         pinned = False
+        tags: list[str] = []
         if path.exists():
             try:
                 old = json.loads(path.read_text(encoding="utf-8"))
                 created = old.get("created", created)
                 # Rename/pin chat aage badhne par bhi bane rahein.
                 pinned = bool(old.get("pinned"))
+                if isinstance(old.get("tags"), list):
+                    tags = [str(x) for x in old["tags"]]
                 if old.get("custom_title") and old.get("title"):
                     title = str(old["title"])
                     custom_title = True
@@ -60,6 +63,7 @@ def save_session(workspace: Path, session_id: str, messages: list[dict]) -> None
             "title": title,
             "custom_title": custom_title,
             "pinned": pinned,
+            "tags": tags,
             "created": created,
             "updated": datetime.now().isoformat(timespec="seconds"),
             "messages": messages,
@@ -86,6 +90,8 @@ def list_sessions(workspace: Path) -> list[dict]:
                         "updated": data.get("updated", ""),
                         "count": len(data.get("messages", [])),
                         "pinned": bool(data.get("pinned")),
+                        "tags": [str(x) for x in data.get("tags", [])]
+                        if isinstance(data.get("tags"), list) else [],
                     }
                 )
     # Pinned chats sabse upar, phir nayi pehle.
@@ -117,16 +123,52 @@ def load_session(workspace: Path, ref: str) -> dict | None:
     return data
 
 
-def format_history(workspace: Path) -> str:
+def _clean_tags(text: str) -> list[str]:
+    """'kahani, video kaam' -> ['kahani', 'video-kaam'] (max 8, safe slug)."""
+    tags = []
+    for raw in re.split(r"[,\s]+", str(text or "").strip().lower()):
+        tag = re.sub(r"[^a-z0-9-]", "", raw.replace("_", "-")).strip("-")[:30]
+        if tag and tag not in tags:
+            tags.append(tag)
+    return tags[:8]
+
+
+def tag_session(workspace: Path, ref: str, tags_text: str) -> str:
+    """/tag-chat <number> kahani,video — chat par tag lagao (khaali = hatao)."""
+    tags = _clean_tags(tags_text)
+    data = _update_session(workspace, ref, tags=tags)
+    if data is None:
+        return "Ye chat nahi mili. /history se number dekho, phir /tag-chat <number> <tag>."
+    if not tags:
+        return f"🏷️ Tag hat gaye: {data.get('title', '')}"
+    return ("🏷️ Tag lag gaye: " + " ".join(f"#{t}" for t in tags)
+            + f" — {data.get('title', '')} (/history {tags[0]} se milegi)")
+
+
+def format_history(workspace: Path, tag: str = "") -> str:
     sessions = list_sessions(workspace)
+    wanted = _clean_tags(tag)
+    if wanted:
+        sessions = [s for s in sessions if wanted[0] in s.get("tags", [])]
+        if not sessions:
+            return (f"#{wanted[0]} tag wali koi chat nahi hai dost. "
+                    "/tag-chat <number> <tag> se tag lagao, /history se sab dekho.")
     if not sessions:
         return "Abhi koi purani chat save nahi hai. Chat karo, apne aap save ho jayegi."
-    lines = ["Purani chats (📌 pinned upar, phir nayi) — /resume <number> se kholo:"]
-    for i, s in enumerate(sessions, 1):
+    head = (f"#{wanted[0]} tag wali chats" if wanted
+            else "Purani chats (📌 pinned upar, phir nayi)")
+    lines = [head + " — /resume <number> se kholo:"]
+    all_sessions = list_sessions(workspace)
+    numbers = {s["id"]: i + 1 for i, s in enumerate(all_sessions)}
+    for s in sessions:
         when = s["updated"][:16].replace("T", " ")
         pin = "📌 " if s.get("pinned") else ""
-        lines.append(f"{i}. {pin}[{when}] {s['title']}  ({s['count']} messages)")
-    lines.append("Naam badlo: /rename-chat <number> <naya naam> · Pin karo: /pin-chat <number>")
+        tag_text = (" " + " ".join(f"#{x}" for x in s.get("tags", []))
+                    if s.get("tags") else "")
+        lines.append(f"{numbers[s['id']]}. {pin}[{when}] {s['title']}"
+                     f"{tag_text}  ({s['count']} messages)")
+    lines.append("Naam: /rename-chat <n> <naam> · Pin: /pin-chat <n> · "
+                 "Tag: /tag-chat <n> kahani · Filter: /history kahani")
     return "\n".join(lines)
 
 
@@ -187,7 +229,9 @@ def search_chats(workspace: Path, query: str, limit: int = 10) -> list[dict]:
             continue
         title = str(data.get("title", ""))
         snippet = ""
-        if needle in title.lower():
+        if needle.lstrip("#") in [str(x).lower() for x in data.get("tags", [])]:
+            snippet = title + "  #" + needle.lstrip("#")
+        elif needle in title.lower():
             snippet = title
         else:
             for msg in data.get("messages", []):

@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.11.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.11.0)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-131%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-143%20passing-brightgreen)](#tests)
 
 **Ek line mein:** 500 skills wala free Hinglish personal AI agent jo tumhare
 apne PC par local model (Ollama) se chalta hai — no subscription, no API bill.
@@ -28,11 +28,13 @@ agent hai jo **hamesha free** chalta hai: tumhare apne PC par local model
    [ollama.com/download](https://ollama.com/download)
 2. Model pull karo (16 GB RAM ke liye recommended):
    `ollama pull qwen2.5:7b` — 8 GB RAM ho to `ollama pull qwen2.5:3b`
-3. Repo clone karke chalao — koi `pip install` nahi chahiye:
+3. Repo clone karke setup wizard chalao — RAM check karke sahi model
+   aur exact commands bata dega:
 
    ```bat
    git clone https://github.com/Kunal650/dost-agent.git
    cd dost-agent
+   python -m dost_agent --setup
    python -m dost_agent
    ```
 
@@ -99,7 +101,43 @@ https://github.com/Kunal650/dost-agent
 - 📊 **Skill stats** — `/skills stats` kaunsi skill kitni baar chuni
 - 📊 **Kharcha category chart** — mahina report mein category █ bar
 - ⏰ **Reminder web panel** — Notes/Reminders panel se ✅ Done / 😴 Snooze
+- 🧩 **Apni skill jodo (plugin)** — `workspace/my-skills/` mein apni `.md`
+  skill daalo (example file wahi hai), bina code/restart ke agent use
+  500 built-in skills ke saath match karega; `/skills` count mein dikhegi
+- 📅 **Hafta review** — `/week`: journal + pure todo + kharcha + streak +
+  hafta ki top skill, ek nazar mein
+- 🏷️ **Chat tags** — `/tag-chat 1 kahani,video`, `/history kahani` filter
+  (web history mein bhi 🏷️ button)
+- ✅ **Todo web panel** — panel se hi todo done/add, overdue 🔴 alag dikhta hai
+- 🧭 **Setup wizard** — `python -m dost_agent --setup`: RAM check, model
+  sujhao, Ollama check, exact commands Hinglish mein
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
+
+## 🚀 v1.0 — polish release
+
+- **Setup wizard:** `python -m dost_agent --setup` — PC ki RAM dekh kar
+  sahi model (8 GB → qwen2.5:3b, 16 GB → 7b, 32 GB+ → 14b), Ollama hai
+  ya nahi, aur exact agle commands. Kuch install nahi karta, sirf guide.
+  > Run `--setup` first: it checks your RAM, recommends a model, checks
+  > Ollama, and prints the exact next commands in Hinglish.
+- **Plugin skills:** apni skill ek `.md` file mein likho aur
+  `workspace/my-skills/` mein daal do:
+
+  ```markdown
+  ---
+  name: meri-skill
+  title: Meri Skill
+  description: Kab use ho...
+  triggers: [meri skill, doosra shabd]
+  ---
+  # Steps
+  1. ...
+  ```
+
+  Agent use 500 built-in skills ke saath match karega — restart bhi nahi
+  chahiye. Example: `workspace/my-skills/example-dukaan-offer.md`.
+  Galat/badi file surakshit roop se skip ho jati hai, code kabhi run nahi hota.
+- **/week hafta review, chat tags, todo web panel** — upar feature list mein.
 
 ## Sach wali limit / Honest limits
 
@@ -145,7 +183,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/why`, `/skills` (categories + count), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi

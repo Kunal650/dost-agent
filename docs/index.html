@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dost Agent — Free Hinglish AI Agent with 500 Skills</title>
+<title>Dost Agent v1.0 — Free Hinglish AI Agent with 500 Skills</title>
 <meta name="description" content="Dost Agent is a free, open-source Hinglish personal AI agent with 500 skills. Runs locally on Ollama — no subscription, no API bill.">
 <meta property="og:title" content="Dost Agent — Free Hinglish AI Agent, 500 Skills">
 <meta property="og:description" content="500 skills wala free personal AI agent jo tumhare apne PC par chalta hai. No subscription, no API bill.">
@@ -48,7 +48,7 @@
     from your terminal or browser.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/Kunal650/dost-agent">⭐ Star on GitHub</a>
-      <a class="btn" href="https://github.com/Kunal650/dost-agent/releases/tag/v0.5.0">⬇️ Latest release v0.5.0</a>
+      <a class="btn" href="https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0">⬇️ Latest release v1.0.0</a>
       <a class="btn" href="https://github.com/Kunal650/dost-agent/discussions/1">💬 Join the discussion</a>
     </div>
     <img class="preview" src="social-preview.png" alt="Dost Agent — Free Hinglish AI Agent, 500 Skills" width="1280" height="640">
@@ -60,7 +60,10 @@
   <code>/why</code> se pata chalta hai kaunsi skill kyun chuni, aur "ye skill galat thi"
   bolne par agent seekh bhi leta hai.</p>
   <p>On every message the agent auto-matches the best of its 500 skills (25 categories × 20)
-  and loads its steps and safety rules — no setup needed.</p>
+  and loads its steps and safety rules — no setup needed. Har skill mein input sawaal,
+  workflow, ready template, namuna jawab, quality checklist aur agla-kadam related
+  skills hain. <strong>Apni skill bhi jod sakte ho:</strong> ek <code>.md</code> file
+  <code>workspace/my-skills/</code> mein daalo, bina code chhuye chalegi.</p>
 
   <h2>✨ Features</h2>
   <div class="grid">
@@ -75,6 +78,12 @@
     <div class="card"><h3>🧮 Calculator + Units</h3><p><code>/calc 15% of 2000</code>, <code>/calc 10 km to miles</code> — safe calculator, live currency rate invent nahi hota.</p></div>
     <div class="card"><h3>📦 Backup</h3><p><code>/export</code> se memory+notes+chats ki zip, <code>/import</code> se restore — validation ke saath.</p></div>
     <div class="card"><h3>🤖 Model Picker</h3><p><code>/model</code> se Ollama models list aur bina restart switch. Optional free Gemini/Groq tier apni key se.</p></div>
+    <div class="card"><h3>💸 Kharcha + Budget</h3><p><code>/kharcha 200 chai</code> — mahina report, category chart, budget warning, hafta chart.</p></div>
+    <div class="card"><h3>📅 Hafta Review</h3><p><code>/week</code> — journal, pure todo, kharcha, streak aur top skill ek nazar mein.</p></div>
+    <div class="card"><h3>🧩 Plugin Skills</h3><p>Apni <code>.md</code> skill <code>workspace/my-skills/</code> mein daalo — 500 ke saath match hogi, restart bhi nahi.</p></div>
+    <div class="card"><h3>🧭 Setup Wizard</h3><p><code>python -m dost_agent --setup</code> — RAM check, sahi model, exact commands Hinglish mein.</p></div>
+    <div class="card"><h3>🏷️ Chat Tags</h3><p>Chat par tag lagao, <code>/history kahani</code> se filter karo — web mein bhi.</p></div>
+    <div class="card"><h3>📄 PDF Summary</h3><p><code>/summarize kahani.pdf 3-5</code> — page chun kar summary, scanned PDF par saaf mana.</p></div>
     <div class="card"><h3>🔒 Safe by Default</h3><p>Files sirf apne <code>workspace/</code> sandbox mein, koi unrestricted shell nahi, risky kaam se pehle confirm.</p></div>
   </div>
 
@@ -83,12 +92,13 @@
     <li><strong>Python 3.10+</strong> aur <strong>Ollama</strong> install karo —
       <a href="https://www.python.org/downloads/">python.org</a> ·
       <a href="https://ollama.com/download">ollama.com</a></li>
-    <li>Model pull karo: <code>ollama pull qwen2.5:7b</code> (16 GB RAM) —
-      8 GB RAM ho to <code>ollama pull qwen2.5:3b</code></li>
-    <li>Repo clone karke chalao — koi <code>pip install</code> nahi chahiye (stdlib-only):</li>
+    <li>Repo clone karke <strong>setup wizard</strong> chalao — RAM dekh kar sahi model
+      aur exact commands bata dega:</li>
   </ol>
   <pre><code>git clone https://github.com/Kunal650/dost-agent.git
 cd dost-agent
+python -m dost_agent --setup  # RAM check + model sujhao
+ollama pull qwen2.5:7b        # wizard jo model bole wahi
 python -m dost_agent          # terminal chat
 python -m dost_agent --web    # browser chat
 python -m dost_agent --demo   # bina model ke check</code></pre>
@@ -110,7 +120,7 @@ python -m dost_agent --demo   # bina model ke check</code></pre>
   </div>
 
   <footer>
-    Dost Agent · MIT License · Made by <a href="https://github.com/Kunal650">Kunal Kumar Roshan</a> ·
+    Dost Agent v1.0.0 · MIT License · Made by <a href="https://github.com/Kunal650">Kunal Kumar Roshan</a> ·
     <a href="https://github.com/Kunal650/dost-agent">github.com/Kunal650/dost-agent</a>
   </footer>
 </div>

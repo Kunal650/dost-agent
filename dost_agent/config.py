@@ -22,6 +22,7 @@ class Config:
     soul_file: Path = PROJECT_ROOT / "SOUL.md"
     memory_file: Path = PROJECT_ROOT / "MEMORY.md"
     skills_dir: Path = PROJECT_ROOT / "skills"
+    my_skills_dir: Path = PROJECT_ROOT / "workspace" / "my-skills"
     max_tool_steps: int = 5
 
     @classmethod
@@ -38,4 +39,5 @@ class Config:
         ws = os.environ.get("DOST_WORKSPACE")
         if ws:
             cfg.workspace = Path(ws).expanduser().resolve()
+            cfg.my_skills_dir = cfg.workspace / "my-skills"
         return cfg

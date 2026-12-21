@@ -96,6 +96,77 @@ def load_index(skills_dir: Path) -> list[dict]:
     return _cache[skills_dir]
 
 
+# --- plugin skills (v1.0): user ki apni .md skills -----------------------
+# workspace/my-skills/ mein .md file daalo, bina code chhuye agent use
+# 500 built-in skills ke saath match karega. Frontmatter:
+#   ---
+#   name: meri-skill
+#   title: Meri Skill
+#   description: Kab use ho...
+#   triggers: [shabd, doosra shabd]
+#   ---
+#   Skill ke steps...
+# Safe parsing: size/name/trigger limit, galat file chup-chaap skip,
+# koi code execute nahi hota. Har match par fresh padhte hain taaki
+# nayi file bina restart ke chal jaye.
+
+_CUSTOM_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
+MAX_CUSTOM_SKILLS = 100
+MAX_CUSTOM_BYTES = 64_000
+
+
+def _parse_frontmatter(text: str) -> tuple[dict, str]:
+    """Chhota safe frontmatter parser (key: value lines hi)."""
+    if not text.startswith("---"):
+        return {}, text
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return {}, text
+    meta: dict[str, str] = {}
+    for line in parts[1].splitlines():
+        if ":" in line:
+            key, value = line.split(":", 1)
+            meta[key.strip().lower()] = value.strip()
+    return meta, parts[2].strip()
+
+
+def load_custom_skills(custom_dir: Path | None) -> list[dict]:
+    """my-skills folder ki valid .md skills index-entry roop mein."""
+    if not custom_dir:
+        return []
+    folder = Path(custom_dir)
+    if not folder.is_dir():
+        return []
+    out: list[dict] = []
+    seen: set[str] = set()
+    for path in sorted(folder.glob("*.md"))[:MAX_CUSTOM_SKILLS]:
+        try:
+            if path.stat().st_size > MAX_CUSTOM_BYTES:
+                continue
+            text = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        meta, body = _parse_frontmatter(text)
+        name = meta.get("name", path.stem).strip().lower()
+        if not _CUSTOM_NAME_RE.match(name) or name in seen or not body:
+            continue
+        seen.add(name)
+        raw_triggers = meta.get("triggers", "").strip().strip("[]")
+        triggers = [t.strip().strip("\"'").lower()
+                    for t in raw_triggers.split(",") if t.strip()][:20]
+        out.append({
+            "name": name,
+            "title": (meta.get("title") or name.replace("-", " ").title())[:80],
+            "description": meta.get("description", "")[:300],
+            "category": (meta.get("category") or "meri-skills")[:40],
+            "triggers": [t[:60] for t in triggers],
+            "path": str(path),
+            "custom": True,
+            "_body": body[:20_000],
+        })
+    return out
+
+
 def _triggers(skills_dir: Path, entry: dict) -> list[str]:
     """Triggers index.json mein hain (v0.10: Hinglish+English+spelling
     variants); purane index ke liye skill file ke frontmatter se padho."""
@@ -184,7 +255,9 @@ def load_skill_stats(workspace: Path) -> dict:
         if isinstance(data, dict):
             return {
                 str(k): {"count": int(v.get("count", 0)),
-                         "last_used": str(v.get("last_used", ""))}
+                         "last_used": str(v.get("last_used", "")),
+                         "uses": [str(d) for d in v.get("uses", [])]
+                         if isinstance(v.get("uses"), list) else []}
                 for k, v in data.items() if isinstance(v, dict)
             }
     except (FileNotFoundError, json.JSONDecodeError, OSError, ValueError):
@@ -205,6 +278,8 @@ def record_skill_use(workspace: Path, names, now=None) -> dict:
         entry = data.setdefault(name, {"count": 0, "last_used": ""})
         entry["count"] += 1
         entry["last_used"] = today
+        uses = entry.get("uses") if isinstance(entry.get("uses"), list) else []
+        entry["uses"] = (uses + [today])[-500:]  # /week top skill ke liye
     path = _stats_path(workspace)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
@@ -247,7 +322,8 @@ def format_skill_stats(workspace: Path, skills_dir: Path | None = None,
 
 
 def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
-                 feedback: dict | None = None) -> list[dict]:
+                 feedback: dict | None = None,
+                 custom_dir: Path | None = None) -> list[dict]:
     """Return best-matching skill entries (with 'content' body + 'why' reasons).
 
     Score: trigger phrase +6, name shabd +3, title +2, description/category
@@ -261,7 +337,8 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
         return []
     words, origin = expand_tokens(raw_words)
     scored = []
-    for entry in load_index(skills_dir):
+    entries = list(load_index(skills_dir)) + load_custom_skills(custom_dir)
+    for entry in entries:
         why: dict[str, list[str]] = {"triggers": [], "name": [], "title": [],
                                      "description": [], "category": [], "synonyms": [],
                                      "feedback": []}
@@ -288,6 +365,10 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
     scored.sort(key=lambda pair: -pair[0])
     out = []
     for score, entry, why in scored[:limit]:
+        if entry.get("_body"):
+            body = entry["_body"]
+            out.append({**entry, "score": score, "content": body, "why": why})
+            continue
         path = skills_dir.parent / entry.get("path", "")
         try:
             body = path.read_text(encoding="utf-8")
@@ -300,9 +381,11 @@ def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
 
 
 def explain_match(skills_dir: Path, user_text: str, limit: int = 3,
-                  feedback: dict | None = None) -> str:
+                  feedback: dict | None = None,
+                  custom_dir: Path | None = None) -> str:
     """/why: kaunsi skill kyun chuni — score aur matched shabd saaf dikhao."""
-    matched = match_skills(skills_dir, user_text, limit, feedback=feedback)
+    matched = match_skills(skills_dir, user_text, limit, feedback=feedback,
+                           custom_dir=custom_dir)
     if not matched:
         return (
             f"\"{user_text}\" ke liye koi skill match nahi hui — "
@@ -359,8 +442,10 @@ def format_skill_of_the_day(skills_dir: Path, on_date=None) -> str:
 
 
 def skills_prompt(skills_dir: Path, user_text: str, limit: int = 3,
-                  feedback: dict | None = None) -> str:
-    matched = match_skills(skills_dir, user_text, limit, feedback=feedback)
+                  feedback: dict | None = None,
+                  custom_dir: Path | None = None) -> str:
+    matched = match_skills(skills_dir, user_text, limit, feedback=feedback,
+                           custom_dir=custom_dir)
     if not matched:
         return ""
     parts = ["## Is kaam ke liye skills (in steps aur safety limits ko follow karo)"]
@@ -369,22 +454,37 @@ def skills_prompt(skills_dir: Path, user_text: str, limit: int = 3,
     return "\n\n".join(parts)
 
 
-def list_categories(skills_dir: Path) -> str:
+def list_categories(skills_dir: Path, custom_dir: Path | None = None) -> str:
     index = load_index(Path(skills_dir))
-    if not index:
+    custom = load_custom_skills(custom_dir)
+    if not index and not custom:
         return "Skills nahi mili (skills/index.json check karo)."
     counts: dict[str, int] = {}
     for e in index:
         counts[e["category"]] = counts.get(e["category"], 0) + 1
-    lines = [f"🎯 Total {len(index)} skills, {len(counts)} categories:"]
+    total = len(index) + len(custom)
+    lines = [f"🎯 Total {total} skills ({len(index)} built-in"
+             + (f" + {len(custom)} tumhari apni" if custom else "")
+             + f"), {len(counts)} categories:"]
     lines += [f"  {cat}: {n}" for cat, n in sorted(counts.items())]
+    if custom:
+        lines.append("🧩 Tumhari apni skills (workspace/my-skills/): "
+                     + ", ".join(e["name"] for e in custom))
+    else:
+        lines.append("🧩 Apni skill jodni ho to .md file workspace/my-skills/ "
+                     "mein daalo — bina restart chalegi.")
     lines.append("Kisi skill ko dekhna ho: /skill <name>  (jaise /skill suspense-kahani-hook)")
     return "\n".join(lines)
 
 
-def show_skill(skills_dir: Path, name: str) -> str:
+def show_skill(skills_dir: Path, name: str,
+               custom_dir: Path | None = None) -> str:
     skills_dir = Path(skills_dir)
     name = name.strip().lower()
+    for entry in load_custom_skills(custom_dir):
+        if entry["name"] == name:
+            return (f"# {entry['title']} (tumhari apni skill)\n\n"
+                    f"{entry.get('description', '')}\n\n{entry['_body']}")
     for entry in load_index(skills_dir):
         if entry["name"] == name:
             path = skills_dir.parent / entry["path"]
@@ -392,6 +492,8 @@ def show_skill(skills_dir: Path, name: str) -> str:
                 return path.read_text(encoding="utf-8")
             except OSError:
                 break
-    close = [e["name"] for e in load_index(skills_dir) if name in e["name"]][:8]
+    close = [e["name"] for e in
+             load_index(skills_dir) + load_custom_skills(custom_dir)
+             if name in e["name"]][:8]
     hint = (" Shayad ye: " + ", ".join(close)) if close else ""
     return f"Skill '{name}' nahi mili.{hint} /skills se categories dekho."

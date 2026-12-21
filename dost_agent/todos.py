@@ -189,3 +189,14 @@ def todo_command(workspace: Path, arg: str, now: datetime | None = None) -> str:
         if low.startswith(prefix):
             return done_todo(workspace, arg[len(prefix):])
     return add_todo(workspace, arg, now=now)  # /todo video banana = seedha add
+
+
+def todo_items(workspace: Path, now: datetime | None = None) -> list[dict]:
+    """Web panel ke liye khule todo, number ke saath (list wale hi number)."""
+    now = now or datetime.now()
+    return [
+        {"number": i, "text": t["text"],
+         "due_label": due_label(t, now).strip(),
+         "overdue": todo_due(t) is not None and todo_due(t) < now.date()}
+        for i, t in enumerate(open_todos(workspace), 1)
+    ]

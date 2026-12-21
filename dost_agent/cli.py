@@ -20,6 +20,7 @@ from .history import (
     load_session,
     pin_session,
     rename_session,
+    tag_session,
 )
 from .expenses import kharcha_command
 from .journal import add_journal, format_journal, journal_week
@@ -34,7 +35,9 @@ from .notes import (
     list_reminders,
     snooze_reminder,
 )
+from .setup_wizard import setup_report
 from .summarize import summarize_file
+from .weekly import weekly_review
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
 from .websearch import web_search
@@ -50,7 +53,9 @@ HELP = """Commands:
   /done <number>     Reminder pura ho gaya mark karo
   /snooze <number> <kab>  Reminder aage dhakelo (30 minute / 2 ghante / kal)
   /briefing          Aaj ka plan: due reminders + notes
-  /history           Purani chats ki list (📌 pinned upar)
+  /week              Hafta review: journal+todo+kharcha+streak+top skill
+  /history [tag]     Purani chats ki list (📌 pinned upar, tag se filter)
+  /tag-chat <n> <tag>  Chat par tag lagao (/tag-chat 1 kahani,video)
   /search-chat <shabd>  Saari saved chats mein shabd dhoondho
   /rename-chat <n> <naam>  Chat ka naam badlo
   /pin-chat <n>      Chat pin karo (/unpin-chat <n> hatata hai)
@@ -74,7 +79,7 @@ HELP = """Commands:
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan"
   /why [baat]        Kaunsi skill kyun chuni — score aur wajah
-  /skills            500 skills ki categories aur count (/skills stats = use hisaab)
+  /skills            Skills ki categories aur count, tumhari apni bhi (/skills stats)
   /skill <name>      Ek skill ki poori detail
   /help              Ye help
   /quit              Band karo
@@ -129,13 +134,13 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             print(cfg.memory_file.read_text(encoding="utf-8") if cfg.memory_file.exists() else "(memory khaali hai)")
             continue
         if text == "/skills":
-            print(list_categories(cfg.skills_dir))
+            print(list_categories(cfg.skills_dir, cfg.my_skills_dir))
             continue
         if text in ("/skills stats", "/skills-stats"):
             print(format_skill_stats(cfg.workspace, cfg.skills_dir))
             continue
         if text.startswith("/skill "):
-            print(show_skill(cfg.skills_dir, text[len("/skill "):]))
+            print(show_skill(cfg.skills_dir, text[len("/skill "):], cfg.my_skills_dir))
             continue
         if text.startswith("/remember "):
             print(remember(cfg.memory_file, text[len("/remember "):]))
@@ -188,8 +193,17 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
         if text == "/briefing":
             print(briefing(cfg.workspace, skills_dir=cfg.skills_dir))
             continue
-        if text == "/history":
-            print(format_history(cfg.workspace))
+        if text in ("/week", "/hafta", "/weekly"):
+            print(weekly_review(cfg.workspace))
+            continue
+        if text == "/history" or text.startswith("/history "):
+            print(format_history(cfg.workspace,
+                                 text[len("/history"):].strip().lstrip("#")))
+            continue
+        if text.startswith("/tag-chat"):
+            parts = text[len("/tag-chat"):].strip().split(None, 1)
+            print(tag_session(cfg.workspace, parts[0] if parts else "",
+                              parts[1] if len(parts) > 1 else ""))
             continue
         if text.startswith("/search-chat"):
             print(format_search_chats(cfg.workspace, text[len("/search-chat"):].strip()))
@@ -287,6 +301,8 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="dost-agent", description="Free Hinglish personal AI agent")
     parser.add_argument("--demo", action="store_true", help="Bina model ke demo mode")
+    parser.add_argument("--setup", action="store_true",
+                        help="Setup wizard: RAM check, model sujhao, exact commands")
     parser.add_argument("--web", action="store_true", help="Browser chat UI chalao")
     parser.add_argument("--host", default="127.0.0.1", help="Web host (phone ke liye 0.0.0.0)")
     parser.add_argument("--port", type=int, default=8765, help="Web port")
@@ -296,6 +312,9 @@ def main(argv: list[str] | None = None) -> None:
     cfg = Config.from_env()
     if args.model:
         cfg.model = args.model
+    if args.setup:
+        print(setup_report(cfg))
+        return
     if args.web:
         from .web import run_web
 

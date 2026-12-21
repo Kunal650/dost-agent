@@ -12,6 +12,9 @@ __pycache__/
 # MEMORY.md
 workspace/*
 !workspace/.gitkeep
+!workspace/my-skills/
+workspace/my-skills/*
+!workspace/my-skills/example-dukaan-offer.md
 
 # OS
 .DS_Store

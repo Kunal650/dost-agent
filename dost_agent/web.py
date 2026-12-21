@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .agent import Agent
 from .config import Config
-from .history import chat_markdown, list_sessions, pin_session, rename_session, search_chats
+from .history import chat_markdown, list_sessions, pin_session, rename_session, search_chats, tag_session
 from .expenses import expense_report
 from .journal import format_journal
 from .notes import (
@@ -22,7 +22,7 @@ from .notes import (
     pending_reminder_items,
     snooze_reminder,
 )
-from .todos import list_todos
+from .todos import add_todo, done_todo, list_todos, todo_items
 from .providers import DemoProvider
 
 PAGE = """<!doctype html>
@@ -182,7 +182,7 @@ hist.innerHTML='';
 if(!data.sessions.length){hist.textContent='Abhi koi purani chat save nahi hai.';}
 data.sessions.forEach(s=>{const row=document.createElement('div');row.className='histrow';
 const b=document.createElement('button');b.className='main';
-b.textContent=(s.pinned?'📌 ':'🕘 ')+s.title+' ('+s.count+' messages)';
+b.textContent=(s.pinned?'📌 ':'🕘 ')+s.title+((s.tags&&s.tags.length)?' #'+s.tags.join(' #'):'')+' ('+s.count+' messages)';
 b.onclick=async()=>{const r=await (await fetch('/api/resume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id})})).json();
 chat.innerHTML='';(r.messages||[]).forEach(m=>{if(!m.content.startsWith('TOOL RESULT'))add(m.content,m.role==='user'?'me':'dost');});
 hist.style.display='none';};row.appendChild(b);
@@ -194,6 +194,10 @@ const ren=document.createElement('button');ren.className='mini';ren.textContent=
 ren.onclick=async()=>{const name=prompt('Chat ka naya naam:',s.title);if(!name)return;
 await fetch('/api/rename-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id,title:name})});
 hist.style.display='none';document.getElementById('histbtn').click();};row.appendChild(ren);
+const tag=document.createElement('button');tag.className='mini';tag.textContent='🏷️';tag.title='Tag lagao (kahani,video)';
+tag.onclick=async()=>{const tags=prompt('Tag (comma se alag, khaali = hatao):',(s.tags||[]).join(','));if(tags===null)return;
+await fetch('/api/tag-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id,tags:tags})});
+hist.style.display='none';document.getElementById('histbtn').click();};row.appendChild(tag);
 hist.appendChild(row);});
 hist.style.display='flex';};
 // Notes/reminders panel.
@@ -277,12 +281,38 @@ if(perm==='default'){perm=await Notification.requestPermission();}
 if(perm!=='granted'){add('🔔 Notification ki permission nahi mili dost — browser settings mein allow karo, tabhi due reminder par alert aayega. Chat waise hi chalegi.','dost');return;}
 notifyOn=true;notifyBtn.textContent='🔔 Reminder alert: chalu';notifyBtn.classList.add('on');
 checkDue();notifyTimer=setInterval(checkDue,60000);};
-// Todo/Journal/Kharcha panel.
+// Todo/Journal/Kharcha panel — todo done/add yahin se.
+async function todoAction(action,number,text){
+const r=await (await fetch('/api/todo-action',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:action,number:number||'',text:text||''})})).json();
+if(r.reply)add(r.reply,'dost');
+panel.style.display='none';document.getElementById('todobtn').click();}
 document.getElementById('todobtn').onclick=async()=>{
 if(panel.style.display==='flex'&&panel.dataset.kind==='todo'){panel.style.display='none';return;}
 const data=await (await fetch('/api/panel')).json();
 panel.innerHTML='';panel.dataset.kind='todo';
-[['✅ Todo',data.todos],['📔 Journal',data.journal],['💸 Kharcha (mahina)',data.kharcha]].forEach(([title,body])=>{
+const tcard=document.createElement('div');tcard.className='card';
+const th=document.createElement('h3');th.textContent='✅ Todo';tcard.appendChild(th);
+if(!(data.todo_items||[]).length){
+tcard.appendChild(document.createTextNode(data.todos||'Koi khula todo nahi hai.'));}
+(data.todo_items||[]).forEach(td=>{
+const row=document.createElement('div');row.className='remrow';
+const what=document.createElement('span');what.className='what';
+what.textContent=(td.overdue?'🔴 ':'')+td.text+(td.due_label?' '+td.due_label:'');
+row.appendChild(what);
+const done=document.createElement('button');done.textContent='✅ Done';
+done.onclick=()=>todoAction('done',td.number);row.appendChild(done);
+tcard.appendChild(row);});
+const addrow=document.createElement('div');addrow.className='remrow';
+const inp=document.createElement('input');inp.placeholder='Naya todo (jaise: kal video banana)';
+inp.style.cssText='flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--fg)';
+const addbtn=document.createElement('button');addbtn.textContent='➕ Jodo';
+addbtn.onclick=()=>{if(inp.value.trim())todoAction('add','',inp.value.trim());};
+inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim())todoAction('add','',inp.value.trim());};
+addrow.appendChild(inp);addrow.appendChild(addbtn);tcard.appendChild(addrow);
+panel.appendChild(tcard);
+[['📔 Journal',data.journal],['💸 Kharcha (mahina)',data.kharcha]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
 card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
@@ -301,7 +331,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -353,6 +383,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             elif self.path == "/api/panel":
                 self._json({
                     "todos": list_todos(cfg.workspace),
+                    "todo_items": todo_items(cfg.workspace),
                     "journal": format_journal(cfg.workspace),
                     "kharcha": expense_report(cfg.workspace, "mahina"),
                 })
@@ -375,13 +406,15 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                 return
             if self.path not in ("/api/chat", "/api/resume", "/api/pin-chat",
                                  "/api/rename-chat", "/api/export-chat",
-                                 "/api/reminder-action"):
+                                 "/api/reminder-action", "/api/tag-chat",
+                                 "/api/todo-action"):
                 self.send_response(404)
                 self.end_headers()
                 return
             length = min(int(self.headers.get("Content-Length", 0)), 100_000)
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
-                             "/api/reminder-action"):
+                             "/api/reminder-action", "/api/tag-chat",
+                             "/api/todo-action"):
                 try:
                     payload = json.loads(self.rfile.read(length) or b"{}")
                     if self.path == "/api/reminder-action":
@@ -394,6 +427,20 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                             reply = done_reminder(cfg.workspace, number)
                         self._json({"reply": reply, "reminder_items":
                                     pending_reminder_items(cfg.workspace)})
+                    elif self.path == "/api/tag-chat":
+                        self._json({"reply": tag_session(
+                            cfg.workspace, str(payload.get("id", "")),
+                            str(payload.get("tags", "")))})
+                    elif self.path == "/api/todo-action":
+                        if payload.get("action") == "add":
+                            reply = add_todo(cfg.workspace,
+                                             str(payload.get("text", ""))[:200])
+                        else:
+                            reply = done_todo(cfg.workspace,
+                                              str(payload.get("number", "")))
+                        self._json({"reply": reply,
+                                    "todo_items": todo_items(cfg.workspace),
+                                    "todos": list_todos(cfg.workspace)})
                     elif self.path == "/api/pin-chat":
                         self._json({"reply": pin_session(
                             cfg.workspace, str(payload.get("id", "")),

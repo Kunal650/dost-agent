@@ -10,6 +10,7 @@ from . import __version__
 from .providers import ProviderError, list_ollama_models, make_provider
 from .skills import (
     explain_match,
+    load_custom_skills,
     load_feedback,
     load_index,
     match_skills,
@@ -61,7 +62,8 @@ class Agent:
         if not user_text:
             return prompt
         feedback = load_feedback(self.cfg.workspace)
-        matched = match_skills(self.cfg.skills_dir, user_text, feedback=feedback)
+        matched = match_skills(self.cfg.skills_dir, user_text, feedback=feedback,
+                               custom_dir=self.cfg.my_skills_dir)
         self.last_skill_names = [s["name"] for s in matched]
         if record and matched:  # /skills stats — ek turn mein ek hi baar
             try:
@@ -81,7 +83,8 @@ class Agent:
         if not target:
             return "Pehle kuch poochho dost, phir /why se bataunga kaunsi skill chuni aur kyun."
         return explain_match(self.cfg.skills_dir, target,
-                             feedback=load_feedback(self.cfg.workspace))
+                             feedback=load_feedback(self.cfg.workspace),
+                             custom_dir=self.cfg.my_skills_dir)
 
     # --- v0.5: model picker + status + skill feedback -------------------
 
@@ -96,14 +99,17 @@ class Agent:
         return self.cfg.model
 
     def status(self) -> str:
-        skills = len(load_index(self.cfg.skills_dir))
+        built_in = len(load_index(self.cfg.skills_dir))
+        custom = len(load_custom_skills(self.cfg.my_skills_dir))
+        skills = built_in + custom
         return (
             f"🤝 Dost Agent v{__version__}\n"
             f"Provider: {getattr(self.provider, 'name', self.cfg.provider)}"
             f" (config: {self.cfg.provider})\n"
             f"Model: {self.current_model()}\n"
             f"Ollama host: {self.cfg.ollama_host}\n"
-            f"Skills: {skills} · Is chat mein messages: {len(self.history)}\n"
+            f"Skills: {skills} ({built_in} built-in + {custom} tumhari apni) · "
+            f"Is chat mein messages: {len(self.history)}\n"
             f"Workspace: {self.cfg.workspace}"
         )
 
@@ -164,6 +170,7 @@ class Agent:
                 )
             name = self.last_skill_names[0]
         known = {e["name"] for e in load_index(self.cfg.skills_dir)}
+        known |= {e["name"] for e in load_custom_skills(self.cfg.my_skills_dir)}
         if name not in known:
             return f"Skill '{name}' nahi mili. /skills se categories, /why se chuni skill dekho."
         entry = record_feedback(self.cfg.workspace, name, "up" if up else "down")

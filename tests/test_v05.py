@@ -148,7 +148,7 @@ class ModelPickerStatusTest(unittest.TestCase):
             status = agent.status()
             self.assertIn(f"Dost Agent v{__version__}", status)
             self.assertIn("Provider: demo", status)
-            self.assertIn("Skills: 500", status)
+            self.assertIn("Skills: 501 (500 built-in + 1 tumhari apni)", status)
 
 
 class JournalTest(unittest.TestCase):

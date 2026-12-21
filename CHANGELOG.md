@@ -1,5 +1,32 @@
 # Changelog — Dost Agent
 
+## v1.0.0 — 2026-12-21
+
+Pehla bada release 🎉 Product Hunt launch se pehle polish bundle:
+
+- 🧭 **Setup wizard** — `python -m dost_agent --setup`: RAM check
+  (Windows/Linux/macOS), RAM ke hisaab se model sujhao (8 GB → 3b,
+  16 GB → 7b, 32 GB+ → 14b), Ollama presence + installed models check,
+  exact agle commands Hinglish mein. Kuch install nahi karta.
+- 🧩 **Plugin skills folder** — `workspace/my-skills/` mein apni `.md`
+  skill daalo (frontmatter: name/title/description/triggers), agent use
+  500 built-in skills ke saath match karega, bina restart. `/skills`
+  count mein tumhari skills bhi (501 = 500 + 1 example). Safe parsing:
+  size/name/trigger limit, galat file skip, code kabhi run nahi hota.
+  Example skill included: `example-dukaan-offer.md`.
+- 📅 **/week hafta review** — pichhle 7 din: journal entries, pure
+  todo, khule/overdue, kharcha total + top category + budget line,
+  reminder streaks, hafta ki top skill (dated skill-use history se).
+  Khaali data par saaf bolta hai, invent nahi karta.
+- 🏷️ **Chat tags** — `/tag-chat <n> kahani,video`, `/history kahani`
+  tag filter, tags chat aage badhne par bane rehte hain, search mein
+  bhi milte hain; web history mein 🏷️ button + tag label.
+- ✅ **Todo web panel actions** — panel se todo ✅ Done aur naya todo
+  jodo (`/api/todo-action`, `/api/panel` mein `todo_items`), overdue 🔴.
+- 🌐 **Landing page + README v1.0 refresh** — features current
+  (500 upgraded skills, kharcha, journal, voice, PDF, plugin, /week).
+- Tests: 143/143 (131 purane + 12 naye v1.0 tests), verify_skills PASS.
+
 ## v0.11.0 — 2026-12-21
 
 - 🎯 **500 skills round 2 (istemaal mein aur smart)** — har skill mein ab:
