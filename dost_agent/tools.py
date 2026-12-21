@@ -198,13 +198,14 @@ _spec("publish_youtube", "📤 Publish",
        "description": _O + ("description",),
        "tags": _O + ("comma wale tags",),
        "privacy": _O + ("private/unlisted/public, default private",),
+       "thumbnail": _O + ("thumbnail image file (JPG/PNG/GIF, 2 MB tak), upload ke baad lagega",),
        "confirm": _O + ("confirm = user se poochhkar asal upload",)},
       {"file": "video.mp4", "title": "Meri Kahani", "privacy": "private"})
 _spec("publish_queue", "📤 Publish",
-      "Publish queue sambhalo: add/list/hatao (time par yaad, auto-publish kabhi nahi; asal publish user /publish queue confirm se karega)",
-      {"action": _S + ("add / list / hatao",),
-       "platform": _O + ("add ke liye youtube/instagram",),
-       "details": _O + ("add: '<file/url> <title/caption> kal 20:00' · hatao: number",)},
+      "Publish queue sambhalo: add/list/hatao, caption file se add_caption, calendar se add_calendar (time par yaad, auto-publish kabhi nahi; asal publish user /publish queue confirm se karega)",
+      {"action": _S + ("add / add_caption / add_calendar / list / hatao",),
+       "platform": _O + ("add/add_caption ke liye youtube/instagram",),
+       "details": _O + ("add: '<file/url> <title/caption> kal 20:00' · add_caption: '<caption.txt> <file/url> kal 20:00' · add_calendar: '<calendar n> <file/url> [20:00]' · hatao: number",)},
       {"action": "add", "platform": "youtube",
        "details": "video.mp4 Meri Kahani kal 20:00"})
 _spec("saved_search", "🌐 Internet",
@@ -234,9 +235,9 @@ _spec("tag_bank", "🎬 Content",
       {"topic": _S + ("video topic",)},
       {"topic": "band lift ki kahani"})
 _spec("content_calendar", "🎬 Content",
-      "Content calendar: add/list/hafta/hatao (plan yaad rakho, publish queue alag hai)",
-      {"action": _S + ("add / list / hafta / hatao",),
-       "details": _O + ("add: '<date/aaj/kal> <topic>' · hatao: number",)},
+      "Content calendar: add/list/hafta/hatao/queue (queue = plan se seedha publish queue add, auto-publish nahi)",
+      {"action": _S + ("add / list / hafta / hatao / queue",),
+       "details": _O + ("add: '<date/aaj/kal> <topic>' · queue: '<n> <video file> [20:00]' · hatao: number",)},
       {"action": "add", "details": "kal band lift ki kahani"})
 _spec("publish_instagram", "📤 Publish",
       "Instagram Reel official Graph API se (public https video URL chahiye, bina user confirm sirf dry-run preview)",
@@ -244,6 +245,18 @@ _spec("publish_instagram", "📤 Publish",
        "caption": _O + ("caption + hashtags",),
        "confirm": _O + ("confirm = user se poochhkar asal publish",)},
       {"video_url": "https://example.com/reel.mp4", "caption": "Meri reel"})
+_spec("youtube_thumbnail", "📤 Publish",
+      "YouTube video par custom thumbnail official API (thumbnails.set) se lagao (bina user confirm sirf dry-run preview, JPG/PNG/GIF 2 MB tak)",
+      {"video_id": _S + ("video ID ya YouTube link",),
+       "image": _S + ("thumbnail image file workspace mein",),
+       "confirm": _O + ("confirm = user se poochhkar asal lagao",)},
+      {"video_id": "dQw4w9WgXcQ", "image": "thumb.jpg"})
+_spec("title_ab", "🎬 Content",
+      "Title A/B hisaab: save/list/result/hatao (variants date+topic ke saath save, views/clicks user khud likhta hai — fake analytics nahi)",
+      {"action": _S + ("save / list / result / hatao",),
+       "details": _O + ("save: '<topic> | <Title A> | <Title B>' · result: '<n> a <views> <clicks>' · hatao: number",)},
+      {"action": "save",
+       "details": "band lift | Band Lift Ka Raaz | Raat Ko Lift Mein Kya Hua"})
 
 # Safe read-only tools: timeout/error par ek baar retry ho sakta hai.
 # Kuch save/badlav karne wale tools kabhi auto-retry nahi hote.
@@ -268,6 +281,7 @@ _LONG_TIMEOUTS = {
     # Publish: bada upload/processing samay le sakta hai. Timeout par
     # sach report hota hai ki natija pakka nahi — retry kabhi nahi.
     "publish_youtube": 1800.0, "publish_instagram": 600.0,
+    "youtube_thumbnail": 120.0,
 }
 for _name, _tool_spec in TOOL_SPECS.items():
     _tool_spec["read_only"] = _name in _READ_ONLY_TOOLS
@@ -379,7 +393,13 @@ Rules:
   to caption_helper, hafta saar maange to weekly_report tool. Video
   title/thumbnail ke liye title_helper, script ka bolne ka time
   script_time, tags/hashtags tag_bank, content plan content_calendar
-  tool se karo — viral ka vaada kabhi mat karo, sujhao bolo.""")
+  tool se karo — viral ka vaada kabhi mat karo, sujhao bolo. Thumbnail
+  asal mein lagana ho to youtube_thumbnail tool (wahi confirm guard;
+  thumbnail ke liye youtube scope wala token chahiye ho sakta hai).
+  Caption file se seedha queue publish_queue add_caption se, calendar
+  plan se queue content_calendar queue / publish_queue add_calendar se
+  — ye sirf queue hai, publish nahi. Title variants ka hisaab title_ab
+  se rakho; views/clicks user khud dega, analytics invent mat karo.""")
     return "\n".join(lines)
 
 
@@ -916,9 +936,19 @@ class ToolBox:
 
                 return publish_status()
             if name == "publish_queue":
-                from .planpack import queue_add, queue_list, queue_remove
+                from .planpack import (caption_to_queue, queue_add,
+                                       queue_list, queue_remove)
 
                 action = str(args.get("action", "list")).strip().lower()
+                if action in ("add_caption", "caption"):
+                    return caption_to_queue(
+                        self.workspace, str(args.get("platform", "")),
+                        str(args.get("details", "")))
+                if action in ("add_calendar", "calendar"):
+                    from .contentpack import calendar_to_queue
+
+                    return calendar_to_queue(
+                        self.workspace, str(args.get("details", "")))
                 if action in ("add", "jodo"):
                     return queue_add(self.workspace,
                                      str(args.get("platform", "")),
@@ -979,7 +1009,16 @@ class ToolBox:
                 return calendar_command(
                     self.workspace,
                     action + (" " + details if details else ""))
-            if name in ("publish_youtube", "publish_instagram"):
+            if name == "title_ab":
+                from .contentpack import title_ab_command
+
+                action = str(args.get("action", "list")).strip().lower()
+                details = str(args.get("details", "")).strip()
+                return title_ab_command(
+                    self.workspace,
+                    action + (" " + details if details else ""))
+            if name in ("publish_youtube", "publish_instagram",
+                        "youtube_thumbnail"):
                 return self._publish(name, args)
             return f"Unknown tool: {name}"
         except (ValueError, OSError) as exc:
@@ -995,7 +1034,8 @@ class ToolBox:
         hi na ho (web/demo) to hamesha preview — galti se public post
         kabhi nahi hoga.
         """
-        from .publish import is_confirm, publish_instagram, publish_youtube
+        from .publish import (is_confirm, publish_instagram,
+                              publish_thumbnail, publish_youtube)
 
         wants_confirm = is_confirm(args.get("confirm", ""))
         approved = False
@@ -1004,19 +1044,30 @@ class ToolBox:
                 what = (f"YouTube upload: {args.get('file', '')} — "
                         f"\"{args.get('title', '')}\" "
                         f"(privacy: {args.get('privacy') or 'private'})")
+                if args.get("thumbnail"):
+                    what += f" + thumbnail {args.get('thumbnail')}"
+            elif name == "youtube_thumbnail":
+                what = (f"YouTube thumbnail: {args.get('image', '')} -> "
+                        f"video {args.get('video_id', '')}")
             else:
                 what = (f"Instagram Reel publish: "
                         f"{args.get('video_url', '')} — "
                         f"\"{str(args.get('caption', ''))[:120]}\"")
             approved = bool(self.confirm_publish(name, what))
-        if name == "publish_youtube":
+        if name == "youtube_thumbnail":
+            result = publish_thumbnail(
+                self.workspace, str(args.get("video_id", "")),
+                str(args.get("image", "")), confirm=approved,
+                http_fn=self.publish_http_fn)
+        elif name == "publish_youtube":
             result = publish_youtube(
                 self.workspace, str(args.get("file", "")),
                 str(args.get("title", "")),
                 description=str(args.get("description", "")),
                 tags=str(args.get("tags", "")),
                 privacy=str(args.get("privacy") or "private"),
-                confirm=approved, http_fn=self.publish_http_fn)
+                confirm=approved, http_fn=self.publish_http_fn,
+                thumbnail=str(args.get("thumbnail", "")))
         else:
             result = publish_instagram(
                 str(args.get("video_url", "")),
@@ -1026,7 +1077,8 @@ class ToolBox:
             result += ("\n🛑 Asal publish nahi hua: user ki haan nahi mili. "
                        "Model khud confirm karke publish nahi kar sakta — "
                        "user preview dekhkar khud confirm karega "
-                       "(/publish youtube confirm ... ya chat mein haan).")
+                       "(/publish youtube confirm ... / "
+                       "/publish thumbnail confirm ... ya chat mein haan).")
         return result
 
     def _read(self, raw: str) -> str:

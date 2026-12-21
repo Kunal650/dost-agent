@@ -258,7 +258,7 @@ class BriefingWireTest(unittest.TestCase):
         for name in ("publish_queue", "saved_search", "caption_helper",
                      "weekly_report"):
             self.assertIn(name, TOOL_SPECS)
-        self.assertEqual(len(TOOL_SPECS), 78)
+        self.assertEqual(len(TOOL_SPECS), 80)
         with tempfile.TemporaryDirectory() as tmp:
             box = ToolBox(Path(tmp), Path(tmp) / "MEMORY.md")
             out = box.run("publish_queue", {"action": "confirm",

@@ -23,9 +23,10 @@ _ALLOWED = {"manifest.json", "MEMORY.md", "notes.json", "journal.json",
             "todos.json", "skill-feedback.json", "expenses.json", "skill-stats.json",
             "habits.json", "focus.json", "mood.json", "paani.json", "neend.json", "settings.json",
             "countdown.json", "wazan.json", "publish-queue.json",
-            "saved-searches.json", "content-calendar.json"}
+            "saved-searches.json", "content-calendar.json",
+            "title-ab.json"}
 _JSON_FILES = ("notes.json", "journal.json", "todos.json", "skill-feedback.json", "expenses.json", "skill-stats.json", "habits.json", "focus.json", "mood.json", "paani.json", "neend.json", "settings.json", "countdown.json", "wazan.json", "publish-queue.json",
-               "saved-searches.json", "content-calendar.json")
+               "saved-searches.json", "content-calendar.json", "title-ab.json")
 
 
 def _safe_workspace_path(workspace: Path, raw: str) -> Path:
@@ -71,6 +72,7 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
             "publish_queue": (workspace / "publish-queue.json").is_file(),
             "saved_searches": (workspace / "saved-searches.json").is_file(),
             "content_calendar": (workspace / "content-calendar.json").is_file(),
+            "title_ab": (workspace / "title-ab.json").is_file(),
             "chats": len(chats),
         },
     }
@@ -81,7 +83,7 @@ def export_backup(workspace: Path, memory_file: Path, name: str = "") -> str:
         if notes_path.is_file():
             zf.write(notes_path, "notes.json")
         for extra in ("journal.json", "todos.json", "skill-feedback.json", "expenses.json", "skill-stats.json", "habits.json", "focus.json", "mood.json", "paani.json", "neend.json", "settings.json", "countdown.json", "wazan.json", "publish-queue.json",
-               "saved-searches.json", "content-calendar.json"):
+               "saved-searches.json", "content-calendar.json", "title-ab.json"):
             if (workspace / extra).is_file():
                 zf.write(workspace / extra, extra)
         for chat in chats:
@@ -182,7 +184,8 @@ def import_backup(workspace: Path, memory_file: Path, raw_path: str) -> str:
                                  ("wazan.json", "wazan"),
                                  ("publish-queue.json", "publish queue"),
                                  ("saved-searches.json", "saved searches"),
-                                 ("content-calendar.json", "content calendar")):
+                                 ("content-calendar.json", "content calendar"),
+                                 ("title-ab.json", "title A/B hisaab")):
                 if extra in zf.namelist():
                     workspace.mkdir(parents=True, exist_ok=True)
                     (workspace / extra).write_bytes(zf.read(extra))

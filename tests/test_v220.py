@@ -34,7 +34,7 @@ def fake_post(result):
 
 class TestLocalProvider(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "2.9.0")
+        self.assertEqual(__version__, "3.0.0")
 
     def test_defaults(self):
         cfg = Config()

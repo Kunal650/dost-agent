@@ -35,6 +35,7 @@ import json
 import mimetypes
 import os
 import re
+import struct
 import time
 import urllib.error
 import urllib.parse
@@ -49,7 +50,16 @@ HttpFn = Callable[[str, str, dict, bytes | None, float],
 YOUTUBE_UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
                       "?uploadType=resumable&part=snippet,status")
 YOUTUBE_TOKEN_URL = "https://oauth2.googleapis.com/token"
+YOUTUBE_THUMBNAIL_URL = ("https://www.googleapis.com/upload/youtube/v3/"
+                         "thumbnails/set")
 YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+# thumbnails.set ko youtube.upload se bada scope chahiye hota hai
+# (youtube / youtube.force-ssl) — guide mein sach likha hai, 403 aaye
+# to dobara authorize karna padega.
+YOUTUBE_THUMBNAIL_SCOPE = "https://www.googleapis.com/auth/youtube"
+THUMBNAIL_EXTS = {".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+                  ".png": "image/png", ".gif": "image/gif"}
+THUMBNAIL_MAX_BYTES = 2 * 1024 * 1024  # YouTube custom thumbnail limit
 GRAPH_HOST = "https://graph.facebook.com"
 DEFAULT_GRAPH_VERSION = "v24.0"
 
@@ -285,7 +295,8 @@ def _youtube_access_token(http_fn: HttpFn, timeout: float) -> tuple[str, str]:
 
 
 def youtube_preview(path: Path, title: str, description: str = "",
-                    tags=None, privacy: str = "private") -> str:
+                    tags=None, privacy: str = "private",
+                    thumbnail: str = "") -> str:
     size_mb = path.stat().st_size / 1048576 if path.is_file() else 0
     tag_list = _clean_tags(tags)
     lines = [
@@ -300,6 +311,10 @@ def youtube_preview(path: Path, title: str, description: str = "",
         lines.append(f"   Description: {description[:200]}")
     if tag_list:
         lines.append(f"   Tags: {', '.join(tag_list)}")
+    if thumbnail:
+        lines.append(f"   🖼️ Thumbnail: {Path(str(thumbnail)).name} "
+                     "(upload ke baad thumbnails.set se lagega; iske liye "
+                     "youtube scope wala token chahiye ho sakta hai)")
     if "#shorts" in title.lower() or "#shorts" in str(description).lower():
         lines.append("   📱 #Shorts dikha — video 3 minute se chhota aur "
                      "vertical (9:16) ho to Shorts mein jayega.")
@@ -319,7 +334,7 @@ def publish_youtube(workspace: Path, file: str, title: str,
                     description: str = "", tags=None,
                     privacy: str = "private", confirm=False,
                     http_fn: HttpFn | None = None,
-                    timeout: float = 60.0) -> str:
+                    timeout: float = 60.0, thumbnail: str = "") -> str:
     """Resumable upload. Bina confirm sirf preview."""
     workspace = Path(workspace)
     path = (workspace / str(file or "")).resolve()
@@ -336,8 +351,15 @@ def publish_youtube(workspace: Path, file: str, title: str,
     problem = _check_video_file(path, max_mb, "YouTube")
     if problem:
         return problem
+    thumb_path = None
+    if str(thumbnail or "").strip():
+        thumb_path, problem, _warnings = _resolve_thumbnail(
+            workspace, str(thumbnail))
+        if problem:
+            return problem
     if not is_confirm(confirm):
-        return youtube_preview(path, title, description, tags, privacy)
+        return youtube_preview(path, title, description, tags, privacy,
+                               thumbnail=str(thumbnail or ""))
 
     http = http_fn or _default_http
     token, error = _youtube_access_token(http, timeout)
@@ -398,12 +420,23 @@ def publish_youtube(workspace: Path, file: str, title: str,
                 video_id = str(data.get("id") or "")
                 link = (f"https://www.youtube.com/watch?v={video_id}"
                         if video_id else "(link nahi mila)")
-                return (f"✅ YouTube upload ho gaya dost! {link}\n"
-                        f"   Title: {title} · Privacy: {_privacy(privacy)}\n"
-                        "   Processing mein kuch minute lag sakte hain. "
-                        "AI content ho to Studio mein AI disclosure bhar "
-                        "dena, aur public karne se pehle ek baar khud "
-                        "dekh lena.")
+                result = (f"✅ YouTube upload ho gaya dost! {link}\n"
+                          f"   Title: {title} · Privacy: {_privacy(privacy)}\n"
+                          "   Processing mein kuch minute lag sakte hain. "
+                          "AI content ho to Studio mein AI disclosure bhar "
+                          "dena, aur public karne se pehle ek baar khud "
+                          "dekh lena.")
+                if thumb_path is not None:
+                    if video_id:
+                        result += "\n" + _set_thumbnail(
+                            http, token, video_id, thumb_path, timeout)
+                    else:
+                        result += ("\n🖼️ Thumbnail nahi lag paya dost — "
+                                   "upload jawab mein video ID nahi mili. "
+                                   "ID milte hi chalao: /publish thumbnail "
+                                   "confirm <video-id> "
+                                   f"{thumb_path.name}")
+                return result
             if status == 308:  # Resume Incomplete — agla chunk bhejo
                 sent = end + 1
                 continue
@@ -411,6 +444,183 @@ def publish_youtube(workspace: Path, file: str, title: str,
     return ("❌ YouTube upload pura nahi hua dost — publish pakka nahi hai. "
             "YouTube Studio mein jaakar check karo, dobara chadhane se "
             "pehle wahan dekh lena taaki duplicate na ho.")
+
+
+# ------------------------------------------------------ YouTube thumbnail
+
+_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+
+
+def extract_video_id(text: str) -> str:
+    """Bare video ID ya watch/youtu.be/shorts link se ID nikalo."""
+    raw = str(text or "").strip()
+    if _VIDEO_ID_RE.match(raw):
+        return raw
+    parsed = urllib.parse.urlparse(raw)
+    host = (parsed.hostname or "").lower()
+    if host.endswith("youtube.com"):
+        query = urllib.parse.parse_qs(parsed.query)
+        candidate = (query.get("v") or [""])[0]
+        if _VIDEO_ID_RE.match(candidate):
+            return candidate
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) >= 2 and parts[0] in ("shorts", "embed", "live") \
+                and _VIDEO_ID_RE.match(parts[1]):
+            return parts[1]
+    if host in ("youtu.be", "www.youtu.be"):
+        parts = [p for p in parsed.path.split("/") if p]
+        if parts and _VIDEO_ID_RE.match(parts[0]):
+            return parts[0]
+    return ""
+
+
+def _image_dimensions(path: Path) -> tuple[int, int] | None:
+    """PNG/GIF/JPEG dimensions bina library ke; na mile to None."""
+    try:
+        with path.open("rb") as handle:
+            head = handle.read(32)
+            if head.startswith(b"\x89PNG\r\n\x1a\n") and len(head) >= 24:
+                return struct.unpack(">II", head[16:24])
+            if head.startswith((b"GIF87a", b"GIF89a")) and len(head) >= 10:
+                return struct.unpack("<HH", head[6:10])
+            if head.startswith(b"\xff\xd8"):
+                handle.seek(2)
+                scanned = 0
+                while scanned < 2_000_000:
+                    byte = handle.read(1)
+                    if not byte:
+                        return None
+                    if byte != b"\xff":
+                        continue
+                    marker = handle.read(1)
+                    while marker == b"\xff":
+                        marker = handle.read(1)
+                    if not marker:
+                        return None
+                    code = marker[0]
+                    scanned += 2
+                    if code in (0xD8, 0x01) or 0xD0 <= code <= 0xD7:
+                        continue
+                    length_raw = handle.read(2)
+                    if len(length_raw) < 2:
+                        return None
+                    length = struct.unpack(">H", length_raw)[0]
+                    if length < 2:
+                        return None
+                    payload = handle.read(length - 2)
+                    scanned += length
+                    if code in (0xC0, 0xC1, 0xC2) and len(payload) >= 5:
+                        height, width = struct.unpack(">HH", payload[1:5])
+                        return width, height
+    except OSError:
+        return None
+    return None
+
+
+def _resolve_thumbnail(workspace: Path, image: str):
+    """(path|None, error, warnings). Workspace sandbox + format jaanch."""
+    workspace = Path(workspace)
+    path = (workspace / str(image or "").strip()).resolve()
+    if path != workspace.resolve() and \
+            workspace.resolve() not in path.parents:
+        return None, ("❌ Thumbnail: file workspace ke bahar ki allowed "
+                      "nahi hai dost."), []
+    if path.suffix.lower() not in THUMBNAIL_EXTS:
+        return None, (f"❌ Thumbnail: '{path.name}' JPG/PNG/GIF nahi lagti "
+                      "dost — YouTube custom thumbnail inhi format mein "
+                      "leta hai."), []
+    if not path.is_file():
+        return None, (f"❌ Thumbnail: file nahi mili dost: {path.name} "
+                      "(workspace ke andar ka path do)"), []
+    size = path.stat().st_size
+    if size <= 0:
+        return None, f"❌ Thumbnail: file khaali hai (0 byte): {path.name}", []
+    if size > THUMBNAIL_MAX_BYTES:
+        return None, (f"❌ Thumbnail: file {size / 1048576:.1f} MB hai — "
+                      "YouTube limit 2 MB hai dost. Compress karke do."), []
+    dims = _image_dimensions(path)
+    if dims is None:
+        return None, (f"❌ Thumbnail: '{path.name}' asal JPG/PNG/GIF image "
+                      "nahi lagti (header jaanch fail) dost — sahi image "
+                      "file do."), []
+    warnings = []
+    width, height = dims
+    if width < 640:
+        warnings.append(f"⚠️ Image {width}×{height} px hai — YouTube kam "
+                        "se kam 640 px chaudi maangta hai, 1280×720 best "
+                        "hai. Chhoti image reject ho sakti hai.")
+    elif height and abs(width / height - 16 / 9) > 0.12:
+        warnings.append(f"⚠️ Image {width}×{height} px hai — 16:9 "
+                        "(1280×720) nahi hai, YouTube kinare kaat sakta "
+                        "hai.")
+    return path, "", warnings
+
+
+def _set_thumbnail(http: HttpFn, token: str, video_id: str, path: Path,
+                   timeout: float) -> str:
+    """thumbnails.set asal call. Token kabhi jawab mein nahi aata."""
+    mime = THUMBNAIL_EXTS[path.suffix.lower()]
+    url = (YOUTUBE_THUMBNAIL_URL + "?videoId="
+           + urllib.parse.quote(video_id))
+    try:
+        status, _headers, raw = http(
+            "POST", url,
+            {"Authorization": f"Bearer {token}", "Content-Type": mime,
+             "Content-Length": str(path.stat().st_size)},
+            path.read_bytes(), timeout)
+    except ConnectionError:
+        return ("❌ Thumbnail upload nahi hua — internet band lagta hai "
+                "dost. Thumbnail nahi laga hai.")
+    if status not in (200, 201):
+        message = _api_error("YouTube thumbnail", status, raw)
+        if status in (401, 403):
+            message += ("\n   🖼️ Khaas baat: thumbnail ke liye sirf "
+                        "youtube.upload scope kaafi nahi hota — token "
+                        f"{YOUTUBE_THUMBNAIL_SCOPE} scope ke saath dobara "
+                        "authorize karke banao (guide dekho).")
+        return message
+    return (f"✅ Thumbnail lag gaya dost! Video: "
+            f"https://www.youtube.com/watch?v={video_id} · {path.name} — "
+            "Studio mein ek baar dekh lena, dikhne mein kuch minute lag "
+            "sakte hain.")
+
+
+def publish_thumbnail(workspace: Path, video: str, image: str,
+                      confirm=False, http_fn: HttpFn | None = None,
+                      timeout: float = 60.0) -> str:
+    """Custom thumbnail official API se. Bina confirm sirf preview."""
+    video_id = extract_video_id(video)
+    if not video_id:
+        return ("❌ Thumbnail: video ID ya YouTube link chahiye dost, "
+                "jaise: /publish thumbnail dQw4w9WgXcQ thumb.jpg")
+    path, problem, warnings = _resolve_thumbnail(Path(workspace), image)
+    if problem:
+        return problem
+    dims = _image_dimensions(path)
+    size_kb = path.stat().st_size / 1024
+    if not is_confirm(confirm):
+        lines = [
+            "👀 Dry-run preview — abhi thumbnail NAHI laga:",
+            f"🖼️ YouTube thumbnail: {path.name} ({size_kb:.0f} KB"
+            + (f", {dims[0]}×{dims[1]} px" if dims else "") + ")",
+            f"   Video: https://www.youtube.com/watch?v={video_id}",
+        ]
+        lines += [f"   {w}" for w in warnings]
+        state = youtube_token_state()
+        lines.append("   Token: " + ("ready hai ✅" if state["access"] or
+                                     state["refresh"] else
+                                     "nahi hai ❌ (pehle OAuth setup karo)"))
+        lines.append("   ⚠️ Thumbnail ke liye token mein youtube scope "
+                     "chahiye ho sakta hai (sirf youtube.upload kaafi "
+                     "nahi) — 403 aaye to guide se dobara authorize karo.")
+        lines.append("Asal lagane ke liye confirm karo: "
+                     f"/publish thumbnail confirm {video_id} {path.name}")
+        return "\n".join(lines)
+    http = http_fn or _default_http
+    token, error = _youtube_access_token(http, timeout)
+    if error:
+        return error
+    return _set_thumbnail(http, token, video_id, path, timeout)
 
 
 # -------------------------------------------------------------- Instagram
@@ -546,17 +756,35 @@ def publish_command(workspace: Path, text: str,
     else:
         rest = (second + " " + rest).strip()
 
+    if platform in ("thumbnail", "thumb"):
+        bits = rest.split(None, 1)
+        if len(bits) < 2:
+            return ("🖼️ YouTube thumbnail: /publish thumbnail <video-id> "
+                    "<image.jpg>\nPehle dry-run preview dikhega. Asal: "
+                    "/publish thumbnail confirm <video-id> <image.jpg>\n"
+                    "JPG/PNG/GIF, 2 MB tak, 1280×720 best. " + GUIDE_HINT)
+        return publish_thumbnail(workspace, bits[0], bits[1].split()[0],
+                                 confirm=confirm, http_fn=http_fn)
     if platform in ("youtube", "yt"):
+        thumbnail = ""
+        thumb_match = re.search(r"\s--thumbnail\s+(\S+)\s*$", rest) or \
+            re.search(r"\s--thumbnail\s+(\S+)", rest)
+        if thumb_match:
+            thumbnail = thumb_match.group(1)
+            rest = (rest[:thumb_match.start()] + " "
+                    + rest[thumb_match.end():]).strip()
         bits = rest.split(None, 1)
         if not bits:
             return ("▶️ YouTube publish: /publish youtube <file> <title>\n"
                     "Pehle dry-run preview dikhega. Asal upload: "
                     "/publish youtube confirm <file> <title>\n"
+                    "Thumbnail saath lagana ho to aakhir mein: "
+                    "--thumbnail thumb.jpg\n"
                     "Privacy default private hai (surakshit). " + GUIDE_HINT)
         file = bits[0]
         title = bits[1] if len(bits) > 1 else Path(file).stem
         return publish_youtube(workspace, file, title, confirm=confirm,
-                               http_fn=http_fn)
+                               http_fn=http_fn, thumbnail=thumbnail)
     if platform in ("instagram", "ig", "insta", "reel", "reels"):
         bits = rest.split(None, 1)
         if not bits:
@@ -573,6 +801,7 @@ def publish_command(workspace: Path, text: str,
             "  /publish status — token setup hai ya nahi\n"
             "  /publish youtube <file> <title> — dry-run preview\n"
             "  /publish youtube confirm <file> <title> — asal upload\n"
+            "  /publish thumbnail <video-id> <image.jpg> — thumbnail preview (asal: confirm jodo)\n"
             "  /publish instagram <video-url> <caption> — dry-run preview\n"
             "  /publish instagram confirm <video-url> <caption> — asal Reel\n"
             "  /publish queue add youtube <file> <title> kal 20:00 — queue\n"

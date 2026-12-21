@@ -113,7 +113,7 @@ class FirstRunHelpTest(unittest.TestCase):
         self.assertIn("--demo", help_text)
 
     def test_version_bumped(self):
-        self.assertEqual(__version__, "2.9.0")
+        self.assertEqual(__version__, "3.0.0")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 CALENDAR_FILE = "content-calendar.json"
+TITLE_AB_FILE = "title-ab.json"
+MAX_TITLE_AB = 100
 MAX_CALENDAR = 100
 YOUTUBE_TITLE_LIMIT = 100
 TITLE_IDEAL = 60  # mobile par itna hi saaf dikhta hai
@@ -338,8 +340,8 @@ def calendar_add(workspace: Path, text: str,
                               and i["topic"] == topic)) + 1
     return (f"🗓️ Calendar #{number} jod diya dost: "
             f"{_WEEKDAYS[day.weekday()]} {day.strftime('%d %b')} — {topic}\n"
-            "Video taiyaar ho jaye to publish queue mein lagao: "
-            "/publish queue add youtube <file> <title> kal 20:00 "
+            "Video taiyaar ho jaye to seedha publish queue lagao: "
+            f"/calendar queue {number} video.mp4 "
             "(auto-publish nahi hoga, confirm tum doge).")
 
 
@@ -434,6 +436,312 @@ def calendar_panel(workspace: Path, now: datetime | None = None) -> list[dict]:
     return out
 
 
+# ------------------------------------------------- calendar -> publish queue
+
+def calendar_to_queue(workspace: Path, text: str,
+                      now: datetime | None = None) -> str:
+    """Calendar plan se seedha publish queue add (queue hi, publish nahi).
+
+    ``/calendar queue 1 video.mp4 [20:00]`` — calendar wali date par
+    (default shaam 8 baje) YouTube queue banta hai, title calendar ka
+    topic. Instagram: ``/calendar queue 1 instagram
+    https://example.com/reel.mp4``. YouTube thumbnail ke liye
+    ``--thumbnail thumb.jpg``. Asal publish phir bhi user ke
+    /publish queue confirm se hi hoga.
+    """
+    now = now or datetime.now()
+    workspace = Path(workspace)
+    raw = " ".join(str(text or "").split())
+    thumbnail = ""
+    thumb_match = re.search(r"\s--thumbnail\s+(\S+)", raw)
+    if thumb_match:
+        thumbnail = thumb_match.group(1)
+        raw = (raw[:thumb_match.start()] + " "
+               + raw[thumb_match.end():]).strip()
+    bits = raw.split()
+    if len(bits) < 2:
+        return ("🗓️ Calendar se queue: /calendar queue <n> video.mp4 "
+                "[20:00]\n        /calendar queue <n> instagram "
+                "https://example.com/reel.mp4 [20:00]\n"
+                "Number /calendar list se dekho dost.")
+    try:
+        number = int(bits[0].lstrip("#"))
+    except ValueError:
+        return "🗓️ Calendar ka number chahiye dost. /calendar list dekho."
+    items = _load_calendar(workspace)
+    if not 1 <= number <= len(items):
+        return (f"🗓️ Calendar mein #{number} hai hi nahi dost "
+                f"({len(items)} item hain). /calendar list dekho.")
+    entry = items[number - 1]
+    rest = bits[1:]
+    platform = "youtube"
+    if rest and rest[0].lower() in ("youtube", "yt", "instagram", "ig",
+                                     "insta", "reel", "reels"):
+        platform = "youtube" if rest[0].lower() in ("youtube", "yt") \
+            else "instagram"
+        rest = rest[1:]
+    if not rest:
+        return ("🗓️ Video file/URL bhi do dost: /calendar queue "
+                f"{number} video.mp4")
+    target = rest[0]
+    hour, minute = 20, 0
+    if len(rest) > 1:
+        time_match = re.fullmatch(r"(\d{1,2}):(\d{2})", rest[1])
+        if not time_match or int(time_match.group(1)) > 23 \
+                or int(time_match.group(2)) > 59:
+            return ("⏰ Time aise likho dost: 20:00 (24-ghante wala), "
+                    "ya time chhodo to shaam 8 baje lagega.")
+        hour, minute = int(time_match.group(1)), int(time_match.group(2))
+    day = date.fromisoformat(entry["date"])
+    when = datetime(day.year, day.month, day.day, hour, minute)
+    if when <= now:
+        return (f"⏰ Calendar #{number} ka time nikal gaya dost "
+                f"({day.strftime('%d %b')} {hour:02d}:{minute:02d}) — "
+                "purani date par queue nahi lagega. Calendar date badlo "
+                "(/calendar hatao + add) ya seedha publish queue lagao: "
+                "/publish queue add youtube <file> <title> kal 20:00")
+    topic = entry["topic"]
+    if platform == "youtube":
+        from .publish import _check_video_file, _resolve_thumbnail
+
+        path = (workspace / target).resolve()
+        if workspace.resolve() not in path.parents and \
+                path != workspace.resolve():
+            return "❌ Queue: file workspace ke bahar ki allowed nahi hai dost."
+        problem = _check_video_file(path, 2048, "YouTube")
+        if problem:
+            return problem.replace("YouTube:", "Queue:")
+        item = {"platform": "youtube", "file": target,
+                "title": topic[:100]}
+        if thumbnail:
+            _path, problem, _warn = _resolve_thumbnail(workspace, thumbnail)
+            if problem:
+                return problem
+            item["thumbnail"] = thumbnail
+    else:
+        if thumbnail:
+            return ("🖼️ Thumbnail sirf YouTube ke liye hai dost — "
+                    "Instagram ke liye nahi.")
+        from .publish import _public_https_url
+
+        problem = _public_https_url(target)
+        if problem:
+            return problem.replace("Instagram:", "Queue:")
+        item = {"platform": "instagram", "video_url": target,
+                "caption": topic[:2200]}
+    from .planpack import _queue_insert
+
+    return _queue_insert(workspace, item, when, now,
+                         source=f"calendar #{number}")
+
+
+# ------------------------------------------------------------- title A/B
+
+def _load_title_ab(workspace: Path) -> list[dict]:
+    from .safestore import clean_list_store
+
+    items = []
+    for item in clean_list_store(Path(workspace) / TITLE_AB_FILE,
+                                 "items")["items"]:
+        topic = " ".join(str(item.get("topic", "")).split())[:120]
+        variants = []
+        for variant in item.get("variants") or []:
+            if isinstance(variant, dict):
+                title = " ".join(str(variant.get("title", "")).split())[:100]
+            else:
+                title = " ".join(str(variant).split())[:100]
+                variant = {}
+            if title:
+                entry = {"title": title}
+                for key in ("views", "clicks"):
+                    value = variant.get(key)
+                    if isinstance(value, int) and value >= 0:
+                        entry[key] = value
+                note = " ".join(str(variant.get("note", "")).split())[:200]
+                if note:
+                    entry["note"] = note
+                if variant.get("result_date"):
+                    entry["result_date"] = str(variant["result_date"])[:10]
+                variants.append(entry)
+        if topic and len(variants) >= 2:
+            items.append({"date": str(item.get("date", ""))[:10],
+                          "topic": topic, "variants": variants[:3],
+                          "created": str(item.get("created", ""))})
+    return items
+
+
+def _save_title_ab(workspace: Path, items: list[dict]) -> None:
+    path = Path(workspace) / TITLE_AB_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"items": items}, ensure_ascii=False,
+                               indent=2), encoding="utf-8")
+
+
+def title_ab_save(workspace: Path, text: str,
+                  now: datetime | None = None) -> str:
+    """Chosen title variants save karo: topic | Title A | Title B."""
+    now = now or datetime.now()
+    parts = [" ".join(p.split()) for p in str(text or "").split("|")]
+    parts = [p for p in parts if p]
+    if len(parts) < 3:
+        return ("🅰️ Title A/B save aise karo dost:\n"
+                "/title-ab save band lift ki kahani | Band Lift Ka Raaz | "
+                "Raat Ko Lift Mein Kya Hua\n"
+                "(topic | pehla title | dusra title — teesra bhi chalega)")
+    topic, titles = parts[0][:120], [t[:100] for t in parts[1:4]]
+    if len(set(t.lower() for t in titles)) != len(titles):
+        return "🅰️ Dono title ek jaise hain dost — alag-alag variant do."
+    items = _load_title_ab(workspace)
+    if len(items) >= MAX_TITLE_AB:
+        return (f"🅰️ Title A/B list bhar gayi dost ({MAX_TITLE_AB}) — "
+                "purane hatao: /title-ab list")
+    items.append({"date": now.date().isoformat(), "topic": topic,
+                  "variants": [{"title": t} for t in titles],
+                  "created": now.isoformat(timespec="seconds")})
+    _save_title_ab(workspace, items)
+    lines = [f"🅰️ Title A/B #{len(items)} save ho gaya dost "
+             f"({now.strftime('%d %b %Y')}) — topic: {topic}"]
+    for i, title in enumerate(titles):
+        lines.append(f"   {'ABC'[i]}. {title} ({len(title)} char)")
+    lines.append("Video ke baad asal number khud likhna (main analytics "
+                 "invent nahi karta): /title-ab result "
+                 f"{len(items)} a 1200 90")
+    return "\n".join(lines)
+
+
+def _variant_line(index: int, variant: dict) -> str:
+    line = f"   {'ABC'[index]}. {variant['title']}"
+    if "views" in variant or "clicks" in variant:
+        views = variant.get("views", 0)
+        clicks = variant.get("clicks", 0)
+        line += f" — {views} views, {clicks} clicks (tumhare likhe number)"
+        if views > 0:
+            line += f", CTR {clicks * 100 / views:.1f}%"
+        if variant.get("result_date"):
+            line += f" [{variant['result_date']}]"
+    if variant.get("note"):
+        line += f" · note: {variant['note']}"
+    return line
+
+
+def title_ab_list(workspace: Path) -> str:
+    items = _load_title_ab(workspace)
+    if not items:
+        return ("🅰️ Koi title A/B save nahi hai dost. Save karo: "
+                "/title-ab save <topic> | <Title A> | <Title B>")
+    lines = ["🅰️ Title A/B hisaab (number tum khud likhte ho — "
+             "koi fake analytics nahi):"]
+    for i, item in enumerate(items, 1):
+        lines.append(f"{i}. [{item['date']}] {item['topic']}")
+        lines += [_variant_line(j, v)
+                  for j, v in enumerate(item["variants"])]
+        scored = [(v["clicks"] * 100 / v["views"], j)
+                  for j, v in enumerate(item["variants"])
+                  if v.get("views", 0) >= 100 and "clicks" in v]
+        if len(scored) >= 2:
+            best = max(scored)
+            lines.append(f"   🏆 Abhi tak {'ABC'[best[1]]} aage hai "
+                         f"(CTR {best[0]:.1f}%) — chhote number par "
+                         "pakka faisla mat lo dost.")
+    lines.append("Result likho: /title-ab result <n> a|b <views> <clicks> "
+                 "[note] · Hatao: /title-ab hatao <n>")
+    return "\n".join(lines)
+
+
+def title_ab_result(workspace: Path, text: str,
+                    now: datetime | None = None) -> str:
+    """Manual result note: /title-ab result 1 a 1200 90 [note]."""
+    now = now or datetime.now()
+    bits = str(text or "").strip().split()
+    if len(bits) < 4:
+        return ("🅰️ Result aise likho dost: /title-ab result 1 a 1200 90\n"
+                "(number, variant a/b, views, clicks — YouTube Studio "
+                "dekhkar khud bharo, main number invent nahi karta)")
+    items = _load_title_ab(workspace)
+    try:
+        number = int(bits[0].lstrip("#"))
+    except ValueError:
+        return "🅰️ Kaunsa number dost? /title-ab list dekho."
+    if not 1 <= number <= len(items):
+        return f"🅰️ Title A/B mein #{number} hai hi nahi dost ({len(items)} hain)."
+    variant_index = "abc".find(bits[1].lower())
+    item = items[number - 1]
+    if variant_index < 0 or variant_index >= len(item["variants"]):
+        return (f"🅰️ Variant a/b{'/c' if len(item['variants']) > 2 else ''} "
+                "likho dost.")
+    try:
+        views, clicks = int(bits[2]), int(bits[3])
+    except ValueError:
+        return "🅰️ Views/clicks number mein likho dost, jaise 1200 90."
+    if views < 0 or clicks < 0:
+        return "🅰️ Views/clicks minus nahi hote dost."
+    if clicks > views and views > 0:
+        return ("🅰️ Clicks views se zyada likhe hain dost — number "
+                "dobara check karo, galat hisaab save nahi karunga.")
+    variant = item["variants"][variant_index]
+    variant["views"], variant["clicks"] = views, clicks
+    variant["result_date"] = now.date().isoformat()
+    note = " ".join(bits[4:])[:200]
+    if note:
+        variant["note"] = note
+    _save_title_ab(workspace, items)
+    ctr = f", CTR {clicks * 100 / views:.1f}%" if views else ""
+    return (f"🅰️ Result save ho gaya dost: #{number} "
+            f"{'ABC'[variant_index]} — {views} views, {clicks} clicks{ctr} "
+            f"({now.strftime('%d %b %Y')}, tumhare likhe number).\n"
+            "Poora hisaab: /title-ab list")
+
+
+def title_ab_remove(workspace: Path, number_text: str) -> str:
+    items = _load_title_ab(workspace)
+    try:
+        number = int(str(number_text).strip().lstrip("#"))
+    except ValueError:
+        return "🅰️ Kaunsa number hataun dost? /title-ab list dekho."
+    if not 1 <= number <= len(items):
+        return f"🅰️ Title A/B mein #{number} hai hi nahi dost ({len(items)} hain)."
+    gone = items.pop(number - 1)
+    _save_title_ab(workspace, items)
+    return f"🗑️ Title A/B hata diya dost: {gone['topic']}"
+
+
+def title_ab_panel(workspace: Path) -> list[dict]:
+    out = []
+    for i, item in enumerate(_load_title_ab(workspace), 1):
+        best = ""
+        scored = [(v["clicks"] * 100 / v["views"], j)
+                  for j, v in enumerate(item["variants"])
+                  if v.get("views", 0) >= 100 and "clicks" in v]
+        if len(scored) >= 2:
+            ctr, j = max(scored)
+            best = f"{'ABC'[j]} aage (CTR {ctr:.1f}%)"
+        out.append({"number": i, "date": item["date"],
+                    "topic": item["topic"][:60], "best": best,
+                    "variants": len(item["variants"])})
+    return out[-5:]
+
+
+def title_ab_command(workspace: Path, text: str,
+                     now: datetime | None = None) -> str:
+    """/title-ab save topic | A | B · list · result · hatao"""
+    raw = str(text or "").strip()
+    parts = raw.split(None, 1)
+    action = parts[0].lower() if parts else "list"
+    rest = parts[1] if len(parts) > 1 else ""
+    if action in ("save", "jodo", "add"):
+        return title_ab_save(workspace, rest, now)
+    if action in ("result", "natija", "note"):
+        return title_ab_result(workspace, rest, now)
+    if action in ("hatao", "remove", "delete", "band"):
+        return title_ab_remove(workspace, rest)
+    if action in ("list", "dikhao", ""):
+        return title_ab_list(workspace)
+    # Bina action ke "topic | A | B" diya ho to save samjho.
+    if "|" in raw:
+        return title_ab_save(workspace, raw, now)
+    return title_ab_list(workspace)
+
+
 def calendar_command(workspace: Path, text: str,
                      now: datetime | None = None) -> str:
     """/calendar [hafta|list] · add <date> <topic> · hatao <n>"""
@@ -449,6 +757,8 @@ def calendar_command(workspace: Path, text: str,
         return calendar_add(workspace, rest, now)
     if action in ("hatao", "remove", "delete", "band"):
         return calendar_remove(workspace, rest)
+    if action in ("queue", "publish-queue"):
+        return calendar_to_queue(workspace, rest, now)
     # Bina action ke date+topic diya ho to add samjho.
     if _parse_day(action, (now or datetime.now()).date()) is not None:
         return calendar_add(workspace, raw, now)

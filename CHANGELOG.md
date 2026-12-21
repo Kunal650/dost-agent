@@ -1,5 +1,45 @@
 # Changelog — Dost Agent
 
+## v3.0.0 — 2026-12-21
+
+- 🖼️ **YouTube thumbnail upload** — official API `thumbnails.set` se
+  custom thumbnail: `/publish thumbnail <video-id> thumb.jpg`
+  (video ID ya watch/youtu.be/shorts link), pehle dry-run preview,
+  asal sirf `confirm` ke saath (v2.7 wala guard). JPG/PNG/GIF, 2 MB
+  tak, asal image header + dimensions jaanch (640 px se chhoti / 16:9
+  na ho to chetaavni). Upload ke saath bhi: `/publish youtube confirm
+  video.mp4 Title --thumbnail thumb.jpg` — thumbnail fail ho to video
+  upload ki sach report ke saath alag se batata hai. Sach note:
+  thumbnail ke liye sirf `youtube.upload` scope kaafi nahi hota,
+  `youtube` scope wala token chahiye ho sakta hai — 403 par guide ka
+  ishara milta hai. Token env mein hi, kabhi dikhta nahi.
+- ✍️ **Caption se seedha queue** — `/caption queue youtube caption.txt
+  video.mp4 kal 20:00` (title/description/tags caption file se,
+  `--thumbnail` bhi chalega) aur Instagram ke liye public https URL
+  ke saath. Queue item mein description/tags/thumbnail save hote hain
+  aur confirm publish par saath jate hain.
+- 🗓️ **Calendar se seedha queue** — `/calendar queue 1 video.mp4
+  [20:00]`: calendar wali date par (default shaam 8 baje) publish
+  queue banta hai, title calendar ka topic. Instagram variant bhi.
+  Purani date par saaf mana, duplicate queue dobara nahi banta.
+  Dono raaste sirf queue hai — **auto-publish kabhi nahi**, asal
+  publish user ke `/publish queue confirm` se hi.
+- 🅰️ **Title A/B hisaab** — `/title-ab save <topic> | <Title A> |
+  <Title B>` chosen variants date+topic ke saath save, `/title-ab
+  list`, result khud likho: `/title-ab result 1 a 1200 90` (views/
+  clicks tumhare number, CTR hisaab agent ka; clicks > views par
+  mana). 100+ views wale dono variant ho to kaun aage hai dikhta hai
+  chhote-number chetaavni ke saath. Fake analytics kabhi nahi.
+  Web panel card + backup zip mein `title-ab.json`.
+- 🛠️ **2 naye tools (kul 80)** — `youtube_thumbnail` (confirm guard
+  waisa hi, model khud nahi laga sakta), `title_ab`; `publish_queue`
+  mein `add_caption`/`add_calendar` action, `content_calendar` mein
+  `queue` action, `publish_youtube` mein `thumbnail` arg.
+- Tests 453/453 (425 + 28 naye test_v300: thumbnail mock
+  thumbnails.set/scope hint/file jaanch, upload+thumbnail partial
+  fail sach, caption/calendar queue + duplicate/purani date, title
+  A/B CTR/backup, tools/web markers), verify_skills PASS 800.
+
 ## v2.9.0 — 2026-12-21
 
 - 🎬 **Title/thumbnail helper** — `/title <topic>` se 10 YouTube title

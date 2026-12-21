@@ -50,8 +50,9 @@ from .countdown import countdown_command, din_command, umar_command
 from .money import currency_command, emi_command, set_currency_pair
 from .extras import daily_suvichar, generate_password, password_strength
 from .weekly import report_command, weekly_review
-from .planpack import caption_helper, search_save_command
-from .contentpack import calendar_command, script_time, tag_bank, title_helper
+from .planpack import caption_command, search_save_command
+from .contentpack import (calendar_command, script_time,
+                          tag_bank, title_ab_command, title_helper)
 from .providers import DemoProvider
 from .skills import list_categories, show_skill  # format_feedback upar import hai
 from .websearch import page_read, search_command, web_search
@@ -119,13 +120,16 @@ HELP = """Commands:
   /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
   /publish instagram <video-url> <caption>  Reel preview (asal: confirm jodo; public https URL chahiye)
   /publish queue add youtube <file> <title> kal 20:00  Publish queue (time par yaad, auto-publish nahi; confirm: /publish queue confirm 1)
+  /publish thumbnail <video-id> thumb.jpg  Custom thumbnail preview (asal: /publish thumbnail confirm <video-id> thumb.jpg; upload ke saath: --thumbnail thumb.jpg)
   /search save <query>  Search save karo (roz briefing mein taaza result; /search saved · /search hatao 1)
   /caption caption.txt  YouTube title/description/tags + Instagram caption ek saath (hashtag limit jaanch)
+  /caption queue youtube caption.txt video.mp4 kal 20:00  Caption se seedha publish queue (auto-publish nahi)
   /report hafta [whatsapp]  Hafta saar ek command: kharcha+aadat+focus+mood+paani+neend+todo
   /title <topic>     10 YouTube title options hook ke saath + thumbnail text (3-4 shabd)
   /script-time script.txt [8]  Script bolne ka time + scene hisaab (8 = target minute, katauti sujhao)
   /tags <topic>      YouTube tags (500 char) + Instagram hashtags (30) copy format
-  /calendar [hafta]  Content calendar (/calendar add kal <topic> · list · hatao 1)
+  /calendar [hafta]  Content calendar (/calendar add kal <topic> · list · hatao 1 · queue 1 video.mp4 = plan se seedha publish queue)
+  /title-ab save <topic> | <Title A> | <Title B>  Title A/B save (/title-ab list · result 1 a 1200 90 = apne views/clicks likho)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
@@ -246,8 +250,12 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                       search_command(text[len("/search"):].strip()))
                 continue
             if _cmd(text, "/caption"):
-                print(caption_helper(cfg.workspace,
-                                     text[len("/caption"):].strip()))
+                print(caption_command(cfg.workspace,
+                                      text[len("/caption"):].strip()))
+                continue
+            if _cmd(text, "/title-ab", "/titleab", "/ab-test"):
+                arg = text.split(None, 1)[1] if " " in text else ""
+                print(title_ab_command(cfg.workspace, arg.strip()))
                 continue
             if _cmd(text, "/title", "/titles"):
                 print(title_helper(text.split(None, 1)[1] if " " in text else ""))

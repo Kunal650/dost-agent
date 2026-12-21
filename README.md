@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-2.9.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-425%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-453%20passing-brightgreen)](#tests)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
 local model se chalta hai. No subscription, no API bill, data tumhare paas.
@@ -114,10 +114,26 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   view, briefing mein aaj/kal ka content, web panel card. Video taiyaar
   ho to publish queue se jodo (auto-publish phir bhi nahi hoga).
   Ye sujhao hain, viral ka vaada nahi.
+- **Publish finish pack** — YouTube custom thumbnail official API
+  (`thumbnails.set`) se: `/publish thumbnail <video-id> thumb.jpg`
+  (dry-run preview, asal `confirm` ke saath; JPG/PNG/GIF 2 MB tak,
+  1280×720 best; upload ke saath `--thumbnail thumb.jpg` jodo to
+  upload ke turant baad lag jayega). Sach: thumbnail ke liye sirf
+  `youtube.upload` scope kaafi nahi hota — token `youtube` scope ke
+  saath authorize karna pad sakta hai (guide mein likha hai).
+  Caption file se seedha queue: `/caption queue youtube caption.txt
+  video.mp4 kal 20:00` (title/description/tags file se). Calendar plan
+  se seedha queue: `/calendar queue 1 video.mp4` (calendar wali date,
+  shaam 8 baje default). Dono sirf queue hai — auto-publish phir bhi
+  kabhi nahi, asal publish tumhare confirm se. **Title A/B hisaab**:
+  `/title-ab save band lift | Band Lift Ka Raaz | Raat Ko Lift Mein
+  Kya Hua`, video ke baad apne views/clicks khud likho
+  (`/title-ab result 1 a 1200 90`) — CTR hisaab milega, fake analytics
+  kabhi nahi.
 - **Voice** — web chat mein mic se Hindi mein bolo, jawab suno (browser ki
   free Web Speech API); Hindi voice commands Devanagari/Roman dono chalte
   hain, `/voice-help` poori list deta hai
-- **78 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
+- **80 tools, plan karke multi-step kaam** — chat mein bas kaam bolo, agent
   sahi tool khud chalata hai; ek request mein 5 tool steps tak chain
   (jaise mausam dekho → reminder lagao → note likho). Bada kaam ho to
   `/plan <kaam>` ya "plan bana kar karo" bolo — pehle chhota plan
@@ -376,7 +392,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-425 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+453 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -391,7 +407,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        425 tests
+tests/        453 tests
 ```
 
 ## License

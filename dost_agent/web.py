@@ -33,7 +33,7 @@ from .mood import add_mood, mood_report
 from .providers import DemoProvider
 from .tools import TOOL_SPECS, tools_help
 from .planpack import queue_panel, saved_search_panel
-from .contentpack import calendar_panel
+from .contentpack import calendar_panel, title_ab_panel
 
 PAGE = """<!doctype html>
 <html lang="hi"><head><meta charset="utf-8">
@@ -510,7 +510,7 @@ panel.appendChild(ccard);
 const qcard=document.createElement('div');qcard.className='card';
 const qh=document.createElement('h3');qh.textContent='📤 Publish queue · 🔎 Saved search';qcard.appendChild(qh);
 const qlines=[];
-(data.publish_queue||[]).forEach(q=>qlines.push((q.due?'⏰ ':'📤 ')+q.number+'. '+q.platform+' — "'+q.title+'" · '+q.when+(q.due?' — time aa gaya! /publish queue confirm '+q.number:'')));
+(data.publish_queue||[]).forEach(q=>qlines.push((q.due?'⏰ ':'📤 ')+q.number+'. '+q.platform+' — "'+q.title+'"'+(q.thumbnail?' 🖼️':'')+' · '+q.when+(q.due?' — time aa gaya! /publish queue confirm '+q.number:'')));
 if(!(data.publish_queue||[]).length)qlines.push('📤 Queue khaali hai — /publish queue add youtube video.mp4 Title kal 20:00');
 qlines.push('Auto-publish kabhi nahi hota — asal publish sirf tumhare confirm se.');
 (data.saved_searches||[]).forEach(x=>qlines.push('🔎 '+x.number+'. "'+x.query+'" — roz briefing mein taaza result'));
@@ -519,11 +519,13 @@ qcard.appendChild(document.createTextNode(qlines.join('\n')));
 panel.appendChild(qcard);
 // Content calendar card (plan hi hai, publish queue alag).
 const calcard=document.createElement('div');calcard.className='card';
-const calh=document.createElement('h3');calh.textContent='🗓️ Content calendar';calcard.appendChild(calh);
+const calh=document.createElement('h3');calh.textContent='🗓️ Content calendar · 🅰️ Title A/B';calcard.appendChild(calh);
 const callines=[];
 (data.content_calendar||[]).forEach(c=>callines.push((c.today?'👈 ':'🗓️ ')+c.weekday+' '+c.date+' — '+c.topic+(c.today?' (aaj)':'')));
 if(!(data.content_calendar||[]).length)callines.push('🗓️ Calendar khaali hai — /calendar add kal <topic>');
-callines.push('Video taiyaar ho to publish queue mein lagao — auto-publish nahi hota.');
+callines.push('Video taiyaar ho to /calendar queue <n> video.mp4 se seedha publish queue lagao — auto-publish nahi hota.');
+(data.title_ab||[]).forEach(t=>callines.push('🅰️ Title A/B #'+t.number+' ['+t.date+'] '+t.topic+(t.best?' — '+t.best:'')));
+if(!(data.title_ab||[]).length)callines.push('🅰️ Title A/B khaali hai — /title-ab save <topic> | <Title A> | <Title B>');
 calcard.appendChild(document.createTextNode(callines.join('\n')));
 panel.appendChild(calcard);
 [['📔 Journal',data.journal],['🌱 Aadatein (hafta + mahina + calendar)',data.habits]].forEach(([title,body])=>{
@@ -662,7 +664,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/plan Delhi ka mausam dekho
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 800 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search aaj ka cricket score','🌐 Internet search sources ke saath'],['/news cricket','📰 Taaza khabar'],['/publish status','📤 YouTube/Instagram publish setup'],['/publish queue list','📤 Publish queue'],['/search saved','🔎 Saved searches'],['/report hafta','📅 Hafta report ek saar'],['/report hafta whatsapp','📱 Hafta report WhatsApp format'],['/title band lift ki kahani','🎬 10 title options + thumbnail text'],['/tags band lift ki kahani','🏷️ YouTube tags + Instagram hashtags'],['/calendar','🗓️ Content calendar hafta view'],['/script-time script.txt 8','⏱️ Script bolne ka time'],['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/emi compare 500000 9 5 | 500000 10 7','🏦 Do loan tulna'],['/health-report','🩺 Hafta health report'],['/neend goal 7.5','😴 Neend goal + streak'],['/currency set usd inr','💱 Briefing mein live rate'],['/countdown','⏳ Countdown list'],['/convert 5 km mile','🔁 Unit badlo'],['/budget','🎯 Mahina budget'],['/wazan report','⚖️ Wazan report'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search aaj ka cricket score','🌐 Internet search sources ke saath'],['/news cricket','📰 Taaza khabar'],['/publish status','📤 YouTube/Instagram publish setup'],['/publish queue list','📤 Publish queue'],['/search saved','🔎 Saved searches'],['/report hafta','📅 Hafta report ek saar'],['/report hafta whatsapp','📱 Hafta report WhatsApp format'],['/title band lift ki kahani','🎬 10 title options + thumbnail text'],['/tags band lift ki kahani','🏷️ YouTube tags + Instagram hashtags'],['/calendar','🗓️ Content calendar hafta view'],['/title-ab list','🅰️ Title A/B hisaab'],['/script-time script.txt 8','⏱️ Script bolne ka time'],['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/focus break','☕ 5 minute break'],['/focus goal 4','🎯 Roz ka focus goal'],['/aadat list','🌱 Aadatein'],['/aadat hafta','📊 Aadat hafta chart'],['/aadat calendar','🗓️ Aadat calendar'],['/kharcha export','📄 Kharcha CSV export'],['/kharcha import exports/kharcha-sab.csv','📥 Kharcha CSV import'],['/remind-edit 1 kal 11:30','✏️ Reminder badlo'],['/mausam Delhi','🌦️ Mausam batao'],['/mood 4','🌈 Mood likho'],['/mood report','🌈 Mood hafta'],['/suvichar','🌸 Aaj ka suvichar'],['/paani','💧 Paani glass likho'],['/paani report','💧 Paani hafta'],['/neend 7.5','😴 Neend likho'],['/neend report','😴 Neend hafta'],['/currency 100 usd inr','💱 Currency live rate'],['/emi 500000 9 5','🏦 EMI hisaab'],['/emi compare 500000 9 5 | 500000 10 7','🏦 Do loan tulna'],['/health-report','🩺 Hafta health report'],['/neend goal 7.5','😴 Neend goal + streak'],['/currency set usd inr','💱 Briefing mein live rate'],['/countdown','⏳ Countdown list'],['/convert 5 km mile','🔁 Unit badlo'],['/budget','🎯 Mahina budget'],['/wazan report','⚖️ Wazan report'],['/mausam set Delhi','🌦️ Mausam sheher yaad karo'],['/aadat calendar pichhla','🗓️ Pichhla mahina calendar'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -768,6 +770,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "publish_queue": queue_panel(cfg.workspace),
                     "saved_searches": saved_search_panel(cfg.workspace),
                     "content_calendar": calendar_panel(cfg.workspace),
+                    "title_ab": title_ab_panel(cfg.workspace),
                 })
             elif self.path == "/api/tools":
                 self._json({"help": tools_help(),

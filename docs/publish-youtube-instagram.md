@@ -36,6 +36,12 @@ YouTube Data API v3 free hai; paisa nahi, **quota** lagta hai.
    apna email daalo. Scope mein sirf ye rakho:
    `https://www.googleapis.com/auth/youtube.upload`
    (sabse chhoti permission — sirf upload).
+   **Thumbnail bhi lagana hai to** ek scope aur rakho:
+   `https://www.googleapis.com/auth/youtube` — YouTube ka
+   `thumbnails.set` sirf `youtube.upload` scope se nahi chalta
+   (403 aayega). Ye bada scope hai (channel manage tak), isliye
+   sirf tab lo jab thumbnail chahiye ho; baad mein Google
+   account settings se access wapas bhi le sakte ho.
 4. **Credentials → Create Credentials → OAuth client ID** banao.
    Type: **Desktop app** (apne PC ke liye sabse aasan).
 5. OAuth flow se ek baar authorize karke **refresh token** lo. Google ke
@@ -71,6 +77,29 @@ token bana lega).
   se chhota + vertical (9:16) rakho — YouTube khud Shorts mein lega.
 - **AI disclosure:** AI se bana/badla content ho to YouTube Studio mein
   AI disclosure zaroor bharna. Copyright sirf apna/allowed video chadhao.
+
+### Custom thumbnail (v3.0.0)
+
+```text
+/publish thumbnail <video-id> thumb.jpg            dry-run preview
+/publish thumbnail confirm <video-id> thumb.jpg    asal thumbnail lagao
+/publish youtube confirm video.mp4 Meri Kahani --thumbnail thumb.jpg
+```
+
+- Video ID ki jagah watch/youtu.be/shorts link bhi chalega.
+- Image JPG/PNG/GIF, **2 MB tak**, **1280x720 (16:9)** best; kam se
+  kam 640 px chaudi. Agent asal image header aur size jaanchta hai.
+- Upload ke saath `--thumbnail` do to video upload hote hi thumbnail
+  lag jata hai; thumbnail fail ho (jaise scope kam) to agent sach
+  bolega ki video gaya, thumbnail nahi laga — dobara upload mat karo,
+  sirf thumbnail wala command chalao.
+- Custom thumbnail ke liye channel par phone verification bhi chahiye
+  hota hai (YouTube ka niyam) — na ho to API mana kar sakti hai,
+  Studio mein check karo.
+- Caption/calendar se seedha queue bhi banta hai:
+  `/caption queue youtube caption.txt video.mp4 kal 20:00` aur
+  `/calendar queue 1 video.mp4` — ye sirf queue hai, asal publish
+  hamesha tumhare `/publish queue confirm` se hi hoga.
 
 ### YouTube quota sach (2026-12-21 check)
 

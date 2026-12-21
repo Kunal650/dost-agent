@@ -109,6 +109,44 @@ def _parse_tail_when(text: str, now: datetime) -> tuple[datetime | None, str]:
     return None, text
 
 
+
+def _queue_insert(workspace: Path, item: dict, when: datetime,
+                  now: datetime, source: str = "") -> str:
+    """Queue mein item daalo (duplicate + limit jaanch ke saath).
+
+    Sirf queue banta hai — publish kabhi yahan se nahi hota, asal
+    publish user ke /publish queue confirm se hi hoga.
+    """
+    items = _queue_items(workspace)
+    naam = item.get("title") or item.get("caption") or ""
+    target = item.get("file") or item.get("video_url") or ""
+    when_iso = when.isoformat(timespec="minutes")
+    for i, old in enumerate(items, 1):
+        if old["platform"] == item["platform"] and old["when"] == when_iso \
+                and (old.get("file") or old.get("video_url") or "") == target \
+                and (old.get("title") or old.get("caption") or "") == naam:
+            return (f"📤 Ye pehle se queue #{i} mein hai dost: "
+                    f"{item['platform']} — \"{naam[:60]}\" "
+                    f"{when.strftime('%d %b, %I:%M %p')}. Dobara nahi joda.")
+    if len(items) >= MAX_QUEUE:
+        return (f"📤 Queue bhar gaya dost ({MAX_QUEUE}) — pehle kuch "
+                "publish/hatao: /publish queue list")
+    item = {**item, "when": when_iso,
+            "created": now.isoformat(timespec="seconds"),
+            "status": "waiting"}
+    items.append(item)
+    items.sort(key=lambda i: i["when"])
+    _save(workspace, QUEUE_FILE, {"queue": items})
+    number = next(i for i, x in enumerate(items, 1) if x is item)
+    thumb = " 🖼️ thumbnail saath" if item.get("thumbnail") else ""
+    src = f" ({source} se)" if source else ""
+    return (f"📤 Queue #{number} taiyaar dost{src}: {item['platform']} — "
+            f"\"{naam}\" {when.strftime('%d %b, %I:%M %p')} ke liye.{thumb}\n"
+            "Time aane par briefing yaad dilayegi. Bina tumhare confirm ke "
+            "auto-publish NAHI hoga — asal publish: "
+            f"/publish queue confirm {number}")
+
+
 def queue_add(workspace: Path, platform: str, rest: str,
               now: datetime | None = None) -> str:
     """Queue mein publish taiyaar rakho — auto-publish kabhi nahi."""
@@ -120,6 +158,12 @@ def queue_add(workspace: Path, platform: str, rest: str,
     if platform not in ("youtube", "instagram"):
         return ("📤 Queue: /publish queue add youtube <file> <title> kal 20:00\n"
                 "        /publish queue add instagram <video-url> <caption> kal 20:00")
+    thumbnail = ""
+    thumb_match = re.search(r"\s--thumbnail\s+(\S+)", rest)
+    if thumb_match:
+        thumbnail = thumb_match.group(1)
+        rest = (rest[:thumb_match.start()] + " "
+                + rest[thumb_match.end():]).strip()
     when, body = _parse_tail_when(rest, now)
     if when is None:
         return ("⏰ Queue ke liye time chahiye dost — aakhir mein likho: "
@@ -143,6 +187,13 @@ def queue_add(workspace: Path, platform: str, rest: str,
         if not label:
             label = path.stem
         item = {"platform": "youtube", "file": target, "title": label[:100]}
+        if thumbnail:
+            from .publish import _resolve_thumbnail
+
+            _path, problem, _warn = _resolve_thumbnail(workspace, thumbnail)
+            if problem:
+                return problem
+            item["thumbnail"] = thumbnail
     else:
         from .publish import _public_https_url
 
@@ -151,23 +202,10 @@ def queue_add(workspace: Path, platform: str, rest: str,
             return problem.replace("Instagram:", "Queue:")
         item = {"platform": "instagram", "video_url": target,
                 "caption": label[:2200]}
-    items = _queue_items(workspace)
-    if len(items) >= MAX_QUEUE:
-        return (f"📤 Queue bhar gaya dost ({MAX_QUEUE}) — pehle kuch "
-                "publish/hatao: /publish queue list")
-    item.update({"when": when.isoformat(timespec="minutes"),
-                 "created": now.isoformat(timespec="seconds"),
-                 "status": "waiting"})
-    items.append(item)
-    items.sort(key=lambda i: i["when"])
-    _save(workspace, QUEUE_FILE, {"queue": items})
-    number = items.index(item) + 1
-    naam = item.get("title") or item.get("caption") or target
-    return (f"📤 Queue #{number} taiyaar dost: {platform} — \"{naam}\" "
-            f"{when.strftime('%d %b, %I:%M %p')} ke liye.\n"
-            "Time aane par briefing yaad dilayegi. Bina tumhare confirm ke "
-            "auto-publish NAHI hoga — asal publish: "
-            f"/publish queue confirm {number}")
+    if thumbnail and platform != "youtube":
+        return ("🖼️ Thumbnail sirf YouTube ke liye hai dost — Instagram "
+                "Reel ka cover app/API se alag banta hai, yahan nahi.")
+    return _queue_insert(workspace, item, when, now)
 
 
 def queue_list(workspace: Path, now: datetime | None = None) -> str:
@@ -184,8 +222,9 @@ def queue_list(workspace: Path, now: datetime | None = None) -> str:
         haal = "⏰ time aa gaya — confirm karo!" if when <= now else \
             when.strftime("%d %b, %I:%M %p")
         icon = "▶️" if item["platform"] == "youtube" else "📸"
-        lines.append(f"   {i}. {icon} {item['platform']} — \"{naam[:60]}\" "
-                     f"· {haal}")
+        thumb = " 🖼️" if item.get("thumbnail") else ""
+        lines.append(f"   {i}. {icon} {item['platform']} — \"{naam[:60]}\""
+                     f"{thumb} · {haal}")
     lines.append("Asal publish: /publish queue confirm <n> · "
                  "Hatao: /publish queue hatao <n>")
     return "\n".join(lines)
@@ -218,9 +257,11 @@ def queue_confirm(workspace: Path, number_text: str, http_fn=None) -> str:
     if item["platform"] == "youtube":
         from .publish import publish_youtube
 
-        result = publish_youtube(workspace, item.get("file", ""),
-                                 item.get("title", ""), confirm=True,
-                                 http_fn=http_fn)
+        result = publish_youtube(
+            workspace, item.get("file", ""), item.get("title", ""),
+            description=item.get("description", ""),
+            tags=item.get("tags", ""), confirm=True, http_fn=http_fn,
+            thumbnail=item.get("thumbnail", ""))
     else:
         from .publish import publish_instagram
 
@@ -274,6 +315,7 @@ def queue_panel(workspace: Path, now: datetime | None = None) -> list[dict]:
             "title": (item.get("title") or item.get("caption") or "")[:80],
             "when": when.strftime("%d %b, %I:%M %p"),
             "due": when <= now,
+            "thumbnail": bool(item.get("thumbnail")),
         })
     return out
 
@@ -428,23 +470,30 @@ def _hashtags(text: str) -> list[str]:
     return seen
 
 
-def caption_helper(workspace: Path, raw_path: str) -> str:
-    """caption.txt se YouTube title/description/tags + Instagram caption."""
+def _caption_parts(workspace: Path, raw_path: str) -> dict:
+    """caption.txt padhkar hisse banao; galti ho to {"error": ...}.
+
+    caption_helper (dikhana) aur caption_to_queue (queue add) dono
+    yahi use karte hain — hisaab ek jagah, do jagah alag nahi hoga.
+    """
     workspace = Path(workspace)
     path = (workspace / str(raw_path or "").strip()).resolve()
     if workspace.resolve() not in path.parents and \
             path != workspace.resolve():
-        return "❌ Caption: file workspace ke bahar ki allowed nahi hai dost."
+        return {"error": "❌ Caption: file workspace ke bahar ki allowed "
+                         "nahi hai dost."}
     if path.suffix.lower() not in (".txt", ".md"):
-        return ("❌ Caption: .txt/.md file do dost, jaise: "
-                "/caption caption.txt")
+        return {"error": "❌ Caption: .txt/.md file do dost, jaise: "
+                         "/caption caption.txt"}
     if not path.is_file():
-        return f"❌ Caption: file nahi mili dost: {path.name}"
+        return {"error": f"❌ Caption: file nahi mili dost: {path.name}"}
     if path.stat().st_size > 200_000:
-        return "❌ Caption: file bahut badi hai dost (200 KB se kam rakho)."
+        return {"error": "❌ Caption: file bahut badi hai dost "
+                         "(200 KB se kam rakho)."}
     text = path.read_text(encoding="utf-8", errors="replace").strip()
     if not text:
-        return "❌ Caption: file khaali hai dost — pehle caption likho."
+        return {"error": "❌ Caption: file khaali hai dost — pehle caption "
+                         "likho."}
 
     sections: dict[str, list[str]] = {}
     current = "body"
@@ -519,13 +568,113 @@ def caption_helper(workspace: Path, raw_path: str) -> str:
                         f"hai — limit {INSTAGRAM_CAPTION_LIMIT}, kaat diya.")
         ig_caption = ig_caption[:INSTAGRAM_CAPTION_LIMIT].rstrip()
 
-    lines = [f"✍️ Caption taiyaar dost ({path.name} se):",
-             "", "▶️ YouTube Title:", title,
-             "", "▶️ YouTube Description:", yt_description,
-             "", "▶️ YouTube Tags: " + (", ".join(yt_tags) or "(koi nahi)"),
-             "", "📸 Instagram Caption:", ig_caption]
-    if warnings:
-        lines += ["", "Jaanch:"] + warnings
+    return {"file": path.name, "title": title,
+            "description": yt_description, "tags": yt_tags,
+            "ig_caption": ig_caption, "warnings": warnings}
+
+
+def caption_helper(workspace: Path, raw_path: str) -> str:
+    """caption.txt se YouTube title/description/tags + Instagram caption."""
+    parts = _caption_parts(workspace, raw_path)
+    if "error" in parts:
+        return parts["error"]
+    lines = [f"✍️ Caption taiyaar dost ({parts['file']} se):",
+             "", "▶️ YouTube Title:", parts["title"],
+             "", "▶️ YouTube Description:", parts["description"],
+             "", "▶️ YouTube Tags: " + (", ".join(parts["tags"]) or "(koi nahi)"),
+             "", "📸 Instagram Caption:", parts["ig_caption"]]
+    if parts["warnings"]:
+        lines += ["", "Jaanch:"] + parts["warnings"]
     lines += ["", "Publish taiyaar ho to: /publish youtube <file> <title> "
-              "(pehle dry-run preview) · queue: /publish queue add ..."]
+              "(pehle dry-run preview) · caption se seedha queue: "
+              "/caption queue youtube caption.txt video.mp4 kal 20:00"]
     return "\n".join(lines)
+
+
+def caption_to_queue(workspace: Path, platform: str, rest: str,
+                     now: datetime | None = None) -> str:
+    """Caption file se seedha publish queue add (queue hi, publish nahi).
+
+    ``/caption queue youtube caption.txt video.mp4 kal 20:00`` — title,
+    description aur tags caption file se aate hain. Instagram ke liye
+    video ka public https URL: ``/caption queue instagram caption.txt
+    https://example.com/reel.mp4 kal 20:00``. Thumbnail YouTube ke
+    liye ``--thumbnail thumb.jpg`` jod sakte ho.
+    """
+    now = now or datetime.now()
+    workspace = Path(workspace)
+    platform = {"yt": "youtube", "ig": "instagram", "insta": "instagram",
+                "reel": "instagram", "reels": "instagram"}.get(
+                    str(platform or "").lower(), str(platform or "").lower())
+    if platform not in ("youtube", "instagram"):
+        return ("✍️ Caption se queue: /caption queue youtube caption.txt "
+                "video.mp4 kal 20:00\n"
+                "        /caption queue instagram caption.txt "
+                "https://example.com/reel.mp4 kal 20:00")
+    thumbnail = ""
+    thumb_match = re.search(r"\s--thumbnail\s+(\S+)", rest or "")
+    if thumb_match:
+        thumbnail = thumb_match.group(1)
+        rest = (rest[:thumb_match.start()] + " "
+                + rest[thumb_match.end():]).strip()
+    when, body = _parse_tail_when(rest, now)
+    if when is None:
+        return ("⏰ Queue ke liye time chahiye dost — aakhir mein likho: "
+                "kal 20:00 / aaj 18:30 / 2026-12-25 20:00.\n"
+                "Jaise: /caption queue youtube caption.txt video.mp4 kal 20:00")
+    bits = body.split()
+    if len(bits) < 2:
+        return ("✍️ Caption file aur video file/URL dono chahiye dost: "
+                "/caption queue youtube caption.txt video.mp4 kal 20:00")
+    caption_file, target = bits[0], bits[1]
+    parts = _caption_parts(workspace, caption_file)
+    if "error" in parts:
+        return parts["error"]
+    if platform == "youtube":
+        from .publish import _check_video_file, _resolve_thumbnail
+
+        path = (workspace / target).resolve()
+        if workspace.resolve() not in path.parents and \
+                path != workspace.resolve():
+            return "❌ Queue: file workspace ke bahar ki allowed nahi hai dost."
+        problem = _check_video_file(path, 2048, "YouTube")
+        if problem:
+            return problem.replace("YouTube:", "Queue:")
+        item = {"platform": "youtube", "file": target,
+                "title": parts["title"][:100],
+                "description": parts["description"][:5000],
+                "tags": ", ".join(parts["tags"])}
+        if thumbnail:
+            _path, problem, _warn = _resolve_thumbnail(workspace, thumbnail)
+            if problem:
+                return problem
+            item["thumbnail"] = thumbnail
+    else:
+        if thumbnail:
+            return ("🖼️ Thumbnail sirf YouTube ke liye hai dost — "
+                    "Instagram ke liye nahi.")
+        from .publish import _public_https_url
+
+        problem = _public_https_url(target)
+        if problem:
+            return problem.replace("Instagram:", "Queue:")
+        item = {"platform": "instagram", "video_url": target,
+                "caption": parts["ig_caption"][:2200]}
+    result = _queue_insert(workspace, item, when, now,
+                           source=f"caption file {parts['file']}")
+    if parts["warnings"] and result.startswith("📤 Queue #"):
+        result += "\nJaanch: " + " ".join(parts["warnings"])
+    return result
+
+
+def caption_command(workspace: Path, text: str,
+                    now: datetime | None = None) -> str:
+    """/caption <file> · /caption queue youtube|instagram ..."""
+    raw = str(text or "").strip()
+    parts = raw.split(None, 2)
+    if parts and parts[0].lower() in ("queue", "publish-queue"):
+        if len(parts) < 3:
+            return ("✍️ Caption se queue: /caption queue youtube "
+                    "caption.txt video.mp4 kal 20:00")
+        return caption_to_queue(workspace, parts[1], parts[2], now)
+    return caption_helper(workspace, raw)

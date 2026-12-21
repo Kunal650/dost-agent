@@ -161,7 +161,7 @@ class ToolsTest(unittest.TestCase):
         for name in ("title_helper", "script_time", "tag_bank",
                      "content_calendar"):
             self.assertIn(name, TOOL_SPECS)
-        self.assertEqual(len(TOOL_SPECS), 78)
+        self.assertEqual(len(TOOL_SPECS), 80)
 
     def test_tools_chalte_hain(self):
         with tempfile.TemporaryDirectory() as tmp:
