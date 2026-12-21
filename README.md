@@ -1,5 +1,7 @@
 # 🤝 Dost Agent — Free Personal AI Agent (Hinglish)
 
+![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
+
 [![Version](https://img.shields.io/badge/version-0.5.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v0.5.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
