@@ -54,7 +54,7 @@ index = json.loads((ROOT / "skills" / "index.json").read_text(encoding="utf-8"))
 if index["total"] != 800 or len(index["skills"]) != 800:
     errors.append("index.json total is not 800")
 indexed = {s["path"] for s in index["skills"]}
-ondisk = {str(f.relative_to(ROOT)) for f in files}
+ondisk = {f.relative_to(ROOT).as_posix() for f in files}  # Windows \\ vs index /
 if indexed != ondisk:
     errors.append(f"index/files mismatch: only-index={sorted(indexed-ondisk)[:3]} only-disk={sorted(ondisk-indexed)[:3]}")
 counts = Counter(f.parent.name for f in files)
