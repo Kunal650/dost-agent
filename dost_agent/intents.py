@@ -24,6 +24,9 @@ _PATTERNS = [
     (r"^(?:aaj\s+ka\s+plan|briefing\s+dikhao|briefing\s+batao)\s*$", "briefing"),
     (r"^(?:notes|note)\s+(?:dikhao|batao)\s*$", "notes"),
     (r"^reminders?\s+(?:dikhao|batao)\s*$", "reminders"),
+    (r"^aadat\s+(?:jodo|add\s+karo|shuru\s+karo)\s*[:\-]?\s*(.+)$", "aadat_add"),
+    (r"^aadat\s+(?:done|ho\s+gaya|pura)\s+(.+)$", "aadat_done"),
+    (r"^(?:focus|pomodoro)\s+(?:karo|shuru\s+karo|lagao)\s*[:\-]?\s*(.*)$", "focus"),
 ]
 
 
@@ -91,4 +94,16 @@ def route_intent(workspace: Path, text: str) -> str | None:
             from .notes import list_reminders
 
             return list_reminders(workspace)
+        if name == "aadat_add":
+            from .habits import add_habit
+
+            return add_habit(workspace, arg)
+        if name == "aadat_done":
+            from .habits import done_habit
+
+            return done_habit(workspace, arg)
+        if name == "focus":
+            from .focus import focus_command
+
+            return focus_command(workspace, arg)
     return None

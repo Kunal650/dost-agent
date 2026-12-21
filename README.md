@@ -2,7 +2,7 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 500 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue)](https://github.com/Kunal650/dost-agent/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![500 Skills](https://img.shields.io/badge/skills-500-orange)](skills/index.md)
@@ -111,6 +111,16 @@ https://github.com/Kunal650/dost-agent
 - ✅ **Todo web panel** — panel se hi todo done/add, overdue 🔴 alag dikhta hai
 - 🧭 **Setup wizard** — `python -m dost_agent --setup`: RAM check, model
   sujhao, Ollama check, exact commands Hinglish mein
+- ⏱️ **Focus timer** — `/focus 25 video banana` pomodoro, web UI mein
+  asli countdown, pura hone par journal entry apne aap
+- 🌱 **Aadat tracker** — `/aadat add gym`, `/aadat done gym`, 🔥 streak
+  briefing mein (ek din chhoota to streak tooti)
+- 📄 **Kharcha CSV export** — `/kharcha export` (mahina/aaj/sab),
+  Excel/Sheets mein khulne wali file `exports/` mein
+- ✏️ **Reminder edit** — `/remind-edit 1 kal 11:30` sirf time,
+  `/remind-edit 1 naya kaam` sirf kaam, dono ek saath bhi
+- 📊 **Briefing top skill** — hafta ki sabse zyada chuni skill
+  `/briefing` mein (dated use hisaab se)
 - 🔒 **Private** — local model matlab chat tumhare PC se bahar nahi jati
 
 ## 🚀 v1.0 — polish release
@@ -183,7 +193,7 @@ python -m dost_agent --web --host 0.0.0.0
 python -m dost_agent --demo
 ```
 
-Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
+Chat ke andar commands: `/remember <baat>`, `/memory`, `/search <query>`, `/note <baat>`, `/notes`, `/remind kal 10:00 <kaam>`, `/reminders`, `/briefing`, `/history`, `/resume <number>`, `/new`, `/summarize <file> [3-5]`, `/hindi <text>`, `/proofread <text>`, `/done <number>`, `/snooze <number> kal`, `/calc <hisaab>`, `/export`, `/import <file>`, `/export-chat <n>`, `/forget-chat <n>`, `/model [naam]`, `/status`, `/journal <baat>`, `/journal week`, `/todo add kal video`, `/todo list/done <n>`, `/kharcha 200 chai`, `/kharcha report`, `/kharcha budget 5000`, `/kharcha hafta`, `/search-chat <shabd>`, `/rename-chat <n> <naam>`, `/pin-chat <n>`, `/shabd <word>`, `/skill-feedback sahi|galat`, `/week` (hafta review), `/focus 25 <kaam>` (pomodoro), `/aadat add/done/list` (habit streak), `/kharcha export` (CSV), `/remind-edit <n> kal 11:30`, `/tag-chat <n> kahani`, `/history kahani` (tag filter), `/why`, `/skills` (categories + count, apni skills bhi), `/skills stats` (use hisaab), `/skill <name>` (ek skill ki detail), `/help`, `/quit` · Setup: `python -m dost_agent --setup`
 
 > **Pehli baar Ollama na chale to** agent khud saaf setup steps dega
 > (install link + exact `ollama pull` command). Model pull na ho to bhi

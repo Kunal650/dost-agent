@@ -1,5 +1,33 @@
 # Changelog — Dost Agent
 
+## v1.2.0 — 2026-12-21
+
+- ⏱️ **Focus / pomodoro timer** — `/focus 25 video banana` session shuru,
+  `/focus` haalat (kitna baaki), `/focus done` pura, `/focus band` roko,
+  `/focus report` hisaab. Pura hone par journal entry apne aap
+  ("🎯 Focus pura: 25 minute — video"). Web UI mein ⏱️ Focus button ke
+  saath asli countdown, pura hone par notification + journal entry
+  (`/api/focus`). Hindi command: "focus karo 25 video".
+- 🌱 **Aadat (habit) tracker** — `/aadat add gym`, `/aadat done gym`,
+  `/aadat list`, `/aadat hatao gym`. 🔥 Streak lagatar pure din gin-ti
+  hai (aaj baaki + kal pura = streak zinda; ek din chhoota = tooti),
+  briefing mein streak + "aaj baaki" dikhta hai, web panel mein bhi.
+  Hindi command: "aadat jodo gym" / "aadat done gym".
+- 📄 **Kharcha CSV export** — `/kharcha export` is mahine ka,
+  `/kharcha export aaj`, `/kharcha export sab` — saaf CSV
+  (date, amount_inr, text, category) `workspace/exports/` mein,
+  Excel/Google Sheets mein khul jata hai. Tool: `expense_csv_export`.
+- ✏️ **Reminder edit** — `/remind-edit <n> kal 11:30` sirf time badlo,
+  `/remind-edit <n> naya kaam` sirf kaam, `/remind-edit <n> kal 11:30
+  naya kaam` dono; `roz 9:00` likhne se repeat bhi set. Streak bana
+  rehta hai. Tool: `edit_reminder`.
+- 📊 **Briefing mein hafta ki top skill** — pichhle 7 din ki sabse
+  zyada chuni skill `/briefing` mein (dated use hisaab se; hafta mein
+  koi skill na chali ho to kuch nahi dikhta, purana count nahi).
+- 📦 Backup zip mein ab `habits.json` + `focus.json` bhi jata/restore
+  hota hai.
+- Tests: 162/162 (150 purane + 12 naye v1.2 tests), verify_skills PASS.
+
 ## v1.1.0 — 2026-12-21
 
 - 🎯 **500 skills round 3 (Devanagari + gehri hidayat)** — har skill mein ab:

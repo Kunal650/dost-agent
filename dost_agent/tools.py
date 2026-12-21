@@ -152,6 +152,33 @@ class ToolBox:
                 from .expenses import set_budget
 
                 return set_budget(self.workspace, str(args.get("amount", "")))
+            if name == "edit_reminder":
+                from .notes import edit_reminder
+
+                return edit_reminder(
+                    self.workspace, str(args.get("number", "")),
+                    str(args.get("change", "")))
+            if name == "expense_csv_export":
+                from .expenses import export_csv
+
+                return export_csv(self.workspace,
+                                  str(args.get("scope", "mahina")))
+            if name == "focus_timer":
+                from .focus import focus_command
+
+                return focus_command(self.workspace, str(args.get("text", "")))
+            if name == "add_habit":
+                from .habits import add_habit
+
+                return add_habit(self.workspace, str(args.get("name", "")))
+            if name == "done_habit":
+                from .habits import done_habit
+
+                return done_habit(self.workspace, str(args.get("name", "")))
+            if name == "list_habits":
+                from .habits import list_habits
+
+                return list_habits(self.workspace)
             if name == "transliterate":
                 from .hindi import transliterate
 

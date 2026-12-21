@@ -6,6 +6,8 @@ hota. Category shabd se guess hoti hai, galat ho to report mein dikhegi.
 """
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 from collections import defaultdict
@@ -216,10 +218,56 @@ def expense_report(workspace: Path, scope: str = "mahina",
     return "\n".join(lines)
 
 
+def export_csv(workspace: Path, scope: str = "mahina",
+               now: datetime | None = None) -> str:
+    """/kharcha export [mahina|aaj|sab] — CSV file workspace/exports/ mein.
+
+    Excel/Sheets mein khulne layak saaf CSV: date,amount,text,category.
+    File sirf agent ke workspace ke andar banti hai, kahin bheji nahi jati.
+    """
+    now = now or datetime.now()
+    scope = str(scope or "mahina").strip().lower()
+    expenses = _load(workspace)["expenses"]
+    if scope in ("sab", "all", "poora", "pura"):
+        chosen, label = expenses, "sab"
+        filename = "kharcha-sab.csv"
+    elif scope in ("aaj", "today", "din"):
+        chosen = [e for e in expenses
+                  if str(e.get("created", ""))[:10] == now.strftime("%Y-%m-%d")]
+        label, filename = "aaj ka", f"kharcha-{now.strftime('%Y-%m-%d')}.csv"
+    else:
+        chosen = [e for e in expenses
+                  if str(e.get("created", ""))[:7] == now.strftime("%Y-%m")]
+        label = f"is mahine ({now.strftime('%B %Y')}) ka"
+        filename = f"kharcha-{now.strftime('%Y-%m')}.csv"
+    if not chosen:
+        return (f"💸 {label} kharcha abhi khaali hai, CSV mein kuch nahi hoga. "
+                f"Pehle likho: /kharcha 200 chai")
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(["date", "amount_inr", "text", "category"])
+    for e in chosen:
+        writer.writerow([str(e.get("created", ""))[:10], f"{e['amount']:g}",
+                         e.get("text", ""), e.get("category", "anya")])
+    folder = Path(workspace) / "exports"
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / filename
+    # utf-8-sig: Excel mein ₹/Hindi text sahi khulta hai.
+    target.write_text(buffer.getvalue(), encoding="utf-8-sig")
+    total = sum(e["amount"] for e in chosen)
+    return (f"📄 Kharcha CSV ban gaya: exports/{filename} "
+            f"({len(chosen)} kharche, kul ₹{total:g}). "
+            f"Excel/Google Sheets mein khul jayega.")
+
+
 def kharcha_command(workspace: Path, arg: str, now: datetime | None = None) -> str:
     arg = " ".join(str(arg or "").split())
     if not arg or arg.lower() in ("report", "mahina", "month", "total", "summary"):
         return expense_report(workspace, "mahina", now=now)
+    if arg.lower() in ("export", "csv", "export csv", "csv export") or \
+            arg.lower().startswith(("export ", "csv ")):
+        rest = arg.lower().split(None, 1)[1] if " " in arg else ""
+        return export_csv(workspace, rest or "mahina", now=now)
     if arg.lower() in ("aaj", "today", "list", "sab", "dikhao",
                        "hafta", "week", "chart", "graph"):
         return expense_report(workspace, arg.lower(), now=now)

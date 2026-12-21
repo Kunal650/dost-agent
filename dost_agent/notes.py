@@ -318,5 +318,52 @@ def snooze_reminder(
     return f"😴 Snooze ho gaya: {new_when.strftime('%d %b, %I:%M %p')} — {reminder['text']}"
 
 
+def edit_reminder(workspace: Path, number_text: str, arg: str,
+                  now: datetime | None = None) -> str:
+    """Reminder badlo: sirf time, sirf kaam, ya dono (repeat bhi).
+
+    /remind-edit 1 kal 11:00            -> sirf time badla, kaam wahi
+    /remind-edit 1 kal 11:00 naya kaam  -> time + kaam dono
+    /remind-edit 1 naya kaam            -> sirf kaam badla, time wahi
+    /remind-edit 1 roz 9:00 gym         -> repeat bhi set ho jayega
+    """
+    now = now or datetime.now()
+    data, reminder, error = _pick(workspace, number_text)
+    if reminder is None:
+        return error.replace("/done 1", "/remind-edit 1 kal 11:00")
+    arg = " ".join(str(arg or "").split())
+    if not arg:
+        return ("Kya badalna hai dost? /remind-edit 1 kal 11:00 (time) · "
+                "/remind-edit 1 naya kaam (kaam) · "
+                "/remind-edit 1 kal 11:00 naya kaam (dono)")
+    repeat, when, what = _parse_repeat(arg, now)
+    if repeat is None:
+        when, what = parse_when(arg, now=now)
+    changes = []
+    if when is not None:
+        reminder["when"] = when.isoformat(timespec="minutes")
+        changes.append(f"time {when.strftime('%d %b, %I:%M %p')}")
+        if repeat:
+            reminder["repeat"] = repeat
+            reminder.setdefault("streak", 0)
+            changes.append(f"🔁 {REPEAT_LABELS[repeat]}")
+        if what:
+            reminder["text"] = what
+            changes.append(f"kaam '{what}'")
+    else:
+        # Time nahi mila matlab poora arg naya kaam hai.
+        reminder["text"] = arg
+        changes.append(f"kaam '{arg}'")
+    _save(workspace, data)
+    when_final = datetime.fromisoformat(reminder["when"])
+    extra = ""
+    if reminder.get("repeat"):
+        extra = f" 🔁 {REPEAT_LABELS.get(reminder['repeat'], reminder['repeat'])}"
+        if reminder.get("streak"):
+            extra += f" · 🔥 streak {reminder['streak']}"
+    return (f"✏️ Reminder badal gaya ({', '.join(changes)}): "
+            f"{when_final.strftime('%d %b, %I:%M %p')} — {reminder['text']}{extra}")
+
+
 def done_count(workspace: Path) -> int:
     return sum(1 for r in _load(workspace)["reminders"] if r.get("done"))

@@ -22,6 +22,8 @@ from .notes import (
     pending_reminder_items,
     snooze_reminder,
 )
+from .focus import focus_command
+from .habits import list_habits
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .providers import DemoProvider
 
@@ -105,6 +107,7 @@ background:transparent;color:var(--bar-fg);border:1px solid var(--border);border
 <button type="button" id="histbtn">🕘 Purani chats</button>
 <button type="button" id="notesbtn">📝 Notes/Reminders</button>
 <button type="button" id="todobtn">✅ Todo/Journal</button>
+<button type="button" id="focusbtn" title="Pomodoro focus timer — pura hone par journal entry">⏱️ Focus</button>
 <button type="button" id="searchbtn">🔍 Chat search</button>
 <button type="button" id="exportbtn" title="Current chat Markdown file mein download karo">📄 Export chat</button>
 <button type="button" id="palettebtn" title="Quick commands (Ctrl+K)">⌨️ Commands</button>
@@ -312,7 +315,7 @@ addbtn.onclick=()=>{if(inp.value.trim())todoAction('add','',inp.value.trim());};
 inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim())todoAction('add','',inp.value.trim());};
 addrow.appendChild(inp);addrow.appendChild(addbtn);tcard.appendChild(addrow);
 panel.appendChild(tcard);
-[['📔 Journal',data.journal],['💸 Kharcha (mahina)',data.kharcha]].forEach(([title,body])=>{
+[['📔 Journal',data.journal],['🌱 Aadatein',data.habits],['💸 Kharcha (mahina)',data.kharcha]].forEach(([title,body])=>{
 const card=document.createElement('div');card.className='card';
 const h=document.createElement('h3');h.textContent=title;card.appendChild(h);
 card.appendChild(document.createTextNode(body||''));panel.appendChild(card);});
@@ -324,6 +327,36 @@ if(!data.markdown){alert(data.error||'Pehle kuch chat karo, phir export hoga.');
 const a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([data.markdown],{type:'text/markdown'}));
 a.download=data.filename||'dost-chat.md';a.click();URL.revokeObjectURL(a.href);};
+
+// Focus timer: asli countdown browser mein, pura hone par server journal
+// entry likhta hai (/api/focus). Band karna ho to button phir dabao.
+const focusBtn=document.getElementById('focusbtn');
+let focusTimer=null,focusEnds=0;
+function focusLabel(){const left=Math.max(0,Math.round((focusEnds-Date.now())/1000));
+const mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
+focusBtn.textContent='⏱️ Focus '+mm+':'+ss;}
+async function focusApi(action,arg){try{
+const r=await (await fetch('/api/focus',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:action,arg:arg||''})})).json();
+return r.reply||'';}catch(e){return '';}}
+focusBtn.onclick=async()=>{
+if(focusTimer){clearInterval(focusTimer);focusTimer=null;
+focusBtn.textContent='⏱️ Focus';focusBtn.classList.remove('on');
+const reply=await focusApi('band');if(reply)add(reply,'dost');return;}
+const ans=prompt('Kitne minute focus? Kaam bhi likh sakte ho (jaise: 25 video banana)','25');
+if(ans===null)return;
+const reply=await focusApi('start',ans.trim()||'25');
+if(reply)add(reply,'dost');
+const mins=Math.max(1,Math.min(180,parseInt(ans)||25));
+focusEnds=Date.now()+mins*60000;focusBtn.classList.add('on');focusLabel();
+focusTimer=setInterval(async()=>{focusLabel();
+if(Date.now()>=focusEnds){clearInterval(focusTimer);focusTimer=null;
+focusBtn.textContent='⏱️ Focus';focusBtn.classList.remove('on');
+const done=await focusApi('done');
+if(done)add(done,'dost');
+if('Notification' in window&&Notification.permission==='granted'){
+new Notification('🎉 Focus pura dost!',{body:mins+' minute ho gaye. Break lo.'});}}},1000);};
 // Ctrl+K quick commands palette.
 const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahine ka kharcha'],
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
@@ -331,7 +364,7 @@ const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/kharcha report','💸 Mahi
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
 ['/skills','🎯 500 skills'],['/skills stats','📊 Skill stats'],['/todo add kal video','✅ Todo due date ke saath'],['/shabd dost','📖 Shabd ka matlab'],
 ['/kharcha budget 5000','🎯 Budget lagao'],['/kharcha hafta','📊 Hafta kharcha chart'],
-['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/status','🧠 Status'],['/help','❓ Help']];
+['/search-chat kahani','🔎 Saari chats mein dhoondho'],['/week','📅 Hafta review'],['/focus 25 video banana','⏱️ Focus timer'],['/aadat list','🌱 Aadatein'],['/kharcha export','📄 Kharcha CSV'],['/status','🧠 Status'],['/help','❓ Help']];
 const palette=document.getElementById('palette'),palinput=document.getElementById('palinput'),
 pallist=document.getElementById('pallist');
 function openPalette(){palette.style.display='flex';palinput.value='';drawPalette('');palinput.focus();}
@@ -386,6 +419,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "todo_items": todo_items(cfg.workspace),
                     "journal": format_journal(cfg.workspace),
                     "kharcha": expense_report(cfg.workspace, "mahina"),
+                    "habits": list_habits(cfg.workspace),
                 })
             elif self.path == "/api/history":
                 self._json({"sessions": list_sessions(cfg.workspace)})
@@ -407,17 +441,28 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             if self.path not in ("/api/chat", "/api/resume", "/api/pin-chat",
                                  "/api/rename-chat", "/api/export-chat",
                                  "/api/reminder-action", "/api/tag-chat",
-                                 "/api/todo-action"):
+                                 "/api/todo-action", "/api/focus"):
                 self.send_response(404)
                 self.end_headers()
                 return
             length = min(int(self.headers.get("Content-Length", 0)), 100_000)
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
                              "/api/reminder-action", "/api/tag-chat",
-                             "/api/todo-action"):
+                             "/api/todo-action", "/api/focus"):
                 try:
                     payload = json.loads(self.rfile.read(length) or b"{}")
-                    if self.path == "/api/reminder-action":
+                    if self.path == "/api/focus":
+                        action = str(payload.get("action", "status"))
+                        if action == "start":
+                            reply = focus_command(
+                                cfg.workspace,
+                                str(payload.get("arg", "25"))[:200])
+                        elif action in ("done", "band", "report"):
+                            reply = focus_command(cfg.workspace, action)
+                        else:
+                            reply = focus_command(cfg.workspace, "")
+                        self._json({"reply": reply})
+                    elif self.path == "/api/reminder-action":
                         number = str(payload.get("number", ""))
                         if payload.get("action") == "snooze":
                             reply = snooze_reminder(

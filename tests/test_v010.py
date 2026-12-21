@@ -23,7 +23,7 @@ SECTIONS = [
 
 class TestSkillsUpgrade(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "1.1.0")
+        self.assertEqual(__version__, "1.2.0")
 
     def test_still_exactly_500_25x20(self):
         index = load_index(SKILLS)

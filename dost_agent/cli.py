@@ -26,10 +26,13 @@ from .expenses import kharcha_command
 from .journal import add_journal, format_journal, journal_week
 from .skills import format_feedback, format_skill_stats
 from .todos import done_todo, list_todos, todo_command
+from .focus import focus_command
+from .habits import aadat_command
 from .notes import (
     add_note,
     add_reminder,
     done_reminder,
+    edit_reminder,
     due_reminders,
     list_notes,
     list_reminders,
@@ -52,6 +55,7 @@ HELP = """Commands:
   /reminders         Saare reminders dekho (number ke saath)
   /done <number>     Reminder pura ho gaya mark karo
   /snooze <number> <kab>  Reminder aage dhakelo (30 minute / 2 ghante / kal)
+  /remind-edit <n> <kab/kaam>  Reminder badlo (kal 11:00 · naya kaam · dono)
   /briefing          Aaj ka plan: due reminders + notes
   /week              Hafta review: journal+todo+kharcha+streak+top skill
   /history [tag]     Purani chats ki list (📌 pinned upar, tag se filter)
@@ -74,7 +78,9 @@ HELP = """Commands:
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list, due date bhi (/todo add kal video)
-  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta chart · budget 5000)
+  /kharcha 200 chai  Kharcha likho (/kharcha report · hafta · budget 5000 · export CSV)
+  /focus 25 <kaam>   Pomodoro timer (/focus done · band · report; pura = journal entry)
+  /aadat add gym     Aadat tracker (/aadat done gym · /aadat list; streak briefing mein)
   /skill-feedback sahi|galat [skill]  Skill pasand sikhao (ya bolo: ye skill galat thi)
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan"
@@ -153,6 +159,12 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text == "/notes":
             print(list_notes(cfg.workspace))
+            continue
+        if text.startswith(("/remind-edit", "/reminder-edit")):
+            parts = text.split(None, 2)
+            print(edit_reminder(cfg.workspace,
+                                parts[1] if len(parts) > 1 else "",
+                                parts[2] if len(parts) > 2 else ""))
             continue
         if text.startswith("/remind "):
             print(add_reminder(cfg.workspace, text[len("/remind "):]))
@@ -283,6 +295,13 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
             continue
         if text.startswith("/kharcha"):
             print(kharcha_command(cfg.workspace, text[len("/kharcha"):].strip()))
+            continue
+        if text.startswith("/focus"):
+            print(focus_command(cfg.workspace, text[len("/focus"):].strip()))
+            continue
+        if text.startswith(("/aadat", "/habit")):
+            arg = text.split(None, 1)[1] if " " in text else ""
+            print(aadat_command(cfg.workspace, arg.strip()))
             continue
         if text.startswith("/skill-feedback"):
             arg = text[len("/skill-feedback"):].strip()

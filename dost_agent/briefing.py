@@ -79,6 +79,16 @@ def briefing(workspace: Path, now: datetime | None = None,
         lines.append("\n✅ Aaj ka simple plan: " + " → ".join(plan[:5]))
     else:
         lines.append("\n✅ Aaj ka plan khaali hai — ek chhota kaam chuno aur shuru karo.")
+    # Aadatein: streak + aaj baaki (sirf jab aadat track ho rahi ho).
+    try:
+        from .habits import habit_lines
+
+        habits = habit_lines(workspace, now)
+        if habits:
+            lines.append("\n🌱 Aadatein (streak todo mat!):")
+            lines += habits
+    except Exception:
+        pass
     streaks = repeat_streaks(workspace)
     if streaks:
         lines.append("\n🔥 Repeat streaks (lage raho!):")
@@ -103,6 +113,16 @@ def briefing(workspace: Path, now: datetime | None = None,
         from .dictionary import daily_words
 
         lines.append("\n" + daily_words(now.date()))
+    except Exception:
+        pass
+    # Hafta ki top skill (dated uses se; na chali ho to kuch nahi).
+    try:
+        from .config import PROJECT_ROOT as _ROOT
+        from .skills import top_skill_week
+
+        top = top_skill_week(workspace, skills_dir or (_ROOT / "skills"), now)
+        if top:
+            lines.append("\n" + top)
     except Exception:
         pass
     # Skill of the day: roz ek nayi skill ka chhota intro (date se fixed).

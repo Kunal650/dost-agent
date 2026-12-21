@@ -376,6 +376,37 @@ def format_skill_stats(workspace: Path, skills_dir: Path | None = None,
     return "\n".join(lines)
 
 
+def top_skill_week(workspace: Path, skills_dir: Path | None = None,
+                   now=None) -> str:
+    """Briefing ke liye: pichhle 7 din ki sabse zyada chuni skill.
+
+    Dated uses se ginta hai; hafta mein koi skill na chali ho to khaali
+    string (briefing mein shor nahi, purana kul count nahi dikhata).
+    """
+    from datetime import datetime as _dt
+    from datetime import timedelta as _td
+
+    now = now or _dt.now()
+    start = (now - _td(days=6)).strftime("%Y-%m-%d")
+    today = now.strftime("%Y-%m-%d")
+    counts: dict[str, int] = {}
+    for name, entry in load_skill_stats(workspace).items():
+        n = sum(1 for d in entry.get("uses", []) if start <= str(d) <= today)
+        if n:
+            counts[name] = n
+    if not counts:
+        return ""
+    name, n = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0]
+    title = name
+    if skills_dir is not None:
+        for entry in load_index(Path(skills_dir)):
+            if entry.get("name") == name:
+                title = entry.get("title") or name
+                break
+    return (f"📊 Hafta ki top skill: {title} — pichhle 7 din mein {n} baar chuni. "
+            f"Poora hisaab: /skills stats")
+
+
 def match_skills(skills_dir: Path, user_text: str, limit: int = 3,
                  feedback: dict | None = None,
                  custom_dir: Path | None = None) -> list[dict]:

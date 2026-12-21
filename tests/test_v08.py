@@ -168,7 +168,7 @@ class NotificationTests(unittest.TestCase):
             self.assertIn(marker, PAGE)
 
     def test_version(self):
-        self.assertEqual(__version__, "1.1.0")
+        self.assertEqual(__version__, "1.2.0")
 
 
 if __name__ == "__main__":

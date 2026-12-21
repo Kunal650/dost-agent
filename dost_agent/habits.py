@@ -1,0 +1,181 @@
+"""Habit tracker — /aadat add gym, /aadat done gym, streak briefing mein.
+
+Sab local workspace/habits.json mein. Streak = lagatar din jinmein aadat
+puri hui; aaj baaki ho lekin kal pura tha to streak zinda maani jati hai
+(aaj karne ka mauka abhi hai), ek din chhoota to streak toot jati hai.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+
+
+def _store_path(workspace: Path) -> Path:
+    return Path(workspace) / "habits.json"
+
+
+def _load(workspace: Path) -> dict:
+    try:
+        data = json.loads(_store_path(workspace).read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("habits"), list):
+            return data
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        pass
+    return {"habits": []}
+
+
+def _save(workspace: Path, data: dict) -> None:
+    path = _store_path(workspace)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+
+
+def _clean(name: str) -> str:
+    return " ".join(str(name or "").split()).strip(" -–—:")
+
+
+def _find(data: dict, name: str) -> dict | None:
+    """Naam (case-insensitive) ya number (list wala) se aadat dhoondho."""
+    name = _clean(name)
+    if not name:
+        return None
+    if name.isdigit():
+        idx = int(name) - 1
+        return data["habits"][idx] if 0 <= idx < len(data["habits"]) else None
+    low = name.lower()
+    for habit in data["habits"]:
+        if str(habit.get("name", "")).lower() == low:
+            return habit
+    for habit in data["habits"]:  # aadha naam bhi chalega: "gym" -> "subah gym"
+        if low in str(habit.get("name", "")).lower():
+            return habit
+    return None
+
+
+def streak_of(habit: dict, now: datetime | None = None) -> int:
+    """Lagatar pure din. Aaj baaki + kal pura = streak abhi zinda hai."""
+    now = now or datetime.now()
+    done = {str(d) for d in habit.get("done_dates", [])}
+    day = now.date()
+    if day.isoformat() not in done:
+        day -= timedelta(days=1)  # aaj ka mauka abhi baaki hai
+    streak = 0
+    while day.isoformat() in done:
+        streak += 1
+        day -= timedelta(days=1)
+    return streak
+
+
+def add_habit(workspace: Path, name: str,
+              now: datetime | None = None) -> str:
+    now = now or datetime.now()
+    name = _clean(name)
+    if not name:
+        return "Aadat ka naam likho: /aadat add gym"
+    data = _load(workspace)
+    existing = _find(data, name)
+    if existing is not None:
+        return (f"🌱 '{existing['name']}' aadat pehle se hai dost. "
+                f"Ho jaye to: /aadat done {existing['name']}")
+    data["habits"].append({
+        "name": name,
+        "created": now.date().isoformat(),
+        "done_dates": [],
+    })
+    _save(workspace, data)
+    return (f"🌱 Nayi aadat shuru: {name}. Roz ho jaye to likho: "
+            f"/aadat done {name} — streak briefing mein dikhegi 🔥")
+
+
+def done_habit(workspace: Path, name: str,
+               now: datetime | None = None) -> str:
+    now = now or datetime.now()
+    data = _load(workspace)
+    habit = _find(data, name)
+    if habit is None:
+        if not data["habits"]:
+            return "Abhi koi aadat nahi hai. Pehle jodo: /aadat add gym"
+        names = ", ".join(h["name"] for h in data["habits"])
+        return f"Ye aadat nahi mili dost. Tumhari aadatein: {names}"
+    today = now.date().isoformat()
+    if today in habit.get("done_dates", []):
+        return (f"✅ '{habit['name']}' aaj pehle se pura hai — "
+                f"🔥 streak {streak_of(habit, now)} din. Kal phir!")
+    habit.setdefault("done_dates", []).append(today)
+    habit["done_dates"] = sorted(set(habit["done_dates"]))[-730:]
+    _save(workspace, data)
+    streak = streak_of(habit, now)
+    cheer = " 🔥 Lage raho!" if streak >= 3 else ""
+    return f"✅ Ho gaya dost: {habit['name']} — 🔥 streak {streak} din.{cheer}"
+
+
+def remove_habit(workspace: Path, name: str) -> str:
+    data = _load(workspace)
+    habit = _find(data, name)
+    if habit is None:
+        return "Ye aadat nahi mili. /aadat se list dekho."
+    data["habits"].remove(habit)
+    _save(workspace, data)
+    return f"🌱 Aadat hata di: {habit['name']}"
+
+
+def list_habits(workspace: Path, now: datetime | None = None) -> str:
+    now = now or datetime.now()
+    habits = _load(workspace)["habits"]
+    if not habits:
+        return ("🌱 Abhi koi aadat track nahi ho rahi. Shuru karo: "
+                "/aadat add gym · /aadat add padhai")
+    today = now.date().isoformat()
+    lines = ["🌱 Tumhari aadatein:"]
+    for i, habit in enumerate(habits, 1):
+        done_today = today in habit.get("done_dates", [])
+        mark = "✅ aaj ho gaya" if done_today else "⏳ aaj baaki hai"
+        lines.append(
+            f"   {i}. {habit['name']} — 🔥 streak {streak_of(habit, now)} din"
+            f" · {mark} · kul {len(habit.get('done_dates', []))} din pure")
+    lines.append("Ho jaye to: /aadat done <naam> · nayi: /aadat add <naam>")
+    return "\n".join(lines)
+
+
+def habit_lines(workspace: Path, now: datetime | None = None) -> list[str]:
+    """Briefing ke liye: streak + aaj baaki wali aadatein (khaali = [])."""
+    now = now or datetime.now()
+    habits = _load(workspace)["habits"]
+    if not habits:
+        return []
+    today = now.date().isoformat()
+    lines = []
+    for habit in habits:
+        done_today = today in habit.get("done_dates", [])
+        mark = "✅" if done_today else "⏳ aaj baaki"
+        lines.append(f"   - {habit['name']} — 🔥 streak "
+                     f"{streak_of(habit, now)} din · {mark}")
+    return lines
+
+
+def aadat_command(workspace: Path, arg: str,
+                  now: datetime | None = None) -> str:
+    """/aadat · /aadat add gym · /aadat done gym · /aadat gym done · hatao."""
+    arg = " ".join(str(arg or "").split())
+    low = arg.lower()
+    if not arg or low in ("list", "dikhao", "batao", "sab"):
+        return list_habits(workspace, now)
+    for prefix in ("add ", "jodo ", "nayi ", "shuru "):
+        if low.startswith(prefix):
+            return add_habit(workspace, arg[len(prefix):], now)
+    for prefix in ("done ", "ho gaya ", "pura ", "complete "):
+        if low.startswith(prefix):
+            return done_habit(workspace, arg[len(prefix):], now)
+    for suffix in (" done", " ho gaya", " pura"):
+        if low.endswith(suffix):
+            return done_habit(workspace, arg[: -len(suffix)], now)
+    for prefix in ("hatao ", "remove ", "delete ", "band "):
+        if low.startswith(prefix):
+            return remove_habit(workspace, arg[len(prefix):])
+    # Sirf naam diya: aadat hai to done maano, nahi hai to jod do —
+    # dono haal mein jawab saaf batata hai kya hua.
+    if _find(_load(workspace), arg) is not None:
+        return done_habit(workspace, arg, now)
+    return add_habit(workspace, arg, now)
