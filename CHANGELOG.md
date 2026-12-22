@@ -1,5 +1,27 @@
 # Changelog — Dost Agent
 
+## v3.2.0 — 2026-12-22
+
+- ⏰ **Publish queue snooze** — queue ka time ab hata kar dobara jode
+  bina badlo: `/publish queue snooze 1 kal 20:00`. Sirf
+  `snooze 1` = kal wahi time (due item ho to kal se ginta hai),
+  `snooze 1 +2h` / `snooze 1 1 din` = utna aage, `snooze 1 parso` =
+  parso wahi time. `parso` ab queue add mein bhi chalta hai
+  (`... parso 20:00`). Title/file/thumbnail sab waisa hi rehta hai,
+  list/web panel mein 🔁×ginti dikhti hai ki kitni baar time tala.
+  Beet gaya time, 30 din se zyada snooze, ya wahi item usi time par
+  pehle se queue mein ho to saaf mana — queue waisi ki waisi rehti
+  hai. Time badalne se number badle to naya number bata deta hai.
+  **Auto-publish phir bhi kabhi nahi** — asal publish user ke
+  `/publish queue confirm <n>` se hi; model tool se bhi confirm
+  band hai, sirf snooze khula hai.
+- 🐛 **Date-flaky test fix** — hafta review wala test asal date par
+  nirbhar tha (21 Dec ke baad fail hota); `done_todo` ab `now`
+  leta hai jaise baaki todo commands, test pakka ho gaya.
+- Tests 493/493 (476 + 17 naye test_v320: snooze ke saare roop,
+  due/duplicate/beet-gaya-time mana, renumber, tool guard, web
+  marker), verify_skills PASS 800.
+
 ## v3.1.1 — 2026-12-22
 
 - 🪟 **Windows CI fixes** — pehli CI run ne Windows par 4 asli bugs

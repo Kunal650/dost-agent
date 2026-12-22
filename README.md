@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.1.1-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.2.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-476%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-493%20passing-brightgreen)](#tests)
 [![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -109,7 +109,10 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   tumhari haan ke baad. **Publish queue** bhi hai:
   `/publish queue add youtube video.mp4 Title kal 20:00` — time aane
   par briefing yaad dilayegi, lekin auto-publish kabhi nahi hoga; asal
-  publish `/publish queue confirm 1` se. `/caption caption.txt` se
+  publish `/publish queue confirm 1` se. Time badalna ho to hata kar
+  dobara jodne ki zaroorat nahi: `/publish queue snooze 1 kal 20:00`
+  (sirf `snooze 1` = kal wahi time, `snooze 1 +2h`, `snooze 1 parso`;
+  beet gaya time mana hai, queue waisi hi rehti hai). `/caption caption.txt` se
   YouTube title/description/tags + Instagram caption ek saath banta hai
   (hashtag limit jaanch ke saath). Setup guide:
   [docs/publish-youtube-instagram.md](docs/publish-youtube-instagram.md)
@@ -401,7 +404,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-476 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+493 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -416,7 +419,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        476 tests
+tests/        493 tests
 ```
 
 ## License

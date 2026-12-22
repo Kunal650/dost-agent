@@ -387,7 +387,7 @@ class TitleAbTest(unittest.TestCase):
 
 class ToolsWebTest(unittest.TestCase):
     def test_version_tools_count(self):
-        self.assertEqual(__version__, "3.1.1")
+        self.assertEqual(__version__, "3.2.0")
         self.assertEqual(len(TOOL_SPECS), 80)
         for name in ("youtube_thumbnail", "title_ab"):
             self.assertIn(name, TOOL_SPECS)

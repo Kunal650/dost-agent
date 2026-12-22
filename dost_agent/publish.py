@@ -805,6 +805,6 @@ def publish_command(workspace: Path, text: str,
             "  /publish instagram <video-url> <caption> — dry-run preview\n"
             "  /publish instagram confirm <video-url> <caption> — asal Reel\n"
             "  /publish queue add youtube <file> <title> kal 20:00 — queue\n"
-            "  /publish queue list|confirm <n>|hatao <n> — queue sambhalo\n"
+            "  /publish queue list|snooze <n> [kal 20:00|+2h]|confirm <n>|hatao <n> — queue sambhalo\n"
             "Password login wala raasta nahi hai dost — official API hi "
             "surakshit hai. " + GUIDE_HINT)

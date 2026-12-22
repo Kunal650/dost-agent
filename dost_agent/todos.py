@@ -159,7 +159,8 @@ def list_todos(workspace: Path, now: datetime | None = None) -> str:
     return "\n".join(lines)
 
 
-def done_todo(workspace: Path, number_text: str) -> str:
+def done_todo(workspace: Path, number_text: str,
+              now: datetime | None = None) -> str:
     data = _load(workspace)
     try:
         idx = int(str(number_text).strip()) - 1
@@ -169,7 +170,8 @@ def done_todo(workspace: Path, number_text: str) -> str:
     if not (0 <= idx < len(pending)):
         return f"Todo number {idx + 1} nahi hai. /todo list se dekho."
     pending[idx]["done"] = True
-    pending[idx]["done_at"] = datetime.now().isoformat(timespec="seconds")
+    pending[idx]["done_at"] = (now or datetime.now()).isoformat(
+        timespec="seconds")
     _save(workspace, data)
     left = len(open_todos(workspace))
     return f"🎉 Todo pura: {pending[idx]['text']}" + (
@@ -188,7 +190,7 @@ def todo_command(workspace: Path, arg: str, now: datetime | None = None) -> str:
             return add_todo(workspace, arg[len(prefix):], now=now)
     for prefix in ("done ", "pura ", "ho gaya "):
         if low.startswith(prefix):
-            return done_todo(workspace, arg[len(prefix):])
+            return done_todo(workspace, arg[len(prefix):], now=now)
     return add_todo(workspace, arg, now=now)  # /todo video banana = seedha add
 
 

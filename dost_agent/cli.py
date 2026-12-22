@@ -121,6 +121,7 @@ HELP = """Commands:
   /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
   /publish instagram <video-url> <caption>  Reel preview (asal: confirm jodo; public https URL chahiye)
   /publish queue add youtube <file> <title> kal 20:00  Publish queue (time par yaad, auto-publish nahi; confirm: /publish queue confirm 1)
+  /publish queue snooze 1 kal 20:00  Queue ka time badlo (snooze 1 = kal wahi time · snooze 1 +2h · snooze 1 parso)
   /publish thumbnail <video-id> thumb.jpg  Custom thumbnail preview (asal: /publish thumbnail confirm <video-id> thumb.jpg; upload ke saath: --thumbnail thumb.jpg)
   /search save <query>  Search save karo (roz briefing mein taaza result; /search saved · /search hatao 1)
   /caption caption.txt  YouTube title/description/tags + Instagram caption ek saath (hashtag limit jaanch)

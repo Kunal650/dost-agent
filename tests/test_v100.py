@@ -30,7 +30,7 @@ class V100Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "3.1.1")
+        self.assertEqual(__version__, "3.2.0")
 
     # --- setup wizard ---
     def test_recommend_model_by_ram(self):
@@ -100,8 +100,8 @@ class V100Tests(unittest.TestCase):
              "created": "2026-12-01T20:00:00"},
         ]}), encoding="utf-8")
         add_todo(self.ws, "video banana", now=NOW - timedelta(days=1))
-        done_todo(self.ws, "1")
-        # done_at abhi ka hai — week ke andar
+        done_todo(self.ws, "1", now=NOW)
+        # done_at NOW ka hai — week ke andar (asal date par nirbhar nahi)
         (self.ws / "expenses.json").write_text(json.dumps({"expenses": [
             {"amount": 200, "category": "khana-peena", "text": "chai",
              "created": "2026-12-20T10:00:00"},

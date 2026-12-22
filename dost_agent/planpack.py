@@ -39,9 +39,10 @@ YOUTUBE_TAGS_TOTAL_LIMIT = 500
 YOUTUBE_HASHTAG_TITLE_LIMIT = 3  # title/description mein 3 se zyada = ignore
 
 _TIME_TAIL = re.compile(
-    r"\s+(?:(aaj|kal|today|tomorrow|\d{4}-\d{2}-\d{2})\s+)?"
+    r"\s+(?:(aaj|kal|parso|today|tomorrow|\d{4}-\d{2}-\d{2})\s+)?"
     r"(\d{1,2}):(\d{2})\s*$", re.I)
-_DAY_TAIL = re.compile(r"\s+(aaj|kal|today|tomorrow)\s*$", re.I)
+_DAY_TAIL = re.compile(r"\s+(aaj|kal|parso|today|tomorrow)\s*$", re.I)
+_DAY_OFFSETS = {"aaj": 0, "today": 0, "kal": 1, "tomorrow": 1, "parso": 2}
 
 
 # --------------------------------------------------------------- stores
@@ -92,8 +93,9 @@ def _parse_tail_when(text: str, now: datetime) -> tuple[datetime | None, str]:
                 day = datetime.strptime(day_word, "%Y-%m-%d").date()
             except ValueError:
                 return None, text
-        elif day_word and day_word.lower() in ("kal", "tomorrow"):
-            day = (now + timedelta(days=1)).date()
+        elif day_word and day_word.lower() in _DAY_OFFSETS:
+            day = (now + timedelta(
+                days=_DAY_OFFSETS[day_word.lower()])).date()
         else:
             day = now.date()
         when = datetime(day.year, day.month, day.day, hour, minute)
@@ -102,8 +104,8 @@ def _parse_tail_when(text: str, now: datetime) -> tuple[datetime | None, str]:
         return when, text[:match.start()].strip()
     match = _DAY_TAIL.search(text)
     if match:
-        day = (now + timedelta(days=1)).date() \
-            if match.group(1).lower() in ("kal", "tomorrow") else now.date()
+        day = (now + timedelta(
+            days=_DAY_OFFSETS[match.group(1).lower()])).date()
         return datetime(day.year, day.month, day.day, 9, 0), \
             text[:match.start()].strip()
     return None, text
@@ -223,9 +225,15 @@ def queue_list(workspace: Path, now: datetime | None = None) -> str:
             when.strftime("%d %b, %I:%M %p")
         icon = "▶️" if item["platform"] == "youtube" else "📸"
         thumb = " 🖼️" if item.get("thumbnail") else ""
+        try:
+            snoozes = int(item.get("snoozes", 0))
+        except (TypeError, ValueError):
+            snoozes = 0
+        taala = f" 🔁×{snoozes}" if snoozes > 0 else ""
         lines.append(f"   {i}. {icon} {item['platform']} — \"{naam[:60]}\""
-                     f"{thumb} · {haal}")
+                     f"{thumb}{taala} · {haal}")
     lines.append("Asal publish: /publish queue confirm <n> · "
+                 "Time badlo: /publish queue snooze <n> kal 20:00 · "
                  "Hatao: /publish queue hatao <n>")
     return "\n".join(lines)
 
@@ -242,6 +250,115 @@ def queue_remove(workspace: Path, number_text: str) -> str:
     _save(workspace, QUEUE_FILE, {"queue": items})
     naam = gone.get("title") or gone.get("caption") or ""
     return f"🗑️ Queue se hata diya dost: {gone['platform']} — \"{naam[:60]}\""
+
+
+_SNOOZE_RELATIVE = re.compile(
+    r"^\+?\s*(\d{1,3})\s*(h|hr|hrs|hour|hours|ghanta|ghante|"
+    r"d|day|days|din)$", re.I)
+_SNOOZE_DAY_ONLY = re.compile(
+    r"^(aaj|kal|parso|today|tomorrow|\d{4}-\d{2}-\d{2})$", re.I)
+_SNOOZE_HELP = (
+    "⏰ Time badalna aise likho dost:\n"
+    "   /publish queue snooze 1            (kal, wahi time)\n"
+    "   /publish queue snooze 1 kal 20:00  (naya din + time)\n"
+    "   /publish queue snooze 1 parso      (parso, wahi time)\n"
+    "   /publish queue snooze 1 +2h        (2 ghante aage)\n"
+    "   /publish queue snooze 1 1 din      (1 din aage)")
+
+
+def queue_snooze(workspace: Path, rest: str,
+                 now: datetime | None = None) -> str:
+    """Queue item ka time badlo (snooze) — hata kar dobara jodne ki
+    zaroorat nahi, title/file/thumbnail sab waisa hi rehta hai.
+
+    Sirf time badalta hai: auto-publish phir bhi kabhi nahi hoga, asal
+    publish user ke /publish queue confirm se hi hoga. Beet gaya time
+    mana hai aur queue waisi ki waisi rehti hai.
+    """
+    now = now or datetime.now()
+    workspace = Path(workspace)
+    bits = " ".join(str(rest or "").split()).split(None, 1)
+    if not bits:
+        return _SNOOZE_HELP
+    try:
+        number = int(bits[0].lstrip("#"))
+    except ValueError:
+        return _SNOOZE_HELP
+    items = _queue_items(workspace)
+    if not 1 <= number <= len(items):
+        return (f"📤 Queue mein #{number} hai hi nahi dost "
+                f"({len(items)} item hain). /publish queue list dekho.")
+    item = items[number - 1]
+    old_when = datetime.fromisoformat(item["when"])
+    wish = bits[1].strip() if len(bits) > 1 else ""
+
+    if not wish:
+        # Bina time: kal wahi ghadi (due item ho to kal se ginna).
+        new_when = old_when + timedelta(days=1)
+        if new_when <= now:
+            new_when = datetime.combine(
+                (now + timedelta(days=1)).date(), old_when.time())
+    elif (match := _SNOOZE_RELATIVE.match(wish)):
+        amount = int(match.group(1))
+        unit = match.group(2).lower()
+        delta = timedelta(days=amount) if unit in ("d", "day", "days",
+                                                   "din") \
+            else timedelta(hours=amount)
+        if amount < 1 or delta > timedelta(days=30):
+            return ("⏰ Snooze 1 ghante se 30 din tak hi chalega dost — "
+                    "queue waisi hi rakhi hai.")
+        # Due item par abhi se, aane wale par uske time se aage badhao.
+        new_when = max(old_when, now) + delta
+    elif (match := _SNOOZE_DAY_ONLY.match(wish)):
+        word = match.group(1).lower()
+        if re.match(r"\d{4}-", word):
+            try:
+                day = datetime.strptime(word, "%Y-%m-%d").date()
+            except ValueError:
+                return _SNOOZE_HELP
+        else:
+            day = (now + timedelta(days=_DAY_OFFSETS[word])).date()
+        new_when = datetime.combine(day, old_when.time())
+    else:
+        new_when, leftover = _parse_tail_when(f"snooze {wish}", now)
+        if new_when is None or leftover != "snooze":
+            return _SNOOZE_HELP
+    new_when = new_when.replace(second=0, microsecond=0)
+    if new_when <= now:
+        return (f"⏰ {new_when.strftime('%d %b, %I:%M %p')} beet chuka "
+                "hai dost — aane wala time do, queue waisi hi rakhi hai.\n"
+                + _SNOOZE_HELP)
+    if new_when == old_when:
+        return (f"📤 Queue #{number} pehle se wahi time par hai dost: "
+                f"{old_when.strftime('%d %b, %I:%M %p')}. Kuch nahi badla.")
+    naam = item.get("title") or item.get("caption") or ""
+    target = item.get("file") or item.get("video_url") or ""
+    new_iso = new_when.isoformat(timespec="minutes")
+    for i, other in enumerate(items, 1):
+        if other is not item and other["platform"] == item["platform"] \
+                and other["when"] == new_iso \
+                and (other.get("file") or other.get("video_url")
+                     or "") == target \
+                and (other.get("title") or other.get("caption")
+                     or "") == naam:
+            return (f"📤 Wahi item us time par queue #{i} mein pehle se "
+                    "hai dost — dobara nahi rakha, queue waisi hi hai.")
+    try:
+        snoozes = int(item.get("snoozes", 0))
+    except (TypeError, ValueError):
+        snoozes = 0
+    item["when"] = new_iso
+    item["snoozes"] = snoozes + 1
+    item["updated"] = now.isoformat(timespec="seconds")
+    items.sort(key=lambda i: i["when"])
+    _save(workspace, QUEUE_FILE, {"queue": items})
+    new_number = next(i for i, x in enumerate(items, 1) if x is item)
+    moved = f" (ab queue #{new_number})" if new_number != number else ""
+    return (f"⏰ Time badal diya dost: {item['platform']} — \"{naam[:60]}\" "
+            f"{old_when.strftime('%d %b, %I:%M %p')} → "
+            f"{new_when.strftime('%d %b, %I:%M %p')}{moved}.\n"
+            "Auto-publish phir bhi NAHI hoga — asal publish: "
+            f"/publish queue confirm {new_number}")
 
 
 def queue_confirm(workspace: Path, number_text: str, http_fn=None) -> str:
@@ -316,13 +433,15 @@ def queue_panel(workspace: Path, now: datetime | None = None) -> list[dict]:
             "when": when.strftime("%d %b, %I:%M %p"),
             "due": when <= now,
             "thumbnail": bool(item.get("thumbnail")),
+            "snoozes": item.get("snoozes", 0)
+            if isinstance(item.get("snoozes", 0), int) else 0,
         })
     return out
 
 
 def publish_queue_command(workspace: Path, text: str,
                           now: datetime | None = None, http_fn=None) -> str:
-    """/publish queue add|list|hatao|confirm ..."""
+    """/publish queue add|list|snooze|hatao|confirm ..."""
     parts = str(text or "").strip().split(None, 2)
     action = parts[0].lower() if parts else "list"
     if action in ("list", "dikhao", "queue", ""):
@@ -332,6 +451,8 @@ def publish_queue_command(workspace: Path, text: str,
             return ("📤 Queue jodo: /publish queue add youtube <file> "
                     "<title> kal 20:00")
         return queue_add(workspace, parts[1], parts[2], now)
+    if action in ("snooze", "badlo", "taalo", "talo", "aage"):
+        return queue_snooze(workspace, " ".join(parts[1:]), now)
     if action in ("hatao", "remove", "delete", "band"):
         return queue_remove(workspace, parts[1] if len(parts) > 1 else "")
     if action in ("confirm", "pakka", "publish"):

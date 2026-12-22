@@ -145,7 +145,7 @@ class HindiTest(unittest.TestCase):
 
 class WiringTest(unittest.TestCase):
     def test_version_and_tools(self):
-        self.assertEqual(__version__, "3.1.1")
+        self.assertEqual(__version__, "3.2.0")
         with tempfile.TemporaryDirectory() as td:
             ws = Path(td)
             box = ToolBox(ws, ws / "MEMORY.md")

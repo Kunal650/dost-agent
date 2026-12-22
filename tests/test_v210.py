@@ -26,7 +26,7 @@ def fake_post(result):
 
 class TestV210(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "3.1.1")
+        self.assertEqual(__version__, "3.2.0")
 
     def test_defaults_current(self):
         cfg = Config()
