@@ -241,7 +241,18 @@ const hcard=document.createElement('div');hcard.className='card';
 const hh=document.createElement('h3');hh.style.margin='4px 0';hh.textContent='🕘 Tool history — is session mein chale tools';
 const hpre=document.createElement('pre');hpre.className='toolhistory';
 hpre.textContent=data.history||'Abhi koi tool nahi chala.';
-hcard.appendChild(hh);hcard.appendChild(hpre);toolscard.appendChild(hcard);}
+const hrow=document.createElement('div');hrow.style.margin='6px 0';
+const hinput=document.createElement('input');hinput.type='text';hinput.placeholder='History filter: fail / mausam / file naam';hinput.setAttribute('aria-label','Tool history filter');
+const hbtn=document.createElement('button');hbtn.type='button';hbtn.textContent='🔎 Filter';
+const hfail=document.createElement('button');hfail.type='button';hfail.textContent='❌ Sirf fail';
+const hclear=document.createElement('button');hclear.type='button';hclear.textContent='Saare';
+async function filterHistory(q){try{const d=await (await fetch('/api/tools?q='+encodeURIComponent(q))).json();hpre.textContent=d.history||'Kuch nahi mila.';}catch(e){hpre.textContent='History nahi mili dost.';}}
+hbtn.onclick=()=>filterHistory(hinput.value.trim());
+hinput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();filterHistory(hinput.value.trim());}};
+hfail.onclick=()=>{hinput.value='fail';filterHistory('fail');};
+hclear.onclick=()=>{hinput.value='';filterHistory('');};
+hrow.appendChild(hinput);hrow.appendChild(hbtn);hrow.appendChild(hfail);hrow.appendChild(hclear);
+hcard.appendChild(hh);hcard.appendChild(hrow);hcard.appendChild(hpre);toolscard.appendChild(hcard);}
 catch(e){toolscard.textContent='Tools list nahi mili dost.';}
 toolscard.style.display='block';};
 // Voice: browser ka free Web Speech API — koi server/paid API nahi.
@@ -659,7 +670,7 @@ const reply=await focusApi('start',ans.trim()||'25');
 if(reply)add(reply,'dost');
 startCountdown('focus',Math.max(1,Math.min(180,parseInt(ans)||25)));};
 // Ctrl+K quick commands palette.
-const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/plan Delhi ka mausam dekho, kal 10 baje reminder lagao, note likho','🗺️ Plan bana kar kaam karo'],['/tools history','🕘 Tool history'],['/kharcha report','💸 Mahine ka kharcha'],
+const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/plan Delhi ka mausam dekho, kal 10 baje reminder lagao, note likho','🗺️ Plan bana kar kaam karo'],['/tools history','🕘 Tool history'],['/tools history fail','❌ Fail hue tools'],['/kharcha report','💸 Mahine ka kharcha'],
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],
@@ -773,11 +784,17 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "content_calendar": calendar_panel(cfg.workspace),
                     "title_ab": title_ab_panel(cfg.workspace),
                 })
-            elif self.path == "/api/tools":
+            elif self.path == "/api/tools" or \
+                    self.path.startswith("/api/tools?"):
+                from urllib.parse import parse_qs, urlparse
+
+                query = parse_qs(urlparse(self.path).query).get(
+                    "q", [""])[0][:100]
                 self._json({"help": tools_help(),
                             "tools": sorted(TOOL_SPECS),
                             "count": len(TOOL_SPECS),
-                            "history": agent.tool_history_text(),
+                            "history": agent.tool_history_text(query),
+                            "history_query": query,
                             "plan_steps": list(agent.last_plan_steps)})
             elif self.path == "/api/tool-status":
                 self._json({"running": bool(agent.tool_running),

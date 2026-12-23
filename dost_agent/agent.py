@@ -270,8 +270,8 @@ class Agent:
         return f"👎 Samajh gaya — '{name}' skill aage kam milegi. (👍 {entry['up']} · 👎 {entry['down']})"
 
 
-    def tool_history_text(self) -> str:
-        return format_tool_history(self.tools.history)
+    def tool_history_text(self, query: str = "") -> str:
+        return format_tool_history(self.tools.history, query)
 
     def _save_turn(self, user_text: str, reply: str) -> str:
         self.history.append({"role": "user", "content": user_text})
@@ -304,6 +304,12 @@ class Agent:
                     "tools history dikhao", "kaunse tools chale",
                     "kaun se tools chale"):
             return self.tool_history_text()
+        for prefix in ("/tools history ", "/tool history "):
+            if text.startswith(prefix):
+                return self.tool_history_text(text[len(prefix):].strip())
+        if text in ("kaunse tools fail hue", "kaun se tools fail hue",
+                    "kaunse tool fail hue", "fail hue tools dikhao"):
+            return self.tool_history_text("fail")
         history = self.tools.history
         if re.search(r"(pichhla|aakhri|last).*(tool\s*)?result", text) \
                 or text in ("woh wala result", "usi ka result"):

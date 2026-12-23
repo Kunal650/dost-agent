@@ -187,8 +187,11 @@ _spec("clean_text", "🔢 Hisaab/Text", "Duplicate lines hatao ya lines sort kar
       {"text": _S + ("lines wala text",),
        "action": _O + ("dedupe/sort/sort_desc/dedupe_sort/trim",)},
       {"text": "chai\ndoodh\nchai", "action": "dedupe"})
-_spec("tool_history", "🛠️ Tools", "Is session mein chale tools aur unke results dekho",
-      {}, {})
+_spec("tool_history", "🛠️ Tools",
+      "Is session mein chale tools aur unke results dekho; query se filter "
+      "karo (tool naam, shabd, 'fail' = sirf fail hue, 'ok' = sirf sahi hue)",
+      {"query": _O + ("filter shabd, jaise fail / mausam / file ka naam",)},
+      {"query": "fail"})
 _spec("publish_status", "📤 Publish", "YouTube/Instagram publish setup hai ya nahi (token value kabhi nahi dikhta)",
       {}, {})
 _spec("publish_youtube", "📤 Publish",
@@ -327,7 +330,8 @@ def tools_help(name: str = "") -> str:
     lines.append("Bada kaam ho to /plan <kaam> ya \"plan bana kar karo\" bolo — "
                  "pehle chhota plan dikhega, phir steps chalenge.")
     lines.append("Pichhle tool results: /tools history "
-                 "(ya bolo \"usi file ko phir kholo\", \"woh wala total\").")
+                 "(filter: /tools history fail · /tools history mausam; "
+                 "ya bolo \"usi file ko phir kholo\", \"woh wala total\").")
     return "\n".join(lines)
 
 
@@ -487,13 +491,52 @@ def _history_args(args: dict) -> dict:
     return out
 
 
-def format_tool_history(history: list[dict]) -> str:
-    """Session tool history ka saaf Hinglish roop (/tools history)."""
+_FAIL_WORDS = {"fail", "failed", "failure", "❌"}
+_OK_WORDS = {"ok", "success", "successful", "✅"}
+
+
+def _history_matches(item: dict, tokens: list[str]) -> bool:
+    """Har shabd milna chahiye (AND): 'fail'/'ok' status hai, baaki
+    shabd tool naam, args ya result mein dhoondhe jate hain."""
+    haystack = (f"{item.get('name', '')} "
+                f"{json.dumps(item.get('args') or {}, ensure_ascii=False)} "
+                f"{item.get('result', '')}").lower()
+    for token in tokens:
+        if token in _FAIL_WORDS:
+            if item.get("ok"):
+                return False
+        elif token in _OK_WORDS:
+            if not item.get("ok"):
+                return False
+        elif token not in haystack:
+            return False
+    return True
+
+
+def format_tool_history(history: list[dict], query: str = "") -> str:
+    """Session tool history ka saaf Hinglish roop (/tools history).
+
+    query do to sirf milte steps dikhte hain: /tools history fail,
+    /tools history mausam, /tools history ok file — har shabd milna
+    chahiye. Bina query purana roop waisa hi hai."""
+    query = " ".join(str(query or "").split())[:100]
     if not history:
         return ("Abhi is session mein koi tool nahi chala dost. "
                 "Koi kaam bolo, phir /tools history mein dikhega.")
-    lines = [f"🛠️ Tool history — is session ke {len(history)} tool steps:"]
-    for item in history[-20:]:
+    tokens = query.lower().split()
+    matched = ([item for item in history if _history_matches(item, tokens)]
+               if tokens else list(history))
+    if tokens and not matched:
+        return (f"🛠️ Tool history mein '{query}' se kuch nahi mila dost "
+                f"(kul {len(history)} steps hain). "
+                "/tools history se saare, /tools history fail se sirf "
+                "fail hue dekho.")
+    if tokens:
+        lines = [f"🛠️ Tool history — '{query}' se {len(matched)}/"
+                 f"{len(history)} steps mile:"]
+    else:
+        lines = [f"🛠️ Tool history — is session ke {len(history)} tool steps:"]
+    for item in matched[-20:]:
         mark = "✅" if item.get("ok") else "❌"
         attempts = item.get("attempts") or 1
         retry = f" (retry ke saath {attempts} koshish)" if attempts > 1 else ""
@@ -502,8 +545,9 @@ def format_tool_history(history: list[dict]) -> str:
         preview = " ".join(str(item.get("result", "")).split())[:180]
         lines.append(f"{item.get('seq', '?')}. {mark} {item.get('name', '?')}"
                      f"{args_text}{retry}\n   → {preview}")
-    if len(history) > 20:
-        lines.append(f"…pehle ke {len(history) - 20} steps aur hain.")
+    if len(matched) > 20:
+        lines.append(f"…pehle ke {len(matched) - 20} milte steps aur hain"
+                     + (" — filter aur khaas karo." if tokens else "."))
     return "\n".join(lines)
 
 
@@ -930,7 +974,8 @@ class ToolBox:
                 return clean_text(str(args.get("text", "")),
                                   str(args.get("action", "dedupe")))
             if name == "tool_history":
-                return format_tool_history(self.history)
+                return format_tool_history(
+                    self.history, str(args.get("query", "") or ""))
             if name == "publish_status":
                 from .publish import publish_status
 

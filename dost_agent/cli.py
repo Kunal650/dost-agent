@@ -115,7 +115,7 @@ HELP = """Commands:
   /wazan 70          Wazan likho kg mein (/wazan report · /bmi 70 175 BMI hisaab)
   /voice-help        Bolkar dene wale commands ki list (Devanagari + Roman)
   /tools [naam]      Agent ke saare tools category ke saath (/tools mausam = detail)
-  /tools history     Is session mein chale tools + results ("usi file ko phir kholo" bhi chalega)
+  /tools history [shabd]  Chale tools + results; filter: /tools history fail · /tools history mausam
   /plan <kaam>       Bada kaam plan karke karo (pehle plan, phir steps; "plan bana kar karo" bhi)
   /publish status    YouTube/Instagram publish setup hai ya nahi (official API, password login nahi)
   /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
@@ -220,8 +220,11 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 continue
             if _cmd(text, "/tools", "/tool"):
                 arg = text.split(None, 1)[1].strip() if " " in text else ""
-                print(agent.tool_history_text() if arg.lower() == "history"
-                      else tools_help(arg))
+                low_arg = arg.lower()
+                if low_arg == "history" or low_arg.startswith("history "):
+                    print(agent.tool_history_text(arg[len("history"):].strip()))
+                else:
+                    print(tools_help(arg))
                 continue
             if _cmd(text, "/plan", "/plan-karo"):
                 print(f"\nDost: {agent.chat(text)}\n")

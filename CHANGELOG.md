@@ -1,5 +1,21 @@
 # Changelog — Dost Agent
 
+## v3.3.0 — 2026-12-23
+
+- 🔎 **Tool history search/filter** — lambi history mein ab dhoondhna
+  aasan: `/tools history fail` sirf fail hue steps, `/tools history ok`
+  sirf sahi hue, `/tools history mausam` ya koi bhi shabd tool
+  naam/args/result mein dhoondhta hai (har shabd milna chahiye, jaise
+  `/tools history fail read_file`). "Kaunse tools fail hue" bolne se
+  bhi wahi filter chalta hai. Kuch na mile to saaf bolta hai kitne
+  steps hain — invent nahi karta. Web Tools card mein filter box,
+  "❌ Sirf fail" aur "Saare" button; `tool_history` tool ko bhi
+  `query` filter mila, taaki model khud fail steps dhoondh sake.
+  Bina filter purana `/tools history` waisa hi hai.
+- Tests 507/507 (493 + 14 naye test_v330: naam/result/args filter,
+  fail/ok, har-shabd AND, kuch-na-mile, 20 se zyada milte steps,
+  tool/agent/web markers), verify_skills PASS 800.
+
 ## v3.2.0 — 2026-12-22
 
 - ⏰ **Publish queue snooze** — queue ka time ab hata kar dobara jode
