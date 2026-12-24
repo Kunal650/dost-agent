@@ -30,7 +30,7 @@ def sample_history():
 
 class ToolHistoryFilterTest(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "3.3.0")
+        self.assertEqual(__version__, "3.4.0")
         self.assertEqual(len(TOOL_SPECS), 80)  # naya tool nahi, filter hai
         self.assertIn("query", TOOL_SPECS["tool_history"]["args"])
 

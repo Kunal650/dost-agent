@@ -1,5 +1,25 @@
 # Changelog — Dost Agent
 
+## v3.4.0 — 2026-12-24
+
+- ✏️ **Publish queue title/caption edit** — queue mein rakha title
+  galat ho to hata kar dobara jodne ki zaroorat nahi:
+  `/publish queue title 1 Naya Title` (Instagram item par yahi
+  caption badlega; `naam`/`rename`/`edit` bhi chalta hai).
+  Time/file/thumbnail/snooze-ginti sab waisa hi rehta hai, list aur
+  web panel mein ✏️×ginti dikhti hai ki kitni baar naam badla.
+  YouTube 100 / Instagram 2200 character limit se lamba naam
+  chupchaap kaata nahi jata — character ginti ke saath saaf mana,
+  queue waisi hi. Wahi title dobara do to "kuch nahi badla", aur
+  badlaav se duplicate item bane to bhi mana. **Auto-publish phir
+  bhi kabhi nahi** — asal publish user ke
+  `/publish queue confirm <n>` se hi; model tool
+  (`publish_queue` action `title`) se bhi confirm band hai.
+- Tests 521/521 (507 + 14 naye test_v340: YouTube title/Instagram
+  caption, limit barabar/se-lamba, wahi title, galat number,
+  duplicate mana, snooze/thumbnail waisa, command alias, list/panel
+  ginti, tool guard, web marker), verify_skills PASS 800.
+
 ## v3.3.0 — 2026-12-23
 
 - 🔎 **Tool history search/filter** — lambi history mein ab dhoondhna

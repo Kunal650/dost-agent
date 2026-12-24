@@ -25,7 +25,7 @@ def skill_files():
 
 class TestSkillsRound3(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "3.3.0")
+        self.assertEqual(__version__, "3.4.0")
 
     def test_every_skill_has_round3_sections(self):
         files = skill_files()

@@ -205,10 +205,10 @@ _spec("publish_youtube", "📤 Publish",
        "confirm": _O + ("confirm = user se poochhkar asal upload",)},
       {"file": "video.mp4", "title": "Meri Kahani", "privacy": "private"})
 _spec("publish_queue", "📤 Publish",
-      "Publish queue sambhalo: add/list/snooze/hatao, caption file se add_caption, calendar se add_calendar (time par yaad, auto-publish kabhi nahi; asal publish user /publish queue confirm se karega)",
-      {"action": _S + ("add / add_caption / add_calendar / list / snooze / hatao",),
+      "Publish queue sambhalo: add/list/snooze/title/hatao, caption file se add_caption, calendar se add_calendar (time par yaad, auto-publish kabhi nahi; asal publish user /publish queue confirm se karega)",
+      {"action": _S + ("add / add_caption / add_calendar / list / snooze / title / hatao",),
        "platform": _O + ("add/add_caption ke liye youtube/instagram",),
-       "details": _O + ("add: '<file/url> <title/caption> kal 20:00' · add_caption: '<caption.txt> <file/url> kal 20:00' · add_calendar: '<calendar n> <file/url> [20:00]' · snooze: '<n> kal 20:00' ya '<n> +2h' · hatao: number",)},
+       "details": _O + ("add: '<file/url> <title/caption> kal 20:00' · add_caption: '<caption.txt> <file/url> kal 20:00' · add_calendar: '<calendar n> <file/url> [20:00]' · snooze: '<n> kal 20:00' ya '<n> +2h' · title: '<n> Naya Title' (Instagram par caption) · hatao: number",)},
       {"action": "add", "platform": "youtube",
        "details": "video.mp4 Meri Kahani kal 20:00"})
 _spec("saved_search", "🌐 Internet",
@@ -983,7 +983,7 @@ class ToolBox:
             if name == "publish_queue":
                 from .planpack import (caption_to_queue, queue_add,
                                        queue_list, queue_remove,
-                                       queue_snooze)
+                                       queue_snooze, queue_title_edit)
 
                 action = str(args.get("action", "list")).strip().lower()
                 if action in ("add_caption", "caption"):
@@ -1002,6 +1002,9 @@ class ToolBox:
                 if action in ("snooze", "badlo", "taalo"):
                     return queue_snooze(self.workspace,
                                         str(args.get("details", "")))
+                if action in ("title", "naam", "rename", "edit"):
+                    return queue_title_edit(self.workspace,
+                                            str(args.get("details", "")))
                 if action in ("hatao", "remove", "delete"):
                     return queue_remove(self.workspace,
                                         str(args.get("details", "")))

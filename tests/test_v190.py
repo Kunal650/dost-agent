@@ -275,7 +275,7 @@ class WiringTests(unittest.TestCase):
     def test_web_card_and_version(self):
         self.assertIn("Countdown · ⚖️ Wazan", PAGE)
         self.assertIn("/convert 5 km mile", PAGE)
-        self.assertEqual(__version__, "3.3.0")
+        self.assertEqual(__version__, "3.4.0")
 
 
 if __name__ == "__main__":

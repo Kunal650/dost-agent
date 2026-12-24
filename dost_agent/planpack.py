@@ -230,10 +230,16 @@ def queue_list(workspace: Path, now: datetime | None = None) -> str:
         except (TypeError, ValueError):
             snoozes = 0
         taala = f" 🔁×{snoozes}" if snoozes > 0 else ""
+        try:
+            edits = int(item.get("edits", 0))
+        except (TypeError, ValueError):
+            edits = 0
+        badla = f" ✏️×{edits}" if edits > 0 else ""
         lines.append(f"   {i}. {icon} {item['platform']} — \"{naam[:60]}\""
-                     f"{thumb}{taala} · {haal}")
+                     f"{thumb}{taala}{badla} · {haal}")
     lines.append("Asal publish: /publish queue confirm <n> · "
                  "Time badlo: /publish queue snooze <n> kal 20:00 · "
+                 "Title badlo: /publish queue title <n> Naya Title · "
                  "Hatao: /publish queue hatao <n>")
     return "\n".join(lines)
 
@@ -361,6 +367,78 @@ def queue_snooze(workspace: Path, rest: str,
             f"/publish queue confirm {new_number}")
 
 
+_TITLE_HELP = (
+    "✏️ Title badalna aise likho dost:\n"
+    "   /publish queue title 1 Naya Title\n"
+    "   (Instagram item par yahi caption badlega)")
+
+# YouTube title / Instagram caption ki asal platform limit.
+_QUEUE_LABEL_LIMITS = {"youtube": 100, "instagram": 2200}
+
+
+def queue_title_edit(workspace: Path, rest: str,
+                     now: datetime | None = None) -> str:
+    """Queue item ka title (YouTube) / caption (Instagram) badlo —
+    hata kar dobara jodne ki zaroorat nahi, time/file/thumbnail sab
+    waisa hi rehta hai.
+
+    Sirf naam badalta hai: auto-publish phir bhi kabhi nahi hoga,
+    asal publish user ke /publish queue confirm se hi hoga. Limit se
+    lamba naam chupchaap kaata nahi jata — saaf mana, queue waisi hi.
+    """
+    now = now or datetime.now()
+    workspace = Path(workspace)
+    bits = " ".join(str(rest or "").split()).split(None, 1)
+    if not bits:
+        return _TITLE_HELP
+    try:
+        number = int(bits[0].lstrip("#"))
+    except ValueError:
+        return _TITLE_HELP
+    items = _queue_items(workspace)
+    if not 1 <= number <= len(items):
+        return (f"📤 Queue mein #{number} hai hi nahi dost "
+                f"({len(items)} item hain). /publish queue list dekho.")
+    item = items[number - 1]
+    field = "title" if item["platform"] == "youtube" else "caption"
+    label_word = "Title" if field == "title" else "Caption"
+    new_label = bits[1].strip() if len(bits) > 1 else ""
+    if not new_label:
+        return _TITLE_HELP
+    limit = _QUEUE_LABEL_LIMITS[item["platform"]]
+    if len(new_label) > limit:
+        return (f"✏️ {label_word} {len(new_label)} character hai dost — "
+                f"{item['platform']} ki limit {limit} hai. Chhota karke "
+                "phir do, queue waisi hi rakhi hai (kaata nahi gaya).")
+    old_label = str(item.get(field) or "")
+    if new_label == old_label:
+        return (f"📤 Queue #{number} ka {label_word.lower()} pehle se "
+                f"wahi hai dost: \"{old_label[:60]}\". Kuch nahi badla.")
+    target = item.get("file") or item.get("video_url") or ""
+    for i, other in enumerate(items, 1):
+        if other is not item and other["platform"] == item["platform"] \
+                and other["when"] == item["when"] \
+                and (other.get("file") or other.get("video_url")
+                     or "") == target \
+                and str(other.get(field) or "") == new_label:
+            return (f"📤 Wahi item us time par queue #{i} mein pehle se "
+                    "hai dost — dobara nahi rakha, queue waisi hi hai.")
+    try:
+        edits = int(item.get("edits", 0))
+    except (TypeError, ValueError):
+        edits = 0
+    item[field] = new_label
+    item["edits"] = edits + 1
+    item["updated"] = now.isoformat(timespec="seconds")
+    _save(workspace, QUEUE_FILE, {"queue": items})
+    when = datetime.fromisoformat(item["when"])
+    return (f"✏️ {label_word} badal diya dost: {item['platform']} "
+            f"\"{old_label[:60]}\" → \"{new_label[:60]}\" "
+            f"({when.strftime('%d %b, %I:%M %p')} waisa hi).\n"
+            "Auto-publish phir bhi NAHI hoga — asal publish: "
+            f"/publish queue confirm {number}")
+
+
 def queue_confirm(workspace: Path, number_text: str, http_fn=None) -> str:
     """User khud 'confirm' likhe tabhi asal publish (CLI command se)."""
     items = _queue_items(workspace)
@@ -435,13 +513,15 @@ def queue_panel(workspace: Path, now: datetime | None = None) -> list[dict]:
             "thumbnail": bool(item.get("thumbnail")),
             "snoozes": item.get("snoozes", 0)
             if isinstance(item.get("snoozes", 0), int) else 0,
+            "edits": item.get("edits", 0)
+            if isinstance(item.get("edits", 0), int) else 0,
         })
     return out
 
 
 def publish_queue_command(workspace: Path, text: str,
                           now: datetime | None = None, http_fn=None) -> str:
-    """/publish queue add|list|snooze|hatao|confirm ..."""
+    """/publish queue add|list|snooze|title|hatao|confirm ..."""
     parts = str(text or "").strip().split(None, 2)
     action = parts[0].lower() if parts else "list"
     if action in ("list", "dikhao", "queue", ""):
@@ -453,6 +533,8 @@ def publish_queue_command(workspace: Path, text: str,
         return queue_add(workspace, parts[1], parts[2], now)
     if action in ("snooze", "badlo", "taalo", "talo", "aage"):
         return queue_snooze(workspace, " ".join(parts[1:]), now)
+    if action in ("title", "naam", "rename", "edit", "caption"):
+        return queue_title_edit(workspace, " ".join(parts[1:]), now)
     if action in ("hatao", "remove", "delete", "band"):
         return queue_remove(workspace, parts[1] if len(parts) > 1 else "")
     if action in ("confirm", "pakka", "publish"):
