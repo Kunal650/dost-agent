@@ -28,7 +28,7 @@ class FakeStream:
 
 class TestVersion(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "3.4.0")
+        self.assertEqual(__version__, "3.5.0")
 
 
 class TestUtf8Console(unittest.TestCase):

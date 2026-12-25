@@ -25,7 +25,7 @@ class V140Tests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(__version__, "3.4.0")
+        self.assertEqual(__version__, "3.5.0")
 
     def test_demo_assets_exist_and_labelled(self):
         gif = ROOT / "docs" / "demo.gif"

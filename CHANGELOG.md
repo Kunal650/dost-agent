@@ -1,5 +1,29 @@
 # Changelog — Dost Agent
 
+## v3.5.0 — 2026-12-25
+
+- 🌐 **Search cache + "aur results" pagination** — ek search mein ab
+  20 tak results aate hain, pehle 8 dikhte hain, baaki
+  `/search aur` ya bolkar "aur results dikhao" / "और रिज़ल्ट दिखाओ"
+  se milte hain — bina dobara internet chalaye, numbering lagatar
+  (9, 10, … 20), aakhir mein "Bas dost, kul 20 results the".
+  Wahi query thodi der mein phir maango to cache se turant jawab
+  aata hai aur saaf likha aata hai kitna purana hai ("♻️ Cache se
+  mila (3 minute purana) — ye taaza search nahi hai"); khabar wali
+  query ka cache 5 minute, aam search ka 15 minute, uske baad
+  taaza search hota hai — purane results taaza kehkar kabhi nahi
+  dikhte. Cache chhod kar taaza chahiye to `/search taaza <query>`.
+  Cache sirf chalte process ki memory mein hai (koi file nahi),
+  fail/khaali search cache nahi hoti, aur briefing ki saved search
+  hamesha taaza chalti hai. Model tool `web_search` ko bhi
+  `page=2` (agle results) aur `fresh=true` mile; web Ctrl+K
+  palette mein "aur results dikhao" joda.
+- Tests 537/537 (521 + 16 naye test_v350: pehla page/aur hint,
+  bina-network agle page, cache umar label, fresh bypass, khabar/
+  aam TTL, TTL ke baad aur = taaza search, fail/khaali cache nahi,
+  command roop, provider se 20 results, cache had 10, intent/tool/
+  briefing wiring), verify_skills PASS 800.
+
 ## v3.4.0 — 2026-12-24
 
 - ✏️ **Publish queue title/caption edit** — queue mein rakha title

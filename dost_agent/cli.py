@@ -62,7 +62,7 @@ from .publish import publish_command
 HELP = """Commands:
   /remember <baat>   MEMORY.md mein hamesha ke liye yaad karo
   /memory            Memory file dikhao
-  /search <query>    Internet search sources+date ke saath, free bina key
+  /search <query>    Internet search sources+date ke saath, free bina key (/search aur = agle results bina dobara search, /search taaza <query> = cache chhod kar taaza)
   /news [topic]      Taaza khabar search (jaise /news cricket)
   /page <url>        Web page kholkar padho (summary + source)
   /note <baat>       Note save karo

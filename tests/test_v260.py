@@ -121,7 +121,9 @@ class ProviderTest(unittest.TestCase):
         with patch("dost_agent.websearch.web_search",
                    return_value="ok") as mock:
             self.assertEqual(search_command("news cricket"), "ok")
-            mock.assert_called_with("cricket", news=True)
+            mock.assert_called_with(
+                "cricket", news=True, fresh=False, fetch=None,
+                api_fetch=None, environ=None, now=None, use_cache=None)
         self.assertIn("TAVILY_API_KEY", search_command(""))
 
 

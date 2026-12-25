@@ -620,8 +620,9 @@ def saved_search_briefing_lines(workspace: Path, fetch=None,
     lines = []
     for item in items[:3]:  # briefing lambi na ho
         try:
+            # Briefing hamesha taaza: search cache na padho, na likho.
             result = web_search(item["query"], limit=limit, fetch=fetch,
-                                news=item["news"])
+                                news=item["news"], use_cache=False)
         except Exception:
             continue
         if result.startswith("🌐 Internet search nahi chala") or \

@@ -54,9 +54,11 @@ _spec("csv_summary", "📁 File", "CSV ka saar: rows, columns, number total/aver
       {"path": _S + ("CSV file ka path",)}, {"path": "exports/kharcha.csv"})
 _spec("remember", "🧠 Memory", "Baat MEMORY.md mein hamesha ke liye yaad karo",
       {"text": _S + ("yaad rakhne wali baat",)}, {"text": "jo baat yaad rakhni hai"})
-_spec("web_search", "🌐 Internet", "Internet search sources+date ke saath, free bina API key (taaza khabar ke liye news=true)",
+_spec("web_search", "🌐 Internet", "Internet search sources+date ke saath, free bina API key (taaza khabar ke liye news=true; agle results ke liye page=2; cache chhod kar taaza ke liye fresh=true)",
       {"query": _S + ("search query, Hindi/Devanagari bhi",),
-       "news": _O + ("true = taaza khabar wala search",)},
+       "news": _O + ("true = taaza khabar wala search",),
+       "page": _O + ("agle results ka page, jaise 2",),
+       "fresh": _O + ("true = cache chhod kar taaza search",)},
       {"query": "aaj ka cricket score", "news": ""})
 _spec("web_page", "🌐 Internet", "Search result/page kholkar padho, main text summary (private address band)",
       {"url": _S + ("https:// wala URL",)}, {"url": "https://example.com/news"})
@@ -700,7 +702,10 @@ class ToolBox:
                     return self.search_fn(str(args.get("query", "")))
                 news = str(args.get("news", "")).strip().lower() in (
                     "true", "1", "yes", "haan", "khabar", "news")
-                return web_search(str(args.get("query", "")), news=news)
+                fresh = str(args.get("fresh", "")).strip().lower() in (
+                    "true", "1", "yes", "haan", "taaza", "taza")
+                return web_search(str(args.get("query", "")), news=news,
+                                  page=args.get("page", 1), fresh=fresh)
             if name == "web_page":
                 from .websearch import page_read
 

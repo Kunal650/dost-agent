@@ -53,6 +53,7 @@ _PATTERNS = [
     (r"^(?:wazan|वज़न|वजन)\s+(?:report|रिपोर्ट)\s*(?:dikhao|batao|दिखाओ|बताओ)?\s*$", "wazan_report"),
     (r"^(?:wazan|वज़न|वजन)\s+(?:likho|लिखो)?\s*(\d+(?:\.\d+)?)\s*(?:kg|kilo|किलो)?\s*$", "wazan"),
     (r"^(?:bmi|बीएमआई)\s+(\d+(?:\.\d+)?\s+\d+(?:\.\d+)?)$", "bmi"),
+    (r"^(?:aur|more|और)\s+(?:results?|रिज़ल्ट|रिजल्ट)(?:\s+(?:dikhao|batao|दिखाओ|बताओ))?$", "search_more"),
     (r"^(?:internet|web|online|इंटरनेट|वेब)\s+(?:par|पर)\s+(?:dhoondho|dhundho|search\s+karo|khojo|ढूंढो|खोजो|सर्च\s+करो)\s*[:\-]?\s*(.+)$", "web_search"),
     (r"^(?:search\s+karo|dhoondho|dhundho|khojo|सर्च\s+करो|ढूंढो|खोजो)\s*[:\-]?\s*(.+)$", "web_search"),
     (r"^(?:taaza|taza|latest|ताज़ा|ताजा)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|sunao|बताओ|दिखाओ))?\s*[:\-]?\s*(.*)$", "web_news"),
@@ -245,6 +246,10 @@ def route_intent(workspace: Path, text: str) -> str | None:
             from .health import bmi_command
 
             return bmi_command(workspace, arg)
+        if name == "search_more":
+            from .websearch import more_results
+
+            return more_results()
         if name == "web_search":
             from .websearch import web_search
 
