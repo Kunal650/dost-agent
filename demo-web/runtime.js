@@ -39,17 +39,23 @@
     });
     net.tools.forEach(function (a) {
       (a.tools || []).forEach(function (t) {
-        if (typeof t === "string" && !/^https?:\/\//.test(t) && !names[t])
+        if (typeof t === "string" && !/^https?:\/\//.test(t) && !/^website_/.test(t) && !names[t])
           throw new Error("agent " + a.name + " references unknown agent " + t);
       });
     });
     return names;
   }
 
+  var catalog = null; /* full 800-skill catalog from skills.json, sample until loaded */
   function searchSkills(q) {
     q = (q || "").toLowerCase().trim();
-    if (!q) return SKILLS.slice();
-    return SKILLS.filter(function (s) { return (s[0] + " " + s[1]).indexOf(q.replace(/\s+/g, "-")) >= 0 || (s[0] + " " + s[1]).indexOf(q) >= 0; });
+    var pool = catalog || SKILLS.map(function (s) { return { name: s[0], category: s[1], triggers: [] }; });
+    var hits = !q ? pool : pool.filter(function (s) {
+      var hay = (s.name + " " + s.category + " " + (s.triggers || []).join(" ")).toLowerCase();
+      return hay.indexOf(q) >= 0 || hay.indexOf(q.replace(/\s+/g, "-")) >= 0 ||
+        q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    return hits.map(function (s) { return [s.name, s.category]; });
   }
 
   /* Site actions: grounded capabilities the agent may call. Writes and
@@ -133,7 +139,7 @@
       var q = t.replace(/skill(s)?( search| dhundho| dhoondho| dikhao)?/g, "").trim();
       return callAction("search_skills", { query: q }).then(function (hits) {
         return { agent: "skill_finder", reply: hits.length
-          ? "🔎 " + hits.length + " skill mili (poori 800 skills ka catalog GitHub par hai):\n" + hits.slice(0, 10).map(function (s) { return "• " + s[0] + " (" + s[1] + ")"; }).join("\n")
+          ? "🔎 " + hits.length + " skill mili (800 skills ke catalog se):\n" + hits.slice(0, 10).map(function (s) { return "• " + s[0] + " (" + s[1] + ")"; }).join("\n")
           : "Is naam ki skill demo catalog mein nahi mili. Categories: " + CATEGORIES.join(", ") + ". Poori 800 skills: github.com/Kunal650/dost-agent" };
       });
     }
@@ -142,24 +148,74 @@
     return Promise.resolve({ agent: "dost", reply: "Samajh gaya, par is browser demo mein main 4 kaam pakke karta hoon: reminder, kharcha, kahani hook, skill search. Ek try karke dekho — ya neeche apni LLM key (BYOK) lagao to poori chat chalegi. Poora Dost Agent (800 skills, 80 tools) PC par free chalta hai: github.com/Kunal650/dost-agent" });
   }
 
-  /* Optional BYOK: visitor router + key. Key goes ONLY to that router. */
-  function routeBYOK(text) {
+  /* Optional BYOK: visitor router + key. Key goes ONLY to that router.
+     The front agent runs on the visitor's model with the published network
+     instructions and website_* tools; write/irreversible tool calls still
+     need visitor confirmation. Defaults match agent-manifest.json. */
+  var BYOK_DEFAULTS = { url: "https://api.otari.ai/api/v1", model: "alibaba/qwen3.8-flash" };
+  var TOOL_DEFS = [
+    ["website_search_skills", "Search the published Dost Agent skills catalog (800 skills).", { query: { type: "string", description: "Search words, e.g. thumbnail" } }, ["query"]],
+    ["website_list_reminders", "List reminders stored in the visitor's browser.", {}, []],
+    ["website_add_reminder", "Add a reminder to the visitor's browser storage, after visitor confirmation.", { text: { type: "string" }, when: { type: "string", description: "e.g. kal 10:00" } }, ["text", "when"]],
+    ["website_list_expenses", "List kharcha entries and total from the visitor's browser.", {}, []],
+    ["website_add_expense", "Add a kharcha entry, after visitor confirmation.", { label: { type: "string" }, amount: { type: "number", description: "Rupees" } }, ["label", "amount"]],
+    ["website_clear_local_data", "Delete all locally stored reminders/expenses. Irreversible; requires explicit visitor confirmation.", {}, []]
+  ];
+  function byokTools() {
+    var tools = TOOL_DEFS.map(function (d) {
+      return { type: "function", function: { name: d[0], description: d[1],
+        parameters: { type: "object", properties: d[2], required: d[3] } } };
+    });
+    (network ? network.tools : []).forEach(function (a) {
+      if (a.name !== "dost") tools.push({ type: "function", function: {
+        name: a.name, description: a.function.description, parameters: a.function.parameters } });
+    });
+    return tools;
+  }
+  function runToolCall(call, confirmFn) {
+    var name = call.function.name, args = {};
+    try { args = JSON.parse(call.function.arguments || "{}"); } catch (e) { args = {}; }
+    if (name.indexOf("website_") === 0)
+      return callAction(name.slice(8), args, confirmFn)
+        .then(function (r) { return JSON.stringify(r); })
+        .catch(function (e) { return "Error from tool: " + e.message; });
+    /* Specialist agent: run the grounded offline routing for its request. */
+    return routeOffline(String(args.request || ""), confirmFn)
+      .then(function (r) { return r.reply; })
+      .catch(function (e) { return "Error from tool: " + e.message; });
+  }
+  function routeBYOK(text, confirmFn) {
     var cfg = store.get("byok", null);
-    if (!cfg || !cfg.url || !cfg.model) return null;
+    if (!cfg || !cfg.key) return null;
+    cfg = { url: cfg.url || BYOK_DEFAULTS.url, model: cfg.model || BYOK_DEFAULTS.model, key: cfg.key };
     var front = network.tools.filter(function (a) { return a.name === "dost"; })[0];
-    return fetch(cfg.url.replace(/\/$/, "") + "/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + (cfg.key || "") },
-      body: JSON.stringify({ model: cfg.model, messages: [
-        { role: "system", content: front ? front.instructions : "You are Dost, a Hinglish agent." },
-        { role: "user", content: text } ] })
-    }).then(function (r) { if (!r.ok) throw new Error("router HTTP " + r.status); return r.json(); })
-      .then(function (j) { return { agent: "dost (BYOK: " + cfg.model + ")", reply: j.choices[0].message.content }; });
+    var messages = [
+      { role: "system", content: front ? front.instructions : "You are Dost, a Hinglish agent." },
+      { role: "user", content: text } ];
+    function step(n) {
+      return fetch(cfg.url.replace(/\/$/, "") + "/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.key },
+        body: JSON.stringify({ model: cfg.model, messages: messages, tools: byokTools() })
+      }).then(function (r) { if (!r.ok) throw new Error("router HTTP " + r.status); return r.json(); })
+        .then(function (j) {
+          var msg = j.choices[0].message;
+          if (!msg.tool_calls || !msg.tool_calls.length || n >= 6)
+            return { agent: "dost (BYOK: " + cfg.model + ")", reply: msg.content || "" };
+          messages.push(msg);
+          return Promise.all(msg.tool_calls.map(function (c) {
+            return runToolCall(c, confirmFn).then(function (out) {
+              messages.push({ role: "tool", tool_call_id: c.id, content: String(out).slice(0, 4000) });
+            });
+          })).then(function () { return step(n + 1); });
+        });
+    }
+    return step(0);
   }
 
   function ask(text, confirmFn) {
     var byok = null;
-    try { byok = routeBYOK(text); } catch (e) { byok = null; }
+    try { byok = routeBYOK(text, confirmFn); } catch (e) { byok = null; }
     if (byok) return byok.catch(function (e) {
       return routeOffline(text, confirmFn).then(function (r) {
         r.reply = "⚠️ BYOK router fail (" + e.message + ") — offline mode se jawab:\n" + r.reply; return r; });
@@ -185,9 +241,11 @@
   function boot() {
     return Promise.all([
       fetch("agent-manifest.json").then(function (r) { return r.json(); }).catch(function () { return null; }),
-      fetch("dost_agent.network.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+      fetch("dost_agent.network.json").then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch("skills.json").then(function (r) { return r.json(); }).catch(function () { return null; })
     ]).then(function (res) {
       manifest = res[0]; network = res[1];
+      if (res[2] && Array.isArray(res[2].skills)) catalog = res[2].skills;
       if (!network) throw new Error("dost_agent.network.json load nahi hua (file:// par fetch band ho sakta hai — http server se kholo)");
       validateNetwork(network);
       return { manifest: manifest, network: network };

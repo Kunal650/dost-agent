@@ -12,7 +12,8 @@ Hinglish agent network seedha visitor ke browser mein chalta hai.
 | `dost_agent.network.json` | Agent network definition (Neuro SAN data model, JSON serialization): `dost` front agent → `reminder_agent`, `kharcha_agent`, `kahani_agent`, `skill_finder` |
 | `agent.json` | Same network definition (plain naam wala alias) |
 | `links.json` | Peer-network link map (abhi khaali — koi default peer nahi) |
-| `runtime.js` | Browser runtime: network load + validate, offline Hinglish routing, site actions par confirmation, optional BYOK, peer discovery |
+| `runtime.js` | Browser runtime: network load + validate, offline Hinglish routing, site actions par confirmation, optional BYOK (tool-calling loop), peer discovery |
+| `skills.json` | Poori 800 skills ka catalog (`skills/index.json` se generate) — search isi par chalta hai |
 
 Spec: *Minimum Viable Specification for a Worldwide Agentic Web*, MVP
 Profile 0.3 (Cognizant AI Lab) — https://github.com/cognizant-ai-labs/agentic-web
@@ -25,7 +26,10 @@ python -m http.server 8080 --directory demo-web
 ```
 
 `file://` se kholne par browser JSON fetch rok sakta hai — http server use karo.
-Public hosting: koi bhi static host (GitHub Pages / Netlify / Vercel).
+Public hosting: GitHub Pages — yehi files `docs/demo-web/` mein bhi rakhi hain
+(Pages source `docs/` ho ya repo root, dono par URL
+`https://kunal650.github.io/dost-agent/demo-web/` banta hai). Ek jagah badlo
+to doosri jagah copy karna mat bhoolo: `cp demo-web/* docs/demo-web/`.
 Public agent files par `Access-Control-Allow-Origin: *` hona chahiye taaki
 doosri agentic sites is network ko padh sakein (GitHub Pages ye default deta hai).
 

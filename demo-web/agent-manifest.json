@@ -1,1 +1,102 @@
-{"actions":{"agentTools":[{"description":"Search the published Dost Agent skills catalog (800 skills).","effect":"read","name":"search_skills"},{"description":"List reminders stored in the visitor's browser.","effect":"read","name":"list_reminders"},{"description":"Add a reminder to the visitor's browser storage, after visitor confirmation.","effect":"write","name":"add_reminder"},{"description":"List kharcha entries and total from the visitor's browser.","effect":"read","name":"list_expenses"},{"description":"Add a kharcha entry, after visitor confirmation.","effect":"write","name":"add_expense"},{"description":"Delete all locally stored reminders/expenses. Requires explicit visitor confirmation.","effect":"irreversible","name":"clear_local_data"}]},"allowed_peers":[],"description":"Dost Agent — free open-source Hindi/Hinglish personal agent (800 skills, 80 tools) as an open agentic website. Runs in the visitor's browser; no server, no paid API. Offline rule-based mode by default, optional visitor Bring-Your-Own-Key for any OpenAI-compatible router.","homepage":"https://github.com/Kunal650/dost-agent","license":"MIT","llm_router":{"default":"offline-rule-based (no key, no network call)","mode":"byok-optional","note":"Visitor key, if entered, is stored only in this origin's localStorage and sent only to the router URL the visitor selected. It is never sent to peer sites.","protocol":"openai-compatible"},"name":"dost-agent","networks":[{"description":"Hinglish front agent delegating to reminder, kharcha, kahani and skill-finder specialist agents.","front_man":"dost","hocon":"dost_agent.network.json","name":"dost_agent"}],"peer_policy":"ask","runtime":"runtime.js","spec":"worldwide-agentic-web-mvp-0.3","version":"3.7.0"}
+{
+  "name": "dost-agent",
+  "brand": "Dost Agent — Browser Demo",
+  "version": "3.7.0",
+  "license": "MIT",
+  "description": "Dost Agent — free open-source Hindi/Hinglish personal agent (800 skills, 80 tools) as an open agentic website. Runs in the visitor's browser; no server, no paid API. Offline rule-based mode by default, optional visitor Bring-Your-Own-Key for any OpenAI-compatible router.",
+  "homepage": "https://github.com/Kunal650/dost-agent",
+  "spec": "worldwide-agentic-web-mvp-0.3",
+  "runtime": "runtime.js",
+  "networks": [
+    {
+      "name": "dost_agent",
+      "front_man": "dost",
+      "hocon": "./dost_agent.network.json",
+      "description": "Hinglish front agent delegating to reminder, kharcha, kahani and skill-finder specialist agents.",
+      "tags": [
+        "agentified-website",
+        "hindi",
+        "hinglish"
+      ],
+      "sample_queries": [
+        "kal 10 baje video banana yaad dilana",
+        "aaj 250 rupaye chai-nashta kharcha",
+        "hindi suspense kahani ka hook chahiye",
+        "skill search thumbnail",
+        "mera total kharcha kitna hai"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "protocol": "openai-compatible",
+    "mode": "byok-optional",
+    "default": "offline-rule-based (no key, no network call) until the visitor saves their own key",
+    "note": "Visitor key, if entered, is stored only in this origin's localStorage and sent only to the router URL the visitor selected. It is never sent to peer sites."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No default partner. A peer site is contacted only at a URL the visitor enters, after the visitor agrees."
+  },
+  "actions": {
+    "version": 1,
+    "agentTools": [
+      "search_skills",
+      "list_reminders",
+      "add_reminder",
+      "list_expenses",
+      "add_expense",
+      "clear_local_data"
+    ],
+    "effects": {
+      "read": [
+        "search_skills",
+        "list_reminders",
+        "list_expenses"
+      ],
+      "write": [
+        "add_reminder",
+        "add_expense"
+      ],
+      "irreversible": [
+        "clear_local_data"
+      ]
+    },
+    "catalog": [
+      {
+        "name": "search_skills",
+        "effect": "read",
+        "description": "Search the published Dost Agent skills catalog (800 skills)."
+      },
+      {
+        "name": "list_reminders",
+        "effect": "read",
+        "description": "List reminders stored in the visitor's browser."
+      },
+      {
+        "name": "add_reminder",
+        "effect": "write",
+        "description": "Add a reminder to the visitor's browser storage, after visitor confirmation."
+      },
+      {
+        "name": "list_expenses",
+        "effect": "read",
+        "description": "List kharcha entries and total from the visitor's browser."
+      },
+      {
+        "name": "add_expense",
+        "effect": "write",
+        "description": "Add a kharcha entry, after visitor confirmation."
+      },
+      {
+        "name": "clear_local_data",
+        "effect": "irreversible",
+        "description": "Delete all locally stored reminders/expenses. Requires explicit visitor confirmation."
+      }
+    ]
+  }
+}

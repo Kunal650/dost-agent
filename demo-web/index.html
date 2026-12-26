@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dost Agent — Browser Demo | Open Agentic Web</title>
 <meta name="description" content="Dost Agent: free open-source Hindi/Hinglish personal agent (800 skills) running entirely in your browser. No server, no paid API.">
+<link rel="agent-manifest" type="application/json" href="agent-manifest.json">
 <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
 <style>
 :root{--bg:#0f1220;--card:#1a1f36;--text:#eef0ff;--muted:#a7abd0;--accent:#ffb340;--ok:#3ddc97}
@@ -49,8 +50,8 @@ details summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-
       <button class="chip" data-q="mera total kharcha kitna hai">🧾 Total kharcha</button>
     </div>
     <form class="row" id="askform">
-      <input id="q" placeholder="Hinglish mein bolo… jaise: kal 9 baje gym yaad dilana" autocomplete="off">
-      <button type="submit">Bhejo</button>
+      <input id="q" data-agent-check="input" placeholder="Hinglish mein bolo… jaise: kal 9 baje gym yaad dilana" autocomplete="off">
+      <button type="submit" data-agent-check="send">Bhejo</button>
     </form>
     <p><small>Write actions (reminder/kharcha save) se pehle Dost confirmation maangta hai. Sab data isi browser ke localStorage mein rehta hai.</small></p>
     <button class="ghost" id="clear">🗑️ Mera local data delete karo</button>
@@ -59,7 +60,7 @@ details summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-
   <div class="card">
     <h3>🔎 Skills search (800 skills catalog)</h3>
     <div class="row"><input id="skillq" placeholder="jaise: hook, thumbnail, reel, kahani"><button id="skillbtn">Search</button></div>
-    <p id="skillout"><small>Demo mein catalog ka sample hai; poori 800 skills GitHub repo mein hain.</small></p>
+    <p id="skillout"><small>Poori 800 skills ka catalog yahin search hota hai (skills.json).</small></p>
   </div>
 
   <div class="card">
@@ -68,11 +69,11 @@ details summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-
       <p><small>Koi bhi OpenAI-compatible router (jaise Mozilla Otari, OpenRouter, Groq) chalega.
       Key sirf is browser mein save hoti hai aur sirf tumhare chune router ko jaati hai — peer sites ko kabhi nahi.</small></p>
       <div class="grid">
-        <input id="byok-url" placeholder="Router URL, jaise https://api.otari.ai/api/v1">
-        <input id="byok-model" placeholder="Model, jaise alibaba/qwen3.8-flash">
-        <input id="byok-key" type="password" placeholder="Tumhari API key (sirf yahin rehti hai)">
+        <input id="byok-url" value="https://api.otari.ai/api/v1" placeholder="Router URL, jaise https://api.otari.ai/api/v1">
+        <input id="byok-model" value="alibaba/qwen3.8-flash" placeholder="Model, jaise alibaba/qwen3.8-flash">
+        <input id="byok-key" data-agent-check="key" type="password" placeholder="Tumhari API key (sirf yahin rehti hai)">
       </div>
-      <div class="row"><button id="byok-save">Save karo</button><button class="ghost" id="byok-clear">Key hatao</button></div>
+      <div class="row"><button id="byok-save" data-agent-check="key-save">Save karo</button><button class="ghost" id="byok-clear">Key hatao</button></div>
       <p><small id="byok-status"></small></p>
     </details>
   </div>
@@ -143,7 +144,7 @@ details summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-
       : "Demo catalog mein nahi mili — categories: " + window.DostAgentRuntime.categories.join(", ");
   });
   var byok = window.DostAgentRuntime.getBYOK();
-  if (byok) document.getElementById("byok-status").textContent = "BYOK on hai: " + byok.model + " @ " + byok.url;
+  if (byok && byok.key) document.getElementById("byok-status").textContent = "BYOK on hai: " + (byok.model || "alibaba/qwen3.8-flash") + " @ " + (byok.url || "https://api.otari.ai/api/v1");
   document.getElementById("byok-save").addEventListener("click", function () {
     window.DostAgentRuntime.saveBYOK({ url: document.getElementById("byok-url").value.trim(),
       model: document.getElementById("byok-model").value.trim(), key: document.getElementById("byok-key").value.trim() });
