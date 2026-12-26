@@ -4,10 +4,11 @@ emoji: 🤝
 colorFrom: green
 colorTo: blue
 sdk: gradio
+sdk_version: 6.34.0
 app_file: app.py
 pinned: false
 license: mit
-short_description: Free Hinglish AI agent ka demo — asli agent PC par local chalta hai
+short_description: Hinglish AI agent demo — asli agent PC par local, free
 ---
 
 # 🤝 Dost Agent — Hinglish Demo (Hugging Face Space)

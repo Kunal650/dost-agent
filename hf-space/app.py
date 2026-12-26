@@ -120,14 +120,46 @@ def _history_user_texts(history):
     return texts
 
 
+def _clean_numbers(text):
+    """1,250 / 1,25,000 jaise comma wale number ko 1250 / 125000 banao."""
+    return re.sub(r"(?<=\d),(?=\d)", "", text)
+
+
+def _kharcha_amount(text):
+    """Ek kharcha message se sirf kharche ki rakam nikalo (date/quantity nahi).
+
+    Pehle ₹/Rs/rupaye ke paas wali rakam, phir 'kharcha/expense' se just
+    pehle wali, warna pehli rakam. Kuch na mile to None.
+    """
+    low = _clean_numbers(text.lower())
+    m = re.search(r"(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)", low)
+    if not m:
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(?:rupaye|rupees|rs\.?|₹)", low)
+    if not m:
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(?:ka\s+)?(?:kharcha|expense)", low)
+    if not m:
+        m = re.search(r"\d+(?:\.\d+)?", low)
+    return float(m.group(1) if m.lastindex else m.group(0)) if m else None
+
+
 def _kharcha_total(history, current_text):
     total = 0.0
     for text in _history_user_texts(history) + [current_text]:
         low = text.lower()
         if "kharcha" in low or "expense" in low:
-            for num in re.findall(r"\d+(?:\.\d+)?", low):
-                total += float(num)
+            amount = _kharcha_amount(text)
+            if amount:
+                total += amount
     return total
+
+
+def _fmt_num(value):
+    """Badi rakam ko 1.23457e+06 ki jagah poora number dikhao."""
+    if isinstance(value, float):
+        if value == int(value) and abs(value) < 1e15:
+            return str(int(value))
+        return f"{value:.10g}"
+    return str(value)
 
 
 def _match_skill(low):
@@ -140,13 +172,15 @@ def _match_skill(low):
 
 
 def respond(message, history):
-    text = (message or "").strip()
+    # Bahut lamba input demo ko slow/echo na kare — pehle 2000 akshar kaafi hain.
+    text = (message or "").strip()[:2000]
     low = text.lower()
     if not text:
         return "Kuch likho dost — `madad` likhoge to demo commands dikha dunga. 🤝"
 
     # --- madad / greeting ---
-    if low in ("madad", "help", "commands", "kya kar sakte ho", "kya kar sakte ho?"):
+    if low in ("madad", "help", "commands", "kya kar sakte ho", "kya kar sakte ho?",
+               "what can you do", "what can you do?"):
         return HELP_TEXT
     if re.search(r"\b(namaste|hello|hi|hey|namaskar)\b", low) and len(low) < 30:
         return GREETING
@@ -157,10 +191,10 @@ def respond(message, history):
         return "\n".join(lines)
 
     # --- kharcha total (pehle, warna kharcha-add mein fas jayega) ---
-    if "kharcha" in low and ("total" in low or "kitna" in low):
+    if ("kharcha" in low or "expense" in low) and ("total" in low or "kitna" in low):
         total = _kharcha_total(history, "")
         if total:
-            return (f"🧾 Is demo chat mein ab tak ka kharcha: **₹{total:g}**\n"
+            return (f"🧾 Is demo chat mein ab tak ka kharcha: **₹{_fmt_num(total)}**\n"
                     "_(Demo hai — refresh karte hi bhool jaunga. Asli agent mein "
                     "kharcha tumhari apni file mein hamesha ke liye save rehta hai.)_")
         return ("🧾 Abhi is chat mein koi kharcha nahi likha. Try karo: "
@@ -168,27 +202,37 @@ def respond(message, history):
 
     # --- kharcha add ---
     if ("kharcha" in low or "expense" in low) and re.search(r"\d", low):
-        amount = float(re.findall(r"\d+(?:\.\d+)?", low)[0])
+        amount = _kharcha_amount(text)
         total = _kharcha_total(history, text)
-        return (f"🧾 Kharcha note kar liya (demo): **₹{amount:g}** — is chat ka total ab **₹{total:g}**.\n"
+        return (f"🧾 Kharcha note kar liya (demo): **₹{_fmt_num(amount)}** — is chat ka total ab **₹{_fmt_num(total)}**.\n"
                 "Asli agent mein ye date ke saath save hota hai aur hafta/mahina report bhi milti hai.")
 
-    # --- reminder ---
-    if "yaad dila" in low or "reminder" in low:
+    # --- reminder (Hinglish + English "remind me") ---
+    if "yaad dila" in low or "reminder" in low or "remind me" in low:
         when = ""
-        m = re.search(r"(kal|aaj|parso)?\s*(\d{1,2}(?::\d{2})?)\s*baje", low)
+        m = re.search(r"(kal|aaj|parso)?\s*(\d{1,2})(?::(\d{2}))?\s*baje", low)
+        if not m:  # English: "remind me tomorrow at 10 / 10:30 to ..."
+            m = re.search(r"(tomorrow|today)?\s*(?:at\s+)?(\d{1,2})(?::(\d{2}))?\b", low)
+            if m and "remind" not in low:
+                m = None
         if m:
-            day = (m.group(1) or "aaj").capitalize()
-            when = f"{day} {m.group(2)}:00 baje — " if ":" not in m.group(2) else f"{day} {m.group(2)} baje — "
+            hour, minute = int(m.group(2)), int(m.group(3) or 0)
+            if hour <= 23 and minute <= 59:  # 25 baje jaisa galat time mat dikhao
+                day = {"tomorrow": "Kal", "today": "Aaj"}.get(
+                    m.group(1), (m.group(1) or "aaj").capitalize())
+                when = f"{day} {hour}:{minute:02d} baje — "
         kaam = re.sub(r"(kal|aaj|parso)?\s*\d{1,2}(:\d{2})?\s*baje", "", text, flags=re.I)
         kaam = re.sub(r"yaad dilana|yaad dila do|reminder( set)?( karo)?", "", kaam, flags=re.I)
+        kaam = re.sub(r"remind me( tomorrow| today)?( at \d{1,2}(:\d{2})?)?( to)?",
+                      "", kaam, flags=re.I)
         kaam = kaam.strip(" ,.-") or "tumhara kaam"
         return (f"✅ Reminder set (demo): {when}{kaam}\n"
                 "_(Demo mein ye sirf is chat tak hai. Asli agent PC par time par yaad dilata hai.)_")
 
     # --- kahani hook generator ---
-    if low.startswith("kahani hook"):
-        topic = text.split(":", 1)[1].strip() if ":" in text else "wo purani baat"
+    if low.startswith("kahani hook") or low.startswith("story hook"):
+        topic = text.split(":", 1)[1].strip()[:120] if ":" in text else ""
+        topic = topic or "wo purani baat"
         seed = sum(ord(c) for c in topic) % len(HOOK_TEMPLATES)
         return (HOOK_TEMPLATES[seed].format(topic=topic)
                 + "\n\nAur hook chahiye to topic badal kar phir maango — "
@@ -196,11 +240,11 @@ def respond(message, history):
 
     # --- calculator ---
     expr = re.sub(r"kitna hua|kitna|hisaab|calculate|=|\?", "", low).strip()
+    expr = _clean_numbers(expr)  # 1,250 + 750 bhi chale
     if re.fullmatch(r"[\d\s\.\+\-\*/%\(\)]+", expr) and re.search(r"\d\s*[\+\-\*/%]\s*\d", expr):
         try:
             result = _safe_calc(expr)
-            shown = f"{result:g}" if isinstance(result, float) else str(result)
-            return f"🧮 {expr} = **{shown}**"
+            return f"🧮 {expr} = **{_fmt_num(result)}**"
         except (ValueError, ZeroDivisionError, SyntaxError):
             return "🧮 Ye hisaab samajh nahi aaya dost — aise likho: `1250 + 750 kitna hua`"
 
