@@ -275,11 +275,15 @@ def respond(message, history):
 
 demo = gr.ChatInterface(
     fn=respond,
-    title="🤝 Dost Agent — Hinglish Demo",
+    title="🤝 Dost Agent — Hinglish AI Agent Demo",
     description=(
-        "**Demo mode** — bina API key, kuch save nahi hota. Asli Dost Agent "
-        "(800 skills, 80 tools, 573 tests) tumhare apne PC par local model se "
-        "free chalta hai: https://github.com/Kunal650/dost-agent"
+        "**800 skills wala free Hinglish personal AI agent** — ye uska public "
+        "**demo mode** hai: bina API key, rule-based jawab, kuch save nahi "
+        "hota. Asli Dost Agent (800 skills, 80 tools, 573 tests) tumhare apne "
+        "PC par local model se free aur private chalta hai: "
+        "[github.com/Kunal650/dost-agent](https://github.com/Kunal650/dost-agent) "
+        "⭐ Neeche example par click karo ya Hinglish mein likho — `madad` se "
+        "saare demo commands milenge."
     ),
     examples=[
         "kal 10 baje video banana yaad dilana",
@@ -287,6 +291,7 @@ demo = gr.ChatInterface(
         "kharcha total kitna hua",
         "hindi suspense kahani ka hook chahiye",
         "kahani hook: purani haveli",
+        "skills",
         "1250 + 750 kitna hua",
         "madad",
     ],
