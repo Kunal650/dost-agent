@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dost Agent — Browser Demo | Open Agentic Web</title>
+<meta name="description" content="Dost Agent: free open-source Hindi/Hinglish personal agent (800 skills) running entirely in your browser. No server, no paid API.">
+<link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+<style>
+:root{--bg:#0f1220;--card:#1a1f36;--text:#eef0ff;--muted:#a7abd0;--accent:#ffb340;--ok:#3ddc97}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.9rem;margin:.2em 0}.sub{color:var(--muted);line-height:1.55}
+.badge{display:inline-block;background:var(--card);border:1px solid #333a63;border-radius:999px;padding:3px 12px;margin:2px;font-size:.85rem}
+.card{background:var(--card);border:1px solid #333a63;border-radius:14px;padding:16px;margin:16px 0}
+#chat{min-height:220px;max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:12px;white-space:pre-wrap;line-height:1.5;max-width:92%}
+.me{align-self:flex-end;background:#2b3a7a}.dost{align-self:flex-start;background:#232a4d}
+.agent{font-size:.75rem;color:var(--accent);display:block;margin-bottom:4px}
+.row{display:flex;gap:8px;margin-top:12px}input,button,select{font:inherit;border-radius:10px;border:1px solid #3a4170;padding:11px 14px}
+input{flex:1;background:#12162b;color:var(--text)}button{background:var(--accent);color:#1a1200;border:0;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--text);border:1px solid #3a4170;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#232a4d;color:var(--text);border:1px solid #3a4170;font-weight:400}
+small{color:var(--muted)}a{color:var(--accent)}code{background:#12162b;padding:1px 6px;border-radius:6px}
+details summary{cursor:pointer;font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🤝 Dost Agent — Browser Demo</h1>
+  <p class="sub">Free open-source <b>Hindi/Hinglish personal agent</b> (800 skills, 80 tools) — ab seedha tumhare
+  <b>browser mein</b> chalta hai. Koi server nahi, koi paid API nahi, data sirf tumhare device par.
+  Ye ek <b>open agentic website</b> hai: agent network <code>dost_agent.network.json</code> mein publish hai,
+  <code>agent-manifest.json</code> use describe karta hai, aur <code>runtime.js</code> use yahin chalata hai.</p>
+  <div>
+    <span class="badge">800 skills</span><span class="badge">Hinglish</span><span class="badge">MIT open source</span>
+    <span class="badge">No server</span><span class="badge">Offline mode</span><span class="badge">Optional BYOK</span>
+  </div>
+  <p><small id="status">Runtime load ho raha hai…</small></p>
+
+  <div class="card">
+    <div id="chat" aria-live="polite"></div>
+    <div class="chips">
+      <button class="chip" data-q="kal 10 baje video banana yaad dilana">⏰ Reminder try karo</button>
+      <button class="chip" data-q="aaj 250 rupaye chai-nashta kharcha">💰 Kharcha jodo</button>
+      <button class="chip" data-q="hindi suspense kahani ka hook chahiye">🎯 Kahani hook</button>
+      <button class="chip" data-q="skill search thumbnail">🔎 Skill search</button>
+      <button class="chip" data-q="mera total kharcha kitna hai">🧾 Total kharcha</button>
+    </div>
+    <form class="row" id="askform">
+      <input id="q" placeholder="Hinglish mein bolo… jaise: kal 9 baje gym yaad dilana" autocomplete="off">
+      <button type="submit">Bhejo</button>
+    </form>
+    <p><small>Write actions (reminder/kharcha save) se pehle Dost confirmation maangta hai. Sab data isi browser ke localStorage mein rehta hai.</small></p>
+    <button class="ghost" id="clear">🗑️ Mera local data delete karo</button>
+  </div>
+
+  <div class="card">
+    <h3>🔎 Skills search (800 skills catalog)</h3>
+    <div class="row"><input id="skillq" placeholder="jaise: hook, thumbnail, reel, kahani"><button id="skillbtn">Search</button></div>
+    <p id="skillout"><small>Demo mein catalog ka sample hai; poori 800 skills GitHub repo mein hain.</small></p>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>⚙️ Apni LLM key lagao (optional BYOK) — bina key bhi demo chalta hai</summary>
+      <p><small>Koi bhi OpenAI-compatible router (jaise Mozilla Otari, OpenRouter, Groq) chalega.
+      Key sirf is browser mein save hoti hai aur sirf tumhare chune router ko jaati hai — peer sites ko kabhi nahi.</small></p>
+      <div class="grid">
+        <input id="byok-url" placeholder="Router URL, jaise https://api.otari.ai/api/v1">
+        <input id="byok-model" placeholder="Model, jaise alibaba/qwen3.8-flash">
+        <input id="byok-key" type="password" placeholder="Tumhari API key (sirf yahin rehti hai)">
+      </div>
+      <div class="row"><button id="byok-save">Save karo</button><button class="ghost" id="byok-clear">Key hatao</button></div>
+      <p><small id="byok-status"></small></p>
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>🌐 Doosri agentic website ko jodo (peer discovery)</summary>
+      <p><small>Kisi aur open agentic site ka <code>agent-manifest.json</code> URL do. Dost pehle tumse poochhega,
+      phir uska network padhkar agents dikhayega. Peer ka code kabhi execute nahi hota — sirf data padha jata hai.</small></p>
+      <div class="row"><input id="peer-url" placeholder="https://example.com/agent-manifest.json"><button id="peer-btn">Jodo</button></div>
+      <p id="peer-out"><small></small></p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Ye page kaise kaam karta hai</h3>
+    <ul>
+      <li><code>agent-manifest.json</code> — site ka machine-readable manifest (network, front agent, peer policy, site actions)</li>
+      <li><code>dost_agent.network.json</code> / <code>agent.json</code> — agent network: <b>dost</b> (front) → reminder, kharcha, kahani, skill-finder agents</li>
+      <li><code>runtime.js</code> — browser runtime: network validate karke chalata hai, site actions par confirmation leta hai</li>
+      <li>Poora Dost Agent (Python, local Ollama model, 800 skills, 80 tools): <a href="https://github.com/Kunal650/dost-agent">github.com/Kunal650/dost-agent</a> — MIT, free</li>
+    </ul>
+    <p><small>Open Agentic Web Challenge (Cognizant · MIT NANDA · Mozilla Otari · AWS) ke liye banaya gaya demo.
+    Instructions public hain by design — koi secret is page mein nahi hai.</small></p>
+  </div>
+</div>
+
+<script src="runtime.js"></script>
+<script>
+(function () {
+  var chat = document.getElementById("chat");
+  function add(text, cls, agent) {
+    var d = document.createElement("div"); d.className = "msg " + cls;
+    if (agent) { var s = document.createElement("span"); s.className = "agent"; s.textContent = "🤝 " + agent; d.appendChild(s); }
+    d.appendChild(document.createTextNode(text)); chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function confirmFn(label, effect) {
+    return window.confirm((effect === "irreversible" ? "⚠️ Ye wapas nahi hoga.\n" : "Confirm karo:\n") + label + "\n\nOK = haan, Cancel = nahi (kuch save nahi hoga)");
+  }
+  function ask(text) {
+    add(text, "me");
+    window.DostAgentRuntime.ask(text, confirmFn).then(function (r) { add(r.reply, "dost", r.agent); })
+      .catch(function (e) { add("Ruka: " + e.message, "dost", "dost"); });
+  }
+  window.DostAgentRuntime.boot().then(function (res) {
+    var agents = res.network.tools.map(function (a) { return a.name; }).join(" → ");
+    document.getElementById("status").textContent = "✅ Runtime ready — network validate ho gaya. Agents: " + agents;
+    add("Namaste! Main Dost hoon. Neeche chip dabao ya Hinglish mein kuch bolo — reminder, kharcha, kahani hook, skill search, sab browser mein hi hoga.", "dost", "dost");
+  }).catch(function (e) {
+    document.getElementById("status").textContent = "⚠️ " + e.message + " — local test: python -m http.server --directory demo-web";
+  });
+  document.getElementById("askform").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var q = document.getElementById("q");
+    if (q.value.trim()) { ask(q.value.trim()); q.value = ""; }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+    c.addEventListener("click", function () { ask(c.getAttribute("data-q")); });
+  });
+  document.getElementById("clear").addEventListener("click", function () {
+    window.DostAgentRuntime.callAction("clear_local_data", {}, confirmFn)
+      .then(function () { add("Local data delete ho gaya (reminders + kharcha).", "dost", "dost"); })
+      .catch(function (e) { add("Delete ruka: " + e.message, "dost", "dost"); });
+  });
+  document.getElementById("skillbtn").addEventListener("click", function () {
+    var hits = window.DostAgentRuntime.searchSkills(document.getElementById("skillq").value);
+    document.getElementById("skillout").textContent = hits.length
+      ? hits.map(function (s) { return s[0] + " (" + s[1] + ")"; }).join(" · ")
+      : "Demo catalog mein nahi mili — categories: " + window.DostAgentRuntime.categories.join(", ");
+  });
+  var byok = window.DostAgentRuntime.getBYOK();
+  if (byok) document.getElementById("byok-status").textContent = "BYOK on hai: " + byok.model + " @ " + byok.url;
+  document.getElementById("byok-save").addEventListener("click", function () {
+    window.DostAgentRuntime.saveBYOK({ url: document.getElementById("byok-url").value.trim(),
+      model: document.getElementById("byok-model").value.trim(), key: document.getElementById("byok-key").value.trim() });
+    document.getElementById("byok-status").textContent = "Save ho gaya — ab chat tumhare router se chalegi. Key sirf is browser mein hai.";
+  });
+  document.getElementById("byok-clear").addEventListener("click", function () {
+    window.DostAgentRuntime.clearBYOK();
+    document.getElementById("byok-status").textContent = "Key hata di — offline mode on hai.";
+  });
+  document.getElementById("peer-btn").addEventListener("click", function () {
+    var url = document.getElementById("peer-url").value.trim(), out = document.getElementById("peer-out");
+    if (!url) return;
+    window.DostAgentRuntime.loadPeer(url, confirmFn).then(function (p) {
+      out.textContent = "✅ Peer network mila: " + p.entry.name + " (front: " + p.entry.front_man + ") — agents: " +
+        p.network.tools.map(function (a) { return a.name; }).join(", ");
+    }).catch(function (e) { out.textContent = "⚠️ Peer load nahi hua: " + e.message + " (CORS band ho sakta hai)"; });
+  });
+})();
+</script>
+</body>
+</html>
