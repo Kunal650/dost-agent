@@ -17,6 +17,16 @@ import re
 
 import gradio as gr
 
+try:
+    import spaces
+
+    @spaces.GPU(duration=5)
+    def _zerogpu_heartbeat():
+        """ZeroGPU Space ke liye zaroori GPU function (demo CPU par chalta hai)."""
+        return "ok"
+except Exception:  # local run par spaces package nahi hota
+    pass
+
 # ---------------------------------------------------------------------------
 # Demo skill catalog — asli agent mein 800 skills hain (skills/index.md).
 # Yahan sirf kuch mashhoor categories ke sample hain taaki match dikh sake.
