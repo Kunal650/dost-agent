@@ -4,6 +4,11 @@ v2.5.0: bade kaam ke liye plan-first mode (/plan ya "plan bana kar
 karo"), fail step par ek replan koshish, session tool-result memory
 ("usi file", "woh wala total") aur web ke liye live plan status.
 
+v3.7.0: AIKosh pack (/aikosh ya "aikosh models dikhao") — IndiaAI ke
+Hindi models/datasets/toolkits ki offline shortlist licence ke saath,
+licence ka commercial faisla, aur Param 1 / Dhīr-2B local Hindi model
+guide. Download ke liye Explorer registration user ka apna OTP step hai.
+
 v3.6.0: plan approval mode (/plan-check ya "pehle plan dikhao") —
 plan pehle dikhta hai, koi tool nahi chalta; "plan chalao" par sirf
 wahi approved steps chalte hain (fail par bhi naya plan apne aap
@@ -15,6 +20,7 @@ import json
 import re
 from typing import Callable
 
+from .aikosh import aikosh_command, hindi_model_lines
 from .config import Config
 from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
@@ -240,8 +246,11 @@ class Agent:
         except ProviderError as exc:
             models, error = [], str(exc)
         if not arg:
-            cloud = "\n".join(local_model_lines(self.cfg)
-                              + [""] + cloud_model_lines(self.cfg))
+            cloud = "\n".join(
+                local_model_lines(self.cfg) + [""]
+                + hindi_model_lines(self.cfg.local_url,
+                                    self.cfg.local_model)
+                + [""] + cloud_model_lines(self.cfg))
             if error:
                 return f"Abhi model: {self.cfg.model}\n⚠️ {error}\n\n{cloud}"
             if not models:
@@ -258,6 +267,9 @@ class Agent:
             lines.append("Badalna ho to: /model <naam> (restart nahi chahiye)")
             lines.append("")
             lines.extend(local_model_lines(self.cfg))
+            lines.append("")
+            lines.extend(hindi_model_lines(self.cfg.local_url,
+                                           self.cfg.local_model))
             lines.append("")
             lines.extend(cloud_model_lines(self.cfg))
             return "\n".join(lines)
@@ -421,6 +433,10 @@ class Agent:
         self.last_plan_steps = []
         # v3.6.0: pending plan par haan/radd/dikhao sabse pehle —
         # "/plan haan" ko naya plan ka kaam mat samjho.
+        text = str(user_text or "").strip()
+        if text.lower() == "/aikosh" or text.lower().startswith("/aikosh "):
+            return self._save_turn(
+                user_text, aikosh_command(text[len("/aikosh"):].strip()))
         control = self._plan_control(user_text)
         if control is not None:
             return self._plan_control_reply(user_text, control)

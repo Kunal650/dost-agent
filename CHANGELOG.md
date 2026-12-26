@@ -1,5 +1,31 @@
 # Changelog — Dost Agent
 
+## v3.7.0 — 2026-12-27
+
+- 🇮🇳 **AIKosh pack** — IndiaAI ke AIKosh
+  (aikosh.indiaai.gov.in) ka khazana Dost Agent mein: `/aikosh`
+  ya "aikosh models dikhao" par Hindi models (Param 1 MIT,
+  Dhīr-2B/5B Apache 2.0, Patram 7B, A2TTS Hindi awaaz MIT,
+  Sarvam bade GPU wale sach ke saath), Hindi datasets aur
+  toolkits/sandbox ki offline shortlist — har cheez licence,
+  size aur commercial faisla ke saath. `/aikosh search hindi tts`
+  catalog mein dhoondhta hai, `/aikosh licence CC BY-NC` licence
+  ka saaf faisla deta hai (CC BY-NC paid product mein nahi
+  chalega, Open hone ka matlab commercial allowed nahi hai),
+  `/aikosh hindi` Param 1 / Dhīr-2B ko local llama.cpp server
+  (`DOST_PROVIDER=local`) se chalane ka guide deta hai — GGUF
+  convert wala step aur RAM hisaab sach ke saath. `/model` list
+  mein bhi AIKosh Hindi models dikhte hain. Sach: download ke
+  liye free Explorer registration chahiye, MeriPehchaan OTP
+  account wale ka apna step hai — agent account nahi banata,
+  OTP kabhi nahi mangta. Guide: docs/aikosh-hindi-models.md.
+  Web Ctrl+K palette mein bhi joda.
+- Tests 573/573 (555 + 18 naye test_v370: catalog kinds/licence,
+  overview OTP+licence sach, models/datasets/toolkits list,
+  search hit/no-hit, licence faisle, Hindi guide, chat/intent
+  bina model call, /model mein AIKosh, help/palette/doc),
+  verify_skills PASS 800.
+
 ## v3.6.0 — 2026-12-26
 
 - 🗺️ **Plan approval mode** — bada kaam seedha chalane ki jagah pehle

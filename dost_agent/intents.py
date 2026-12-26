@@ -58,6 +58,7 @@ _PATTERNS = [
     (r"^(?:search\s+karo|dhoondho|dhundho|khojo|सर्च\s+करो|ढूंढो|खोजो)\s*[:\-]?\s*(.+)$", "web_search"),
     (r"^(?:taaza|taza|latest|ताज़ा|ताजा)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|sunao|बताओ|दिखाओ))?\s*[:\-]?\s*(.*)$", "web_news"),
     (r"^(.+?)\s+(?:ki|की)\s+(?:taaza|taza|latest|ताज़ा|ताजा)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|बताओ|दिखाओ))?\s*$", "web_news"),
+    (r"^(?:aikosh|एआईकोश|ai\s*kosh)(?:\s+(?:par|mein|में|पर))?\s*(.*)$", "aikosh"),
     (r"^(?:aaj\s+ki|आज\s+की)\s+(?:khabar|news|खबर)(?:\s+(?:batao|dikhao|बताओ|दिखाओ))?\s*[:\-]?\s*(.*)$", "web_news"),
 ]
 
@@ -82,6 +83,12 @@ def route_intent(workspace: Path, text: str) -> str | None:
                     "web_search", "web_news"):
             # Number wale command: sirf pakda hua hissa, poori line nahi.
             arg = (match.group(1) or "").strip()
+        if name == "aikosh":
+            from .aikosh import aikosh_command
+
+            arg = re.sub(r"\s*(?:dikhao|batao|list|दिखाओ|बताओ)\s*$",
+                         "", arg).strip()
+            return aikosh_command(arg)
         if name == "calc":
             from .calc import calc_command
 

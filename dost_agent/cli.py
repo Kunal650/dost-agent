@@ -137,6 +137,7 @@ HELP = """Commands:
 Bina slash bhi chalega: "hisaab karo 200*3", "yaad dilao kal 10 baje video",
 "note karo ...", "kharcha 200 chai", "aaj ka plan", "break lo",
 "आदत जोड़ो जिम", "फोकस करो 25 वीडियो", "खर्चा 200 चाय"
+  /aikosh [models|datasets|toolkits|hindi]  AIKosh (IndiaAI) Hindi models/datasets, licence ke saath (/aikosh search hindi tts · /aikosh licence CC BY-NC)
   /why [baat]        Kaunsi skill kyun chuni — score aur wajah
   /skills            Skills ki categories aur count, tumhari apni bhi (/skills stats)
   /skill <name>      Ek skill ki poori detail
@@ -512,6 +513,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 else:
                     parts = arg.split(None, 1)
                     print(agent.skill_feedback(parts[0], parts[1] if len(parts) > 1 else ""))
+                continue
+            if _cmd(text, "/aikosh"):
+                print(agent.chat(text))
                 continue
             if text.startswith("/"):
                 print("Ye command nahi hai dost. /help se saare commands dekho.")
