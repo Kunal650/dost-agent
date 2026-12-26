@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "📖 Pehle README dekho"
+    url: https://github.com/Kunal650/dost-agent#readme
+    about: "Setup, commands aur aam sawalon ke jawab README mein hain."
+  - name: "🤝 Contribute karna hai?"
+    url: https://github.com/Kunal650/dost-agent/blob/main/CONTRIBUTING.md
+    about: "Setup, tests aur PR ke niyam yahan likhe hain — Hindi/Hinglish/English sab chalega."

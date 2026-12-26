@@ -1,0 +1,95 @@
+name: "🐛 Bug report — Kuch kaam nahi kar raha"
+description: "Dost Agent mein koi gadbad mili? Yahan batao. Hindi, Hinglish ya English — kisi mein bhi likho."
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dhanyavaad bug batane ke liye! 🙏 Neeche ke sawal bhar do —
+        jitni saaf jaankari hogi, utni jaldi theek hoga.
+        **Apni API key, password ya personal data yahan kabhi mat likho.**
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "Kya hua? (What happened?)"
+      description: "Gadbad kya hai — saaf shabdon mein batao."
+      placeholder: "Jaise: 'kal 10 baje yaad dilana' bola to reminder aaj ka ban gaya."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Dobara kaise hoga? (Steps to reproduce)"
+      description: "Ek-ek step likho taaki hum wahi karke bug dekh sakein."
+      placeholder: |
+        1. python -m dost_agent chalaya
+        2. Likha: "..."
+        3. Jawab aaya: "..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Kya hona chahiye tha? (Expected behavior)"
+      placeholder: "Reminder kal 10 baje ka banna chahiye tha."
+    validations:
+      required: true
+
+  - type: textarea
+    id: error-text
+    attributes:
+      label: "Error ka text (agar aaya ho)"
+      description: "Screenshot se text copy karke lagana behtar hai."
+      render: text
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: "Operating system"
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android / phone browser
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: "Python version"
+      description: "Terminal mein `python --version` chalakar dekho."
+      placeholder: "Python 3.12.x"
+    validations:
+      required: true
+
+  - type: input
+    id: dost-version
+    attributes:
+      label: "Dost Agent version"
+      description: "README ke upar wala version badge dekho, ya jis release se liya."
+      placeholder: "v3.7.0"
+
+  - type: dropdown
+    id: model
+    attributes:
+      label: "Kaunsa model / mode use kar rahe the?"
+      options:
+        - "Ollama local model (naam neeche likho)"
+        - "Demo mode (bina model)"
+        - "Free cloud model (Groq / Gemini / OpenRouter)"
+        - "llama.cpp local server"
+        - "Pata nahi"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Aur kuch? (Anything else?)"
+      description: "Model ka naam, RAM, ya koi aur jaankari jo madad kare."

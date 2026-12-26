@@ -1,0 +1,65 @@
+name: "💡 Feature request — Naya feature chahiye"
+description: "Dost Agent mein kuch naya jodna hai? Apna idea batao. Hindi, Hinglish ya English — kisi mein bhi likho."
+title: "[Feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Idea dene ke liye dhanyavaad! 🙏 Yaad rakho: Dost Agent
+        **free aur local-first** hai — sirf Python standard library,
+        koi paid API shart nahi. Jo idea ismein fit hoga, uske banne
+        ke chance sabse zyada hain.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Dikkat kya hai? (What problem does this solve?)"
+      description: "Feature se pehle dikkat batao — tum kya karna chahte the jo ab nahi ho raha?"
+      placeholder: "Jaise: dukaan ka roz ka kharcha bolkar likhna hai, type karne mein time lagta hai."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Tumhara idea kya hai? (Proposed solution)"
+      description: "Feature kaisa dikhega/chalega — ek example ke saath batao to aur achha."
+      placeholder: "Jaise: 'kharcha do sau chai' bolo to kharcha likh jaye aur jawab awaaz mein aaye."
+    validations:
+      required: true
+
+  - type: textarea
+    id: who
+    attributes:
+      label: "Kiske kaam aayega? (Who will use this?)"
+      placeholder: "Dukandaar, students, Hindi-first users..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: free-local
+    attributes:
+      label: "Kya ye bina paid API ke, user ke PC par chal sakta hai?"
+      options:
+        - "Haan, poori tarah local/free chalega"
+        - "Optional free service lagegi (bina uske bhi core chalega)"
+        - "Paid API lagegi (shayad fit nahi hoga)"
+        - "Pata nahi — maintainer batao"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: "Kya tum khud banane mein madad karoge?"
+      options:
+        - label: "Haan, main PR bhej sakta/sakti hoon"
+        - label: "Main test karke feedback de sakta/sakti hoon"
+        - label: "Abhi sirf idea de raha/rahi hoon"
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Aur kuch? (Anything else?)"
+      description: "Koi link, example, ya dusre app mein dekha hua aisa feature."
