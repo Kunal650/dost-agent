@@ -22,6 +22,14 @@ local model se chalta hai. No subscription, no API bill, data tumhare paas.
 ⭐ Pasand aaya to [GitHub par Star karo](https://github.com/Kunal650/dost-agent)
 — aur logon ko Dost Agent milne mein madad hogi.
 
+## ❤️ Sponsor
+
+Dost Agent ek solo developer (India) ka free, open-source project hai aur
+hamesha free rahega — sponsor karne se koi paid feature unlock nahi hota.
+Agar Dost Agent tumhare kaam aaya aur tum development ko support karna
+chaaho, to [GitHub Sponsors par sponsor karo](https://github.com/sponsors/Kunal650)
+— ek chai ($1) bhi bahut madad hai. Dhanyavaad! 🙏
+
 ## ⚡ Quickstart
 
 1. **Python 3.10+** aur **Ollama** install karo:
