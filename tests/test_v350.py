@@ -229,7 +229,7 @@ class WiringTest(unittest.TestCase):
             self.assertNotIn("Aur results bache", lines[0])
 
     def test_version_help_web_markers(self):
-        self.assertEqual(__version__, "3.5.0")
+        self.assertEqual(__version__, "3.6.0")
         self.assertIn("/search aur", HELP)
         self.assertIn("/search taaza", HELP)
         self.assertIn("aur results dikhao", PAGE)

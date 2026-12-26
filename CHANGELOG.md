@@ -1,5 +1,27 @@
 # Changelog — Dost Agent
 
+## v3.6.0 — 2026-12-26
+
+- 🗺️ **Plan approval mode** — bada kaam seedha chalane ki jagah pehle
+  plan dekh kar haan do: `/plan-check <kaam>` ya "pehle plan dikhao"
+  par plan steps args ke saath dikhta hai, **koi tool nahi chalta**.
+  Har step par mark hai — ✍️ badlav/save wala, 👁️ sirf padhne wala,
+  aur anjaan tool par ⚠️ chetaavni; args mein secret jaisi cheez
+  masked dikhti hai. "plan chalao" (ya `/plan haan`, "प्लान चलाओ")
+  par **sirf wahi approved steps** chalte hain, ek hi baar — koi step
+  fail ho to bhi naya plan apne aap nahi banta aur summary mein aaya
+  TOOL bhi nahi chalta; "plan radd karo" par kuch nahi hota, "plan
+  dikhao" se pending plan phir dekh sakte ho. Naya `/plan-check`
+  purane pending plan ko hata deta hai, nayi chat par pending plan
+  saaf ho jata hai. Purana `/plan` (seedha chalao, fail par replan)
+  waisa hi hai. Web Ctrl+K palette mein teeno commands jode.
+- Tests 555/555 (537 + 18 naye test_v360: preview par kuch nahi
+  chalta, ✍️/👁️ label, haan par sirf approved ek baar, radd, bina
+  pending ke haan/radd/dikhao, Devanagari haan, fail par replan
+  nahi, summary TOOL band, anjaan tool chetaavni, secret mask,
+  naya plan purane ki jagah, nayi chat par safai), verify_skills
+  PASS 800.
+
 ## v3.5.0 — 2026-12-25
 
 - 🌐 **Search cache + "aur results" pagination** — ek search mein ab

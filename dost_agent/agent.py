@@ -3,6 +3,11 @@
 v2.5.0: bade kaam ke liye plan-first mode (/plan ya "plan bana kar
 karo"), fail step par ek replan koshish, session tool-result memory
 ("usi file", "woh wala total") aur web ke liye live plan status.
+
+v3.6.0: plan approval mode (/plan-check ya "pehle plan dikhao") —
+plan pehle dikhta hai, koi tool nahi chalta; "plan chalao" par sirf
+wahi approved steps chalte hain (fail par bhi naya plan apne aap
+nahi, summary ke TOOL bhi nahi), "plan radd karo" par kuch nahi hota.
 """
 from __future__ import annotations
 
@@ -27,7 +32,9 @@ from .skills import (
     record_feedback,
     record_skill_use,
 )
-from .tools import TOOL_SPECS, ToolBox, format_tool_history, parse_tool_calls
+from .tools import (
+    TOOL_SPECS, ToolBox, format_tool_history, mask_secrets, parse_tool_calls,
+)
 
 _PLAN_LINE_RE = re.compile(
     r"^\s*(?:PLAN\s*:\s*)?(?:[-*]|\d+[.)])?\s*(.+?)\s*\|\s*"
@@ -37,6 +44,26 @@ _PLAN_PHRASES = (
     "plan karke karo", "pehle plan banao", "pehle plan bana kar",
     "प्लान बनाकर करो", "प्लान बना कर करो", "पहले प्लान बनाओ",
 )
+# v3.6.0 approval mode: pehle plan dikhao, haan mile tabhi chalao.
+_PLAN_PREVIEW_PHRASES = (
+    "plan dikha kar poochho", "plan dikha kar puchho",
+    "plan dikhao phir poochho", "plan dikhao fir poochho",
+    "pehle plan dikhao", "प्लान दिखाकर पूछो", "प्लान दिखाओ फिर पूछो",
+    "पहले प्लान दिखाओ",
+)
+_PLAN_APPROVE = {
+    "/plan haan", "/plan chalao", "/plan approve", "plan chalao",
+    "haan plan chalao", "plan approve karo", "plan haan",
+    "प्लान चलाओ", "हाँ प्लान चलाओ", "हां प्लान चलाओ",
+}
+_PLAN_CANCEL = {
+    "/plan nahi", "/plan radd", "/plan cancel", "plan radd karo",
+    "plan cancel karo", "plan nahi chalao", "प्लान रद्द करो",
+    "प्लान कैंसिल करो",
+}
+_PLAN_VIEW = {
+    "/plan dikhao", "plan dikhao", "pending plan dikhao", "प्लान दिखाओ",
+}
 
 
 def parse_plan(text: str, max_steps: int = 5) -> list[dict]:
@@ -51,6 +78,8 @@ def parse_plan(text: str, max_steps: int = 5) -> list[dict]:
             continue
         if not isinstance(args, dict) or not title:
             continue
+        if name == "tool_name":
+            continue  # format example ki nakal hai, asal step nahi
         steps.append({"title": title[:160], "name": name, "args": args,
                       "status": "pending", "ok": None, "attempts": 0,
                       "result": ""})
@@ -82,6 +111,9 @@ class Agent:
         # done/failed/skipped). Web UI /api/tool-status poll karke
         # ⏳/✅/❌ live dikhata hai.
         self.last_plan_steps: list[dict] = []
+        # v3.6.0: approval ke liye ruka plan {"task", "steps"} ya None.
+        # Sirf session memory mein — chat badalte hi saaf ho jata hai.
+        self.pending_plan: dict | None = None
         self.tool_running = False
         # Tests fake lister dete hain; default asli Ollama /api/tags.
         self.model_lister = model_lister or (
@@ -93,6 +125,7 @@ class Agent:
         self.session_id = new_session_id()
         self.last_tool_steps = []
         self.last_plan_steps = []
+        self.pending_plan = None
         self.tools.history = []
         return "Nayi chat shuru ho gayi dost. Purani /history mein milegi."
 
@@ -110,6 +143,7 @@ class Agent:
         self.tools.history = []
         self.last_plan_steps = []
         self.last_tool_steps = []
+        self.pending_plan = None
         for message in self.history:
             content = str(message.get("content", ""))
             match = re.match(r"TOOL RESULT \(([a-z0-9_]+)\):\n(.*)",
@@ -296,6 +330,37 @@ class Agent:
                 return " ".join(task.strip(" :,-").split())
         return None
 
+    @staticmethod
+    def _plan_preview_task(user_text: str) -> str | None:
+        """Approval mode hai to asal kaam, warna None (v3.6.0)."""
+        text = str(user_text or "").strip()
+        low = text.lower()
+        for prefix in ("/plan-check ", "/plan-preview ", "/plan-check:",
+                       "/plan-preview:"):
+            if low.startswith(prefix):
+                return text[len(prefix):].strip(" :")
+        if low in ("/plan-check", "/plan-preview"):
+            return ""
+        for phrase in _PLAN_PREVIEW_PHRASES:
+            index = low.find(phrase)
+            if index >= 0:
+                task = (text[:index] + " " + text[index + len(phrase):])
+                return " ".join(task.strip(" :,-").split())
+        return None
+
+    @staticmethod
+    def _plan_control(user_text: str) -> str | None:
+        """Pending plan par haan/radd/dikhao — sirf exact chhoti baat."""
+        text = " ".join(str(user_text or "").strip().lower().split())
+        text = text.strip(" .!।")
+        if text in _PLAN_APPROVE:
+            return "approve"
+        if text in _PLAN_CANCEL:
+            return "cancel"
+        if text in _PLAN_VIEW:
+            return "view"
+        return None
+
     def _memory_reference(self, user_text: str) -> str | None:
         """'usi file / woh wala total / pichhla result' seedha session
         tool memory se — model ko andaza lagane ki zaroorat nahi."""
@@ -354,6 +419,21 @@ class Agent:
         self.last_user_text = user_text
         self.last_tool_steps = []
         self.last_plan_steps = []
+        # v3.6.0: pending plan par haan/radd/dikhao sabse pehle —
+        # "/plan haan" ko naya plan ka kaam mat samjho.
+        control = self._plan_control(user_text)
+        if control is not None:
+            return self._plan_control_reply(user_text, control)
+        preview_task = self._plan_preview_task(user_text)
+        if preview_task is not None:
+            if not preview_task:
+                return self._save_turn(
+                    user_text,
+                    "Plan dikhane ke liye kaam bolo dost, jaise: "
+                    "/plan-check Delhi ka mausam dekho, note likho — "
+                    "plan dikhega, tumhari haan ke bina koi tool "
+                    "nahi chalega.")
+            return self._chat_plan_preview(user_text, preview_task)
         plan_task = self._plan_task(user_text)
         if plan_task is not None:
             if not plan_task:
@@ -361,6 +441,7 @@ class Agent:
                     user_text,
                     "Plan ke liye kaam bolo dost, jaise: /plan Delhi ka "
                     "mausam dekho, kal 10 baje reminder lagao, note likho.")
+            self.pending_plan = None  # seedha plan purane pending ko hatata hai
             return self._chat_with_plan(user_text, plan_task)
         memory_reply = self._memory_reference(user_text)
         if memory_reply is not None:
@@ -523,30 +604,129 @@ class Agent:
                          f"{step['title']} ({step['name']})")
         return "\n".join(lines)
 
+    def _request_plan(self, task: str, max_steps: int) -> list[dict]:
+        """Model se plan maango; format gadbad ho to ek baar phir.
+        User message history mein pehle se hona chahiye. Steps na mile
+        to khaali list — koi tool nahi chalta."""
+        plan_reply, steps = self._ask_plan(task, max_steps, record=True)
+        self.history.append({"role": "assistant", "content": plan_reply})
+        if steps:
+            return steps
+        self.history.append({"role": "user", "content":
+            "Plan format mein nahi aaya. Sirf numbered plan lines do: "
+            "1. Kaam | tool_name {\"arg\": \"value\"}"})
+        plan_reply, steps = self._ask_plan(task, max_steps)
+        self.history.append({"role": "assistant", "content": plan_reply})
+        return steps
+
     def _chat_with_plan(self, user_text: str, task: str) -> str:
         max_steps = max(1, int(self.cfg.max_tool_steps or 5))
         self.history.append({"role": "user", "content": user_text})
-        plan_reply, steps = self._ask_plan(task, max_steps, record=True)
+        steps = self._request_plan(task, max_steps)
         if not steps:
-            # Ek replan koshish: format phir se saaf bolkar maango.
-            self.history.append({"role": "assistant", "content": plan_reply})
-            self.history.append({"role": "user", "content":
-                "Plan format mein nahi aaya. Sirf numbered plan lines do: "
-                "1. Kaam | tool_name {\"arg\": \"value\"}"})
-            plan_reply, steps = self._ask_plan(task, max_steps)
-            if not steps:
-                reply = ("🗺️ Plan nahi ban paya dost — model ne saaf steps "
-                         "nahi diye, isliye koi tool nahi chalaya. Kaam "
-                         "chhote hisson mein bolo, ya bina plan ke bolo.")
-                self.history.append({"role": "assistant", "content": reply})
-                save_session(self.cfg.workspace, self.session_id, self.history)
-                return reply
-        self.history.append({"role": "assistant", "content": plan_reply})
+            reply = ("🗺️ Plan nahi ban paya dost — model ne saaf steps "
+                     "nahi diye, isliye koi tool nahi chalaya. Kaam "
+                     "chhote hisson mein bolo, ya bina plan ke bolo.")
+            self.history.append({"role": "assistant", "content": reply})
+            save_session(self.cfg.workspace, self.session_id, self.history)
+            return reply
+        return self._execute_and_report(task, steps)
+
+    # --- v3.6.0: plan approval mode ------------------------------------
+
+    def _pending_plan_text(self) -> str:
+        """Pending plan ka saaf preview — args masked, badlav wale
+        steps par ✍️, sirf-padhne wale par 👁️, anjaan tool par ⚠️."""
+        pending = self.pending_plan or {}
+        lines = ["🗺️ Plan taiyaar hai dost — abhi koi tool nahi chala.",
+                 f"Kaam: {pending.get('task', '')}"]
+        for index, step in enumerate(pending.get("steps", []), 1):
+            spec = TOOL_SPECS.get(step["name"])
+            if spec is None:
+                mark = "⚠️ ye tool registry mein nahi hai — chalane par fail hoga"
+            elif spec.get("read_only"):
+                mark = "👁️ sirf padhega"
+            else:
+                mark = "✍️ badlav/save wala"
+            args = mask_secrets(json.dumps(step.get("args") or {},
+                                           ensure_ascii=False))
+            if len(args) > 200:
+                args = args[:200] + "…"
+            lines.append(f"{index}. ⏳ {step['title']} ({step['name']}) {mark}")
+            lines.append(f"   args: {args}")
+        lines.append("Chalana hai to bolo: plan chalao (ya /plan haan)")
+        lines.append("Radd karna hai to bolo: plan radd karo")
+        lines.append("Sirf yahi steps chalenge — koi step fail ho to "
+                     "naya plan apne aap nahi banega.")
+        return "\n".join(lines)
+
+    def _chat_plan_preview(self, user_text: str, task: str) -> str:
+        """Plan banao aur rok kar dikhao — haan ke bina kuch nahi chalta."""
+        max_steps = max(1, int(self.cfg.max_tool_steps or 5))
+        replaced = self.pending_plan is not None
+        self.pending_plan = None
+        self.history.append({"role": "user", "content": user_text})
+        steps = self._request_plan(task, max_steps)
+        if not steps:
+            reply = ("🗺️ Plan nahi ban paya dost — model ne saaf steps "
+                     "nahi diye, isliye koi tool nahi chalaya aur koi "
+                     "pending plan bhi nahi hai.")
+            if replaced:
+                reply += " Purana pending plan bhi hata diya."
+            self.history.append({"role": "assistant", "content": reply})
+            save_session(self.cfg.workspace, self.session_id, self.history)
+            return reply
+        self.pending_plan = {"task": task, "steps": steps}
+        self.last_plan_steps = steps
+        reply = self._pending_plan_text()
+        if replaced:
+            reply += "\n(Purana pending plan hata kar ye naya rakha hai.)"
+        self.history.append({"role": "assistant", "content": reply})
+        save_session(self.cfg.workspace, self.session_id, self.history)
+        return reply
+
+    def _plan_control_reply(self, user_text: str, action: str) -> str:
+        """Pending plan par haan / radd / dikhao."""
+        self.history.append({"role": "user", "content": user_text})
+        if self.pending_plan is None:
+            reply = ("Koi pending plan nahi hai dost. Pehle "
+                     "/plan-check <kaam> se plan banao, phir "
+                     "\"plan chalao\" bolo.")
+            self.history.append({"role": "assistant", "content": reply})
+            save_session(self.cfg.workspace, self.session_id, self.history)
+            return reply
+        if action == "view":
+            self.last_plan_steps = self.pending_plan["steps"]
+            reply = self._pending_plan_text()
+            self.history.append({"role": "assistant", "content": reply})
+            save_session(self.cfg.workspace, self.session_id, self.history)
+            return reply
+        pending, self.pending_plan = self.pending_plan, None
+        if action == "cancel":
+            for step in pending["steps"]:
+                step.update(status="skipped", ok=False,
+                            result="User ne plan radd kar diya.")
+            self.last_plan_steps = pending["steps"]
+            reply = ("🗑️ Plan radd kar diya dost — koi tool nahi chala. "
+                     "Naya plan chahiye to /plan-check <kaam> bolo.")
+            self.history.append({"role": "assistant", "content": reply})
+            save_session(self.cfg.workspace, self.session_id, self.history)
+            return reply
+        # Haan mil gayi: sirf approved steps, ek hi baar.
+        return self._execute_and_report(pending["task"], pending["steps"],
+                                        approved=True)
+
+    def _execute_and_report(self, task: str, steps: list[dict],
+                            approved: bool = False) -> str:
+        """Steps chalao + sach report. approved=True par sirf wahi
+        steps jo user ne dekhe the: fail par replan nahi, summary
+        mein aaya TOOL bhi nahi chalta."""
+        max_steps = max(1, int(self.cfg.max_tool_steps or 5))
         self.last_plan_steps = steps
         seen_calls: set[str] = set()
         executed = self._execute_plan_steps(steps, seen_calls)
         replan_note = ""
-        if any(step["status"] == "failed" for step in steps) \
+        if not approved and any(step["status"] == "failed" for step in steps) \
                 and executed < max_steps:
             # Fail step par ek replan koshish — baaki kaam ke naye steps.
             remaining = max_steps - executed
@@ -567,7 +747,7 @@ class Agent:
                                "jo hua wahi sach hai, baaki nahi hua.")
         # Aakhri summary model se; na mile to deterministic sach report.
         summary = ""
-        for _attempt in range(2):
+        for _attempt in range(1 if approved else 2):
             messages = [{"role": "system",
                          "content": self.system_prompt(task)}] + self.history + [
                 {"role": "user", "content":
@@ -580,7 +760,7 @@ class Agent:
                 summary = ""
                 break
             calls = parse_tool_calls(summary)
-            if not calls or executed >= max_steps:
+            if approved or not calls or executed >= max_steps:
                 break
             extra = [{"title": TOOL_SPECS.get(name, {}).get("desc", name),
                       "name": name, "args": args, "status": "pending",
@@ -603,6 +783,11 @@ class Agent:
         reply = self._plan_report() + "\n\n" + summary.strip()
         if replan_note:
             reply += f"\n({replan_note})"
+        if approved and any(step["status"] == "failed"
+                            for step in self.last_plan_steps):
+            reply += ("\n(Fail step ke liye naya plan apne aap nahi "
+                      "chalaya — chaho to /plan-check se naya plan "
+                      "bana kar phir haan bolo.)")
         self.history.append({"role": "assistant", "content": reply})
         save_session(self.cfg.workspace, self.session_id, self.history)
         return reply

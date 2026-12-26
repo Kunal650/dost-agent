@@ -330,7 +330,9 @@ def tools_help(name: str = "") -> str:
     lines.append("\nChat mein bas kaam bolo — agent sahi tool khud chalayega. "
                  "Ek request mein 5 tool steps tak chain ho sakte hain.")
     lines.append("Bada kaam ho to /plan <kaam> ya \"plan bana kar karo\" bolo — "
-                 "pehle chhota plan dikhega, phir steps chalenge.")
+                 "pehle chhota plan dikhega, phir steps chalenge. "
+                 "Pehle dekh kar haan dena ho to /plan-check <kaam>, "
+                 "phir \"plan chalao\" ya \"plan radd karo\".")
     lines.append("Pichhle tool results: /tools history "
                  "(filter: /tools history fail · /tools history mausam; "
                  "ya bolo \"usi file ko phir kholo\", \"woh wala total\").")

@@ -670,7 +670,7 @@ const reply=await focusApi('start',ans.trim()||'25');
 if(reply)add(reply,'dost');
 startCountdown('focus',Math.max(1,Math.min(180,parseInt(ans)||25)));};
 // Ctrl+K quick commands palette.
-const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/plan Delhi ka mausam dekho, kal 10 baje reminder lagao, note likho','🗺️ Plan bana kar kaam karo'],['/tools history','🕘 Tool history'],['/tools history fail','❌ Fail hue tools'],['/kharcha report','💸 Mahine ka kharcha'],
+const COMMANDS=[['/briefing','☀️ Aaj ka plan'],['/plan Delhi ka mausam dekho, kal 10 baje reminder lagao, note likho','🗺️ Plan bana kar kaam karo'],['/plan-check Delhi ka mausam dekho, note likho','🗺️ Plan dikhao, haan par chalao'],['plan chalao','✅ Pending plan chalao'],['plan radd karo','🗑️ Pending plan radd karo'],['/tools history','🕘 Tool history'],['/tools history fail','❌ Fail hue tools'],['/kharcha report','💸 Mahine ka kharcha'],
 ['kharcha 200 chai','💸 Kharcha likho (rakam badlo)'],['/todo list','✅ Todo list'],
 ['/reminders','⏰ Reminders'],['/notes','📝 Notes'],['/journal','📔 Journal'],
 ['hisaab karo 200*3','🧮 Hisaab'],['yaad dilao kal 10 baje ','⏰ Reminder lagao'],

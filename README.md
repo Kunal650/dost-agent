@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.5.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.6.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-537%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-555%20passing-brightgreen)](#tests)
 [![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -161,7 +161,12 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   (jaise mausam dekho → reminder lagao → note likho). Bada kaam ho to
   `/plan <kaam>` ya "plan bana kar karo" bolo — pehle chhota plan
   dikhega, phir steps chalenge, koi step fail ho to ek replan koshish
-  aur sach report (aadha kaam chhupata nahi). Pichhle tool results
+  aur sach report (aadha kaam chhupata nahi). Pehle dekh kar haan
+  dena ho to `/plan-check <kaam>` ya "pehle plan dikhao" — plan
+  args ke saath dikhega (✍️ badlav wala / 👁️ sirf padhne wala step
+  alag mark, secret masked), koi tool nahi chalega; "plan chalao"
+  par sirf wahi approved steps chalenge (fail par bhi naya plan apne
+  aap nahi), "plan radd karo" par kuch nahi hoga. Pichhle tool results
   session mein yaad rehte hain: `/tools history`, filter ke saath
   `/tools history fail` (sirf fail hue), `/tools history mausam` ya
   koi bhi shabd (tool naam/args/result mein dhoondhta hai; web Tools
@@ -361,7 +366,7 @@ Chat ke andar `/help` likho to poori list milegi. Main wale:
 | Chat history | `/history` · `/resume 1` · `/new` · `/search-chat <shabd>` |
 | Backup | `/export` · `/import <file>` |
 | Voice commands | `/voice-help` |
-| Tools / plan | `/tools` · `/tools history [fail/shabd]` · `/plan <bada kaam>` |
+| Tools / plan | `/tools` · `/tools history [fail/shabd]` · `/plan <bada kaam>` · `/plan-check <kaam>` phir `plan chalao` / `plan radd karo` |
 | Publish | `/publish status` · `/publish youtube <file> <title>` (confirm = asal) · `/publish instagram <url> <caption>` · `/publish queue add youtube <file> <title> kal 20:00` · `/caption caption.txt` |
 | Saved search | `/search save <query>` · `/search saved` · `/search hatao 1` |
 
@@ -419,7 +424,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-537 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+555 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -434,7 +439,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        537 tests
+tests/        555 tests
 ```
 
 ## License

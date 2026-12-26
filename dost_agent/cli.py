@@ -117,6 +117,7 @@ HELP = """Commands:
   /tools [naam]      Agent ke saare tools category ke saath (/tools mausam = detail)
   /tools history [shabd]  Chale tools + results; filter: /tools history fail · /tools history mausam
   /plan <kaam>       Bada kaam plan karke karo (pehle plan, phir steps; "plan bana kar karo" bhi)
+  /plan-check <kaam> Plan pehle dikhao, haan par chalao ("plan chalao" = haan, "plan radd karo" = nahi)
   /publish status    YouTube/Instagram publish setup hai ya nahi (official API, password login nahi)
   /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
   /publish instagram <video-url> <caption>  Reel preview (asal: confirm jodo; public https URL chahiye)
@@ -227,7 +228,8 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 else:
                     print(tools_help(arg))
                 continue
-            if _cmd(text, "/plan", "/plan-karo"):
+            if _cmd(text, "/plan", "/plan-karo", "/plan-check",
+                    "/plan-preview"):
                 print(f"\nDost: {agent.chat(text)}\n")
                 continue
             if text == "/memory":
