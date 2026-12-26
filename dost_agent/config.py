@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 @dataclass
 class Config:
-    provider: str = "auto"  # auto | ollama | local | groq | gemini | openrouter | huggingface | demo
+    provider: str = "auto"  # auto | ollama | local | groq | gemini | openrouter | huggingface | nebius | demo
     model: str = "qwen2.5:7b"
     ollama_host: str = "http://localhost:11434"
     # Local big model (llama.cpp server / koi bhi OpenAI-compatible local
@@ -26,6 +26,11 @@ class Config:
     openrouter_model: str = "openrouter/free"
     hf_token: str = ""
     hf_model: str = "meta-llama/Llama-3.3-70B-Instruct"
+    # Nebius Token Factory (OpenAI-compatible). Free tier nahi hai —
+    # Builder Program credits ($25) se chalta hai, isliye auto chain
+    # mein nahi hai; sirf DOST_PROVIDER=nebius par chalega.
+    nebius_api_key: str = ""
+    nebius_model: str = "Qwen/Qwen3-30B-A3B-Instruct-2507"
     root: Path = PROJECT_ROOT
     workspace: Path = PROJECT_ROOT / "workspace"
     soul_file: Path = PROJECT_ROOT / "SOUL.md"
@@ -51,6 +56,9 @@ class Config:
             openrouter_model=os.environ.get("OPENROUTER_MODEL", "openrouter/free"),
             hf_token=os.environ.get("HF_TOKEN", ""),
             hf_model=os.environ.get("HF_MODEL", "meta-llama/Llama-3.3-70B-Instruct"),
+            nebius_api_key=os.environ.get("NEBIUS_API_KEY", ""),
+            nebius_model=os.environ.get(
+                "NEBIUS_MODEL", "Qwen/Qwen3-30B-A3B-Instruct-2507"),
         )
         ws = os.environ.get("DOST_WORKSPACE")
         if ws:

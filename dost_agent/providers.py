@@ -14,6 +14,11 @@ apne account page par verify karo):
 - Hugging Face Inference Providers: free account par ab inference
   credits NAHI milte (Nov 2026 se) — credits khareedne padte hain.
   Provider diya hai taaki credits hon to chal sake; free mat samjho.
+- Nebius Token Factory: OpenAI-compatible hosted inference
+  (https://api.tokenfactory.nebius.com/v1, checked 2026-12-27).
+  Free tier nahi hai — Nebius Builder Program ke $25 Token Factory
+  credits se chal sakta hai. Credits finite hain, isliye ye provider
+  auto chain mein NAHI hai; sirf DOST_PROVIDER=nebius par chalega.
 """
 from __future__ import annotations
 
@@ -128,6 +133,16 @@ def cloud_model_lines(cfg: Config) -> list[str]:
             f"    key yahan se: {info['signup']} → env {info['env_key']} set karo, "
             f"phir DOST_PROVIDER={pid}"
         )
+    nebius_key = "key set hai ✅" if cfg.nebius_api_key else "key set nahi hai"
+    lines.append(
+        "Nebius Token Factory (credits wala, free tier nahi) — "
+        "open models hosted inference\n"
+        f"    model: {cfg.nebius_model} (NEBIUS_MODEL se badlo) · {nebius_key}\n"
+        "    Builder Program se $25 Token Factory credits mil sakte hain "
+        "(approval 2 business days tak); credits khatm to paisa lagega, "
+        "isliye auto mein nahi hai — chalane ke liye DOST_PROVIDER=nebius, "
+        "key env NEBIUS_API_KEY mein (tokenfactory.nebius.com se)"
+    )
     lines.append(
         "Sach: free limit roz ki hoti hai aur kabhi bhi badal sakti hai. "
         "Limit khatm ho to local Ollama fallback hai (DOST_PROVIDER=auto)."
@@ -160,7 +175,12 @@ def _post_json(url: str, payload: dict, headers: dict | None = None, timeout: in
 
 def friendly_cloud_error(provider_id: str, exc: ProviderError) -> ProviderError:
     """Cloud HTTP error ko Hinglish guidance mein badlo (key kabhi nahi dikhti)."""
-    info = next((p for p in CLOUD_PROVIDERS if p["id"] == provider_id), None)
+    if provider_id == "nebius":
+        info = {"label": "Nebius Token Factory", "env_key": "NEBIUS_API_KEY",
+                "env_model": "NEBIUS_MODEL",
+                "signup": "https://tokenfactory.nebius.com"}
+    else:
+        info = next((p for p in CLOUD_PROVIDERS if p["id"] == provider_id), None)
     label = info["label"] if info else provider_id
     env_key = info["env_key"] if info else "API key"
     signup = info["signup"] if info else ""
@@ -363,6 +383,26 @@ class HuggingFaceProvider(OpenAICompatProvider):
         return self.cfg.hf_model
 
 
+class NebiusProvider(OpenAICompatProvider):
+    """Nebius Token Factory — direct API call, koi third-party router nahi.
+
+    OpenAI-compatible: POST https://api.tokenfactory.nebius.com/v1/chat/completions
+    Key env NEBIUS_API_KEY se, model env NEBIUS_MODEL se. Credits finite
+    hain ($25 Builder Program) — isliye auto fallback chain mein nahi hai.
+    """
+
+    name = "nebius"
+    url = "https://api.tokenfactory.nebius.com/v1/chat/completions"
+
+    @property
+    def api_key(self) -> str:
+        return self.cfg.nebius_api_key
+
+    @property
+    def model(self) -> str:
+        return self.cfg.nebius_model
+
+
 def local_server_help(cfg: Config) -> str:
     """Local server band ho to Hinglish guidance + start ke steps."""
     return (
@@ -461,6 +501,8 @@ _CLOUD_CLASSES = {
                    "https://openrouter.ai/keys"),
     "huggingface": (HuggingFaceProvider, "hf_token", "HF_TOKEN",
                     "https://huggingface.co/settings/tokens"),
+    "nebius": (NebiusProvider, "nebius_api_key", "NEBIUS_API_KEY",
+               "https://tokenfactory.nebius.com"),
 }
 
 
@@ -477,7 +519,7 @@ def make_provider(cfg: Config):
         cls, attr, env_key, signup = _CLOUD_CLASSES[choice]
         if not getattr(cfg, attr):
             raise ProviderError(
-                f"{env_key} env set nahi hai dost. Free key yahan se banao: "
+                f"{env_key} env set nahi hai dost. Key yahan se banao: "
                 f"{signup} — phir env variable mein set karo "
                 "(key chat/code mein kabhi mat likho). "
                 "Ya local Ollama chalao: DOST_PROVIDER=ollama")
@@ -486,7 +528,7 @@ def make_provider(cfg: Config):
         return AutoProvider(cfg)
     raise ProviderError(
         f"Unknown DOST_PROVIDER: {choice!r} "
-        "(auto/ollama/local/groq/gemini/openrouter/huggingface/demo)")
+        "(auto/ollama/local/groq/gemini/openrouter/huggingface/nebius/demo)")
 
 
 class AutoProvider:
