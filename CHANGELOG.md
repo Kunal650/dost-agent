@@ -1,5 +1,25 @@
 # Changelog — Dost Agent
 
+## v3.8.0 — 2026-12-27
+
+- 🗞️ **Saved search roz ka digest** — `/search digest` ya bolo
+  "roz ka digest banao" / "डाइजेस्ट बनाओ": saari saved searches
+  (10 tak, news wali bhi) ka taaza result sources+date ke saath
+  ek Markdown file `workspace/digest/YYYY-MM-DD.md` mein save
+  hota hai. Briefing se farq: wahan sirf pehli 3 saved search
+  aati hain aur fail par line chhup jaati hai; digest mein sab
+  aati hain aur fail wali saaf likhi jaati hai — khabar invent
+  kabhi nahi hoti. Usi din phir chalao to naya time-section
+  judta hai, purana mitta nahi; agle din nayi file. Purani
+  files `/search digest list` se dekho. Cache nahi padha jata,
+  hamesha taaza search. `saved_search` tool mein `digest`
+  action bhi joda, web Ctrl+K palette mein bhi.
+- Tests 591/591 (573 + 7 Nebius + 11 naye test_v380: bina saved
+  search file nahi, digest file sources/news mark ke saath,
+  fail/khaali result saaf likha, usi din append, agle din nayi
+  file, list order, command route, natural intent Hindi/Hinglish,
+  tool action, help/palette/version), verify_skills PASS 800.
+
 ## v3.7.0 — 2026-12-27
 
 - 🇮🇳 **AIKosh pack** — IndiaAI ke AIKosh

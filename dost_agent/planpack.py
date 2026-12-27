@@ -638,15 +638,105 @@ def saved_search_panel(workspace: Path) -> list[dict]:
             for i, item in enumerate(_saved_searches(workspace), 1)]
 
 
+DIGEST_DIR = "digest"
+DIGEST_LIMIT = 5  # har saved search ke itne results digest mein
+
+
+def saved_search_digest(workspace: Path, fetch=None, environ=None,
+                        now: datetime | None = None) -> str:
+    """Saari saved searches ka taaza result ek Markdown file mein.
+
+    ``/search digest`` — file ``workspace/digest/YYYY-MM-DD.md`` mein
+    banti hai; usi din phir chalao to naya section judta hai, purana
+    mitta nahi. Briefing se farq: yahan saari saved searches (10 tak)
+    aati hain aur fail wali bhi saaf likhi jaati hai — khabar invent
+    kabhi nahi hoti. Cache nahi padha jata, hamesha taaza search.
+    """
+    workspace = Path(workspace)
+    now = now or datetime.now()
+    items = _saved_searches(workspace)
+    if not items:
+        return ("🗞️ Digest ke liye pehle search save karo dost: "
+                "/search save cricket score — phir /search digest par "
+                "roz ki file banegi.")
+    from .websearch import web_search
+
+    sections, ok, fail = [], 0, 0
+    for i, item in enumerate(items, 1):
+        mark = "📰" if item["news"] else "🔎"
+        head = f"### {i}. {mark} \"{item['query']}\""
+        try:
+            result = web_search(item["query"], limit=DIGEST_LIMIT,
+                                fetch=fetch, environ=environ,
+                                news=item["news"], use_cache=False)
+        except Exception:
+            result = ""
+        if not result or result.startswith(
+                "🌐 Internet search nahi chala") or \
+                "koi result nahi mila" in result:
+            fail += 1
+            first = result.splitlines()[0] if result else \
+                "search chala hi nahi"
+            sections.append(
+                f"{head}\n\n⚠️ Is baar result nahi mila dost — "
+                f"{first} Khabar banayi nahi gayi hai.")
+        else:
+            ok += 1
+            sections.append(f"{head}\n\n{result}")
+    folder = workspace / DIGEST_DIR
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{now:%Y-%m-%d}.md"
+    block = (f"## ⏰ {now:%H:%M} wala digest "
+             f"({len(items)} saved search, {ok} safal, {fail} fail)\n\n"
+             + "\n\n".join(sections) + "\n")
+    if path.is_file():
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write("\n" + block)
+        note = "Aaj ki file mein naya section jud gaya, purana waisa hi hai."
+    else:
+        path.write_text(
+            f"# 🗞️ Dost Agent — Roz ka Search Digest · {now:%Y-%m-%d}\n\n"
+            "Har result ke saath source + date hai. Fail wali search "
+            "saaf likhi hai — khabar banayi nahi gayi.\n\n" + block,
+            encoding="utf-8")
+        note = "Aaj ki nayi digest file ban gayi."
+    rel = f"{DIGEST_DIR}/{path.name}"
+    return (f"🗞️ Digest taiyaar hai dost: {rel} "
+            f"({len(items)} saved search — {ok} safal, {fail} fail).\n"
+            f"{note} Purani files: /search digest list")
+
+
+def saved_search_digest_list(workspace: Path) -> str:
+    folder = Path(workspace) / DIGEST_DIR
+    files = sorted(folder.glob("*.md"), reverse=True) \
+        if folder.is_dir() else []
+    if not files:
+        return ("🗞️ Abhi koi digest file nahi hai dost. Pehle search "
+                "save karo (/search save cricket score), phir "
+                "/search digest chalao.")
+    lines = ["🗞️ Digest files (nayi pehle):"]
+    lines += [f"   {DIGEST_DIR}/{f.name}" for f in files[:14]]
+    if len(files) > 14:
+        lines.append(f"   … aur {len(files) - 14} purani files")
+    return "\n".join(lines)
+
+
 def search_save_command(workspace: Path, text: str,
-                        now: datetime | None = None) -> str | None:
-    """/search save|saved|hatao ... — warna None (aam search chalega)."""
+                        now: datetime | None = None,
+                        fetch=None, environ=None) -> str | None:
+    """/search save|saved|hatao|digest ... — warna None (aam search)."""
     raw = str(text or "").strip()
-    match = re.match(r"^(save|saved|list|hatao|remove|delete)\b\s*(.*)$",
-                     raw, re.I)
+    match = re.match(
+        r"^(save|saved|list|hatao|remove|delete|digest|डाइजेस्ट)\b\s*(.*)$",
+        raw, re.I)
     if not match:
         return None
     action, rest = match.group(1).lower(), match.group(2).strip()
+    if action in ("digest", "डाइजेस्ट"):
+        if rest.lower() in ("list", "files", "purani"):
+            return saved_search_digest_list(workspace)
+        return saved_search_digest(workspace, fetch=fetch,
+                                   environ=environ, now=now)
     if action == "save":
         news = False
         news_match = re.match(r"^(?:news|khabar|खबर)\s*[:\-]?\s*(.+)$",

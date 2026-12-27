@@ -214,8 +214,8 @@ _spec("publish_queue", "📤 Publish",
       {"action": "add", "platform": "youtube",
        "details": "video.mp4 Meri Kahani kal 20:00"})
 _spec("saved_search", "🌐 Internet",
-      "Saved search sambhalo: save/list/hatao (roz briefing mein taaza result)",
-      {"action": _S + ("save / list / hatao",),
+      "Saved search sambhalo: save/list/hatao/digest (roz briefing mein taaza result; digest = saari saved searches ki roz wali Markdown file workspace/digest/ mein)",
+      {"action": _S + ("save / list / hatao / digest",),
        "query": _O + ("save ke liye query, hatao ke liye number/query",)},
       {"action": "save", "query": "cricket score"})
 _spec("caption_helper", "📤 Publish",
@@ -1023,9 +1023,12 @@ class ToolBox:
                 return queue_list(self.workspace)
             if name == "saved_search":
                 from .planpack import saved_search_add, \
-                    saved_search_list, saved_search_remove
+                    saved_search_digest, saved_search_list, \
+                    saved_search_remove
 
                 action = str(args.get("action", "list")).strip().lower()
+                if action in ("digest", "डाइजेस्ट"):
+                    return saved_search_digest(self.workspace)
                 if action in ("save", "jodo", "add"):
                     return saved_search_add(self.workspace,
                                             str(args.get("query", "")))

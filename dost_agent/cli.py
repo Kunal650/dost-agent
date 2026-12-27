@@ -126,6 +126,7 @@ HELP = """Commands:
   /publish queue title 1 Naya Title  Queue ka title badlo (Instagram par caption; time/file waisa hi)
   /publish thumbnail <video-id> thumb.jpg  Custom thumbnail preview (asal: /publish thumbnail confirm <video-id> thumb.jpg; upload ke saath: --thumbnail thumb.jpg)
   /search save <query>  Search save karo (roz briefing mein taaza result; /search saved · /search hatao 1)
+  /search digest     Saari saved searches ka taaza result roz ki file mein (workspace/digest/; /search digest list = purani files)
   /caption caption.txt  YouTube title/description/tags + Instagram caption ek saath (hashtag limit jaanch)
   /caption queue youtube caption.txt video.mp4 kal 20:00  Caption se seedha publish queue (auto-publish nahi)
   /report hafta [whatsapp]  Hafta saar ek command: kharcha+aadat+focus+mood+paani+neend+todo

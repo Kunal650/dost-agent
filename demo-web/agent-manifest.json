@@ -1,7 +1,7 @@
 {
   "name": "dost-agent",
   "brand": "Dost Agent — Browser Demo",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "license": "MIT",
   "description": "Dost Agent — free open-source Hindi/Hinglish personal agent (800 skills, 80 tools) as an open agentic website. Runs in the visitor's browser; no server, no paid API. Offline rule-based mode by default, optional visitor Bring-Your-Own-Key for any OpenAI-compatible router.",
   "homepage": "https://github.com/Kunal650/dost-agent",

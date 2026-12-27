@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.7.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.8.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-573%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-591%20passing-brightgreen)](#tests)
 [![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -112,7 +112,13 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
   aur saaf likha aata hai kitna purana hai (khabar 5 minute, aam
   search 15 minute) — cache ko taaza kabhi nahi bola jata; taaza
   chahiye to `/search taaza <query>`. Briefing ki saved search
-  hamesha taaza chalti hai, cache se nahi
+  hamesha taaza chalti hai, cache se nahi. Saari saved searches ka
+  roz ka digest chahiye to `/search digest` (ya bolo "roz ka digest
+  banao") — taaza results sources+date ke saath
+  `workspace/digest/YYYY-MM-DD.md` file mein save hote hain, usi din
+  phir chalao to naya section judta hai, aur fail wali search saaf
+  likhi aati hai (khabar invent nahi hoti); purani files
+  `/search digest list` se dekho
 - **YouTube/Instagram publish (official API)** — password login kabhi
   nahi (account ban ka risk hai). Ek baar OAuth/Meta setup karke token
   env mein lagao, phir `/publish youtube video.mp4 Title` dry-run preview
@@ -388,7 +394,7 @@ Chat ke andar `/help` likho to poori list milegi. Main wale:
 | Voice commands | `/voice-help` |
 | Tools / plan | `/tools` · `/tools history [fail/shabd]` · `/plan <bada kaam>` · `/plan-check <kaam>` phir `plan chalao` / `plan radd karo` |
 | Publish | `/publish status` · `/publish youtube <file> <title>` (confirm = asal) · `/publish instagram <url> <caption>` · `/publish queue add youtube <file> <title> kal 20:00` · `/caption caption.txt` |
-| Saved search | `/search save <query>` · `/search saved` · `/search hatao 1` |
+| Saved search | `/search save <query>` · `/search saved` · `/search hatao 1` · `/search digest` (roz ki file) · `/search digest list` |
 
 Chalane ke tareeke:
 
@@ -444,7 +450,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-573 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+591 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -459,7 +465,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        573 tests
+tests/        591 tests
 ```
 
 ## License
