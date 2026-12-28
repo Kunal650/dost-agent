@@ -28,7 +28,8 @@ from .focus import focus_command, focus_panel
 from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .voice_help import VOICE_EXAMPLES
-from .health import add_paani, neend_report, paani_report, wazan_report
+from .health import (add_neend, add_paani, health_report, neend_command,
+                     neend_report, paani_command, paani_report, wazan_report)
 from .countdown import countdown_list
 from .mood import add_mood, mood_report
 from .providers import DemoProvider
@@ -513,7 +514,48 @@ const b=document.createElement('button');b.textContent=label;
 b.onclick=()=>healthAction('mood',String(score));mrow.appendChild(b);});
 const pbtn=document.createElement('button');pbtn.textContent='💧 +1 glass paani';
 pbtn.onclick=()=>healthAction('paani','1');mrow.appendChild(pbtn);
-mcard.appendChild(mrow);panel.appendChild(mcard);
+mcard.appendChild(mrow);
+// Paani/neend form: kitne glass, roz ka goal, neend ghante ya soye-uthe time.
+const prow=document.createElement('div');prow.className='remrow';
+const plabel=document.createElement('span');plabel.className='what';
+plabel.textContent='Paani:';prow.appendChild(plabel);
+const pin=document.createElement('input');pin.type='number';
+pin.min='1';pin.max='20';pin.value='2';pin.style.width='60px';
+pin.setAttribute('aria-label','Kitne glass paani');
+prow.appendChild(pin);
+const pgo=document.createElement('button');pgo.textContent='💧 Glass likho';
+pgo.onclick=()=>healthAction('paani',String(pin.value||'1'));
+prow.appendChild(pgo);
+const pgin=document.createElement('input');pgin.type='number';
+pgin.min='1';pgin.max='30';pgin.placeholder='goal';pgin.style.width='70px';
+pgin.setAttribute('aria-label','Roz ka paani goal glass mein');
+prow.appendChild(pgin);
+const pgbtn=document.createElement('button');pgbtn.textContent='🎯 Goal';
+pgbtn.onclick=()=>healthAction('paani-goal',String(pgin.value||''));
+prow.appendChild(pgbtn);mcard.appendChild(prow);
+const nrow=document.createElement('div');nrow.className='remrow';
+const nlabel=document.createElement('span');nlabel.className='what';
+nlabel.textContent='Neend:';nrow.appendChild(nlabel);
+const nin=document.createElement('input');nin.type='text';
+nin.placeholder='7.5 ya 23:00 6:30';nin.style.width='150px';
+nin.setAttribute('aria-label','Neend ghante ya soye uthe ka time');
+nrow.appendChild(nin);
+const ngo=document.createElement('button');ngo.textContent='😴 Neend likho';
+ngo.onclick=()=>healthAction('neend',String(nin.value||''));
+nrow.appendChild(ngo);
+const ngin=document.createElement('input');ngin.type='number';
+ngin.min='4';ngin.max='12';ngin.step='0.5';ngin.placeholder='goal';
+ngin.style.width='70px';
+ngin.setAttribute('aria-label','Roz ka neend goal ghante mein');
+nrow.appendChild(ngin);
+const ngbtn=document.createElement('button');ngbtn.textContent='🎯 Goal';
+ngbtn.onclick=()=>healthAction('neend-goal',String(ngin.value||''));
+nrow.appendChild(ngbtn);
+const hrbtn=document.createElement('button');
+hrbtn.textContent='🩺 Hafta health report';
+hrbtn.onclick=()=>healthAction('health-report','');
+nrow.appendChild(hrbtn);mcard.appendChild(nrow);
+panel.appendChild(mcard);
 const ccard=document.createElement('div');ccard.className='card';
 const ch=document.createElement('h3');ch.textContent='⏳ Countdown · ⚖️ Wazan';ccard.appendChild(ch);
 ccard.appendChild(document.createTextNode((data.countdown||'')+'\n\n'+(data.wazan||'')));
@@ -697,6 +739,27 @@ if(e.key==='Escape')closePalette();});
 PAGE = PAGE.replace("__VOICE_EXAMPLES__", json.dumps(VOICE_EXAMPLES, ensure_ascii=False))
 
 
+def health_action(workspace, action: str, value: str) -> str:
+    """Web health card ke button/form -> wahi hisaab jo CLI commands ka.
+
+    Galat/khaali value par kuch save nahi hota, saaf mana milta hai.
+    """
+    value = str(value or "")[:50]
+    if action == "mood":
+        return add_mood(workspace, value)
+    if action == "paani":
+        return add_paani(workspace, value or 1)
+    if action == "paani-goal":
+        return paani_command(workspace, "goal " + value)
+    if action == "neend":
+        return add_neend(workspace, value)
+    if action == "neend-goal":
+        return neend_command(workspace, "goal " + value)
+    if action == "health-report":
+        return health_report(workspace)
+    return "Ye health action nahi hai dost."
+
+
 def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool = False) -> None:
     agent = Agent(cfg, provider=DemoProvider() if demo else None)
 
@@ -839,14 +902,10 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     return
                 try:
                     if self.path == "/api/health":
-                        action = str(payload.get("action", ""))
-                        value = str(payload.get("value", ""))[:50]
-                        if action == "mood":
-                            reply = add_mood(cfg.workspace, value)
-                        elif action == "paani":
-                            reply = add_paani(cfg.workspace, value or 1)
-                        else:
-                            reply = "Ye health action nahi hai dost."
+                        reply = health_action(
+                            cfg.workspace,
+                            str(payload.get("action", "")),
+                            str(payload.get("value", "")))
                         self._json({"reply": reply})
                     elif self.path == "/api/kharcha-import":
                         reply = import_csv_text(

@@ -1,5 +1,20 @@
 # Changelog — Dost Agent
 
+## v3.9.0 — 2026-12-28
+
+- 💧😴 **Paani/neend web form** — web panel ke health card mein ab
+  sirf "+1 glass" nahi: kitne glass (1–20) likho, roz ka paani
+  goal (1–30) lagao, neend ghante (`7.5`) ya soye-uthe time
+  (`23:00 6:30`) likho, neend goal (4–12 ghante) lagao, aur
+  "🩺 Hafta health report" button se poora hafta saar wahi se.
+  Wahi hisaab jo CLI `/paani` `/neend` commands ka hai; galat ya
+  khaali value par kuch save nahi hota, saaf mana milta hai.
+  Sirf hisaab hai, doctor ki salah nahi.
+- Tests 604/604 (591 + 13 naye test_v390: form page mein, glass/
+  goal/neend dono tareeke, galat value par kuch save nahi,
+  report button, anjaan action mana, version), verify_skills
+  PASS 800.
+
 ## v3.8.0 — 2026-12-27
 
 - 🗞️ **Saved search roz ka digest** — `/search digest` ya bolo

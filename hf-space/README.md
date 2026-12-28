@@ -26,7 +26,7 @@ tags:
 [![GitHub](https://img.shields.io/badge/GitHub-Kunal650%2Fdost--agent-black?logo=github)](https://github.com/Kunal650/dost-agent)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](https://github.com/Kunal650/dost-agent/blob/main/skills/index.md)
 [![80 Tools](https://img.shields.io/badge/tools-80-blue)](https://github.com/Kunal650/dost-agent)
-[![Tests](https://img.shields.io/badge/tests-591%20passing-brightgreen)](https://github.com/Kunal650/dost-agent)
+[![Tests](https://img.shields.io/badge/tests-604%20passing-brightgreen)](https://github.com/Kunal650/dost-agent)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/Kunal650/dost-agent/blob/main/LICENSE)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -77,7 +77,7 @@ Neeche wale examples par click karo, ya khud Hinglish mein likho:
 - **Local-first** — Ollama se apne PC par open model, data tumhari files mein
 - **Hinglish samajhta hai** — reminder, kharcha, todo jaise roz ke kaam
   seedha chat se
-- **Zero dependency** — sirf Python 3.10+ standard library, 591 tests passing
+- **Zero dependency** — sirf Python 3.10+ standard library, 604 tests passing
 - **MIT license** — free, open-source, hamesha
 
 ## 🚀 Asli Dost Agent chalao (free, local)

@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.8.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.9.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-591%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-604%20passing-brightgreen)](#tests)
 [![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -236,12 +236,16 @@ Dost: 🎯 Skill match: suspense-kahani-hook (hindi-writing)
 
 Sirf hisaab hai, doctor ki salah nahi.
 
-- **Paani** — `/paani`, `/paani goal 8`, hafta chart
+- **Paani** — `/paani`, `/paani goal 8`, hafta chart; web panel ke
+  health card mein glass gin-ti + roz ka goal form bhi hai
 - **Neend** — `/neend 7.5` ya `/neend 23:00 6:30`, `/neend goal 7.5` par
-  🔥 streak, hafta average
+  🔥 streak, hafta average; web panel form mein ghante ya soye-uthe
+  time aur goal wahi se likh sakte ho (galat value par kuch save
+  nahi hota, saaf mana milta hai)
 - **Mood** — `/mood 4 accha din`, hafta chart, web panel card
 - **Wazan + BMI** — `/wazan 70`, `/bmi 70 175`
-- **Health report** — `/health-report` paani+neend+mood+aadat hafta saar
+- **Health report** — `/health-report` paani+neend+mood+aadat hafta saar,
+  web panel ke health card mein iska button bhi hai
 
 ### 💸 Paisa hisaab
 
@@ -450,7 +454,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-591 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+604 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -465,7 +469,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        591 tests
+tests/        604 tests
 ```
 
 ## License
