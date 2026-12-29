@@ -11,6 +11,7 @@ pehle bank ki shartein khud padho.
 from __future__ import annotations
 
 import json
+import math
 import re
 import urllib.error
 import urllib.request
@@ -125,27 +126,51 @@ def currency_command(arg: str,
     return currency("", "", "", fetch=fetch)
 
 
-def emi(principal, annual_rate, years) -> str:
-    """Mahina EMI + kul byaaj. Sirf hisaab, financial salah nahi."""
+def _emi_numbers(principal, annual_rate, years):
+    """(mahina EMI, kul, byaaj, mahine) ya None agar hisaab na bane.
+
+    inf/nan, ek mahine se chhoti muddat aur overflow wala byaaj
+    saaf mana hai — nan/inf wala "hisaab" kabhi nahi dikhaya jata.
+    """
     try:
         principal = float(str(principal).replace(",", "").strip())
         annual_rate = float(str(annual_rate).replace("%", "").strip())
         years = float(str(years).strip())
     except (TypeError, ValueError):
-        principal = annual_rate = years = 0.0
+        return None
+    if not all(math.isfinite(v) for v in (principal, annual_rate, years)):
+        return None
     if principal <= 0 or annual_rate < 0 or years <= 0 or years > 50:
+        return None
+    months = int(round(years * 12))
+    if months < 1:
+        return None
+    monthly_rate = annual_rate / 12 / 100
+    try:
+        if monthly_rate == 0:
+            monthly = principal / months
+        else:
+            factor = (1 + monthly_rate) ** months
+            monthly = principal * monthly_rate * factor / (factor - 1)
+    except OverflowError:
+        return None
+    total = monthly * months
+    if not (math.isfinite(monthly) and math.isfinite(total)):
+        return None
+    return monthly, total, total - principal, months
+
+
+def emi(principal, annual_rate, years) -> str:
+    """Mahina EMI + kul byaaj. Sirf hisaab, financial salah nahi."""
+    nums = _emi_numbers(principal, annual_rate, years)
+    if nums is None:
         return ("🏦 Aise likho dost: /emi 500000 9 5 "
                 "(rakam, saal ka byaaj %, kitne saal) — "
                 "jaise 5 lakh loan, 9% byaaj, 5 saal")
-    months = int(round(years * 12))
-    monthly_rate = annual_rate / 12 / 100
-    if monthly_rate == 0:
-        monthly = principal / months
-    else:
-        factor = (1 + monthly_rate) ** months
-        monthly = principal * monthly_rate * factor / (factor - 1)
-    total = monthly * months
-    interest = total - principal
+    monthly, total, interest, months = nums
+    principal = float(str(principal).replace(",", "").strip())
+    annual_rate = float(str(annual_rate).replace("%", "").strip())
+    years = float(str(years).strip())
     lines = [
         f"🏦 EMI hisaab: ₹{_fmt(principal)} loan · {annual_rate:g}% saal "
         f"byaaj · {years:g} saal ({months} mahine)",
@@ -158,27 +183,6 @@ def emi(principal, annual_rate, years) -> str:
         "fees/shartein alag hoti hain, loan se pehle khud padho.",
     ]
     return "\n".join(lines)
-
-
-def _emi_numbers(principal, annual_rate, years):
-    """(mahina EMI, kul, byaaj, mahine) ya None agar hisaab na bane."""
-    try:
-        principal = float(str(principal).replace(",", "").strip())
-        annual_rate = float(str(annual_rate).replace("%", "").strip())
-        years = float(str(years).strip())
-    except (TypeError, ValueError):
-        return None
-    if principal <= 0 or annual_rate < 0 or years <= 0 or years > 50:
-        return None
-    months = int(round(years * 12))
-    monthly_rate = annual_rate / 12 / 100
-    if monthly_rate == 0:
-        monthly = principal / months
-    else:
-        factor = (1 + monthly_rate) ** months
-        monthly = principal * monthly_rate * factor / (factor - 1)
-    total = monthly * months
-    return monthly, total, total - principal, months
 
 
 def emi_compare(loan_a, loan_b) -> str:
@@ -197,7 +201,8 @@ def emi_compare(loan_a, loan_b) -> str:
     for label, loan, nums in (("Loan A", loan_a, a), ("Loan B", loan_b, b)):
         monthly, total, interest, months = nums
         lines.append(
-            f"   {label}: ₹{_fmt(float(loan[0]))} · {float(loan[1]):g}% · "
+            f"   {label}: ₹{_fmt(float(str(loan[0]).replace(',', '')))} · "
+            f"{float(str(loan[1]).replace('%', '')):g}% · "
             f"{float(loan[2]):g} saal → EMI ₹{_fmt(monthly)}/mahina · "
             f"kul ₹{_fmt(total)} (byaaj ₹{_fmt(interest)})")
     farak_kul = abs(a[1] - b[1])

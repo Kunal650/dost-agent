@@ -32,6 +32,7 @@ from .health import (add_neend, add_paani, health_report, neend_command,
                      neend_report, paani_command, paani_report, wazan_report)
 from .countdown import countdown_list
 from .mood import add_mood, mood_report
+from .money import emi, emi_compare
 from .providers import DemoProvider
 from .tools import TOOL_SPECS, tools_help
 from .planpack import queue_panel, saved_search_panel
@@ -556,6 +557,33 @@ hrbtn.textContent='🩺 Hafta health report';
 hrbtn.onclick=()=>healthAction('health-report','');
 nrow.appendChild(hrbtn);mcard.appendChild(nrow);
 panel.appendChild(mcard);
+// EMI card: Loan A ka hisaab ya Loan A/B tulna, wahi hisaab jo /emi ka.
+const ecard=document.createElement('div');ecard.className='card';
+const eh=document.createElement('h3');eh.textContent='🏦 EMI hisaab · Do loan tulna';ecard.appendChild(eh);
+ecard.appendChild(document.createTextNode('Har loan: rakam ₹ · saal ka byaaj % · kitne saal. Sirf hisaab hai, financial salah nahi — bank ki fees/shartein alag hoti hain.'));
+function emiRow(label,rakam,byaaj,saal){
+const row=document.createElement('div');row.className='remrow';
+const lab=document.createElement('span');lab.className='what';lab.textContent=label;row.appendChild(lab);
+const inputs=[rakam,byaaj,saal].map(([ph,val,w,aria])=>{
+const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';
+inp.placeholder=ph;inp.value=val;inp.style.width=w;
+inp.setAttribute('aria-label',label+' '+aria);row.appendChild(inp);return inp;});
+ecard.appendChild(row);return inputs;}
+const loanA=emiRow('Loan A:',[['rakam','500000','110px','rakam rupaye mein'],['byaaj %','9','70px','saal ka byaaj percent'],['saal','5','60px','kitne saal']]);
+const loanB=emiRow('Loan B:',[['rakam','500000','110px','rakam rupaye mein'],['byaaj %','10','70px','saal ka byaaj percent'],['saal','7','60px','kitne saal']]);
+async function emiAction(action){
+const vals=loan=>loan.map(i=>i.value.trim());
+const r=await (await fetch('/api/emi',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:action,a:vals(loanA),b:vals(loanB)})})).json();
+if(r.reply)add(r.reply,'dost');
+panel.style.display='none';}
+const erow=document.createElement('div');erow.className='remrow';
+const ebtn=document.createElement('button');ebtn.textContent='🏦 EMI hisaab (Loan A)';
+ebtn.onclick=()=>emiAction('emi');erow.appendChild(ebtn);
+const cbtn=document.createElement('button');cbtn.textContent='⚖️ Do loan tulna karo';
+cbtn.onclick=()=>emiAction('compare');erow.appendChild(cbtn);
+ecard.appendChild(erow);panel.appendChild(ecard);
 const ccard=document.createElement('div');ccard.className='card';
 const ch=document.createElement('h3');ch.textContent='⏳ Countdown · ⚖️ Wazan';ccard.appendChild(ch);
 ccard.appendChild(document.createTextNode((data.countdown||'')+'\n\n'+(data.wazan||'')));
@@ -760,6 +788,28 @@ def health_action(workspace, action: str, value: str) -> str:
     return "Ye health action nahi hai dost."
 
 
+def _loan_values(raw) -> tuple[str, str, str]:
+    """Web form ke loan khane -> (rakam, byaaj %, saal) chhoti strings."""
+    if not isinstance(raw, (list, tuple)):
+        return ("", "", "")
+    values = [str(v or "")[:30] for v in list(raw)[:3]]
+    return tuple(values + [""] * (3 - len(values)))  # type: ignore[return-value]
+
+
+def emi_action(action: str, loan_a, loan_b=None) -> str:
+    """Web EMI card -> wahi hisaab jo CLI /emi aur /emi compare ka.
+
+    Galat/khaali/inf value par money.py saaf mana deta hai; kuch
+    save nahi hota (ye sirf hisaab hai, salah nahi).
+    """
+    a = _loan_values(loan_a)
+    if action == "emi":
+        return emi(*a)
+    if action == "compare":
+        return emi_compare(a, _loan_values(loan_b))
+    return "Ye EMI action nahi hai dost."
+
+
 def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool = False) -> None:
     agent = Agent(cfg, provider=DemoProvider() if demo else None)
 
@@ -887,7 +937,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                                  "/api/rename-chat", "/api/export-chat",
                                  "/api/reminder-action", "/api/tag-chat",
                                  "/api/todo-action", "/api/focus",
-                                 "/api/kharcha-import", "/api/health"):
+                                 "/api/kharcha-import", "/api/health", "/api/emi"):
                 self.send_response(404)
                 self.end_headers()
                 return
@@ -896,12 +946,17 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
                              "/api/reminder-action", "/api/tag-chat",
                              "/api/todo-action", "/api/focus",
-                             "/api/kharcha-import", "/api/health"):
+                             "/api/kharcha-import", "/api/health", "/api/emi"):
                 payload = self._payload(cap)
                 if payload is None:
                     return
                 try:
-                    if self.path == "/api/health":
+                    if self.path == "/api/emi":
+                        reply = emi_action(
+                            str(payload.get("action", "")),
+                            payload.get("a"), payload.get("b"))
+                        self._json({"reply": reply})
+                    elif self.path == "/api/health":
                         reply = health_action(
                             cfg.workspace,
                             str(payload.get("action", "")),

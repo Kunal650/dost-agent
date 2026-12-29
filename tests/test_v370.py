@@ -38,7 +38,7 @@ def make_agent(tmp):
 
 class TestAikoshPack(unittest.TestCase):
     def test_version_and_tools(self):
-        self.assertEqual(__version__, "3.9.0")
+        self.assertEqual(__version__, "3.10.0")
         self.assertEqual(len(TOOL_SPECS), 80)
 
     def test_catalog_has_all_kinds_with_licence(self):

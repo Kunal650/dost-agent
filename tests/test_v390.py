@@ -78,7 +78,7 @@ class PaaniNeendWebFormTest(unittest.TestCase):
         self.assertIn("nahi hai", health_action(self.ws, "kuch-bhi", "1"))
 
     def test_version(self):
-        self.assertEqual(__version__, "3.9.0")
+        self.assertEqual(__version__, "3.10.0")
 
 
 if __name__ == "__main__":

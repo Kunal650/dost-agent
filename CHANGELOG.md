@@ -1,5 +1,20 @@
 # Changelog — Dost Agent
 
+## v3.10.0 — 2026-12-29
+
+- 🏦 **EMI compare web form** — web panel mein naya EMI card:
+  Loan A aur Loan B ke rakam / byaaj % / saal bharo, "EMI hisaab
+  (Loan A)" ya "Do loan tulna karo" dabao — wahi hisaab jo CLI
+  `/emi` aur `/emi compare` ka hai, comma wali rakam (`5,00,000`)
+  bhi chalti hai. Sirf hisaab hai, financial salah nahi.
+  Saath mein EMI hisaab ki suraksha: `inf`/`nan` value, ek mahine
+  se chhoti muddat aur overflow wala byaaj ab crash ya nan wala
+  jawab nahi deta — saaf mana milta hai (CLI par bhi).
+- Tests 618/618 (604 + 14 naye test_v3100: form page mein, single/
+  compare hisaab, comma rakam, zero byaaj, galat/inf/nan/overflow
+  par saaf mana, anjaan action, CLI waisa hi, version),
+  verify_skills PASS 800.
+
 ## v3.9.0 — 2026-12-28
 
 - 💧😴 **Paani/neend web form** — web panel ke health card mein ab
