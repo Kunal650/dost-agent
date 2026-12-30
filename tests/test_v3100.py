@@ -1,4 +1,4 @@
-"""v3.10.0: EMI compare web form — panel se hisaab + do loan tulna."""
+"""v3.11.0: EMI compare web form — panel se hisaab + do loan tulna."""
 import unittest
 
 from dost_agent import __version__
@@ -74,7 +74,7 @@ class EmiWebFormTest(unittest.TestCase):
         self.assertIn("Aise likho dost", emi("500000", "inf", "5"))
 
     def test_version(self):
-        self.assertEqual(__version__, "3.10.0")
+        self.assertEqual(__version__, "3.11.0")
 
 
 if __name__ == "__main__":

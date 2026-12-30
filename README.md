@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.10.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.11.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-618%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-633%20passing-brightgreen)](#tests)
 [![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -257,7 +257,9 @@ Sirf hisaab hai, financial salah nahi.
   pehle dry-run dekho phir confirm; web mein drag-drop upload bhi
   (duplicate skip, galat rows report ke saath)
 - **Currency live rate** — `/currency 100 usd inr` rate + date ke saath;
-  net band ho to saaf mana, banaya hua rate kabhi nahi
+  web panel mein currency card bhi hai (rakam badlo, briefing jodi
+  lagao/ulta/band karo wahi se); net band ho to saaf mana, banaya
+  hua rate kabhi nahi
 - **EMI calculator** — `/emi 500000 9 5`, `/emi compare ... | ...` do loan tulna;
   web panel mein EMI card bhi hai (Loan A/B bharo, tulna wahi se) —
   sirf hisaab, financial salah nahi
@@ -456,7 +458,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-618 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+633 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -471,7 +473,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        618 tests
+tests/        633 tests
 ```
 
 ## License

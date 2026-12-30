@@ -134,7 +134,7 @@ class DigestTest(unittest.TestCase):
     def test_help_palette_version(self):
         self.assertIn("/search digest", HELP)
         self.assertIn("roz ka digest banao", PAGE)
-        self.assertEqual(__version__, "3.10.0")
+        self.assertEqual(__version__, "3.11.0")
 
 
 if __name__ == "__main__":

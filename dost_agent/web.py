@@ -32,7 +32,8 @@ from .health import (add_neend, add_paani, health_report, neend_command,
                      neend_report, paani_command, paani_report, wazan_report)
 from .countdown import countdown_list
 from .mood import add_mood, mood_report
-from .money import emi, emi_compare
+from .money import (currency, currency_pair_status, emi, emi_compare,
+                    get_currency_pair, set_currency_pair)
 from .providers import DemoProvider
 from .tools import TOOL_SPECS, tools_help
 from .planpack import queue_panel, saved_search_panel
@@ -584,6 +585,35 @@ ebtn.onclick=()=>emiAction('emi');erow.appendChild(ebtn);
 const cbtn=document.createElement('button');cbtn.textContent='⚖️ Do loan tulna karo';
 cbtn.onclick=()=>emiAction('compare');erow.appendChild(cbtn);
 ecard.appendChild(erow);panel.appendChild(ecard);
+// Currency card: live rate badlo + briefing jodi lagao/band/ulta karo.
+const curcard=document.createElement('div');curcard.className='card';
+const curh=document.createElement('h3');curh.textContent='💱 Currency live rate · Briefing jodi';curcard.appendChild(curh);
+curcard.appendChild(document.createTextNode(data.currency||''));
+const crow=document.createElement('div');crow.className='remrow';
+const savedPair=(data.currency_pair&&data.currency_pair.length===2)?data.currency_pair:['USD','INR'];
+function curInput(val,w,aria,ph){const inp=document.createElement('input');inp.type='text';
+inp.value=val;inp.style.width=w;inp.placeholder=ph||'';
+inp.setAttribute('aria-label',aria);crow.appendChild(inp);return inp;}
+const camt=curInput('100','90px','Kitni rakam badalni hai','rakam');
+const cfrom=curInput(savedPair[0],'70px','Kis currency se (jaise USD)');
+const cto=curInput(savedPair[1],'70px','Kis currency mein (jaise INR)');
+curcard.appendChild(crow);
+async function currencyAction(action){
+const r=await (await fetch('/api/currency',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:action,amount:camt.value.trim(),
+from:cfrom.value.trim(),to:cto.value.trim()})})).json();
+if(r.reply)add(r.reply,'dost');
+if(action!=='convert'){panel.style.display='none';
+document.getElementById('todobtn').click();}}
+const cbrow=document.createElement('div');cbrow.className='remrow';
+[['💱 Live rate badlo','convert'],['📌 Briefing jodi lagao','set'],
+['🔁 Ulta karo','swap'],['🚫 Jodi band karo','band']].forEach(([label,action])=>{
+const b=document.createElement('button');b.textContent=label;
+b.onclick=()=>currencyAction(action);cbrow.appendChild(b);});
+curcard.appendChild(cbrow);
+curcard.appendChild(document.createTextNode('Rate live aata hai (open.er-api.com free) date ke saath — internet band ho to saaf mana, banaya rate kabhi nahi.'));
+panel.appendChild(curcard);
 const ccard=document.createElement('div');ccard.className='card';
 const ch=document.createElement('h3');ch.textContent='⏳ Countdown · ⚖️ Wazan';ccard.appendChild(ch);
 ccard.appendChild(document.createTextNode((data.countdown||'')+'\n\n'+(data.wazan||'')));
@@ -810,6 +840,30 @@ def emi_action(action: str, loan_a, loan_b=None) -> str:
     return "Ye EMI action nahi hai dost."
 
 
+def currency_action(workspace, action: str, amount="", from_code="",
+                    to_code="", fetch=None) -> str:
+    """Web currency card -> wahi hisaab jo CLI /currency ka.
+
+    convert = live rate (fetch test mein fake), set/band/swap =
+    briefing jodi. Galat code/rakam par kuch save nahi hota.
+    """
+    amount = str(amount or "")[:30]
+    from_code = str(from_code or "")[:20]
+    to_code = str(to_code or "")[:20]
+    if action == "convert":
+        return currency(amount, from_code, to_code, fetch=fetch)
+    if action == "set":
+        return set_currency_pair(workspace, f"{from_code} {to_code}")
+    if action == "band":
+        return set_currency_pair(workspace, "band")
+    if action == "swap":
+        # Form ke khane (saved jodi se bhare aate hain) ulta karke lagao.
+        return set_currency_pair(workspace, f"{to_code} {from_code}")
+    if action == "status":
+        return currency_pair_status(workspace)
+    return "Ye currency action nahi hai dost."
+
+
 def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool = False) -> None:
     agent = Agent(cfg, provider=DemoProvider() if demo else None)
 
@@ -896,6 +950,8 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "saved_searches": saved_search_panel(cfg.workspace),
                     "content_calendar": calendar_panel(cfg.workspace),
                     "title_ab": title_ab_panel(cfg.workspace),
+                    "currency": currency_pair_status(cfg.workspace),
+                    "currency_pair": get_currency_pair(cfg.workspace),
                 })
             elif self.path == "/api/tools" or \
                     self.path.startswith("/api/tools?"):
@@ -937,7 +993,8 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                                  "/api/rename-chat", "/api/export-chat",
                                  "/api/reminder-action", "/api/tag-chat",
                                  "/api/todo-action", "/api/focus",
-                                 "/api/kharcha-import", "/api/health", "/api/emi"):
+                                 "/api/kharcha-import", "/api/health", "/api/emi",
+                                 "/api/currency"):
                 self.send_response(404)
                 self.end_headers()
                 return
@@ -946,12 +1003,23 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
             if self.path in ("/api/pin-chat", "/api/rename-chat", "/api/export-chat",
                              "/api/reminder-action", "/api/tag-chat",
                              "/api/todo-action", "/api/focus",
-                             "/api/kharcha-import", "/api/health", "/api/emi"):
+                             "/api/kharcha-import", "/api/health", "/api/emi",
+                             "/api/currency"):
                 payload = self._payload(cap)
                 if payload is None:
                     return
                 try:
-                    if self.path == "/api/emi":
+                    if self.path == "/api/currency":
+                        reply = currency_action(
+                            cfg.workspace,
+                            str(payload.get("action", "")),
+                            payload.get("amount", ""),
+                            payload.get("from", ""),
+                            payload.get("to", ""))
+                        self._json({"reply": reply,
+                                    "currency_pair":
+                                        get_currency_pair(cfg.workspace)})
+                    elif self.path == "/api/emi":
                         reply = emi_action(
                             str(payload.get("action", "")),
                             payload.get("a"), payload.get("b"))

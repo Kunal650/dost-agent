@@ -282,6 +282,29 @@ def set_currency_pair(workspace, arg: str) -> str:
             "(internet na ho to line nahi aayegi).")
 
 
+def get_currency_pair(workspace) -> list:
+    """Saved briefing jodi [SRC, DST] ya khaali list (galat data par bhi)."""
+    pair = _settings(workspace).get("currency_pair")
+    if not (isinstance(pair, list) and len(pair) == 2):
+        return []
+    src, dst = _code(str(pair[0])), _code(str(pair[1]))
+    if not src or not dst or src == dst:
+        return []
+    return [src, dst]
+
+
+def currency_pair_status(workspace) -> str:
+    """Panel/status ke liye jodi ki haalat — bina network, rate nahi."""
+    pair = get_currency_pair(workspace)
+    if not pair:
+        return ("💱 Briefing jodi nahi lagi hai dost — jodi lagao to "
+                "/briefing mein roz live rate aayega "
+                "(jaise USD → INR).")
+    return (f"💱 Briefing jodi: {pair[0]} → {pair[1]} — /briefing mein "
+            "live rate aayega (internet na ho to line nahi aayegi, "
+            "banaya rate kabhi nahi).")
+
+
 def currency_briefing_line(workspace, fetch=None) -> str:
     """Briefing ke liye ek-line live rate; jodi set na ho ya internet
     fail ho to khaali (banaya rate kabhi nahi)."""

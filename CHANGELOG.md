@@ -1,5 +1,22 @@
 # Changelog — Dost Agent
 
+## v3.11.0 — 2026-12-30
+
+- 💱 **Currency web card** — web panel mein naya currency card:
+  rakam + kis currency se kis mein bharo, "Live rate badlo" dabao
+  (wahi live rate + date jo CLI `/currency` ka hai), "Briefing
+  jodi lagao" se roz ki briefing wali jodi wahi se set karo,
+  "Ulta karo" jodi palat deta hai, "Jodi band karo" hata deta
+  hai. Saved jodi card mein pehle se bhari aati hai. Galat
+  rakam/code ya ek hi currency dono taraf ho to kuch save nahi
+  hota, saaf mana milta hai; internet band ho to banaya rate
+  kabhi nahi.
+- Tests 633/633 (618 + 15 naye test_v3110: card page mein,
+  convert fake live rate/comma rakam, net band saaf mana, galat
+  rakam/code, jodi set/Hinglish naam/galat par kuch save nahi,
+  swap, band, status bina network, corrupt settings crash nahi,
+  anjaan action, CLI waisa hi, version), verify_skills PASS 800.
+
 ## v3.10.0 — 2026-12-29
 
 - 🏦 **EMI compare web form** — web panel mein naya EMI card:
