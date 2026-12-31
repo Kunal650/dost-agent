@@ -2,11 +2,11 @@
 
 ![Dost Agent — Free Hinglish AI Agent, 800 Skills](docs/social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-3.11.0-blue)](https://github.com/Kunal650/dost-agent/releases)
+[![Version](https://img.shields.io/badge/version-3.12.0-blue)](https://github.com/Kunal650/dost-agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-yellow)](https://www.python.org/downloads/)
 [![800 Skills](https://img.shields.io/badge/skills-800-orange)](skills/index.md)
-[![Tests](https://img.shields.io/badge/tests-633%20passing-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-649%20passing-brightgreen)](#tests)
 [![CI](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Kunal650/dost-agent/actions/workflows/tests.yml)
 
 **800 skills wala free Hinglish personal AI agent** — tumhare apne PC par
@@ -340,6 +340,15 @@ OpenRouter try karta hai. Chat mein `/model` likho to saare options, limits
 aur key ke raaste dikh jayenge; model naam env se badal sakte ho
 (`GROQ_MODEL`, `GEMINI_MODEL`, `OPENROUTER_MODEL`, `HF_MODEL`).
 
+**Provider bina restart badlo** — web panel mein "🤖 Model provider badlo"
+card hai (auto / Ollama / local server / Groq / Gemini / OpenRouter /
+Hugging Face / Nebius / demo), ya chat mein `/provider` list aur
+`/provider groq` switch. Card mein sirf "key set hai / nahi" dikhta hai —
+key ki value kabhi nahi. Bina key wala cloud provider lagane par saaf
+mana milta hai aur purana provider chalta rehta hai. Switch sirf us
+session ke liye hota hai; hamesha ke liye `DOST_PROVIDER=<naam>` env
+set karo.
+
 ### 💻 Bada local model — Loyal 6GB
 
 **Loyal 6GB** ([loyal.ai/6gb](https://loyal.ai/6gb), checked 2026-12-21)
@@ -390,7 +399,7 @@ Chat ke andar `/help` likho to poori list milegi. Main wale:
 | Reminder / note / todo | `/remind kal 10:00 video` · `/note <baat>` · `/todo add kal video` |
 | Yaad rakho | `/remember <baat>` · `/memory` |
 | Skills | `/skills` · `/skill <name>` · `/why` |
-| Model badlo | `/model` · `/model <naam>` · `/status` |
+| Model/provider badlo | `/model` · `/model <naam>` · `/provider` · `/provider groq` · `/status` |
 | Kharcha / budget | `/kharcha 200 chai` · `/kharcha report` · `/budget 10000` |
 | Focus / aadat | `/focus 25 video` · `/aadat add gym` · `/aadat done gym` |
 | Health | `/paani` · `/neend 7.5` · `/mood 4` · `/health-report` |
@@ -458,7 +467,7 @@ python -m unittest discover -s tests -v
 python3 tools/verify_skills.py
 ```
 
-633 tests, bina Ollama/network ke chalte hain (demo + fake provider).
+649 tests, bina Ollama/network ke chalte hain (demo + fake provider).
 
 ## Project structure
 
@@ -473,7 +482,7 @@ docs/         landing page + free-big-model aur loyal-6gb guides
 SOUL.md       agent ki personality
 MEMORY.md     agent ki yaad
 workspace/    agent ki files (sandbox)
-tests/        633 tests
+tests/        649 tests
 ```
 
 ## License

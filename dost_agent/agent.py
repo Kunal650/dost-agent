@@ -26,8 +26,8 @@ from .history import load_session, new_session_id, save_session
 from .memory import load_system_prompt
 from . import __version__
 from .providers import (
-    ProviderError, cloud_model_lines, list_ollama_models, local_model_lines,
-    make_provider,
+    PROVIDER_ALIASES, PROVIDER_IDS, ProviderError, cloud_model_lines,
+    list_ollama_models, local_model_lines, make_provider, provider_catalog,
 )
 from .skills import (
     explain_match,
@@ -216,6 +216,8 @@ class Agent:
             return self.cfg.openrouter_model
         if name == "huggingface":
             return self.cfg.hf_model
+        if name == "nebius":
+            return self.cfg.nebius_model
         if name == "local":
             return f"{self.cfg.local_model} (local server {self.cfg.local_url})"
         if name == "demo":
@@ -287,6 +289,73 @@ class Agent:
         self.cfg.model = arg  # provider cfg hi padhta hai — agla jawab naye model se
         note = "" if not error else "\n(Ollama abhi band hai; chalu hote hi ye model chalega.)"
         return f"🧠 Model badal gaya: {old} → {arg} (bina restart){note}"
+
+    def provider_command(self, arg: str = "") -> str:
+        """/provider: list. /provider <naam>: bina restart switch."""
+        arg = " ".join(str(arg or "").split())
+        if arg:
+            return self.switch_provider(arg)
+        current = getattr(self.provider, "name", self.cfg.provider)
+        lines = [f"🤖 Provider (abhi chal raha: {current} · "
+                 f"model: {self.current_model()}):"]
+        for row in provider_catalog(self.cfg, current):
+            mark = " ← abhi ye" if row["current"] else ""
+            if row["key_set"] is None:
+                key = "key nahi chahiye"
+            elif row["key_set"]:
+                key = "key set hai ✅"
+            else:
+                key = f"key set nahi (env {row['env_key']})"
+            lines.append(f"  {row['id']} — {row['label']} · "
+                         f"model: {row['model']} · {key}{mark}")
+        lines.append("Badalna ho to: /provider <naam> (restart nahi "
+                     "chahiye; key chat mein kabhi mat bhejo — sirf "
+                     "env variable mein). Hamesha ke liye env "
+                     "DOST_PROVIDER=<naam> set karo.")
+        return "\n".join(lines)
+
+    def switch_provider(self, arg: str) -> str:
+        """Provider badlo bina restart. Galat naam ya bina key wala
+        cloud = saaf mana, purana provider waisa hi chalta rehta hai."""
+        name = " ".join(str(arg or "").split()).lower()
+        name = PROVIDER_ALIASES.get(name, name)
+        current = getattr(self.provider, "name", self.cfg.provider)
+        if name not in PROVIDER_IDS:
+            return (f"'{arg}' koi provider nahi hai dost. Ye hain: "
+                    + ", ".join(PROVIDER_IDS)
+                    + f". Abhi {current} hi chal raha hai, kuch nahi badla.")
+        if name == current:
+            return f"🤖 {name} pehle se chal raha hai dost — kuch badalna nahi pada."
+        row = next(r for r in provider_catalog(self.cfg, current)
+                   if r["id"] == name)
+        if not row["ready"]:
+            return (f"🚫 {row['label']} abhi nahi lag sakta dost — "
+                    f"env {row['env_key']} set nahi hai. Key yahan se "
+                    f"banao aur env variable mein set karo (key chat "
+                    f"mein kabhi mat bhejo), phir dobara try karo. "
+                    f"Abhi {current} hi chal raha hai, kuch nahi badla. "
+                    f"Note: {row['note']}")
+        from dataclasses import replace
+        try:
+            new_provider = make_provider(replace(self.cfg, provider=name))
+        except ProviderError as exc:
+            return (f"🚫 Provider nahi badla dost: {exc} "
+                    f"Abhi {current} hi chal raha hai.")
+        self.cfg.provider = name
+        self.provider = new_provider
+        self.tools.chat_fn = (None if name == "demo"
+                              else new_provider.chat)
+        self.pending_plan = None  # purana approved plan naye model par nahi
+        note = ""
+        if name in ("ollama", "local"):
+            note = (" Server band ho to jawab par saaf error milega — "
+                    "pehle server chalu kar lena.")
+        elif name == "demo":
+            note = " Demo jawab canned hote hain, asli model nahi hai."
+        return (f"🤖 Provider badal gaya: {current} → {name} "
+                f"(model: {self.current_model()}, bina restart). "
+                f"Ye sirf is session ke liye hai — hamesha ke liye env "
+                f"DOST_PROVIDER={name} set karo.{note}")
 
     def skill_feedback(self, verdict_text: str, skill_name: str = "") -> str:
         """'sahi'/'galat' feedback save karo; naam na do to pichhli top skill."""

@@ -91,6 +91,7 @@ HELP = """Commands:
   /export-chat [n]   Chat ko Markdown file mein export karo (exports/)
   /forget-chat <n>   Saved chat delete karo (pehle confirm puchega)
   /model [naam]      Ollama models list / bina restart model badlo
+  /provider [naam]   Provider list (auto/ollama/local/cloud/demo) / bina restart badlo
   /status            Provider, model, skills — abhi ki haalat
   /journal <baat>    Aaj ki journal entry likho (/journal week = hafta summary)
   /todo add/list/done <n>  Kaam-list, due date bhi (/todo add kal video)
@@ -414,6 +415,9 @@ def run_cli(cfg: Config, demo: bool = False) -> None:
                 continue
             if _cmd(text, "/model"):
                 print(agent.model_command(text[len("/model"):].strip()))
+                continue
+            if _cmd(text, "/provider"):
+                print(agent.provider_command(text[len("/provider"):].strip()))
                 continue
             if text == "/status":
                 print(agent.status())

@@ -34,7 +34,7 @@ from .countdown import countdown_list
 from .mood import add_mood, mood_report
 from .money import (currency, currency_pair_status, emi, emi_compare,
                     get_currency_pair, set_currency_pair)
-from .providers import DemoProvider
+from .providers import DemoProvider, provider_catalog
 from .tools import TOOL_SPECS, tools_help
 from .planpack import queue_panel, saved_search_panel
 from .contentpack import calendar_panel, title_ab_panel
@@ -614,6 +614,30 @@ b.onclick=()=>currencyAction(action);cbrow.appendChild(b);});
 curcard.appendChild(cbrow);
 curcard.appendChild(document.createTextNode('Rate live aata hai (open.er-api.com free) date ke saath — internet band ho to saaf mana, banaya rate kabhi nahi.'));
 panel.appendChild(curcard);
+// Provider card: auto/ollama/local/cloud/demo panel se badlo, bina restart.
+// Key ki value kabhi nahi aati — sirf key set hai ya nahi.
+const prcard=document.createElement('div');prcard.className='card';
+const prh=document.createElement('h3');prh.textContent='🤖 Model provider badlo';prcard.appendChild(prh);
+prcard.appendChild(document.createTextNode('Abhi chal raha: '+(data.provider_current||'')+' — badlav sirf is session ke liye hai, hamesha ke liye env DOST_PROVIDER=<naam> set karo. API key sirf env variable mein rakho, chat mein kabhi mat bhejo.'));
+(data.providers||[]).forEach(pr=>{
+const row=document.createElement('div');row.className='remrow';
+const what=document.createElement('span');what.className='what';
+what.textContent=(pr.current?'👈 ':'')+pr.id+' — '+pr.label+' · model: '+pr.model
++(pr.key_set===null?' · key nahi chahiye':pr.key_set?' · key set hai ✅':' · key set nahi (env '+pr.env_key+')')
++'\n'+pr.note;
+row.appendChild(what);
+const b=document.createElement('button');
+b.textContent=pr.current?'Abhi ye hai':'Ye lagao';
+b.disabled=!!pr.current||!pr.ready;
+if(!pr.ready)b.title='Pehle env '+pr.env_key+' set karo';
+b.onclick=async()=>{const r=await (await fetch('/api/provider',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:'switch',provider:pr.id})})).json();
+if(r.reply)add(r.reply,'dost');
+if(r.error)add('🚫 '+r.error,'dost');
+panel.style.display='none';document.getElementById('todobtn').click();};
+row.appendChild(b);prcard.appendChild(row);});
+panel.appendChild(prcard);
 const ccard=document.createElement('div');ccard.className='card';
 const ch=document.createElement('h3');ch.textContent='⏳ Countdown · ⚖️ Wazan';ccard.appendChild(ch);
 ccard.appendChild(document.createTextNode((data.countdown||'')+'\n\n'+(data.wazan||'')));
@@ -864,6 +888,19 @@ def currency_action(workspace, action: str, amount="", from_code="",
     return "Ye currency action nahi hai dost."
 
 
+def provider_action(agent, action: str, provider: str = "") -> str:
+    """Web provider card -> wahi switch jo CLI /provider ka hai.
+
+    Galat naam / bina key wala cloud = saaf mana, purana provider
+    waisa hi. Key ki value jawab mein kabhi nahi aati.
+    """
+    if action == "switch":
+        return agent.switch_provider(str(provider or "")[:40])
+    if action == "status":
+        return agent.provider_command("")
+    return "Ye provider action nahi hai dost."
+
+
 def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool = False) -> None:
     agent = Agent(cfg, provider=DemoProvider() if demo else None)
 
@@ -952,6 +989,9 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "title_ab": title_ab_panel(cfg.workspace),
                     "currency": currency_pair_status(cfg.workspace),
                     "currency_pair": get_currency_pair(cfg.workspace),
+                    "providers": provider_catalog(
+                        cfg, getattr(agent.provider, "name", "")),
+                    "provider_current": getattr(agent.provider, "name", ""),
                 })
             elif self.path == "/api/tools" or \
                     self.path.startswith("/api/tools?"):
@@ -994,7 +1034,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                                  "/api/reminder-action", "/api/tag-chat",
                                  "/api/todo-action", "/api/focus",
                                  "/api/kharcha-import", "/api/health", "/api/emi",
-                                 "/api/currency"):
+                                 "/api/currency", "/api/provider"):
                 self.send_response(404)
                 self.end_headers()
                 return
@@ -1004,12 +1044,22 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                              "/api/reminder-action", "/api/tag-chat",
                              "/api/todo-action", "/api/focus",
                              "/api/kharcha-import", "/api/health", "/api/emi",
-                             "/api/currency"):
+                             "/api/currency", "/api/provider"):
                 payload = self._payload(cap)
                 if payload is None:
                     return
                 try:
-                    if self.path == "/api/currency":
+                    if self.path == "/api/provider":
+                        reply = provider_action(
+                            agent, str(payload.get("action", "")),
+                            str(payload.get("provider", "")))
+                        self._json({"reply": reply,
+                                    "providers": provider_catalog(
+                                        cfg, getattr(agent.provider,
+                                                     "name", "")),
+                                    "provider_current":
+                                        getattr(agent.provider, "name", "")})
+                    elif self.path == "/api/currency":
                         reply = currency_action(
                             cfg.workspace,
                             str(payload.get("action", "")),

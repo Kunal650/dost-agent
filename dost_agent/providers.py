@@ -150,6 +150,60 @@ def cloud_model_lines(cfg: Config) -> list[str]:
     return lines
 
 
+PROVIDER_IDS = ("auto", "ollama", "local", "groq", "gemini",
+                "openrouter", "huggingface", "nebius", "demo")
+
+PROVIDER_ALIASES = {"hf": "huggingface", "google": "gemini",
+                    "llamacpp": "local", "llama.cpp": "local"}
+
+
+def provider_catalog(cfg: Config, current: str = "") -> list[dict]:
+    """Web/CLI provider picker ke liye list — key ki VALUE kabhi nahi,
+    sirf key set hai ya nahi. ready=False wala cloud switch mana hoga."""
+    cloud = {p["id"]: p for p in CLOUD_PROVIDERS}
+    keys = {"groq": cfg.groq_api_key, "gemini": cfg.gemini_api_key,
+            "openrouter": cfg.openrouter_api_key,
+            "huggingface": cfg.hf_token, "nebius": cfg.nebius_api_key}
+    models = {"groq": cfg.groq_model, "gemini": cfg.gemini_model,
+              "openrouter": cfg.openrouter_model,
+              "huggingface": cfg.hf_model, "nebius": cfg.nebius_model}
+    rows = [
+        {"id": "auto", "label": "Auto (Ollama pehle, phir free cloud)",
+         "model": cfg.model, "key_set": None, "ready": True,
+         "env_key": "", "note": "Local band ho to env mein set free "
+         "cloud key apne aap try hoti hai (Nebius auto mein nahi)."},
+        {"id": "ollama", "label": "Ollama (apne PC par, offline)",
+         "model": cfg.model, "key_set": None, "ready": True,
+         "env_key": "", "note": "Koi key/limit nahi; Ollama chalu aur "
+         "model pull hona chahiye."},
+        {"id": "local", "label": "Local server (llama.cpp / Loyal 6GB)",
+         "model": cfg.local_model, "key_set": None, "ready": True,
+         "env_key": "", "note": f"Server {cfg.local_url} par chalu "
+         "hona chahiye; koi API key nahi."},
+    ]
+    for pid in ("groq", "gemini", "openrouter", "huggingface"):
+        info = cloud[pid]
+        rows.append({
+            "id": pid, "label": info["label"], "model": models[pid],
+            "key_set": bool(keys[pid]), "ready": bool(keys[pid]),
+            "env_key": info["env_key"],
+            "note": info["free_note"] + f" · key: {info['signup']}"})
+    rows.append({
+        "id": "nebius", "label": "Nebius Token Factory (credits wala)",
+        "model": cfg.nebius_model, "key_set": bool(cfg.nebius_api_key),
+        "ready": bool(cfg.nebius_api_key), "env_key": "NEBIUS_API_KEY",
+        "note": "Free tier nahi — Builder Program credits se chalta "
+        "hai, isliye auto mein nahi; key tokenfactory.nebius.com se."})
+    rows.append({
+        "id": "demo", "label": "Demo (koi model nahi)",
+        "model": "(demo)", "key_set": None, "ready": True, "env_key": "",
+        "note": "Sirf check karne ke liye — jawab canned hote hain, "
+        "asli model nahi."})
+    for row in rows:
+        row["current"] = row["id"] == current
+    return rows
+
+
 class ProviderError(RuntimeError):
     def __init__(self, message: str, status: int | None = None):
         super().__init__(message)

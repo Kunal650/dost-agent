@@ -1,5 +1,25 @@
 # Changelog — Dost Agent
 
+## v3.12.0 — 2026-12-31
+
+- 🤖 **Provider web picker** — web panel mein naya "Model provider
+  badlo" card: auto / Ollama / local server (llama.cpp, Loyal 6GB) /
+  Groq / Gemini / OpenRouter / Hugging Face / Nebius / demo — bina
+  restart switch karo. Har provider ke saath model naam, free limit
+  note aur sirf "key set hai / nahi" dikhta hai; key ki value kabhi
+  nahi aati. Bina key wala cloud lagane par saaf mana (kaunsa env
+  variable set karna hai, key kahan se milegi) aur purana provider
+  waisa hi chalta rehta hai. Switch sirf session ke liye hai;
+  hamesha ke liye `DOST_PROVIDER=<naam>` env set karo. Chat mein bhi
+  `/provider` (list) aur `/provider <naam>` (switch) chalta hai.
+  Nebius ka model naam `/status` mein ab sahi dikhta hai.
+- Tests 649/649 (633 + 16 naye test_v3120: card page mein, catalog
+  mein key value kabhi nahi, key ke saath switch, bina key mana +
+  purana provider, galat naam, wahi provider, hf alias,
+  ollama/local/auto switch, demo par summarize model band,
+  pending plan saaf, Nebius model, /provider list+switch, status,
+  anjaan action, version), verify_skills PASS 800.
+
 ## v3.11.0 — 2026-12-30
 
 - 💱 **Currency web card** — web panel mein naya currency card:
