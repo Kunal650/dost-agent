@@ -176,7 +176,7 @@ def publish_status() -> str:
                      "setup karo (guide dekho), phir env mein token lagao.")
     if ig["access"] and ig["user_id"]:
         lines.append("📸 Instagram: token + IG_USER_ID env mein hai ✅ "
-                     "(Reel ke liye video ka public https URL chahiye)")
+                     "(Reel/Photo/Carousel ke liye public https URL chahiye)")
     elif ig["access"]:
         lines.append("📸 Instagram: token hai, IG_USER_ID nahi hai ❌ — "
                      "Business/Creator account ki ID env mein lagao.")
@@ -229,15 +229,25 @@ def _privacy(value: str) -> str:
     return value if value in ("private", "unlisted", "public") else "private"
 
 
-def _public_https_url(url: str) -> str:
-    """Instagram video_url jaanch: public https hi chalega."""
+def _public_https_url(url: str, kind: str = "video") -> str:
+    """Instagram media URL jaanch: public https hi chalega.
+
+    kind "video" (Reel, .mp4/.mov) ya "photo" (JPEG; .png/.webp jaise
+    jaane-pehchaane galat format mana, bina extension wala CDN link
+    chalega kyunki Meta format file se jaanchta hai, naam se nahi).
+    """
     url = str(url or "").strip()
     parsed = urllib.parse.urlparse(url)
+    cheez = "photo" if kind == "photo" else "video"
     if parsed.scheme != "https" or not parsed.hostname:
-        return ("❌ Instagram: video ka public https:// URL chahiye dost. "
+        return (f"❌ Instagram: {cheez} ka public https:// URL chahiye dost. "
                 "Meta khud file fetch karta hai — local file ya http link "
-                "nahi chalega. Video kahin public jagah (apni site/CDN) "
-                "rakhkar uska https link do.")
+                f"nahi chalega. {cheez.capitalize()} kahin public jagah "
+                "(apni site/CDN) rakhkar uska https link do.")
+    if parsed.username or parsed.password:
+        return ("❌ Instagram: URL mein username/password wala hissa hai "
+                "dost — aisa link mat do, password leak ho sakta hai. "
+                "Bina login wala public https link do.")
     host = parsed.hostname.lower()
     if host in ("localhost",) or host.endswith(".local"):
         return ("❌ Instagram: localhost/local link Meta tak nahi pahunchega. "
@@ -253,6 +263,14 @@ def _public_https_url(url: str) -> str:
                     "fetch nahi kar payega. Public https URL do.")
     except ValueError:
         pass  # aam domain naam hai, theek hai
+    if kind == "photo":
+        ext = Path(parsed.path).suffix.lower()
+        if ext and ext not in (".jpg", ".jpeg"):
+            return (f"❌ Instagram: photo JPEG (.jpg/.jpeg) hi chalti hai "
+                    f"dost, ye '{ext}' lagti hai. Photo ko JPEG banakar "
+                    "public https link do (PNG/WebP Meta mana kar deta "
+                    "hai).")
+        return ""
     if not re.search(r"\.(mp4|mov)(\?|$)", parsed.path, re.I):
         return ("⚠️ Instagram: URL .mp4/.mov par khatm nahi hota — Meta "
                 "aksar aisi file mana kar deta hai. Seedha video file ka "
@@ -644,26 +662,20 @@ def instagram_preview(video_url: str, caption: str = "") -> str:
     return "\n".join(lines)
 
 
-def publish_instagram(video_url: str, caption: str = "", confirm=False,
-                      http_fn: HttpFn | None = None, timeout: float = 60.0,
-                      poll_seconds: float = 20.0, max_polls: int = 15,
-                      sleep_fn: Callable[[float], None] = time.sleep) -> str:
-    """Container -> FINISHED poll -> media_publish. Bina confirm preview."""
-    video_url = str(video_url or "").strip()
-    problem = _public_https_url(video_url)
-    if problem:
-        return problem
-    caption = str(caption or "")[:2200]
-    if not is_confirm(confirm):
-        return instagram_preview(video_url, caption)
+def _ig_client(http_fn: HttpFn | None, timeout: float):
+    """(post, base, host, version, token, error) — token env se hi.
 
+    post(url, fields) form-encoded POST karta hai; token sirf body mein
+    jata hai, kabhi print/log nahi hota.
+    """
     token = _env("INSTAGRAM_ACCESS_TOKEN")
     user_id = _env("IG_USER_ID") or _env("INSTAGRAM_USER_ID")
     if not token or not user_id:
-        return ("❌ Instagram token/ID nahi hai dost. Business/Creator "
-                "account ko Facebook Page se jodkar Meta app se token "
-                "banao, phir env mein INSTAGRAM_ACCESS_TOKEN aur "
-                "IG_USER_ID lagao. Password kabhi mat do. " + GUIDE_HINT)
+        return None, "", "", "", "", (
+            "❌ Instagram token/ID nahi hai dost. Business/Creator "
+            "account ko Facebook Page se jodkar Meta app se token "
+            "banao, phir env mein INSTAGRAM_ACCESS_TOKEN aur "
+            "IG_USER_ID lagao. Password kabhi mat do. " + GUIDE_HINT)
     version = _env("INSTAGRAM_GRAPH_VERSION") or DEFAULT_GRAPH_VERSION
     host = (_env("INSTAGRAM_GRAPH_HOST") or GRAPH_HOST).rstrip("/")
     http = http_fn or _default_http
@@ -676,21 +688,36 @@ def publish_instagram(video_url: str, caption: str = "", confirm=False,
                     {"Content-Type": "application/x-www-form-urlencoded"},
                     body, timeout)
 
+    return post, base, host, version, token, ""
+
+
+def _ig_create_container(post, base: str, fields: dict,
+                         label: str) -> tuple[str, str]:
+    """(container_id, error) — ek media container banao."""
     try:
-        status, _h, raw = post(f"{base}/media", {
-            "media_type": "REELS", "video_url": video_url,
-            "caption": caption, "share_to_feed": "true"})
+        status, _h, raw = post(f"{base}/media", fields)
     except ConnectionError:
-        return ("❌ Instagram container nahi bana — internet band lagta "
-                "hai dost. Kuch publish nahi hua.")
+        return "", (f"❌ Instagram {label} container nahi bana — "
+                    "internet band lagta hai dost. Kuch publish nahi hua.")
     if status != 200:
-        return _api_error("Instagram", status, raw)
+        return "", _api_error(f"Instagram {label}", status, raw)
     container_id = str(_json_body(raw).get("id") or "")
     if not container_id:
-        return ("❌ Instagram ne container ID nahi diya dost — kuch "
-                "publish nahi hua.")
+        return "", (f"❌ Instagram ne {label} container ID nahi diya "
+                    "dost — kuch publish nahi hua.")
+    return container_id, ""
 
-    # Processing ka intezaar: FINISHED aane par hi publish hota hai.
+
+def _ig_poll_and_publish(post, base: str, host: str, version: str,
+                         token: str, container_id: str, noun: str,
+                         http_fn: HttpFn | None, timeout: float,
+                         poll_seconds: float, max_polls: int,
+                         sleep_fn) -> str:
+    """Container FINISHED hone par hi media_publish; warna sach report.
+
+    noun: "Reel" / "Photo" / "Carousel" — message mein wahi dikhega.
+    """
+    http = http_fn or _default_http
     for _ in range(max(1, max_polls)):
         query = urllib.parse.urlencode(
             {"fields": "status_code", "access_token": token})
@@ -701,7 +728,7 @@ def publish_instagram(video_url: str, caption: str = "", confirm=False,
                 {}, None, timeout)
         except ConnectionError:
             return ("❌ Instagram processing check nahi hua — internet "
-                    "ruka. Reel publish pakka nahi hai dost, app mein "
+                    f"ruka. {noun} publish pakka nahi hai dost, app mein "
                     "check karo.")
         if status != 200:
             return _api_error("Instagram processing", status, raw)
@@ -709,29 +736,207 @@ def publish_instagram(video_url: str, caption: str = "", confirm=False,
         if code == "FINISHED":
             break
         if code in ("ERROR", "EXPIRED"):
-            return (f"❌ Instagram ne video process nahi kiya ({code}) dost. "
-                    "Format MP4/MOV (H.264), 300 MB se kam, public URL "
-                    "check karo. Kuch publish nahi hua.")
+            return (f"❌ Instagram ne {noun.lower()} process nahi kiya "
+                    f"({code}) dost. Format aur public URL check karo. "
+                    "Kuch publish nahi hua.")
         sleep_fn(poll_seconds)
     else:
-        return ("⏳ Instagram abhi video process kar raha hai dost — "
-                "publish nahi kiya gaya. Container 24 ghante rehta hai; "
-                "kuch minute baad phir confirm karke try karo (naya "
-                "container banega, purana expire ho jayega).")
+        return (f"⏳ Instagram abhi {noun.lower()} process kar raha hai "
+                "dost — publish nahi kiya gaya. Container 24 ghante "
+                "rehta hai; kuch minute baad phir confirm karke try "
+                "karo (naya container banega, purana expire ho jayega).")
 
     try:
         status, _h, raw = post(f"{base}/media_publish",
                                {"creation_id": container_id})
     except ConnectionError:
         return ("❌ Instagram publish call nahi gaya — internet ruka. "
-                "App mein check karo reel gaya ya nahi, phir hi dobara "
-                "try karo taaki duplicate na ho.")
+                f"App mein check karo {noun.lower()} gaya ya nahi, phir "
+                "hi dobara try karo taaki duplicate na ho.")
     if status != 200:
         return _api_error("Instagram publish", status, raw)
     media_id = str(_json_body(raw).get("id") or "")
-    return (f"✅ Instagram Reel publish ho gaya dost! Media ID: {media_id}\n"
-            "   App mein kholkar dekh lo — caption, cover aur awaaz theek "
-            "hai ya nahi.")
+    check = ("caption, cover aur awaaz" if noun == "Reel"
+             else "caption aur photo")
+    return (f"✅ Instagram {noun} publish ho gaya dost! "
+            f"Media ID: {media_id}\n"
+            f"   App mein kholkar dekh lo — {check} theek hai ya nahi.")
+
+
+def _ig_caption_problem(caption: str) -> str:
+    """Caption limit se lamba ho to kaato mat, ginti ke saath mana karo."""
+    if len(caption) > 2200:
+        return (f"❌ Instagram caption {len(caption)} character hai dost, "
+                "limit 2200 hai. Caption chhota karke phir try karo — "
+                "maine chupchaap kaata nahi, kuch publish nahi hua.")
+    return ""
+
+
+def publish_instagram(video_url: str, caption: str = "", confirm=False,
+                      http_fn: HttpFn | None = None, timeout: float = 60.0,
+                      poll_seconds: float = 20.0, max_polls: int = 15,
+                      sleep_fn: Callable[[float], None] = time.sleep) -> str:
+    """Reel: container -> FINISHED poll -> media_publish. Bina confirm preview."""
+    video_url = str(video_url or "").strip()
+    problem = _public_https_url(video_url)
+    if problem:
+        return problem
+    caption = str(caption or "")[:2200]
+    if not is_confirm(confirm):
+        return instagram_preview(video_url, caption)
+    post, base, host, version, token, error = _ig_client(http_fn, timeout)
+    if error:
+        return error
+    container_id, error = _ig_create_container(post, base, {
+        "media_type": "REELS", "video_url": video_url,
+        "caption": caption, "share_to_feed": "true"}, "Reel")
+    if error:
+        return error
+    return _ig_poll_and_publish(post, base, host, version, token,
+                                container_id, "Reel", http_fn, timeout,
+                                poll_seconds, max_polls, sleep_fn)
+
+
+def instagram_photo_preview(image_url: str, caption: str = "") -> str:
+    lines = [
+        "👀 Dry-run preview — abhi kuch publish NAHI hua:",
+        f"🖼️ Instagram Photo: {image_url}",
+    ]
+    if caption:
+        lines.append(f"   Caption: {caption[:200]}")
+    state = instagram_token_state()
+    lines.append("   Token/ID: " + ("ready hai ✅" if state["access"]
+                                    and state["user_id"] else
+                                    "setup baaki hai ❌ (guide dekho)"))
+    lines.append("   Yaad rakho: Business/Creator account hi chalega, "
+                 "photo JPEG honi chahiye aur public https URL par "
+                 "(Meta khud fetch karega).")
+    lines.append("Asal publish ke liye confirm karo: "
+                 "/publish instagram-photo confirm <image-url> <caption>")
+    return "\n".join(lines)
+
+
+def publish_instagram_photo(image_url: str, caption: str = "",
+                            confirm=False,
+                            http_fn: HttpFn | None = None,
+                            timeout: float = 60.0,
+                            poll_seconds: float = 5.0, max_polls: int = 12,
+                            sleep_fn: Callable[[float], None] = time.sleep
+                            ) -> str:
+    """Ek photo post: container (image_url) -> poll -> publish."""
+    image_url = str(image_url or "").strip()
+    problem = _public_https_url(image_url, kind="photo")
+    if problem:
+        return problem
+    caption = str(caption or "")
+    problem = _ig_caption_problem(caption)
+    if problem:
+        return problem
+    if not is_confirm(confirm):
+        return instagram_photo_preview(image_url, caption)
+    post, base, host, version, token, error = _ig_client(http_fn, timeout)
+    if error:
+        return error
+    container_id, error = _ig_create_container(
+        post, base, {"image_url": image_url, "caption": caption}, "Photo")
+    if error:
+        return error
+    return _ig_poll_and_publish(post, base, host, version, token,
+                                container_id, "Photo", http_fn, timeout,
+                                poll_seconds, max_polls, sleep_fn)
+
+
+def parse_carousel_urls(raw) -> tuple[list[str], str]:
+    """Carousel URL list saaf karo: (urls, error). 2-10 photo, duplicate nahi."""
+    if isinstance(raw, (list, tuple)):
+        urls = [str(u or "").strip() for u in raw]
+    else:
+        urls = [u.strip() for u in re.split(r"[,\s]+", str(raw or ""))
+                if u.strip()]
+    urls = [u for u in urls if u]
+    if len(urls) < 2:
+        return [], ("❌ Instagram carousel ke liye kam se kam 2 photo "
+                    "chahiye dost (ek photo ke liye instagram-photo "
+                    "use karo). URL comma se alag karke do.")
+    if len(urls) > 10:
+        return [], (f"❌ Instagram carousel mein zyada se zyada 10 photo "
+                    f"aati hain dost, tumne {len(urls)} diye. Kuch "
+                    "publish nahi hua.")
+    if len(set(urls)) != len(urls):
+        return [], ("❌ Instagram carousel mein ek hi photo URL do baar "
+                    "hai dost — duplicate hata kar phir try karo. Kuch "
+                    "publish nahi hua.")
+    for url in urls:
+        problem = _public_https_url(url, kind="photo")
+        if problem:
+            return [], problem
+    return urls, ""
+
+
+def instagram_carousel_preview(urls: list[str], caption: str = "") -> str:
+    lines = [
+        "👀 Dry-run preview — abhi kuch publish NAHI hua:",
+        f"🎠 Instagram Carousel: {len(urls)} photo",
+    ]
+    lines += [f"   {i}. {url}" for i, url in enumerate(urls, 1)]
+    if caption:
+        lines.append(f"   Caption: {caption[:200]}")
+    state = instagram_token_state()
+    lines.append("   Token/ID: " + ("ready hai ✅" if state["access"]
+                                    and state["user_id"] else
+                                    "setup baaki hai ❌ (guide dekho)"))
+    lines.append("   Yaad rakho: saari photo JPEG aur public https URL "
+                 "par honi chahiye (Meta khud fetch karega), pehli "
+                 "photo cover banti hai.")
+    lines.append("Asal publish ke liye confirm karo: "
+                 "/publish instagram-carousel confirm "
+                 "<url1,url2,...> <caption>")
+    return "\n".join(lines)
+
+
+def publish_instagram_carousel(image_urls, caption: str = "",
+                               confirm=False,
+                               http_fn: HttpFn | None = None,
+                               timeout: float = 60.0,
+                               poll_seconds: float = 5.0,
+                               max_polls: int = 12,
+                               sleep_fn: Callable[[float], None] = time.sleep
+                               ) -> str:
+    """Carousel: har photo ka child container, phir parent, phir publish.
+
+    Beech mein koi child fail ho to parent banta hi nahi — aadha
+    carousel kabhi publish nahi hota.
+    """
+    urls, problem = parse_carousel_urls(image_urls)
+    if problem:
+        return problem
+    caption = str(caption or "")
+    problem = _ig_caption_problem(caption)
+    if problem:
+        return problem
+    if not is_confirm(confirm):
+        return instagram_carousel_preview(urls, caption)
+    post, base, host, version, token, error = _ig_client(http_fn, timeout)
+    if error:
+        return error
+    child_ids = []
+    for i, url in enumerate(urls, 1):
+        child_id, error = _ig_create_container(
+            post, base, {"image_url": url, "is_carousel_item": "true"},
+            f"carousel photo {i}")
+        if error:
+            return (error + f"\n   Carousel ruka: {len(child_ids)} photo "
+                    "ke container ban gaye the, woh 24 ghante mein "
+                    "expire ho jayenge. Kuch publish nahi hua.")
+        child_ids.append(child_id)
+    container_id, error = _ig_create_container(post, base, {
+        "media_type": "CAROUSEL", "children": ",".join(child_ids),
+        "caption": caption}, "Carousel")
+    if error:
+        return error
+    return _ig_poll_and_publish(post, base, host, version, token,
+                                container_id, "Carousel", http_fn, timeout,
+                                poll_seconds, max_polls, sleep_fn)
 
 
 # ---------------------------------------------------------------- command
@@ -797,6 +1002,32 @@ def publish_command(workspace: Path, text: str,
         caption = bits[1] if len(bits) > 1 else ""
         return publish_instagram(bits[0], caption, confirm=confirm,
                                  http_fn=http_fn)
+    if platform in ("instagram-photo", "ig-photo", "photo", "tasveer"):
+        bits = rest.split(None, 1)
+        if not bits:
+            return ("🖼️ Instagram Photo publish: "
+                    "/publish instagram-photo <image-url> <caption>\n"
+                    "Photo JPEG aur public https URL par chahiye (Meta "
+                    "khud fetch karta hai). Pehle dry-run preview; asal "
+                    "publish: /publish instagram-photo confirm "
+                    "<image-url> <caption>\n" + GUIDE_HINT)
+        caption = bits[1] if len(bits) > 1 else ""
+        return publish_instagram_photo(bits[0], caption, confirm=confirm,
+                                       http_fn=http_fn)
+    if platform in ("instagram-carousel", "ig-carousel", "carousel",
+                    "album"):
+        bits = rest.split(None, 1)
+        if not bits:
+            return ("🎠 Instagram Carousel publish: "
+                    "/publish instagram-carousel <url1,url2,...> "
+                    "<caption>\n2-10 JPEG photo, sab public https URL "
+                    "par. Pehle dry-run preview; asal publish: "
+                    "/publish instagram-carousel confirm <url1,url2,...> "
+                    "<caption>\n" + GUIDE_HINT)
+        caption = bits[1] if len(bits) > 1 else ""
+        return publish_instagram_carousel(bits[0], caption,
+                                          confirm=confirm,
+                                          http_fn=http_fn)
     return ("📤 Publish commands:\n"
             "  /publish status — token setup hai ya nahi\n"
             "  /publish youtube <file> <title> — dry-run preview\n"
@@ -804,6 +1035,8 @@ def publish_command(workspace: Path, text: str,
             "  /publish thumbnail <video-id> <image.jpg> — thumbnail preview (asal: confirm jodo)\n"
             "  /publish instagram <video-url> <caption> — dry-run preview\n"
             "  /publish instagram confirm <video-url> <caption> — asal Reel\n"
+            "  /publish instagram-photo <image-url> <caption> — photo preview (asal: confirm jodo, JPEG public https)\n"
+            "  /publish instagram-carousel <url1,url2,...> <caption> — carousel preview, 2-10 photo (asal: confirm jodo)\n"
             "  /publish queue add youtube <file> <title> kal 20:00 — queue\n"
             "  /publish queue list|snooze <n> [kal 20:00|+2h]|title <n> Naya Title|confirm <n>|hatao <n> — queue sambhalo\n"
             "Password login wala raasta nahi hai dost — official API hi "

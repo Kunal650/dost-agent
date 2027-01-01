@@ -39,7 +39,7 @@ PLAN = ('1. Note likho | add_note {"text": "approval note"}\n'
 
 class TestPlanApproval(unittest.TestCase):
     def test_version_and_tools(self):
-        self.assertEqual(__version__, "3.12.0")
+        self.assertEqual(__version__, "3.13.0")
         self.assertEqual(len(TOOL_SPECS), 80)
 
     def test_preview_runs_nothing(self):

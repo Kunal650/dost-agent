@@ -245,11 +245,16 @@ _spec("content_calendar", "🎬 Content",
        "details": _O + ("add: '<date/aaj/kal> <topic>' · queue: '<n> <video file> [20:00]' · hatao: number",)},
       {"action": "add", "details": "kal band lift ki kahani"})
 _spec("publish_instagram", "📤 Publish",
-      "Instagram Reel official Graph API se (public https video URL chahiye, bina user confirm sirf dry-run preview)",
-      {"video_url": _S + ("public https:// video URL (.mp4/.mov)",),
+      "Instagram Reel/Photo/Carousel official Graph API se (media_type: reel/photo/carousel; public https URL chahiye, photo JPEG, carousel 2-10 photo; bina user confirm sirf dry-run preview)",
+      {"media_type": _O + ("reel (default) / photo / carousel",),
+       "video_url": _O + ("reel ke liye public https:// video URL (.mp4/.mov)",),
+       "image_url": _O + ("photo ke liye public https:// JPEG URL",),
+       "image_urls": _O + ("carousel ke liye comma se alag 2-10 public https:// JPEG URL",),
        "caption": _O + ("caption + hashtags",),
        "confirm": _O + ("confirm = user se poochhkar asal publish",)},
-      {"video_url": "https://example.com/reel.mp4", "caption": "Meri reel"})
+      {"media_type": "photo",
+       "image_url": "https://example.com/photo.jpg",
+       "caption": "Meri photo"})
 _spec("youtube_thumbnail", "📤 Publish",
       "YouTube video par custom thumbnail official API (thumbnails.set) se lagao (bina user confirm sirf dry-run preview, JPG/PNG/GIF 2 MB tak)",
       {"video_id": _S + ("video ID ya YouTube link",),
@@ -1097,6 +1102,8 @@ class ToolBox:
         kabhi nahi hoga.
         """
         from .publish import (is_confirm, publish_instagram,
+                              publish_instagram_carousel,
+                              publish_instagram_photo,
                               publish_thumbnail, publish_youtube)
 
         wants_confirm = is_confirm(args.get("confirm", ""))
@@ -1112,8 +1119,13 @@ class ToolBox:
                 what = (f"YouTube thumbnail: {args.get('image', '')} -> "
                         f"video {args.get('video_id', '')}")
             else:
-                what = (f"Instagram Reel publish: "
-                        f"{args.get('video_url', '')} — "
+                media = str(args.get("media_type") or "reel").strip().lower()
+                target = (args.get("image_urls") if media in
+                          ("carousel", "album") else
+                          args.get("image_url") if media in
+                          ("photo", "tasveer") else
+                          args.get("video_url", ""))
+                what = (f"Instagram {media} publish: {target} — "
                         f"\"{str(args.get('caption', ''))[:120]}\"")
             approved = bool(self.confirm_publish(name, what))
         if name == "youtube_thumbnail":
@@ -1131,10 +1143,24 @@ class ToolBox:
                 confirm=approved, http_fn=self.publish_http_fn,
                 thumbnail=str(args.get("thumbnail", "")))
         else:
-            result = publish_instagram(
-                str(args.get("video_url", "")),
-                caption=str(args.get("caption", "")),
-                confirm=approved, http_fn=self.publish_http_fn)
+            media = str(args.get("media_type") or "reel").strip().lower()
+            caption = str(args.get("caption", ""))
+            if media in ("photo", "tasveer"):
+                result = publish_instagram_photo(
+                    str(args.get("image_url", "")), caption=caption,
+                    confirm=approved, http_fn=self.publish_http_fn)
+            elif media in ("carousel", "album"):
+                result = publish_instagram_carousel(
+                    str(args.get("image_urls", "")), caption=caption,
+                    confirm=approved, http_fn=self.publish_http_fn)
+            elif media in ("reel", "reels", "video"):
+                result = publish_instagram(
+                    str(args.get("video_url", "")), caption=caption,
+                    confirm=approved, http_fn=self.publish_http_fn)
+            else:
+                result = (f"❌ Instagram media_type '{media}' samajh nahi "
+                          "aaya dost — reel, photo ya carousel likho. "
+                          "Kuch publish nahi hua.")
         if wants_confirm and not approved:
             result += ("\n🛑 Asal publish nahi hua: user ki haan nahi mili. "
                        "Model khud confirm karke publish nahi kar sakta — "

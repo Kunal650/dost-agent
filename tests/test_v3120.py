@@ -1,4 +1,4 @@
-"""v3.12.0: provider web picker — panel/CLI se bina restart provider badlo."""
+"""v3.13.0: provider web picker — panel/CLI se bina restart provider badlo."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -123,7 +123,7 @@ class ProviderPickerTest(unittest.TestCase):
         self.assertIn("nahi hai", provider_action(self.agent, "hack"))
 
     def test_version(self):
-        self.assertEqual(__version__, "3.12.0")
+        self.assertEqual(__version__, "3.13.0")
 
 
 if __name__ == "__main__":

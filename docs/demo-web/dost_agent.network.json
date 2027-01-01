@@ -10,7 +10,7 @@
     "license": "MIT",
     "name": "dost_agent",
     "spec": "Minimum Viable Specification for a Worldwide Agentic Web, MVP Profile 0.3",
-    "version": "3.12.0",
+    "version": "3.13.0",
     "sample_queries": [
       "kal 10 baje video banana yaad dilana",
       "aaj 250 rupaye chai-nashta kharcha",

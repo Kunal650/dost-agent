@@ -122,6 +122,8 @@ HELP = """Commands:
   /publish status    YouTube/Instagram publish setup hai ya nahi (official API, password login nahi)
   /publish youtube <file> <title>  Dry-run preview (asal: /publish youtube confirm <file> <title>, privacy default private)
   /publish instagram <video-url> <caption>  Reel preview (asal: confirm jodo; public https URL chahiye)
+  /publish instagram-photo <image-url> <caption>  Photo preview (asal: confirm jodo; JPEG public https URL)
+  /publish instagram-carousel <url1,url2,...> <caption>  Carousel preview 2-10 photo (asal: confirm jodo)
   /publish queue add youtube <file> <title> kal 20:00  Publish queue (time par yaad, auto-publish nahi; confirm: /publish queue confirm 1)
   /publish queue snooze 1 kal 20:00  Queue ka time badlo (snooze 1 = kal wahi time · snooze 1 +2h · snooze 1 parso)
   /publish queue title 1 Naya Title  Queue ka title badlo (Instagram par caption; time/file waisa hi)

@@ -1,5 +1,25 @@
 # Changelog — Dost Agent
 
+## v3.13.0 — 2027-01-01
+
+- 📸 **Instagram photo + carousel** — ab Reel ke saath photo post aur
+  carousel bhi official Graph API se: `/publish instagram-photo
+  <image-url> <caption>` aur `/publish instagram-carousel
+  <url1,url2,...> <caption>` (2-10 photo, pehli cover). Wahi
+  suraksha: bina confirm sirf dry-run preview, model khud confirm
+  karke publish nahi kar sakta, token env mein hi. Photo JPEG aur
+  public https URL par honi chahiye (PNG/WebP pehle hi mana, bina
+  extension wala CDN link chalega), duplicate URL mana, caption
+  2200 se lamba ho to chupchaap kaata nahi jata — ginti ke saath
+  mana. Carousel beech mein fail ho to parent banta hi nahi, aadha
+  carousel kabhi publish nahi hota. URL mein username/password ho
+  to bhi mana (password leak rok). `publish_instagram` tool ko
+  `media_type` reel/photo/carousel mila (tools ab bhi 80).
+- Tests 666/666 (649 + 17 naye test_v3130: photo/carousel preview,
+  PNG/http/password-URL mana, lamba caption, container→poll→publish
+  flow, carousel child fail par kuch publish nahi, tool confirm
+  guard, version), verify_skills PASS 800.
+
 ## v3.12.0 — 2026-12-31
 
 - 🤖 **Provider web picker** — web panel mein naya "Model provider

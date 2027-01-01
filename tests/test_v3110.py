@@ -112,7 +112,7 @@ class CurrencyWebCardTest(unittest.TestCase):
         self.assertEqual(get_currency_pair(self.ws), ["USD", "INR"])
 
     def test_version(self):
-        self.assertEqual(__version__, "3.12.0")
+        self.assertEqual(__version__, "3.13.0")
 
 
 if __name__ == "__main__":

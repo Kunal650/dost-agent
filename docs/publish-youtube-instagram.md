@@ -160,6 +160,27 @@ python -m dost_agent
   aadha publish nahi bola jayega.
 - Reel format: MP4/MOV, H.264/HEVC, 300 MB tak, 15 minute tak (API se).
 
+### Photo aur Carousel (v3.13.0)
+
+```text
+/publish instagram-photo https://example.com/photo.jpg Meri photo #kahani
+/publish instagram-photo confirm https://example.com/photo.jpg Meri photo #kahani
+/publish instagram-carousel https://example.com/a.jpg,https://example.com/b.jpg Album caption
+/publish instagram-carousel confirm https://example.com/a.jpg,https://example.com/b.jpg Album caption
+```
+
+- Photo **JPEG** (.jpg/.jpeg) honi chahiye aur public https URL par —
+  PNG/WebP Meta mana kar deta hai, agent pehle hi rok dega. Bina
+  extension wala CDN link chal sakta hai agar file asal mein JPEG ho.
+- Carousel mein **2-10 photo**, comma se alag URL; pehli photo cover
+  banti hai. Ek hi URL do baar doge to agent mana karega.
+- Caption 2200 character se lamba ho to agent kaatega nahi — ginti ke
+  saath mana karega, caption chhota karke phir try karo.
+- Carousel beech mein fail ho (koi photo na bane) to parent container
+  banta hi nahi — aadha carousel kabhi publish nahi hota. Ban gaye
+  child container 24 ghante mein expire ho jate hain.
+- URL mein username/password wala hissa kabhi mat do — agent rok dega.
+
 ### Instagram limit sach (2026-12-21 check)
 
 - API se **50 published posts per rolling 24 ghante** plan karo. Meta ke
