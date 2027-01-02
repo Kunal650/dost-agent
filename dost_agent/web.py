@@ -28,7 +28,8 @@ from .focus import focus_command, focus_panel
 from .habits import habit_report
 from .todos import add_todo, done_todo, list_todos, todo_items
 from .voice_help import VOICE_EXAMPLES
-from .health import (add_neend, add_paani, health_report, neend_command,
+from .health import (add_neend, add_paani, health_card_data,
+                     health_report, neend_command,
                      neend_report, paani_command, paani_report, wazan_report)
 from .countdown import countdown_list
 from .mood import add_mood, mood_report
@@ -558,6 +559,39 @@ hrbtn.textContent='🩺 Hafta health report';
 hrbtn.onclick=()=>healthAction('health-report','');
 nrow.appendChild(hrbtn);mcard.appendChild(nrow);
 panel.appendChild(mcard);
+// Hafta health report card (alag): paani/neend/mood/aadat/wazan ek nazar
+// mein, goal bar ke saath; jo track nahi, uska hint. Sirf hisaab hai.
+if(data.health_report&&data.health_report.rows){
+const hcard=document.createElement('div');hcard.className='card';
+const hh=document.createElement('h3');
+hh.textContent='🩺 Hafta health report ('+(data.health_report.tracked||0)
++'/'+(data.health_report.total||5)+' track ho raha hai)';
+hcard.appendChild(hh);
+data.health_report.rows.forEach(row=>{
+const line=document.createElement('div');
+line.textContent=row.label+': '+row.value;
+if(!row.tracked)line.style.opacity='0.75';
+hcard.appendChild(line);
+if(row.pct!==null&&row.pct!==undefined){
+const hbar=document.createElement('div');hbar.className='focusbar';
+const hfill=document.createElement('div');
+hfill.style.width=Math.max(0,Math.min(100,row.pct))+'%';
+hbar.appendChild(hfill);hcard.appendChild(hbar);
+const hcap=document.createElement('div');
+hcap.textContent='Goal ka '+row.pct+'%';
+hcard.appendChild(hcap);}});
+const hnote=document.createElement('div');
+hnote.textContent=data.health_report.note||'';
+hcard.appendChild(hnote);
+const hrow=document.createElement('div');hrow.className='remrow';
+const copybtn=document.createElement('button');
+copybtn.textContent='📋 Report copy karo';
+copybtn.onclick=async()=>{try{
+await navigator.clipboard.writeText(data.health_report.text||'');
+copybtn.textContent='✅ Copy ho gaya';
+}catch(e){copybtn.textContent='Copy nahi hua — /health-report likho';}};
+hrow.appendChild(copybtn);hcard.appendChild(hrow);
+panel.appendChild(hcard);}
 // EMI card: Loan A ka hisaab ya Loan A/B tulna, wahi hisaab jo /emi ka.
 const ecard=document.createElement('div');ecard.className='card';
 const eh=document.createElement('h3');eh.textContent='🏦 EMI hisaab · Do loan tulna';ecard.appendChild(eh);
@@ -981,6 +1015,7 @@ def run_web(cfg: Config, host: str = "127.0.0.1", port: int = 8765, demo: bool =
                     "mood": mood_report(cfg.workspace),
                     "paani": paani_report(cfg.workspace),
                     "neend": neend_report(cfg.workspace),
+                    "health_report": health_card_data(cfg.workspace),
                     "countdown": countdown_list(cfg.workspace),
                     "wazan": wazan_report(cfg.workspace),
                     "publish_queue": queue_panel(cfg.workspace),

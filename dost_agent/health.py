@@ -461,11 +461,11 @@ def health_report(workspace: Path, now: datetime | None = None) -> str:
         lines.append("   💧 Paani: nahi likha — /paani se shuru karo")
     # Neend
     neend = _load(workspace, "neend.json")
-    if neend["entries"]:
-        days = _neend_by_day(neend)
-        week_hours = [days[(now.date() - timedelta(days=b)).isoformat()]
-                      for b in range(7)
-                      if (now.date() - timedelta(days=b)).isoformat() in days]
+    days = _neend_by_day(neend) if neend["entries"] else {}
+    week_hours = [days[(now.date() - timedelta(days=b)).isoformat()]
+                  for b in range(7)
+                  if (now.date() - timedelta(days=b)).isoformat() in days]
+    if week_hours:
         streak = neend_streak(neend, now)
         lines.append(
             f"   😴 Neend: hafta average "
@@ -474,7 +474,7 @@ def health_report(workspace: Path, now: datetime | None = None) -> str:
             f"{_neend_goal(neend):g} ghante"
             + (f" · 🔥 streak {streak} din" if streak else ""))
     else:
-        lines.append("   😴 Neend: nahi likhi — /neend 7.5 se shuru karo")
+        lines.append("   😴 Neend: is hafte nahi likhi — /neend 7.5 se shuru karo")
     # Mood (mood.json seedha padho, circular import se bacho)
     mood = _load(workspace, "mood.json")
     scores = []
@@ -513,3 +513,129 @@ def health_report(workspace: Path, now: datetime | None = None) -> str:
     lines.append("   (Ye sirf hisaab hai, doctor ki salah nahi — "
                  "lagatar dikkat ho to doctor se baat karo.)")
     return "\n".join(lines)
+
+
+def _pct(value: float, goal: float) -> int:
+    if goal <= 0:
+        return 0
+    return max(0, min(100, round(100 * value / goal)))
+
+
+def health_card_data(workspace: Path,
+                     now: datetime | None = None) -> dict:
+    """Web panel ke alag health-report card ka structured data.
+
+    Wahi hafta hisaab jo /health-report text mein hai — paani/neend/
+    mood/aadat/wazan har ek ki row: label, value text, goal ke
+    hisaab se pct (bar ke liye, wazan par None), tracked hai ya nahi.
+    Jo track nahi ho raha uski row mein shuru karne ka hint aata hai,
+    banaya number kabhi nahi. Sirf hisaab hai, doctor ki salah nahi.
+    """
+    now = now or datetime.now()
+    rows = []
+    # Paani: hafta average vs roz ka goal
+    paani = _load(workspace, "paani.json")
+    by_day: dict[str, int] = {}
+    for entry in paani["entries"]:
+        try:
+            day = str(entry.get("date", ""))
+            by_day[day] = by_day.get(day, 0) + int(entry.get("glass", 0))
+        except (TypeError, ValueError):
+            pass
+    week = [by_day.get((now.date() - timedelta(days=b)).isoformat(), 0)
+            for b in range(7)]
+    if any(week):
+        goal = _paani_goal(paani)
+        avg = sum(week) / 7
+        pure = sum(1 for total in week if total >= goal)
+        rows.append({
+            "key": "paani", "label": "💧 Paani", "tracked": True,
+            "value": f"hafta average {avg:.1f} glass/din · goal {goal} "
+                     f"glass · {pure}/7 din pura",
+            "pct": _pct(avg, goal)})
+    else:
+        rows.append({"key": "paani", "label": "💧 Paani",
+                     "tracked": False, "pct": None,
+                     "value": "is hafte nahi likha — 💧 +1 glass se shuru karo"})
+    # Neend: hafta average vs goal
+    neend = _load(workspace, "neend.json")
+    days = _neend_by_day(neend) if neend["entries"] else {}
+    week_hours = [days[(now.date() - timedelta(days=b)).isoformat()]
+                  for b in range(7)
+                  if (now.date() - timedelta(days=b)).isoformat() in days]
+    if week_hours:
+        goal_h = _neend_goal(neend)
+        avg_h = sum(week_hours) / len(week_hours)
+        streak = neend_streak(neend, now)
+        rows.append({
+            "key": "neend", "label": "😴 Neend", "tracked": True,
+            "value": f"hafta average {avg_h:.1f} ghante "
+                     f"({len(week_hours)} din likha) · goal {goal_h:g} ghante"
+                     + (f" · 🔥 streak {streak} din" if streak else ""),
+            "pct": _pct(avg_h, goal_h)})
+    else:
+        rows.append({"key": "neend", "label": "😴 Neend",
+                     "tracked": False, "pct": None,
+                     "value": "is hafte nahi likhi — neeche 7.5 likhkar shuru karo"})
+    # Mood: hafta average /5
+    mood = _load(workspace, "mood.json")
+    scores = []
+    for entry in mood["entries"]:
+        try:
+            day = datetime.fromisoformat(str(entry.get("date", ""))).date()
+            score = int(entry["score"])
+        except (ValueError, KeyError, TypeError):
+            continue
+        if now.date() - timedelta(days=6) <= day <= now.date() \
+                and 1 <= score <= 5:
+            scores.append(score)
+    if scores:
+        avg_m = sum(scores) / len(scores)
+        rows.append({
+            "key": "mood", "label": "🌈 Mood", "tracked": True,
+            "value": f"hafta average {avg_m:.1f}/5 ({len(scores)} baar likha)",
+            "pct": _pct(avg_m, 5)})
+    else:
+        rows.append({"key": "mood", "label": "🌈 Mood",
+                     "tracked": False, "pct": None,
+                     "value": "is hafte nahi likha — upar mood button dabao"})
+    # Aadatein: aaj kitni puri (bar) + streak lines
+    try:
+        from .habits import habit_lines, _load as _habit_load
+
+        habits = _habit_load(workspace)["habits"]
+        aadat = habit_lines(workspace, now)
+    except Exception:
+        habits, aadat = [], []
+    if habits:
+        today = now.date().isoformat()
+        done_today = sum(1 for h in habits
+                         if today in h.get("done_dates", []))
+        rows.append({
+            "key": "aadat", "label": "🌱 Aadatein", "tracked": True,
+            "value": f"aaj {done_today}/{len(habits)} puri\n"
+                     + "\n".join(line.strip() for line in aadat),
+            "pct": _pct(done_today, len(habits))})
+    else:
+        rows.append({"key": "aadat", "label": "🌱 Aadatein",
+                     "tracked": False, "pct": None,
+                     "value": "koi aadat nahi — /aadat add gym se shuru karo"})
+    # Wazan: taaza (bar nahi — goal nahi hota)
+    wazan = _wazan_entries(_load(workspace, "wazan.json"))
+    if wazan:
+        rows.append({
+            "key": "wazan", "label": "⚖️ Wazan", "tracked": True,
+            "value": f"taaza {wazan[-1]['kg']:g} kg ({wazan[-1]['date']})",
+            "pct": None})
+    else:
+        rows.append({"key": "wazan", "label": "⚖️ Wazan",
+                     "tracked": False, "pct": None,
+                     "value": "nahi likha — /wazan 65 se shuru karo"})
+    return {
+        "rows": rows,
+        "tracked": sum(1 for row in rows if row["tracked"]),
+        "total": len(rows),
+        "text": health_report(workspace, now),
+        "note": "Ye sirf tumhara likha hisaab hai, doctor ki salah nahi — "
+                "lagatar dikkat ho to doctor se baat karo.",
+    }

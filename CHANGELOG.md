@@ -1,5 +1,20 @@
 # Changelog — Dost Agent
 
+## v3.14.0 — 2027-01-02
+
+- 🩺 **Hafta health report web card** — web panel mein ab health
+  report ka alag card hai, button dabaye bina dikhta hai: paani
+  (hafta average glass/din + goal + kitne din pura), neend (average
+  ghante + goal + streak), mood (average/5), aadatein (aaj kitni
+  puri + streak), wazan (taaza kg) — paani/neend/mood/aadat par
+  goal ka % bar bhi. Jo track nahi ho raha, wahan banaya number
+  nahi, shuru karne ka hint dikhta hai ("2/5 track ho raha hai").
+  📋 Report copy karo button poori report clipboard par deta hai.
+  Sirf tumhara likha hisaab hai, doctor ki salah nahi.
+- 🐛 Fix: hafta se purani neend entry par `/health-report` crash ho
+  sakta tha (khaali hafta average) — ab saaf "is hafte nahi likhi".
+- Tests 680/680 (666 + 14 naye test_v3140: card rows/pct, khaali
+  workspace hint, purani entry crash-fix, galat data, page markers).
 ## v3.13.0 — 2027-01-01
 
 - 📸 **Instagram photo + carousel** — ab Reel ke saath photo post aur

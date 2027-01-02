@@ -206,7 +206,7 @@ class CommandAndToolTests(unittest.TestCase):
             self.assertEqual(box.publish_http_fn.calls, [])
 
     def test_version_and_tool_count(self):
-        self.assertEqual(__version__, "3.13.0")
+        self.assertEqual(__version__, "3.14.0")
         self.assertEqual(len(TOOL_SPECS), 80)  # naya tool nahi, mode hai
 
 

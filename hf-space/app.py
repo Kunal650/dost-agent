@@ -279,7 +279,7 @@ demo = gr.ChatInterface(
     description=(
         "**800 skills wala free Hinglish personal AI agent** — ye uska public "
         "**demo mode** hai: bina API key, rule-based jawab, kuch save nahi "
-        "hota. Asli Dost Agent (800 skills, 80 tools, 666 tests) tumhare apne "
+        "hota. Asli Dost Agent (800 skills, 80 tools, 680 tests) tumhare apne "
         "PC par local model se free aur private chalta hai: "
         "[github.com/Kunal650/dost-agent](https://github.com/Kunal650/dost-agent) "
         "⭐ Neeche example par click karo ya Hinglish mein likho — `madad` se "

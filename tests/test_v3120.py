@@ -123,7 +123,7 @@ class ProviderPickerTest(unittest.TestCase):
         self.assertIn("nahi hai", provider_action(self.agent, "hack"))
 
     def test_version(self):
-        self.assertEqual(__version__, "3.13.0")
+        self.assertEqual(__version__, "3.14.0")
 
 
 if __name__ == "__main__":
